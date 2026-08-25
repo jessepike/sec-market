@@ -496,3 +496,15 @@ The desktop page roughly doubled in length, 4,315 pixels to 8,274. That is the h
 One ordering change was a judgment rather than a correction and is recorded as such: the frozen provenance line and the closing method-and-corrections block swapped places, so the page now ends on a named person and an email address rather than on a disclaimer. A page whose entire claim is that a human signs the judgments should end on the human.
 
 Still open and deliberately not decided here: the shorter phone footer labels in SEC-023, which drop the year and the word CONFIDENCE from a provenance stamp and are therefore a content call.
+
+**D-58 · 2026-08-25 — Qualified exposure is a named pilot set from two beneficiaries, and the two scorecard instruments get different scorers.**
+
+These were the two questions D-55 left open and explicitly refused to guess.
+
+
+**Who scores what.** The outcome review is scored by a named human who did not build this. That is the only instrument where independence is load-bearing, because the instrument defines `independently_evidenced` as recorded by somebody who did not build it, and no amount of care lets an author satisfy that definition about his own work. The edition health check is scored by an agent, because its five checks are mechanical and repeatable and H4 in particular is a browser measurement anyone can reproduce; an agent running them every edition is more consistent than a human running them occasionally. The corollary is that the author of an edition never scores its own outcome review, including when the author is an agent.
+
+
+Two things remain owner-owned and unanswerable by me: the names in the pilot set, and the name of the human who scores the outcome review. Until the first exists the denominator stays at one, and until the second exists the H1 and H4 health results stay self-assessed and provisional.
+
+Encoded in [project-scorecard.md](docs/active/project-scorecard.md) and [decision-impact-log.md](docs/active/decision-impact-log.md). The impact log also gains the two questions D-55 flagged as missing, asking whether the reader already knew and whether their options were still open, because counting uses is not the same as knowing whether this works.
