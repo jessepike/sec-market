@@ -22,9 +22,9 @@
       "text": "No press page exists; added the company blog feed, where funding and launches are announced (tines:official:2). The Nov 10 run ran out of time before reaching it; confirming on the Nov 11 run."
     },
     "checkpoint-email": {
-      "state": "fixing",
-      "since": "2026-11-19",
-      "text": "checkpoint-email:official:3 fails on alternate runs (Nov 16, 17, 19; collected Nov 18) with \"Unexpected source response status\": one page answers with a 2xx other than 200. Finding which page and whether a second feed avoids it."
+      "state": "watching",
+      "since": "2026-11-29",
+      "text": "checkpoint-email:official:3 (blog feed) is rate limited: blog.checkpoint.com answers HTTP 202 with an empty body after 2 to 4 requests in a few minutes, whether requests are 0.5, 15 or 30 seconds apart, and the block lasts 1 to 3 minutes (tested from a home network, Nov 29). One feed read needs 11 requests, so it fails most runs. Business facts for this segment come from Check Point press releases and filings, which collect. Listed as a known gap; no further fix planned unless a less limited copy of the blog appears."
     },
     "barracuda": {
       "state": "watching",
