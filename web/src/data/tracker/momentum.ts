@@ -72,6 +72,8 @@ export interface OtherCompany {
   supplier: TrackerSupplier
   /** The company's own compact fact: last round, ownership, or a company-stated metric. */
   fact: string
+  /** The full round text when the card trims a parenthetical from it; the company page keeps it. */
+  detail: string | null
   /** Its newest tracked event in the trailing 12 months, if any. */
   latestEvent: ChangeItem | null
   eventCount: number
@@ -152,6 +154,21 @@ export function boughtWithin(supplier: TrackerSupplier, periodEnd: string | unde
     .sort((a, b) => a.closed.localeCompare(b.closed) || a.name.localeCompare(b.name))
 }
 
+/** Drop parenthetical asides, nested ones included: "Series E (expanded round)" -> "Series E". */
+export function stripAsides(text: string): string {
+  let out = text, prev = ''
+  while (out !== prev) { prev = out; out = out.replace(/\s*\([^()]*\)/g, '') }
+  return out.replace(/\s{2,}/g, ' ').trim()
+}
+
+/** The card's ownership cell: the last round as round, amount and date, without the asides. */
+export function compactRound(supplier: TrackerSupplier): string {
+  const round = supplier.lastRound
+  if (!round) return formatOwnershipCompact(supplier)
+  const stage = stripAsides(round.stage), amount = stripAsides(round.amount)
+  return formatOwnershipCompact({ ...supplier, lastRound: { ...round, stage: stage || round.stage, amount: amount || round.amount } })
+}
+
 const yearItems = yearChanges().filter(item => item.type !== 'filing')
 
 function others(domainId: string, ranked: Set<string>): OtherCompany[] {
@@ -162,15 +179,18 @@ function others(domainId: string, ranked: Set<string>): OtherCompany[] {
     const bought = supplier.kind === 'public'
       ? members.filter(m => m.id !== supplier.id && m.ownership?.status.startsWith(`Acquired by ${shortSupplierName(supplier.name)}`)).map(m => shortSupplierName(m.name))
       : []
-    const fact = bought.length > 0
+    const factWith = (fmt: (s: TrackerSupplier) => string) => bought.length > 0
       ? `Public company. Bought ${joinNames(bought)}`
       : supplier.revenue && !isCertifiedSupplier(supplier.id)
         ? `${supplier.revenue.latest.yoyGrowth} revenue growth, company-reported`
         : supplier.headlineMetric && !supplier.lastRound ? `${supplier.headlineMetric.label} ${supplier.headlineMetric.value}`
           // A short company-stated figure rides beside the last round; a long one stays on the company page.
-          : supplier.headlineMetric && supplier.headlineMetric.value.length <= 40 ? `${formatOwnershipCompact(supplier)} · ${supplier.headlineMetric.label.replace(/ \(company-stated[^)]*\)/, '')} ${supplier.headlineMetric.value}, company-stated`
-            : formatOwnershipCompact(supplier)
-    return { supplier, fact, latestEvent: own[0] ?? null, eventCount: own.length, signalDate: signalDate(supplier, own[0]?.date) }
+          : supplier.headlineMetric && supplier.headlineMetric.value.length <= 40 ? `${fmt(supplier)} · ${supplier.headlineMetric.label.replace(/ \(company-stated[^)]*\)/, '')} ${supplier.headlineMetric.value}, company-stated`
+            : fmt(supplier)
+    // The card keeps round, amount and date; the asides stay in the tooltip and on the company page.
+    const fact = factWith(compactRound), full = factWith(formatOwnershipCompact)
+    const detail = full === fact ? null : full
+    return { supplier, fact, detail, latestEvent: own[0] ?? null, eventCount: own.length, signalDate: signalDate(supplier, own[0]?.date) }
   }).sort((a, b) => (b.signalDate ?? '').localeCompare(a.signalDate ?? '') || a.supplier.name.localeCompare(b.supplier.name))
 }
 

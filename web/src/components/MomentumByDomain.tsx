@@ -139,7 +139,7 @@ function headText(d: DomainMomentum): ReactNode {
 
 function Other({ o, openSupplier, highlight }: { o: OtherCompany; openSupplier: Open; highlight?: string }) {
   return <li className={highlight === o.supplier.id ? 'is-highlight' : undefined}><Name supplier={o.supplier} open={openSupplier} />
-    <span>{o.fact}</span>
+    <span title={o.detail ?? undefined}>{o.fact}</span>
     <span className="desk-note">{o.latestEvent ? <>{typeName(o.latestEvent.type)} <time dateTime={o.latestEvent.date}>{o.latestEvent.date}</time>{o.eventCount > 1 ? ` · ${o.eventCount} events in 12 months` : ''}</>
       : o.signalDate ? <>Newest dated fact <time dateTime={o.signalDate}>{formatMonthYear(o.signalDate)}</time> · {signalAge(o.signalDate)}</> : 'No dated fact on file'}</span></li>
 }
