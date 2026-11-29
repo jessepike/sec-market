@@ -42,9 +42,16 @@ def release_terminated(store, lookup=github_run):
     return {'recovered': True, 'lease': recovered, 'budgetSha256': {k: digest(v) for k, v in budgets.items()}}
 
 
-def recover(root):
+def recover(root, remote=EVIDENCE_REMOTE):
     root = Path(root).resolve()
-    archive = GitArchive(root / 'archive', EVIDENCE_REMOTE)
+    # Almost every run finds the last lease already released. Read just that one
+    # file first; only an unreleased lease needs the full verified restore below.
+    commit, body = GitArchive(root / 'lease-peek', remote).peek('state/heads/cloud-lease.json')
+    if commit is not None:
+        lease = json.loads(body) if body is not None else None
+        if not lease or lease.get('releasedAt'):
+            return {'recovered': False, 'reason': 'NO_ACTIVE_LEASE'}
+    archive = GitArchive(root / 'archive', remote)
     restored = archive.restore(root / 'state')
     store = LocalStore(root / 'state')
     result = release_terminated(store)
