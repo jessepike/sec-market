@@ -42,3 +42,63 @@ class AbandonedLeaseTests(unittest.TestCase):
         run['run_attempt'] = 2
         with self.assertRaisesRegex(ValueError, 'LEASE_OWNER_STILL_RUNNING'):
             release_terminated(self.store, lambda _: run)
+
+
+class LeasePeekTests(unittest.TestCase):
+    """recover() reads only the lease file unless an unreleased lease needs the full restore."""
+
+    def setUp(self):
+        import subprocess
+        from pathlib import Path
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.remote = self.base / 'evidence.git'
+        subprocess.run(['git', 'init', '--bare', str(self.remote)], check=True, capture_output=True)
+
+    def publish(self, lease, name):
+        from archive import GitArchive
+        source = LocalStore(self.base / ('source-' + name))
+        source.compare_and_swap('budget-2026-11-29', None, {'calls': 3})
+        if lease is not None:
+            source.compare_and_swap('cloud-lease', None, lease)
+        return GitArchive(self.base / ('mirror-' + name), str(self.remote)).push(source)
+
+    def test_peek_reads_one_file_and_reports_missing_files_and_archives(self):
+        from archive import GitArchive
+        self.assertEqual(GitArchive(self.base / 'empty-peek', str(self.remote)).peek('state/heads/cloud-lease.json'), (None, None))
+        self.publish({'sessionId': 'github-1-1', 'releasedAt': '2026-11-29T07:04:31Z'}, 'one')
+        commit, body = GitArchive(self.base / 'peek', str(self.remote)).peek('state/heads/cloud-lease.json')
+        self.assertRegex(commit, '^[a-f0-9]{40}$')
+        self.assertEqual(__import__('json').loads(body)['releasedAt'], '2026-11-29T07:04:31Z')
+        self.assertEqual(GitArchive(self.base / 'peek-two', str(self.remote)).peek('state/heads/absent.json')[1], None)
+        with self.assertRaisesRegex(ValueError, 'escapes'):
+            GitArchive(self.base / 'peek-three', str(self.remote)).peek('state/../secret')
+
+    def test_released_lease_skips_the_full_restore(self):
+        import recover_lease
+        self.publish({'sessionId': 'github-1-1', 'releasedAt': '2026-11-29T07:04:31Z'}, 'one')
+        root = self.base / 'run' / 'abandoned-lease-recovery'
+        self.assertEqual(recover_lease.recover(root, str(self.remote)), {'recovered': False, 'reason': 'NO_ACTIVE_LEASE'})
+        self.assertFalse((root / 'state').exists())
+        self.assertFalse((root / 'archive').exists())
+
+    def test_unreleased_lease_still_takes_the_verified_restore_and_push(self):
+        from unittest.mock import patch
+        from archive import GitArchive
+        import recover_lease
+        self.publish({'sessionId': 'github-123-1', 'expiresAt': '2026-11-29T07:00:00Z'}, 'one')
+        finished = {'id': 123, 'run_attempt': 1, 'repository': {'full_name': 'jessepike/sec-market'},
+                    'status': 'completed', 'conclusion': 'cancelled'}
+        original = recover_lease.release_terminated
+        with patch.object(recover_lease, 'release_terminated', lambda store: original(store, lambda _: finished)):
+            result = recover_lease.recover(self.base / 'run' / 'abandoned-lease-recovery', str(self.remote))
+        self.assertTrue(result['recovered'])
+        self.assertIn('archive', result)
+        _, body = GitArchive(self.base / 'after', str(self.remote)).peek('state/heads/cloud-lease.json')
+        self.assertIn('releasedAt', __import__('json').loads(body))
+
+    def test_missing_archive_still_fails_closed(self):
+        import recover_lease
+        with self.assertRaisesRegex(ValueError, 'No remote archive exists'):
+            recover_lease.recover(self.base / 'run' / 'abandoned-lease-recovery', str(self.remote))

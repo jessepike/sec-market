@@ -57,6 +57,31 @@ class GitArchive:
             return expected
         return None
 
+    def peek(self, key):
+        """Read one archived file at the remote head without restoring the archive.
+
+        A full restore downloads, checks out and hashes every archived file
+        (over 15 minutes on 2026-11-29 and growing). Fetching only the head tree
+        and the one blob takes seconds. Git object ids still bind the bytes to
+        the commit. Returns (commit, bytes); bytes is None when the file is
+        absent, and both are None when no archive exists.
+        """
+        require(key.startswith("state/") and ".." not in Path(key).parts, "Archive path escapes state")
+        self.root.mkdir(parents=True, exist_ok=True)
+        require(not any(self.root.iterdir()), "Archive peek needs an empty directory")
+        self._git("init", "--initial-branch=" + self.branch)
+        self._git("remote", "add", "origin", self.remote)
+        refs = self._git("ls-remote", "origin", self.remote_ref).stdout.decode().split()
+        if not refs:
+            return None, None
+        expected = refs[0]
+        require(re.fullmatch(r"[a-f0-9]{40}", expected), "Invalid remote archive ref")
+        self._git("fetch", "--no-tags", "--depth", "1", "--filter=blob:none", "origin", self.remote_ref)
+        require(self._git("rev-parse", "FETCH_HEAD").stdout.decode().strip() == expected, "Archive ref changed during fetch; retry")
+        if self._git("cat-file", "-e", "FETCH_HEAD:" + key, check=False).returncode != 0:
+            return expected, None
+        return expected, self._git("cat-file", "blob", "FETCH_HEAD:" + key).stdout
+
     def push(self, store, expected_commit=None):
         require(not self.root.is_relative_to(store.root), "Archive mirror must be outside source state")
         with LocalStore(self.root.parent / (self.root.name + "-lock")).lock("git-archive"):
