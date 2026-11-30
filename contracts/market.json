@@ -9253,6 +9253,233 @@
       "seedEvidenceUrls": [],
       "supplierId": "bitsio",
       "url": "https://www.bitsioinc.com/about-us"
+    },
+    {
+      "allowedHosts": [
+        "www.cloudflare.com"
+      ],
+      "family": "official_announcements",
+      "htmlCompleteness": "rel-next-exhaustion-v1",
+      "id": "cloudflare:official:1",
+      "kind": "html_index",
+      "maxPages": 5,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/press/press-releases/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.cloudflare.com/press/press-releases/2026/cloudflare-appoints-christian-smith-as-president-of-revenue/"
+      ],
+      "supplierId": "cloudflare",
+      "url": "https://www.cloudflare.com/press/press-releases/"
+    },
+    {
+      "allowedHosts": [
+        "www.commvault.com"
+      ],
+      "family": "official_announcements",
+      "id": "commvault:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/news/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.commvault.com/news/risk-informed-agent-driven-recovery-with-clumio-cloud-recover"
+      ],
+      "supplierId": "commvault",
+      "url": "https://www.commvault.com/wp-sitemap-posts-cvlt-press-release-1.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.crowdstrike.com"
+      ],
+      "family": "official_announcements",
+      "htmlCompleteness": "rel-next-exhaustion-v1",
+      "id": "crwd:official:1",
+      "kind": "html_index",
+      "maxPages": 5,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/en-us/press-releases/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-zscaler-bringing-network-security-and-zero-trust-to-the-falcon-platform/"
+      ],
+      "supplierId": "crwd",
+      "url": "https://www.crowdstrike.com/en-us/press-releases/"
+    },
+    {
+      "allowedHosts": [
+        "www.fortinet.com"
+      ],
+      "family": "official_announcements",
+      "id": "fortinet:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/corporate/about-us/newsroom/press-releases/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.fortinet.com/corporate/about-us/newsroom/press-releases/2026/fortinet-and-equinix-secure-distributed-ai-at-scale"
+      ],
+      "supplierId": "fortinet",
+      "url": "https://www.fortinet.com/sitemap.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.netskope.com"
+      ],
+      "family": "official_announcements",
+      "id": "netskope:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/press-releases/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.netskope.com/press-releases/netskope-appoints-carrie-francey-as-global-channel-chief"
+      ],
+      "supplierId": "netskope",
+      "url": "https://www.netskope.com/press-releases-sitemap.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.okta.com"
+      ],
+      "family": "official_announcements",
+      "id": "okta:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/newsroom/press-releases/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "okta",
+      "url": "https://www.okta.com/sitemap-aem.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.paloaltonetworks.com"
+      ],
+      "family": "official_announcements",
+      "htmlCompleteness": "rel-next-exhaustion-v1",
+      "id": "panw:official:1",
+      "kind": "html_index",
+      "maxPages": 5,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/company/press/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-applied-compute--bringing-secure-open-weight-ai-to-the-enterprise"
+      ],
+      "supplierId": "panw",
+      "url": "https://www.paloaltonetworks.com/company/press"
+    },
+    {
+      "allowedHosts": [
+        "www.qualys.com"
+      ],
+      "family": "official_announcements",
+      "id": "qualys:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/company/newsroom/news-releases/usa/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.qualys.com/company/newsroom/news-releases/usa/2026-11-09-qualys-announces-third-quarter-2026-financial-results"
+      ],
+      "supplierId": "qualys",
+      "url": "https://www.qualys.com/sitemap-news-releases.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.sentinelone.com"
+      ],
+      "family": "official_announcements",
+      "id": "s1:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/press/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "s1",
+      "url": "https://www.sentinelone.com/sitemap-press.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.sailpoint.com"
+      ],
+      "family": "official_announcements",
+      "id": "sailpoint:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/press-releases/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.sailpoint.com/press-releases/sailpoint-leader-2026-idc-marketscape-augmented-identity-security"
+      ],
+      "supplierId": "sailpoint",
+      "url": "https://www.sailpoint.com/sitemap/en.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.tenable.com"
+      ],
+      "family": "official_announcements",
+      "id": "tenable:official:1",
+      "kind": "rss",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/press-releases/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.tenable.com/press-releases/tenable-selected-by-atos-to-power-continuous-threat-exposure-management-program"
+      ],
+      "supplierId": "tenable",
+      "url": "https://www.tenable.com/feed/news"
+    },
+    {
+      "allowedHosts": [
+        "www.zscaler.com"
+      ],
+      "family": "official_announcements",
+      "id": "zscaler:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/press/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.zscaler.com/press/zscaler-acquires-squarex"
+      ],
+      "supplierId": "zscaler",
+      "url": "https://www.zscaler.com/sitemap.xml"
     }
   ],
   "suppliers": [
@@ -9922,7 +10149,8 @@
         "cloudflare:citation:TR-edgar-revenue-cloudflare-2026-06-30-2026-08-06",
         "cloudflare:citation:TR-filing-cloudflare-0001477333-26-000009",
         "cloudflare:citation:TR-filing-cloudflare-0001477333-26-000042",
-        "cloudflare:sec_documents"
+        "cloudflare:sec_documents",
+        "cloudflare:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -9999,7 +10227,8 @@
         "commvault:citation:TR-edgar-revenue-commvault-2026-06-30-2026-07-29",
         "commvault:citation:TR-filing-commvault-0001169561-25-000080",
         "commvault:citation:TR-filing-commvault-0001169561-26-000030",
-        "commvault:sec_documents"
+        "commvault:sec_documents",
+        "commvault:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -10043,7 +10272,8 @@
         "crwd:citation:TR-edgar-revenue-crwd-2026-07-31-2026-08-27",
         "crwd:citation:TR-filing-crwd-0001104659-25-124912",
         "crwd:citation:TR-filing-crwd-0001535527-26-000018",
-        "crwd:sec_documents"
+        "crwd:sec_documents",
+        "crwd:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -10465,7 +10695,8 @@
         "fortinet:citation:TR-edgar-revenue-fortinet-2026-03-31-2026-05-08",
         "fortinet:citation:TR-edgar-revenue-fortinet-2026-06-30-2026-07-30",
         "fortinet:citation:TR-fortinet-1",
-        "fortinet:sec_documents"
+        "fortinet:sec_documents",
+        "fortinet:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -10881,7 +11112,8 @@
         "netskope:citation:TR-netskope-3",
         "netskope:citation:TR-netskope-4",
         "netskope:citation:TR-netskope-5",
-        "netskope:sec_documents"
+        "netskope:sec_documents",
+        "netskope:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -10994,7 +11226,8 @@
         "okta:citation:TR-filing-okta-0001660134-26-000072",
         "okta:citation:TR-okta-1",
         "okta:citation:TR-okta-3",
-        "okta:sec_documents"
+        "okta:sec_documents",
+        "okta:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -11116,7 +11349,8 @@
         "panw:citation:TR-panw-3",
         "panw:citation:TR-panw-4",
         "panw:citation:TR-panw-5",
-        "panw:sec_documents"
+        "panw:sec_documents",
+        "panw:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -11291,7 +11525,8 @@
         "qualys:citation:TR-edgar-revenue-qualys-2026-06-30-2026-08-04",
         "qualys:citation:TR-filing-qualys-0001107843-26-000024",
         "qualys:citation:TR-qualys-1",
-        "qualys:sec_documents"
+        "qualys:sec_documents",
+        "qualys:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -11492,7 +11727,8 @@
         "s1:citation:TR-s1-3",
         "s1:citation:TR-s1-4",
         "s1:citation:TR-s1-5",
-        "s1:sec_documents"
+        "s1:sec_documents",
+        "s1:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -11531,7 +11767,8 @@
         "sailpoint:citation:TR-filing-sailpoint-0002030781-26-000015",
         "sailpoint:citation:TR-sailpoint-1",
         "sailpoint:citation:TR-sailpoint-3",
-        "sailpoint:sec_documents"
+        "sailpoint:sec_documents",
+        "sailpoint:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -11917,7 +12154,8 @@
         "tenable:citation:TR-tenable-1",
         "tenable:citation:TR-tenable-2",
         "tenable:citation:TR-tenable-4",
-        "tenable:sec_documents"
+        "tenable:sec_documents",
+        "tenable:official:1"
       ],
       "startupStatus": "unclassified"
     },
@@ -12371,7 +12609,8 @@
         "zscaler:citation:TR-zscaler-4",
         "zscaler:citation:TR-zscaler-5",
         "zscaler:citation:TR-zscaler-6",
-        "zscaler:sec_documents"
+        "zscaler:sec_documents",
+        "zscaler:official:1"
       ],
       "startupStatus": "unclassified"
     },

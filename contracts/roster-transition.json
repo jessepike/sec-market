@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "c56b191bf08ab497a7c15687f828f1567665a376caf9cbbade3afb144e5e13da",
+  "activatedContractSha256": "9e5972d17f85d80e80154e3592ef17ab6508a54c6683bd8a47cad1f3296c188e",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -154,7 +154,19 @@
     "tekstream:official:1",
     "tekstream:citation:OB-tekstream-1",
     "bitsio:official:1",
-    "bitsio:citation:OB-bitsio-1"
+    "bitsio:citation:OB-bitsio-1",
+    "cloudflare:official:1",
+    "commvault:official:1",
+    "crwd:official:1",
+    "fortinet:official:1",
+    "netskope:official:1",
+    "okta:official:1",
+    "panw:official:1",
+    "qualys:official:1",
+    "s1:official:1",
+    "sailpoint:official:1",
+    "tenable:official:1",
+    "zscaler:official:1"
   ],
   "appendedSourceIds": {
     "checkpoint-sase": [
@@ -260,6 +272,42 @@
     ],
     "veracode": [
       "veracode:official:2"
+    ],
+    "cloudflare": [
+      "cloudflare:official:1"
+    ],
+    "commvault": [
+      "commvault:official:1"
+    ],
+    "crwd": [
+      "crwd:official:1"
+    ],
+    "fortinet": [
+      "fortinet:official:1"
+    ],
+    "netskope": [
+      "netskope:official:1"
+    ],
+    "okta": [
+      "okta:official:1"
+    ],
+    "panw": [
+      "panw:official:1"
+    ],
+    "qualys": [
+      "qualys:official:1"
+    ],
+    "s1": [
+      "s1:official:1"
+    ],
+    "sailpoint": [
+      "sailpoint:official:1"
+    ],
+    "tenable": [
+      "tenable:official:1"
+    ],
+    "zscaler": [
+      "zscaler:official:1"
     ]
   },
   "modelChanges": {
