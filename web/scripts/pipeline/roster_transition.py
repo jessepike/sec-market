@@ -15,6 +15,9 @@ from contracts import digest, require
 
 BASE_SHA256 = '47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a'
 KIND = 'additive_roster_transition'
+# D-148: the daily AI budget may change with the roster, as a declared base-to-activated pair
+# that inversion restores. Nothing else in J's model block may change.
+MODEL_BUDGET_KEYS = frozenset({'maxCallsPerRun', 'maxDocumentsPerRun'})
 TRANSITION = Path(__file__).resolve().parents[3] / 'contracts/roster-transition.json'
 
 
@@ -23,7 +26,7 @@ def load_transition(path=TRANSITION):
     if not path.exists():
         return None
     value = json.loads(path.read_bytes())
-    require(type(value) is dict and set(value) == {'schemaVersion', 'kind', 'baseContractSha256',
+    require(type(value) is dict and set(value) - {'modelChanges'} == {'schemaVersion', 'kind', 'baseContractSha256',
                                                   'activatedContractSha256', 'addedSuppliers', 'addedSources',
                                                   'appendedSourceIds'} and
             value['schemaVersion'] == 1 and value['kind'] == KIND and value['baseContractSha256'] == BASE_SHA256,
@@ -33,6 +36,11 @@ def load_transition(path=TRANSITION):
     require(type(value['appendedSourceIds']) is dict and all(
         type(ids) is list and ids and all(type(i) is str for i in ids) for ids in value['appendedSourceIds'].values()),
         'ROSTER_TRANSITION_APPENDS_INVALID')
+    changes = value.get('modelChanges', {})
+    require(type(changes) is dict and set(changes) <= MODEL_BUDGET_KEYS and all(
+        type(change) is dict and set(change) == {'base', 'activated'} and
+        all(type(change[k]) is int and change[k] > 0 for k in ('base', 'activated'))
+        for change in changes.values()), 'ROSTER_TRANSITION_MODEL_CHANGES_INVALID')
     return value
 
 
@@ -61,6 +69,9 @@ def invert(contract, transition):
             owner = source['supplierId']
             require(owner in added_suppliers or source['id'] in appended.get(owner, []),
                     'ROSTER_TRANSITION_SOURCE_OWNER_UNDECLARED')
+    for key, change in transition.get('modelChanges', {}).items():
+        require(contract['model'].get(key) == change['activated'], 'ROSTER_TRANSITION_MODEL_CHANGE_DIFFERS')
+        base['model'][key] = change['base']
     return base
 
 

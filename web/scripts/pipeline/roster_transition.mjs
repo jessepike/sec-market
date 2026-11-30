@@ -8,6 +8,7 @@ import { resolve } from 'node:path'
 
 const canonical = x => Array.isArray(x) ? '[' + x.map(canonical).join(',') + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + canonical(x[k])).join(',') + '}' : JSON.stringify(x)
 const hash = x => createHash('sha256').update(canonical(x)).digest('hex')
+const MODEL_BUDGET_KEYS = new Set(['maxCallsPerRun', 'maxDocumentsPerRun'])
 const demand = (condition, message) => { if (!condition) throw new Error(message) }
 
 export function invertRoster(contract, transition) {
@@ -23,6 +24,12 @@ export function invertRoster(contract, transition) {
     if (!ids) continue
     demand(ids.every(id => sources.has(id)) && canonical(supplier.sourceIds.slice(-ids.length)) === canonical(ids), 'ROSTER_TRANSITION_APPEND_ORDER_DIFFERS')
     supplier.sourceIds = supplier.sourceIds.slice(0, -ids.length)
+  }
+  // D-148: declared daily AI budget changes; inversion restores the base values.
+  for (const [key, change] of Object.entries(transition.modelChanges ?? {})) {
+    demand(MODEL_BUDGET_KEYS.has(key) && Number.isInteger(change.base) && change.base > 0 &&
+      contract.model[key] === change.activated, 'ROSTER_TRANSITION_MODEL_CHANGE_DIFFERS')
+    base.model[key] = change.base
   }
   return base
 }
