@@ -1728,3 +1728,13 @@ Splunk's 2026 regional awards (Trace3, bitsIO, TekStream), Zscaler's 2026 Americ
 GuidePoint, Presidio, WWT) and CrowdStrike's 2026 Americas Partner of the Year (GuidePoint). Not
 built: SHI, Epic Cyber and Carbon 9 Defense (no source the collector can read) and the Companies
 House daily-file reader (SEC-090). Production renders are pixel-identical.
+
+**D-156 · 2026-11-30 — The daily AI budget and collection time double.**
+The owner chose "Double budget and time" on 2026-11-30 (decision card: "Double the daily AI reading
+budget and give collection more time?"). The AI step had reviewed about 30 to 40 pages a day against
+9,112 waiting, so newly covered companies got no facts. Decided: `maxDocumentsPerRun` 40 to 80 and
+`maxCallsPerRun` 80 to 160, declared in `contracts/roster-transition.json` as `modelChanges` that
+inversion restores, so the contract still inverts to J; the daily collection window rises from 1200
+to 2100 seconds within the 120-minute collector job (D-151). The AI step runs on the owner's ChatGPT
+subscription and Actions minutes are free for this public repository, so there is no added spend.
+This is D-148 step 3 at double rather than triple the budget; the 240-call test is not run.

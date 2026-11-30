@@ -116,7 +116,7 @@ jobs:
         run: |
           gh auth setup-git --hostname github.com
           bash ops/ci/evidence_key.sh
-          python3 ops/ci/collect.py --root "$RUNNER_TEMP/smp-collection" --maximum-seconds 1200 --output "$RUNNER_TEMP/smp-collection-receipt.json"
+          python3 ops/ci/collect.py --root "$RUNNER_TEMP/smp-collection" --maximum-seconds 2100 --output "$RUNNER_TEMP/smp-collection-receipt.json"
       - name: Flag an expired ChatGPT login for the outside watchdog
         if: always() && (github.event_name != 'workflow_dispatch' || !inputs.source_probe)
         run: |
