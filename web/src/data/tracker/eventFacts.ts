@@ -94,6 +94,8 @@ function nameAfter(text: string, index: number): string {
 }
 
 function deal(text: string): EventFact {
+  // An 8-K Item 1.01 merger agreement whose parties could not be read from the filing.
+  if (/^Form 8-K \(Item 1\.01\) reporting a merger agreement,/.test(text)) return { line: 'Merger agreement signed (8-K)', status: 'Announced', amount: null }
   const status = dealStatus(text)
   const verb = status === 'Announced' ? 'acquiring' : 'acquired'
   let line = ''
