@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { edgarRegistry } from '../src/data/edgarRegistry.ts'
 import { effectiveHandCollectedEvents } from '../src/data/tracker/events.ts'
 import { heldOnboardingIds } from '../src/data/tracker/graduation.ts'
-import { debtExcerpt } from './sec-verify/debt-excerpt.mjs'
+import { debtExcerpt, mergerExcerpt, mergerParties } from './sec-verify/debt-excerpt.mjs'
 import { quoteProblems } from './sec-verify/event-text.mjs'
 import type { TrackerEvent, TrackerEventType } from '../src/data/tracker/events.ts'
 
@@ -22,6 +22,9 @@ import type { TrackerEvent, TrackerEventType } from '../src/data/tracker/events.
  *   1.03  bankruptcy or receivership
  *   2.05  costs associated with exit or disposal activities
  *   3.01  notice of delisting or failure to satisfy a listing rule
+ *   1.01  only when the agreement is a merger agreement (read from the
+ *         filing's own Item 1.01 text): a signed acquisition is announced
+ *         under 1.01, and 2.01 follows only at closing, months later
  *
  * Each match becomes a TrackerEvent (same shape and rung-1 sourcing as a
  * hand-collected one) plus a matching synthetic evidence record pointing at
@@ -187,14 +190,30 @@ async function main() {
       const filingDate = recent.filingDate[i]
       if (filingDate < WINDOW_START || filingDate > refreshDate) continue
       const itemCodes = (recent.items[i] ?? '').split(',').map((s) => s.trim())
-      const matchedCode = form === '8-K' ? itemCodes.find((code) => code in ITEM_CODE_MAP) : form
-      if (!matchedCode) continue
-
-      const mapping = form === '8-K' ? ITEM_CODE_MAP[matchedCode] : FORM_MAP[form]
-      const formLabel = form === '8-K' ? `Form 8-K (Item ${matchedCode})` : `Form ${form}`
       const accession = recent.accessionNumber[i]
       const primaryDocument = recent.primaryDocument[i]
       const docUrl = documentUrl(supplier.cik, accession, primaryDocument)
+      let matchedCode = form === '8-K' ? itemCodes.find((code) => code in ITEM_CODE_MAP) : form
+      // A signed merger is filed under Item 1.01 (CrowdStrike and Zscaler, 2026-11-23, was missed
+      // until this). Read the Item 1.01 text and keep it only when it reports a merger agreement.
+      let merger: { quote: string; parties: { acquirer: string; target: string } | null } | null = null
+      // A deal already hand-collected within a week (e.g. Proofpoint and Varonis) keeps its own entry.
+      const handCollectedDeal = effectiveHandCollectedEvents.some((event) => event.supplierId === supplier.id
+        && (event.type === 'acquisition' || event.type === 'divestiture')
+        && Math.abs(Date.parse(event.date) - Date.parse(filingDate)) <= 7 * 86_400_000)
+      if (!matchedCode && form === '8-K' && itemCodes.includes('1.01') && !handCollectedDeal) {
+        try {
+          await sleep(REQUEST_INTERVAL_MS)
+          const quote = mergerExcerpt(await fetchText(docUrl))
+          if (quote) { merger = { quote, parties: mergerParties(quote) }; matchedCode = '1.01' }
+        } catch (error) { console.error(`WARN  ${supplier.id} ${accession}: could not read Item 1.01 to check for a merger agreement (${String(error)})`) }
+      }
+      if (!matchedCode) continue
+
+      const mapping = merger
+        ? { type: 'acquisition' as TrackerEventType, label: merger.parties ? `a merger agreement for ${merger.parties.acquirer} to acquire ${merger.parties.target}` : 'a merger agreement' }
+        : form === '8-K' ? ITEM_CODE_MAP[matchedCode] : FORM_MAP[form]
+      const formLabel = form === '8-K' ? `Form 8-K (Item ${matchedCode})` : `Form ${form}`
 
       const dedupeKey = `${supplier.id}|${filingDate}|${mapping.type}`
       if (existingEventKeys.has(dedupeKey)) {
@@ -213,6 +232,13 @@ async function main() {
           if (body && !problems.length) text = quote!.endsWith('…') ? `${text} The filing describes it as: “${body}” …` : `${text} The filing describes it as: “${body}”`
           else console.error(`WARN  ${supplier.id} ${accession}: quote not used (${problems.join('; ')}); publishing the filing label only`)
         } catch (error) { console.error(`WARN  ${supplier.id} ${accession}: could not read the filing for its description (${String(error)})`) }
+      }
+
+      if (merger) {
+        const body = merger.quote.endsWith('…') ? merger.quote.slice(0, -1) : merger.quote
+        const problems = quoteProblems(body)
+        if (!problems.length) text = merger.quote.endsWith('…') ? `${text} The filing describes it as: “${body}” …` : `${text} The filing describes it as: “${body}”`
+        else console.error(`WARN  ${supplier.id} ${accession}: merger quote not used (${problems.join('; ')}); publishing the filing label only`)
       }
 
       const eventId = `EV-filing-${supplier.id}-${accession}`

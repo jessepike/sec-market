@@ -55,12 +55,50 @@ export function debtExcerpt(html) {
   const own = section(text, '2.03')
   const joined = own.replace(/\s+/g, ' ')
   const ref = /Item\s*(\d\.\d{2})[^.]*?incorporated/i.exec(joined)
-  let flat = ref || REFERENCE.test(joined) ? (ref?.[1] === '1.01' ? prose(section(text, '1.01')) : '') : prose(own)
-  if (REFERENCE.test(flat.slice(0, 200))) return null
-  flat = flat.replace(/[“”]/g, m => (m === '“' ? '‘' : '’'))
+  const flat = ref || REFERENCE.test(joined) ? (ref?.[1] === '1.01' ? prose(section(text, '1.01')) : '') : prose(own)
+  return cut(flat)
+}
+
+/** Converts inner double quotes and cuts at the last sentence end within 450 characters (or at a word boundary). */
+function cut(prosed) {
+  if (REFERENCE.test(prosed.slice(0, 200))) return null
+  const flat = prosed.replace(/[“”]/g, m => (m === '“' ? '‘' : '’'))
   if (flat.length < 60) return null
   if (flat.length <= 450) return flat
   const window = flat.slice(0, 450)
   const ends = [...window.matchAll(/[.;](?=\s+[A-Z‘"(])/g)].map(m => m.index + 1).filter(i => i >= 150)
   return ends.length ? window.slice(0, ends.at(-1)) : `${window.slice(0, window.lastIndexOf(' '))}…`
+}
+
+const MERGER = /Agreement and Plan of Merger|Merger Agreement|Agreement and Plan of Reorganization/i
+
+/**
+ * An 8-K Item 1.01 that reports a signed merger agreement: the opening of the Item 1.01 text,
+ * or null when the item is some other material agreement (a credit line, a lease, a supply deal).
+ * A merger is announced under Item 1.01 when it is signed; Item 2.01 only follows at closing,
+ * months later, so without this a signed deal stayed off the site until its proxy or its close.
+ */
+export function mergerExcerpt(html) {
+  const own = prose(section(filingText(html), '1.01'))
+  if (!MERGER.test(own.slice(0, 600))) return null
+  return cut(own)
+}
+
+const SUFFIX = /,?\s+(?:Inc|Ltd|LLC|Corp|Corporation|Co|plc|N\.V|S\.A|L\.P|Limited|Holdings|Group)\.?$/i
+const short = name => { let n = name.trim(); while (SUFFIX.test(n)) n = n.replace(SUFFIX, '').trim(); return n }
+
+/** The company a merger agreement defines as `terms` (e.g. ‘Parent’), read from the quote. */
+function definedParty(quote, terms) {
+  const re = new RegExp(`([A-Z][A-Za-z0-9&'’ .-]*?(?:,\\s*(?:Inc|Ltd|LLC|Corp|Co|plc|N\\.V|S\\.A|L\\.P|Limited)\\.?)?),\\s+an?\\s+[^()]{0,160}?\\((?:the\\s+)?[‘'](?:${terms})[’']\\)`)
+  const m = re.exec(quote)
+  if (!m) return null
+  const name = short(m[1].split(/\s+(?:and|with|among|between|by|of)\s+/).pop())
+  return /^[A-Z]/.test(name) && name.length <= 60 && !/[.]/.test(name) ? name : null
+}
+
+/** Acquirer and target as the merger agreement defines them, or null when either cannot be read. */
+export function mergerParties(quote) {
+  const acquirer = definedParty(quote, 'Parent|Acquiror|Acquirer|Buyer|Purchaser')
+  const target = definedParty(quote, 'Company|Target')
+  return acquirer && target && acquirer !== target ? { acquirer, target } : null
 }

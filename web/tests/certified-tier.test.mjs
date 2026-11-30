@@ -140,6 +140,24 @@ test('debt quotes join hard-wrapped lines and follow a wrapped Item 1.01 referen
   assert.doesNotMatch(quote, /incorporated|Indenture and Notes/)
 })
 
+test('an Item 1.01 merger agreement becomes a quoted acquisition; other 1.01 agreements do not', async () => {
+  const { mergerExcerpt, mergerParties } = await import('../scripts/sec-verify/debt-excerpt.mjs')
+  const { eventTextProblems } = await import('../scripts/sec-verify/event-text.mjs')
+  // Shape of CrowdStrike's 2026-11-23 8-K (accession 0001104659-26-130785): the item heading is a table row.
+  const html = `<table><tr><td>Item 1.01.</td><td>Entry into a Material Definitive Agreement.</td></tr></table><p>Merger Agreement</p>
+    <p>On November 22, 2026, CrowdStrike Holdings, Inc.,<br>a Delaware corporation (&#8220;Parent&#8221;), entered into an Agreement and Plan of Merger (the &#8220;Merger Agreement&#8221;) with Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (&#8220;Merger Sub&#8221;), and Zscaler, Inc., a Delaware corporation (the &#8220;Company&#8221;), pursuant to which Merger Sub will merge with and into the Company, with the Company surviving as a wholly owned subsidiary of Parent.</p>
+    <p>Item 7.01 Regulation FD Disclosure</p><p>On November 23, 2026, Parent and the Company issued a joint press release.</p>`
+  const quote = mergerExcerpt(html)
+  assert.match(quote, /^On November 22, 2026, CrowdStrike Holdings, Inc\., a Delaware corporation \(‘Parent’\), entered into an Agreement and Plan of Merger/)
+  assert.doesNotMatch(quote, /Item 7\.01|joint press release/)
+  assert.deepEqual(mergerParties(quote), { acquirer: 'CrowdStrike', target: 'Zscaler' })
+  const body = quote.replace(/…$/, '')
+  const text = `Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “${body}”${quote.endsWith('…') ? ' …' : ''}`
+  assert.deepEqual(eventTextProblems(text), [])
+  const credit = `<p>Item 1.01 Entry into a Material Definitive Agreement</p><p>On October 13, 2026, Example Security, Inc. (the &#8220;Company&#8221;) entered into a $400 million senior secured revolving credit facility with a group of lenders.</p>`
+  assert.equal(mergerExcerpt(credit), null)
+})
+
 test('every published filed-event text passes the accuracy gate', async () => {
   const { eventTextProblems } = await import('../scripts/sec-verify/event-text.mjs')
   const { readFileSync } = await import('node:fs')
