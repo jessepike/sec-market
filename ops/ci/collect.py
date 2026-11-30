@@ -18,7 +18,7 @@ from schedule_guard import ACCEPTANCE_CRONS, ACCEPTANCE_DATE
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "web/scripts/pipeline"))
 from agents import ModelUnavailable, SubscriptionAgent
-from contracts import digest, instant, require, utcnow, validate_contract
+from contracts import ContractError, digest, instant, require, utcnow, validate_contract
 from engine import Pipeline
 from fetcher import Fetcher
 from selection import load_history_policy
@@ -179,6 +179,21 @@ def execution_outcome(complete, cancelled=False, coverage=None):
     separated = coverage_details(coverage) if coverage is not None else {}
     outcome = ("completed_intake" if complete else "completed_intake_with_gaps") if separated else ("completed_complete" if complete else "completed_with_gaps")
     return {"executionCompleted": not cancelled, "outcome": "cancelled" if cancelled else outcome, **separated}
+
+
+def failure_reason(error):
+    """Name a failed run's cause without printing outside text.
+
+    ContractError is raised only by this project's own require() checks, whose
+    reasons are fixed strings in the code (2026-11-30: a bare "ContractError"
+    left a failed collection undiagnosable). Other errors may carry fetched
+    text or paths, so they keep only their type name.
+    """
+    if type(error) is RuntimeError:
+        return str(error)[:120]
+    if type(error) is ContractError:
+        return "ContractError: " + str(error)[:160]
+    return type(error).__name__
 
 
 def exit_code(result):
@@ -501,7 +516,8 @@ def execute(root, maximum_seconds=1200, publisher_config=None, *, source_probe=F
         result.update(execution_outcome(checked['complete'], collector.cancelled, checked))
         return result
     except Exception as error:
-        session_runtime.checkpoint(root, state, session, "failed", {"errorType": type(error).__name__, "published": False}, finish=True)
+        session_runtime.checkpoint(root, state, session, "failed", {"errorType": type(error).__name__,
+                                   "reason": failure_reason(error), "published": False}, finish=True)
         raise
     finally:
         if 'previous_signals' in locals():
@@ -525,7 +541,7 @@ if __name__ == "__main__":
         result = execute(args.root, args.maximum_seconds, args.publisher_config, source_probe=args.source_probe)
     except Exception as error:
         result = {"complete": False, "executionCompleted": False, "outcome": "failed",
-                  "reason": str(error)[:120] if type(error) is RuntimeError else type(error).__name__, "apiFallback": False}
+                  "reason": failure_reason(error), "apiFallback": False}
     Path(args.output).write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
     raise SystemExit(exit_code(result))
