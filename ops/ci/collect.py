@@ -62,6 +62,10 @@ spec.loader.exec_module(session_runtime)
 STEP_SECONDS = 6900
 POST_COLLECTION_RESERVE_SECONDS = 3600
 MINIMUM_COLLECTION_SECONDS = 300
+# D-156 (2026-11-30, Jess): the collection window is 35 minutes, not 20.
+MAXIMUM_COLLECTION_SECONDS = 2100
+# Source probes keep the twenty-minute cap their capture modules assume.
+SOURCE_PROBE_MAXIMUM_SECONDS = 1200
 
 
 def phase_timer(started):
@@ -398,7 +402,10 @@ def execute_source_probe(root, state, session, contract, maximum_seconds):
 
 def execute(root, maximum_seconds=1200, publisher_config=None, *, source_probe=False):
     require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_REPOSITORY") == PROJECT, "PRIVATE_GITHUB_RUNNER_REQUIRED")
-    require(60 <= maximum_seconds <= 1200, "CI collection budget may not exceed twenty minutes")
+    if source_probe is False:
+        require(60 <= maximum_seconds <= MAXIMUM_COLLECTION_SECONDS, "CI collection budget may not exceed thirty-five minutes")
+    else:
+        require(60 <= maximum_seconds <= SOURCE_PROBE_MAXIMUM_SECONDS, "CI collection budget may not exceed twenty minutes")
     require(type(source_probe) is bool, 'SOURCE_PROBE_MODE_MUST_BE_BOOLEAN')
     started = time.monotonic()
     identifier = "github-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ.get("GITHUB_RUN_ATTEMPT", "1")

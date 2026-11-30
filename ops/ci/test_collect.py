@@ -144,3 +144,43 @@ class FailureReasonTests(unittest.TestCase):
         from collect import failure_reason
         from contracts import ContractError
         self.assertEqual(len(failure_reason(ContractError('X' * 500))), len('ContractError: ') + 160)
+
+
+class CollectionWindowTests(unittest.TestCase):
+    """The workflow's --maximum-seconds must pass execute()'s own guard (D-156)."""
+
+    def workflow_seconds(self):
+        import re
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/subscription-collector.yml').read_text()
+        job = workflow.split('collect-and-reconcile:', 1)[1]
+        return [int(value) for value in re.findall(r'collect\.py [^\n]*--maximum-seconds (\d+)', job)]
+
+    def test_every_collector_invocation_fits_the_guard(self):
+        from collect import MAXIMUM_COLLECTION_SECONDS
+        values = self.workflow_seconds()
+        self.assertTrue(values)
+        for value in values:
+            self.assertGreaterEqual(value, 60)
+            self.assertLessEqual(value, MAXIMUM_COLLECTION_SECONDS)
+
+    def test_guard_accepts_the_scheduled_window_and_refuses_more(self):
+        import collect
+        scheduled = max(self.workflow_seconds())
+        env = {'GITHUB_ACTIONS': 'true', 'GITHUB_REPOSITORY': collect.PROJECT}
+        with patch.dict('os.environ', env), patch.object(collect.time, 'monotonic', side_effect=RuntimeError('PAST_GUARD')):
+            with self.assertRaisesRegex(RuntimeError, 'PAST_GUARD'):
+                collect.execute('/nonexistent', scheduled)
+            with self.assertRaisesRegex(ValueError, 'thirty-five minutes'):
+                collect.execute('/nonexistent', collect.MAXIMUM_COLLECTION_SECONDS + 1)
+
+    def test_the_window_still_leaves_the_measured_closing_reserve(self):
+        from collect import MAXIMUM_COLLECTION_SECONDS, STEP_SECONDS, POST_COLLECTION_RESERVE_SECONDS
+        # Nov 30 restore took 725 s; collection then still gets the full window.
+        self.assertGreaterEqual(STEP_SECONDS - 725 - POST_COLLECTION_RESERVE_SECONDS, MAXIMUM_COLLECTION_SECONDS)
+
+    def test_source_probes_keep_the_twenty_minute_cap(self):
+        import collect
+        env = {'GITHUB_ACTIONS': 'true', 'GITHUB_REPOSITORY': collect.PROJECT}
+        with patch.dict('os.environ', env):
+            with self.assertRaisesRegex(ValueError, 'twenty minutes'):
+                collect.execute('/nonexistent', 1201, source_probe=True)
