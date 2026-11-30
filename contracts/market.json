@@ -44,9 +44,9 @@
   },
   "model": {
     "allowApiBilling": false,
-    "maxCallsPerRun": 80,
+    "maxCallsPerRun": 160,
     "maxDocumentChars": 30000,
-    "maxDocumentsPerRun": 40,
+    "maxDocumentsPerRun": 80,
     "provider": "codex_subscription",
     "timeoutSeconds": 180
   },

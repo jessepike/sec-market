@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "29fd9835a46898610b58855f21c0b567afb7c2b0dc08fcdd3277115ef112b04f",
+  "activatedContractSha256": "c56b191bf08ab497a7c15687f828f1567665a376caf9cbbade3afb144e5e13da",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -261,5 +261,9 @@
     "veracode": [
       "veracode:official:2"
     ]
+  },
+  "modelChanges": {
+    "maxCallsPerRun": {"base": 80, "activated": 160},
+    "maxDocumentsPerRun": {"base": 40, "activated": 80}
   }
 }
