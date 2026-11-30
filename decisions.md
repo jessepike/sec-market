@@ -1738,3 +1738,16 @@ inversion restores, so the contract still inverts to J; the daily collection win
 to 2100 seconds within the 120-minute collector job (D-151). The AI step runs on the owner's ChatGPT
 subscription and Actions minutes are free for this public repository, so there is no added spend.
 This is D-148 step 3 at double rather than triple the budget; the 240-call test is not run.
+
+**D-157 · 2026-11-30 — Signed mergers from 8-K Item 1.01, and newsroom sources for SEC-only filers.**
+The owner asked why a Zscaler acquisition was not on the site. CrowdStrike's agreement to acquire
+Zscaler (8-K filed 2026-11-23, items 1.01, 7.01 and 9.01) was missed because the SEC event step read
+only items 5.02, 2.01, 1.03, 2.05, 3.01 and 2.03, so a deal showed only at its merger proxy or its
+closing, and 13 public filers had no press-release source. Decided without a card (data logic):
+an 8-K whose Item 1.01 text reports an Agreement and Plan of Merger becomes an acquisition event
+quoting the filing (fb7d566). The owner chose "Yes, add newsroom sources" on 2026-11-30 (decision
+card: "Add press-release sources for the 13 SEC-only public companies?"): 12 verified sources join
+the additive roster transition (Cloudflare, Commvault, CrowdStrike, Fortinet, Netskope, Okta, Palo
+Alto Networks, Qualys, SentinelOne, SailPoint, Tenable, Zscaler), so tuck-in buys that never reach
+an 8-K (Zscaler's SquareX, Feb 2026, and Symmetry Systems, May 2026) can be read. Varonis has none:
+every Varonis press page refuses automated readers.
