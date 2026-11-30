@@ -122,3 +122,25 @@ class StepBudgetTests(unittest.TestCase):
         from collect import collection_seconds, STEP_SECONDS, POST_COLLECTION_RESERVE_SECONDS
         with self.assertRaisesRegex(ValueError, 'CI_STEP_TIME_EXHAUSTED_BEFORE_COLLECTION'):
             collection_seconds(1200, 0, STEP_SECONDS - POST_COLLECTION_RESERVE_SECONDS - 299)
+
+
+class FailureReasonTests(unittest.TestCase):
+    """A failed run names its own check, never outside text (2026-11-30)."""
+
+    def test_project_checks_name_their_fixed_reason(self):
+        from collect import failure_reason
+        from contracts import require
+        with self.assertRaises(Exception) as caught:
+            require(False, 'CI summary differs from archived evidence')
+        self.assertEqual(failure_reason(caught.exception), 'ContractError: CI summary differs from archived evidence')
+
+    def test_other_errors_keep_only_their_type(self):
+        from collect import failure_reason
+        self.assertEqual(failure_reason(ValueError('https://example.invalid/page?token=abc')), 'ValueError')
+        self.assertEqual(failure_reason(KeyError('body text')), 'KeyError')
+        self.assertEqual(failure_reason(RuntimeError('CHATGPT_SIGN_IN_AGAIN')), 'CHATGPT_SIGN_IN_AGAIN')
+
+    def test_reason_is_bounded(self):
+        from collect import failure_reason
+        from contracts import ContractError
+        self.assertEqual(len(failure_reason(ContractError('X' * 500))), len('ContractError: ') + 160)
