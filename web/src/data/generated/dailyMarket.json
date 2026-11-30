@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "enabled": true,
   "runId": "1a3f16153108f1ac0a5d1cf1ae568c83bf462a3a08ade61dc20aa0e332e39821",
-  "checkedAt": "2026-11-29T07:20:15.894837Z",
+  "checkedAt": "2026-11-29T23:23:52.849132Z",
   "contractSha256": "29fd9835a46898610b58855f21c0b567afb7c2b0dc08fcdd3277115ef112b04f",
   "supplierUpdates": {
     "cyera": {
@@ -1706,7 +1706,7 @@
     "runId": "1a3f16153108f1ac0a5d1cf1ae568c83bf462a3a08ade61dc20aa0e332e39821",
     "contractSha256": "29fd9835a46898610b58855f21c0b567afb7c2b0dc08fcdd3277115ef112b04f",
     "inventorySha256": "06655191566484fc17f169c0c73ea1ec4a229895b149fe3581bcdf80d9d3f021",
-    "checkedAt": "2026-11-29T07:06:41.362599Z",
+    "checkedAt": "2026-11-29T23:11:16.199508Z",
     "supplierCount": 97,
     "requiredTasks": 738,
     "successfulTasks": 360,
@@ -64779,7 +64779,7 @@
       ]
     }
   },
-  "parentSnapshotSha256": "c1b48ae535108249aae8132238a36190af9c7ee75b0ab87d042911177491a27e",
+  "parentSnapshotSha256": "3ac3713aa3352cfda0cc9d8d454d5b84cdd05e9db37b3aa48d1aa1eb7e9db5e6",
   "pendingFacts": [
     {
       "factId": "224b00aa63a063098804d0c66a4a94e3c2dfd2ccfde21cec84f6b5cf90bdbf14",
@@ -65570,5 +65570,5 @@
       "bytes": 1239
     }
   },
-  "snapshotSha256": "d0fbe626a7ac1d30f8c7ff4cb658fdcd2c6c9236462f6dcd9ca09cc9f0f33487"
+  "snapshotSha256": "85003815bc0b4986192b0dfd55e5d6a2dba84925dde91764325db372c21abb35"
 }
