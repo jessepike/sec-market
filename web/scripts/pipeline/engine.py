@@ -21,6 +21,18 @@ from retained_audit import (VERSION as AUDIT_VERSION, activate_compatibility, bo
 from separation import enabled as separated, audit_version, compatible, document_context, document_cache_key
 
 
+
+def added_sources(contract):
+    """Source ids added by the reviewed roster transition, when this contract is its successor."""
+    try:
+        import roster_transition
+        transition = roster_transition.load_transition()
+    except (ValueError, OSError):
+        return frozenset()
+    if not transition or digest(contract) != transition['activatedContractSha256']:
+        return frozenset()
+    return frozenset(transition['addedSources'])
+
 class Pipeline:
     def __init__(self, contract, store, fetcher, agent=None, clock=utcnow, structured=None, correction_work=None, history=None):
         self.contract, self.store, self.fetcher, self.agent, self.clock = contract, store, fetcher, agent, clock
@@ -90,7 +102,11 @@ class Pipeline:
                 # Rotate the same-priority sources daily so a finite global model
                 # budget does not always go to the first suppliers in the roster.
                 day = instant(plan["scheduledAt"]).date().toordinal()
-                tasks = sorted(plan["tasks"], key=lambda t: (priority.get(self.sources.get(t["sourceId"], {}).get("kind"), 3), digest({"day": day, "task": t["taskId"]})))
+                # Sources added by the reviewed roster transition go first within their
+                # priority, so newly covered companies are not starved by the backlog.
+                fresh = added_sources(self.contract)
+                tasks = sorted(plan["tasks"], key=lambda t: (priority.get(self.sources.get(t["sourceId"], {}).get("kind"), 3),
+                                                             t["sourceId"] not in fresh, digest({"day": day, "task": t["taskId"]})))
                 if self.correction_work is None:
                     receipts = list(pool.map(lambda task: self._task(plan, task), tasks))
                 else:
