@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Dedicated official account login on the private runner, with safe progress.
 
-Only the temporary browser challenge is posted to a private check. OAuth files
-and secret-writer credentials never enter logs, Git, artifacts or model input.
+The temporary browser challenge goes to a short-lived branch of the private
+evidence repository, never to this public one: anyone who reads the code while it
+is valid could connect their own account to the pipeline. OAuth files and
+secret-writer credentials never enter logs, Git, artifacts or model input.
 """
 import argparse
 import json
@@ -24,6 +26,7 @@ from agents import SubscriptionAgent, ModelUnavailable
 
 PROJECT = "jessepike/sec-market"
 CHECK_NAME = "Dedicated subscription account setup"
+PRIVATE = "jessepike/sec-market-private"
 
 
 def safe_process_env(token=None, home=None):
@@ -63,6 +66,44 @@ class SetupCheck:
         github("check-runs/" + str(self.check), self.token, body)
 
 
+class PrivateChallenge:
+    """Show the sign-in code on a branch of the private repository, then remove it.
+
+    Uses the evidence deploy key (evidence_key.sh), which reaches that repository
+    only. If the code cannot be delivered privately, the sign-in stops.
+    """
+    def __init__(self, root, run_id, remote="git@github.com:" + PRIVATE + ".git"):
+        self.root, self.remote = Path(root), remote
+        self.branch = "sign-in-" + str(run_id)
+        self.url = f"https://github.com/{PRIVATE}/blob/{self.branch}/SIGN-IN.md"
+
+    def _git(self, *args):
+        result = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, text=True,
+                                timeout=60, env=safe_process_env())
+        if result.returncode:
+            raise RuntimeError("PRIVATE_CHALLENGE_DELIVERY_FAILED")
+
+    def show(self, challenge, expires):
+        self.root.mkdir(mode=0o700, parents=True)
+        self._git("init", "-q", "--initial-branch=" + self.branch)
+        (self.root / "SIGN-IN.md").write_text(
+            "Approve this dedicated CI login in your own ChatGPT account.\n\n" + challenge["url"]
+            + "\n\nOne-time device code: **" + challenge["code"] + "**\n\nExpires at " + expires
+            + ". This branch is deleted when the attempt ends.\n")
+        self._git("add", "SIGN-IN.md")
+        self._git("-c", "user.name=Jesse Pike", "-c", "user.email=jesse@keatingpike.com",
+                  "commit", "-q", "-m", "sign-in challenge")
+        self._git("push", "-q", "--force", self.remote, "HEAD:refs/heads/" + self.branch)
+
+    def remove(self):
+        if (self.root / ".git").exists():
+            try:
+                self._git("push", "-q", self.remote, "--delete", "refs/heads/" + self.branch)
+            except (RuntimeError, OSError, subprocess.SubprocessError):
+                # The code expires by itself; a leftover branch must not hide the real outcome.
+                print("The private sign-in branch could not be deleted.", flush=True)
+
+
 def device_challenge(text):
     plain = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
     code = re.search(r"(?m)^\s*([A-Z0-9]{4,6}-[A-Z0-9]{4,6})\s*$", plain)
@@ -70,7 +111,7 @@ def device_challenge(text):
     return {"url": url, "code": code[1]} if url in plain and code else None
 
 
-def login(home, check):
+def login(home, check, private):
     home.mkdir(mode=0o700, parents=True)
     (home / "config.toml").write_text('cli_auth_credentials_store = "file"\n')
     os.chmod(home / "config.toml", 0o600)
@@ -89,12 +130,11 @@ def login(home, check):
             challenge = device_challenge(text)
             if challenge and not shown:
                 expires = (datetime.now(timezone.utc) + timedelta(minutes=15)).isoformat()
+                private.show(challenge, expires)
                 check.update("Official browser sign-in required",
-                    "Approve this dedicated private CI login in your own ChatGPT account.\n\n"
-                    + challenge["url"] + "\n\nOne-time device code: **" + challenge["code"] + "**\n\n"
-                    + "Expires in approximately 15 minutes (" + expires + "). No refresh/access token is shown. "
-                    + "The challenge will be removed when this attempt ends.")
-                print("Official device challenge is available in the private setup check.", flush=True)
+                    "The sign-in link and code are in the private repository (owner only): " + private.url
+                    + "\n\nThey expire in approximately 15 minutes (" + expires + ") and are removed when this attempt ends.")
+                print("Official device challenge is available in the private repository.", flush=True)
                 shown = True
             if process.poll() is not None:
                 break
@@ -176,8 +216,12 @@ def execute(root):
     if home.is_relative_to(REPO) or home.exists():
         raise RuntimeError("FRESH_OUTSIDE_CHECKOUT_AUTH_DIRECTORY_REQUIRED")
     stored = False
+    private = PrivateChallenge(Path(root).resolve() / "challenge", os.environ["GITHUB_RUN_ID"])
     try:
-        login(home, check)
+        try:
+            login(home, check, private)
+        finally:
+            private.remove()
         store = AuthStore(home, writer)
         store.checkpoint()
         stored = True

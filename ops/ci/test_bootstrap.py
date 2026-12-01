@@ -6,7 +6,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from auth_store import AuthStoreError
-from bootstrap import check_request, GuardedRunner, device_challenge, safe_process_env, ModelUnavailable
+import bootstrap
+from bootstrap import PrivateChallenge, check_request, GuardedRunner, device_challenge, safe_process_env, ModelUnavailable
 
 
 class BootstrapTests(unittest.TestCase):
@@ -67,6 +68,47 @@ class BootstrapTests(unittest.TestCase):
         guard=GuardedRunner(SimpleNamespace(checkpoint=lambda:None),lambda *_a,**_k:SimpleNamespace(stdout=raw,returncode=0))
         guard(['codex','exec','-'])
         self.assertEqual(guard.contexts,['fictional-context'])
+
+
+    def test_the_sign_in_code_reaches_only_the_private_repository(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp).resolve()
+            remote = base / 'private.git'
+            subprocess.run(['git', 'init', '-q', '--bare', str(remote)], check=True)
+            private = PrivateChallenge(base / 'challenge', '77', str(remote))
+            public, shown = [], []
+            check = SimpleNamespace(update=lambda *a: public.append(' '.join(map(str, a))))
+            script = base / 'codex'
+            script.write_text('#!/bin/sh\necho "Open https://auth.openai.com/codex/device"\necho ABCD-EFGHI\nsleep 1\necho {} > "$CODEX_HOME/auth.json"\n')
+            script.chmod(0o755)
+            original = private.show
+            def show(*a):
+                original(*a)
+                shown.append(subprocess.run(['git', '-C', str(remote), 'show', 'sign-in-77:SIGN-IN.md'], capture_output=True, text=True, check=True).stdout)
+            private.show = show
+            with patch.dict(os.environ, {'PATH': str(base) + ':' + os.environ['PATH']}), patch('builtins.print') as printed:
+                bootstrap.login(base / 'home', check, private)
+            self.assertIn('ABCD-EFGHI', shown[0])
+            self.assertNotIn('ABCD-EFGHI', ' '.join(public) + str(printed.call_args_list))
+            self.assertIn('sec-market-private', public[0])
+            private.remove()
+            self.assertEqual(subprocess.run(['git', '-C', str(remote), 'branch'], capture_output=True, text=True).stdout, '')
+
+    def test_a_sign_in_stops_when_the_code_cannot_be_delivered_privately(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as temp:
+            private = PrivateChallenge(Path(temp) / 'challenge', '78', str(Path(temp) / 'missing.git'))
+            with self.assertRaisesRegex(RuntimeError, 'PRIVATE_CHALLENGE_DELIVERY_FAILED'):
+                private.show({'url': 'https://auth.openai.com/codex/device', 'code': 'ABCD-EFGHI'}, 'soon')
+            private.remove()
+
+    def test_the_public_check_never_carries_the_code(self):
+        from pathlib import Path
+        source = Path(bootstrap.__file__).read_text()
+        self.assertEqual(source.count('challenge["code"]'), 1)  # the private file only
 
 
 if __name__=='__main__':unittest.main()
