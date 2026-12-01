@@ -35,7 +35,42 @@ KNOWN_GAPS_PATH = ROOT / "ops/watchdog/known-gaps.json"
 # in every receipt and in the issue body, but only a change raises the alert.
 TRACKED_REASON = re.compile(r"(PUBLIC_)?(DAILY_INTAKE_INCOMPLETE|PROCESSING_PENDING_\d+|PROCESSING_HELD_\d+"
                             r"|HISTORICAL_REVIEW_PENDING_\d+|COVERAGE_INCOMPLETE_OR_OVERDUE)"
-                            r"|OVERDUE_OR_INCOMPLETE_COVERAGE|HELD_CLAIMS_\d+")
+                            r"|OVERDUE_OR_INCOMPLETE_COVERAGE|HELD_CLAIMS_\d+"
+                            r"|CONTRACT_NOT_YET_COLLECTED|PUBLISH_PENDING")
+# The publisher normally deploys a collection within two hours. Until then the
+# live site still shows the previous one, which is expected, not a fault.
+PUBLISH_GRACE_HOURS = 6
+
+
+def collected_contract(main_contract, read_archive, changed_at, now, overdue_hours):
+    """Judge the archive under the contract it was collected with.
+
+    When main gets a new contract, the newest collection still carries the old
+    one until the next run. Comparing it with main's contract turned every
+    contract change into a red run (Dec 1: COVERAGE_CONTRACT_DIFFERS and five
+    more). Returns (contract, reason): no reason when they match, a tracked
+    CONTRACT_NOT_YET_COLLECTED while the change is younger than one collection
+    window, and NEW_CONTRACT_NOT_COLLECTED once a run should have used it.
+    """
+    latest = read_archive("heads/latest-run.json")
+    coverage = read_archive(latest["receipt"]["key"], reference=latest["receipt"])
+    collected = coverage.get("contractSha256")
+    if collected == digest(main_contract):
+        return main_contract, None
+    archived = read_archive(f"contracts/{collected}.json")
+    require(type(archived) is dict and digest(archived) == collected, "COLLECTED_CONTRACT_MISSING_OR_ALTERED")
+    age = (instant(now) - instant(changed_at)).total_seconds()/3600 if changed_at else None
+    if age is not None and 0 <= age <= overdue_hours:
+        return archived, "CONTRACT_NOT_YET_COLLECTED"
+    return archived, "NEW_CONTRACT_NOT_COLLECTED"
+
+
+def contract_changed_at(authority):
+    try:
+        commits = authority._api("commits?sha=main&path=contracts/market.json&per_page=1")
+        return commits[0]["commit"]["committer"]["date"] if commits else None
+    except (AttributeError, ValueError, OSError, KeyError, IndexError, TypeError, subprocess.SubprocessError):
+        return None
 
 
 def _original_plan(contract, coverage, read_archive=None, plan=None):
@@ -404,7 +439,12 @@ def inspect(contract, read_archive, get_live, now, authority=None):
     manifest = saved["manifest"]
     expected_coverage = None
     if authority:
-        _accepted_release(production, manifest, contract)
+        release_contract = contract
+        if manifest.get("runId") != coverage["runId"] and manifest.get("contractSha256") != digest(contract):
+            # The live release predates the newest collection and its contract
+            # change; check it under its own contract until the publisher catches up.
+            release_contract = read_archive(f"contracts/{manifest.get('contractSha256')}.json")
+        _accepted_release(production, manifest, release_contract)
         test = read_archive(f"gate-receipts/{manifest['testProvenance']['githubRunId']}.json")
         require(type(test) is dict and digest(test) == manifest["testReceiptSha256"], "RELEASE_TEST_RECEIPT_DIFFERS")
         require(authority.verify_test_receipt(test, manifest["artifact"]) is True, "ACCEPTED_GATE_AUTHORITY_REQUIRED")
@@ -455,6 +495,9 @@ def triage(result, contract, coverage, previous, known, now):
         age = (instant(now) - instant(coverage["checkedAt"])).total_seconds()/3600
         if not 0 <= age <= contract["schedule"]["overdueHours"]:
             alerts.append("COVERAGE_OVERDUE")
+        if "COLLECTION_HAS_NOT_REACHED_PRODUCTION" in alerts and 0 <= age <= PUBLISH_GRACE_HOURS:
+            alerts.remove("COLLECTION_HAS_NOT_REACHED_PRODUCTION")
+            tracked.append("PUBLISH_PENDING")
         accepted = known["sourceGaps"]
         require(type(accepted) is dict, "KNOWN_GAPS_INVALID")
         def failing_sources(receipt):
@@ -531,6 +574,13 @@ def main():
         def read_archive(key, reference=None):
             return read_archive_at(commit, key, reference)
         authority = GitHubAuthority()
+        try:
+            contract, pending = collected_contract(contract, read_archive, contract_changed_at(authority), now,
+                                                   contract["schedule"]["overdueHours"])
+        except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError):
+            # Unreadable archive head: judge under main's contract, as before, so
+            # the checks below still name what is wrong.
+            pending = None
         result = inspect_collection(contract, read_archive, now, authority)
         if (ROOT / "contracts/factual-corrections.json").exists():
             from corrections import load_policy
@@ -540,7 +590,9 @@ def main():
         if contract["publication"]["enabled"]:
             publication = inspect(contract, read_archive, get_json, now, authority)
             result["reasons"] = list(dict.fromkeys(result["reasons"] + publication["reasons"]))
-            result["healthy"] = not result["reasons"]
+        if pending:
+            result["reasons"].append(pending)
+        result["healthy"] = not result["reasons"]
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as error:
         # Name the failing check in the job log so the repair step can act on it
         # (the probe was red for days on a bare "ContractError"). Messages are the

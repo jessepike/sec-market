@@ -391,6 +391,13 @@ class RegressionTriageTests(unittest.TestCase):
         result = self.triage(self.reasons + ["COLLECTION_HAS_NOT_REACHED_PRODUCTION", "SCHEDULED_COLLECTION_OVERDUE"])
         self.assertEqual(result["reasons"], ["COLLECTION_HAS_NOT_REACHED_PRODUCTION", "SCHEDULED_COLLECTION_OVERDUE"])
 
+    def test_publish_lag_within_grace_is_tracked(self):
+        # The live site shows the previous collection until the publisher runs.
+        self.coverage["checkedAt"] = "2026-11-04T17:00:00Z"
+        result = self.triage(self.reasons + ["COLLECTION_HAS_NOT_REACHED_PRODUCTION"])
+        self.assertEqual(result["reasons"], [])
+        self.assertIn("PUBLISH_PENDING", result["tracked"])
+
     def test_malformed_input_alerts(self):
         self.known = {"sourceGaps": ["not", "a", "map"]}
         self.assertIn("TRIAGE_INPUT_INVALID", self.triage()["reasons"])
@@ -401,3 +408,41 @@ class RegressionTriageTests(unittest.TestCase):
         ids = {source["id"] for source in contract["sources"]}
         self.assertTrue(known["sourceGaps"])
         self.assertLessEqual(set(known["sourceGaps"]), ids)
+
+
+class CollectedContractTests(unittest.TestCase):
+    """Dec 1: a contract change on main turned every watchdog run red until a collection used it."""
+    NOW = "2026-12-01T03:00:00Z"
+
+    def setUp(self):
+        self.old = {"schedule": {"overdueHours": 30}, "version": "old"}
+        self.new = {"schedule": {"overdueHours": 30}, "version": "new"}
+        coverage = {"contractSha256": probe.digest(self.old)}
+        self.entries = {"heads/latest-run.json": {"receipt": {"key": "objects/c"}}, "objects/c": coverage,
+                        "contracts/" + probe.digest(self.old) + ".json": self.old}
+
+    def read(self, key, reference=None):
+        return self.entries[key]
+
+    def test_same_contract_is_used_as_is(self):
+        self.entries["objects/c"] = {"contractSha256": probe.digest(self.new)}
+        self.assertEqual(probe.collected_contract(self.new, self.read, None, self.NOW, 30), (self.new, None))
+
+    def test_recent_change_judges_the_archive_under_its_own_contract(self):
+        contract, reason = probe.collected_contract(self.new, self.read, "2026-11-30T20:00:00Z", self.NOW, 30)
+        self.assertEqual((contract, reason), (self.old, "CONTRACT_NOT_YET_COLLECTED"))
+        self.assertTrue(probe.TRACKED_REASON.fullmatch(reason))
+
+    def test_change_older_than_a_collection_window_alerts(self):
+        _, reason = probe.collected_contract(self.new, self.read, "2026-11-29T20:00:00Z", self.NOW, 30)
+        self.assertEqual(reason, "NEW_CONTRACT_NOT_COLLECTED")
+        self.assertFalse(probe.TRACKED_REASON.fullmatch(reason))
+
+    def test_unknown_change_time_alerts(self):
+        self.assertEqual(probe.collected_contract(self.new, self.read, None, self.NOW, 30)[1], "NEW_CONTRACT_NOT_COLLECTED")
+
+    def test_altered_archived_contract_fails(self):
+        self.entries["contracts/" + probe.digest(self.old) + ".json"] = {"version": "tampered"}
+        with self.assertRaises(ValueError):
+            probe.collected_contract(self.new, self.read, "2026-11-30T20:00:00Z", self.NOW, 30)
+
