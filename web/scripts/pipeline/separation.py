@@ -60,7 +60,10 @@ def bridge(original, current, source_id):
     if cached is not None and cached[0] is original and cached[1] is current:
         return dict(cached[2])
     old_context, context = semantic_context(original, source_id), semantic_context(current, source_id)
-    require(_judged(old_context, context) == _judged(context, context), 'Retained semantic policy/source/supplier context differs')
+    if digest(current) in STRICT_BRIDGE_CONTRACTS:
+        require(old_context == context, 'Retained semantic policy/source/supplier context differs')
+    else:
+        require(_judged(old_context, context) == _judged(context, context), 'Retained semantic policy/source/supplier context differs')
     result = {'schemaVersion': 1, 'originalContractSha256': digest(original),
               'currentContractSha256': digest(current), 'semanticContextSha256': digest(context)}
     _BRIDGES[key] = (original, current, result)
@@ -78,6 +81,25 @@ _BRIDGES = {}
 # The recorded digest stays the full current context, so bridges between
 # contracts that differ in neither keep their earlier digests.
 MODEL_BUDGET_KEYS = ('maxCallsPerRun', 'maxDocumentsPerRun')
+# Receipts already archived were judged with the exact comparison. Replaying them
+# with the looser one changed which retained reviews count, and the rehearsal
+# stopped on "Separated processing partition proof differs" (Dec 1, run
+# 46761500328). Every contract collected before this change keeps the exact
+# comparison; later contracts use the looser one.
+STRICT_BRIDGE_CONTRACTS = frozenset((
+    '1d04b857a02ce8635b1507736e4850263ab8c3a2a4852942e67ae81e5a4c84c1',
+    '244f6742a2144c750de8a78757b0521c311bb6ae5a2f0782cfa7d28d60479448',
+    '29fd9835a46898610b58855f21c0b567afb7c2b0dc08fcdd3277115ef112b04f',
+    '47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a',
+    '79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60',
+    '8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db',
+    '8f6ae74a16b3c06d7bff545df59b47f267b53616ac215d575b19bfc5d7152e6f',
+    '9320f2628a6667f853b312ecd912922808919d70ecf274b9895a89ee92eb3504',
+    '96d48c637822af9f500c08e152d3b95a4930bc764cc71dcf2e21e56444406655',
+    'b74dbdde17bd5684228a94606d9cf28e2610caa6880786df06e7aee7af3175ab',
+    'de1932f7698d6b5ec86c23da52e77b1440c34d368e101c2aaabcbae6b39abfbe',
+    'ea9fa9b42a96f6715839de0d51cb58f9238f13618e5aecad2f5575524c1679b1',
+))
 
 
 def _judged(context, current):
