@@ -177,6 +177,9 @@ requires the same dates, so reading `pubDate` needs a versioned source mode (a c
 Reading the release would still not roll the quarter: this entry records no automated path for it.
 **Authorization:** owner said yes 2026-11-04.
 
+**Idea (2026-11-30, not approved):** a debt line for a credit agreement amendment (Akamai, 2026-11-09)
+reads "Revolving credit line"; "Credit agreement amended" would be more accurate (`debt()` in `eventFacts.ts`).
+
 ### SEC-076 · Optiv source-link correction
 
 Re-point Optiv's 2026-05-08 closing record from the March 16 announcement to the May 8 closing
