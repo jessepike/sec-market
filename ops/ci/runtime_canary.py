@@ -32,7 +32,17 @@ def run(root):
     require(latest is not None, "Archive has no collection receipt")
     coverage = json.loads(state.get(latest["receipt"]))
     contract = validate_contract(json.loads((REPO / "contracts/market.json").read_text()))
-    require(coverage["contractSha256"] == digest(contract), "Canary archive uses another source contract")
+    candidate_sha = digest(contract)
+    pending = coverage["contractSha256"] != candidate_sha
+    if pending:
+        # A new contract is checked against the archive only after a collection
+        # runs on it. Until then the canary failed on every contract change with a
+        # bare ContractError. Check the archive against the contract it was
+        # collected under, and report the new one as not yet collected.
+        contract = state.read(f"contracts/{coverage['contractSha256']}.json")
+        require(contract is not None and digest(contract) == coverage["contractSha256"],
+                "Canary archived contract missing or altered")
+        contract = validate_contract(contract)
     require(latest['runId'] == coverage['runId'], 'CANARY_ARCHIVED_RUN_IDENTITY_DIFFERS')
     plan = state.read(f"runs/{coverage['runId']}/plan.json")
     require(plan is not None and plan == plan_run(contract, plan['scheduledAt'], plan.get('previousRunId')),
@@ -59,6 +69,7 @@ def run(root):
     result = {"kind": "credential-free-github-host-canary", "checkedAt": utcnow(),
               'runtimeCanaryScope': 'private_hosting_archive_integrity',
               "appRevision": revision, "githubRunId": os.environ.get("GITHUB_RUN_ID"),
+              "candidateContract": {"sha256": candidate_sha, "collected": not pending},
               "runnerOs": platform.system(), "archive": restored,
               "archivedCoverage": {"runId": coverage["runId"], 'checkedAt': coverage['checkedAt'], 'historical': True,
                   'receiptSha256': latest['receipt']['sha256'], 'inventorySha256': plan['inventorySha256'],
