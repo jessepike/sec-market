@@ -60,7 +60,7 @@ def bridge(original, current, source_id):
     if cached is not None and cached[0] is original and cached[1] is current:
         return dict(cached[2])
     old_context, context = semantic_context(original, source_id), semantic_context(current, source_id)
-    require(old_context == context, 'Retained semantic policy/source/supplier context differs')
+    require(_judged(old_context, context) == _judged(context, context), 'Retained semantic policy/source/supplier context differs')
     result = {'schemaVersion': 1, 'originalContractSha256': digest(original),
               'currentContractSha256': digest(current), 'semanticContextSha256': digest(context)}
     _BRIDGES[key] = (original, current, result)
@@ -68,6 +68,29 @@ def bridge(original, current, source_id):
 
 
 _BRIDGES = {}
+
+# Two contract changes leave how a retained document is judged untouched, so a
+# retained review still carries across them (2026-12-01, both of that day's
+# collections stopped on this check):
+# - the daily AI budget decides how many documents are read (D-156 doubled it);
+# - sources appended to a supplier's inventory (D-157 added newsroom sources to
+#   12 suppliers). Only an append is accepted; a removed or reordered id is not.
+# The recorded digest stays the full current context, so bridges between
+# contracts that differ in neither keep their earlier digests.
+MODEL_BUDGET_KEYS = ('maxCallsPerRun', 'maxDocumentsPerRun')
+
+
+def _judged(context, current):
+    """The context without the budget, and with an appended inventory matched to current."""
+    judged = dict(context)
+    model = context['policy'].get('model')
+    if isinstance(model, dict) and any(key in model for key in MODEL_BUDGET_KEYS):
+        judged['policy'] = dict(context['policy'], model={
+            key: value for key, value in model.items() if key not in MODEL_BUDGET_KEYS})
+    ids, now = context['supplier'].get('sourceIds'), current['supplier'].get('sourceIds')
+    if isinstance(ids, list) and isinstance(now, list) and len(ids) < len(now) and now[:len(ids)] == ids:
+        judged['supplier'] = dict(context['supplier'], sourceIds=now)
+    return judged
 
 
 def compatible(original, current, source_id):
