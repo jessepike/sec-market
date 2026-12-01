@@ -175,6 +175,7 @@ current and waits in the audit queue, oldest address first. `retained_audit.py` 
 requires the same dates, so reading `pubDate` needs a versioned source mode (a contract change), like
 `htmlCompleteness`; changing the parser in place would fail the gate on receipts already archived.
 Reading the release would still not roll the quarter: this entry records no automated path for it.
+**RSS date mode: owner approved 2026-12-01 (D-158)** for the next accepted contract transition, all 18 RSS sources.
 **Authorization:** owner said yes 2026-11-04.
 
 **Idea (2026-11-30, not approved):** a debt line for a credit agreement amendment (Akamai, 2026-11-09)

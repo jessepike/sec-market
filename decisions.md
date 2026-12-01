@@ -1737,3 +1737,12 @@ the additive roster transition (Cloudflare, Commvault, CrowdStrike, Fortinet, Ne
 Alto Networks, Qualys, SentinelOne, SailPoint, Tenable, Zscaler), so tuck-in buys that never reach
 an 8-K (Zscaler's SquareX, Feb 2026, and Symmetry Systems, May 2026) can be read. Varonis has none:
 every Varonis press page refuses automated readers.
+
+**D-158 · 2026-12-01 — RSS items carry their publish date, from the next contract change.**
+The collector reads no `pubDate` from RSS items, so all 18 RSS sources are undated and a new release
+never counts as current (found while tracing why Trend Micro's Q3 2026 release, in its feed since
+2026-11-12, never reached the AI step; SEC-080). Reading the date in place would fail the gate's
+replay of archived feeds. The owner chose "Yes, next contract change" on 2026-12-01 (decision card:
+"Add RSS publish dates in the next contract change?"): the next accepted contract transition adds a
+versioned RSS date mode, like `htmlCompleteness`, for every RSS source. Trend Micro's quarter still
+needs its article pages to stop returning 403 to the runner and an automated path to roll the quarter.
