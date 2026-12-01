@@ -2,8 +2,9 @@
 
 https://securitymarketpulse.com
 
-A public tracker of the business of the security market. For 74 security suppliers across 12 market
-domains it shows reported revenue and growth, funding rounds, acquisitions, restructuring, debt and
+A public tracker of the business of the security market. For the security suppliers listed in
+`contracts/market.json` (97 on 2026-12-01, of which 87 show on the live site and the rest are
+onboarding) it shows reported revenue and growth, funding rounds, acquisitions, restructuring, debt and
 leadership changes, each with its source and date. It is written for security leaders and the people
 who advise and sell to them. It publishes facts, not opinions.
 
