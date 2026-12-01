@@ -8,7 +8,7 @@
     },
     {
       "path": "/api/watchdog",
-      "schedule": "41 */6 * * *"
+      "schedule": "41 * * * *"
     },
     {
       "path": "/api/health",

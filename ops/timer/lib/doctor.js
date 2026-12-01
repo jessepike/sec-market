@@ -24,6 +24,7 @@ export const CASES = {
   GATE_FAILED: 'The release gate refused the release (a check failed).',
   GATE_BUDGET_USED: 'A collection is waiting to publish after a failed or used-up gate.',
   RELEASE_NOT_STARTED: 'A collection finished but no release has started.',
+  PUBLISH_FAILED: 'The release gate passed but the release is not on the site.',
   PUBLISH_STORM: 'The publisher keeps starting and being refused.',
   STALE_UNEXPLAINED: 'The live data is stale and no known case explains it.',
   PREVIEW_RED: 'The newest checks on preview failed; promoting would carry the failure to the gate.',
@@ -34,7 +35,7 @@ export const CASES = {
 //   repair: the repair step (Claude) must find and fix the cause
 //   owner: only Jess can do it (for example sign in again)
 export const HANDLING = {
-  COLLECT_TIMEOUT: 'act', COLLECT_FAILED: 'act', NO_COLLECTION: 'act', GATE_BUDGET_USED: 'act', RELEASE_NOT_STARTED: 'act',
+  COLLECT_TIMEOUT: 'act', COLLECT_FAILED: 'act', NO_COLLECTION: 'act', GATE_BUDGET_USED: 'act', RELEASE_NOT_STARTED: 'act', PUBLISH_FAILED: 'act',
   LOGIN_EXPIRED: 'owner', GATE_FAILED: 'repair', PUBLISH_STORM: 'repair', STALE_UNEXPLAINED: 'repair', PREVIEW_RED: 'repair',
   OK: 'none', WAITING: 'none',
 }
@@ -56,6 +57,7 @@ export function doctorConfig(cfg) {
   }
 }
 
+const RED = new Set(['failure', 'cancelled', 'timed_out', 'startup_failure'])
 const day = ms => new Date(ms).toISOString().slice(0, 10)
 const at = s => Date.parse(s)
 const trusted = run => run.event === 'schedule' || (run.event === 'workflow_dispatch' && run.display_title === TIMER_TITLE)
@@ -94,12 +96,15 @@ export async function observe(cfg, gh, fetcher = fetch, now = Date.now()) {
   const previewChecks = []
   for (const file of d.ci) {
     let ciRuns = []
-    try { ({ workflow_runs: ciRuns = [] } = await gh(`/repos/${repo}/actions/workflows/${file}/runs?branch=preview&status=completed&per_page=5`)) }
+    try { ({ workflow_runs: ciRuns = [] } = await gh(`/repos/${repo}/actions/workflows/${file}/runs?branch=preview&per_page=10`)) }
     catch { continue } // a workflow not on main yet has no runs to read
-    const ci = ciRuns.find(r => r.conclusion !== 'cancelled')
+    // GitHub reports a run that hit its time limit as "cancelled" too. Only a run
+    // replaced by a newer one may be passed over (Nov 30: a rehearsal that timed
+    // out was skipped for an older green one and the commit was promoted).
+    const ci = ciRuns.find((r, i) => (r.status ?? 'completed') === 'completed' && (r.conclusion !== 'cancelled' || i === 0))
     if (ci) previewChecks.push({ workflow: file, url: ci.html_url, conclusion: ci.conclusion, sha: ci.head_sha, created: ci.created_at })
   }
-  const previewCi = previewChecks.find(c => c.conclusion === 'failure') ?? previewChecks[0] ?? null
+  const previewCi = previewChecks.find(c => RED.has(c.conclusion)) ?? previewChecks[0] ?? null
   // Main's commit, from its check runs (the access the timer already has).
   const { check_runs: checks = [] } = await gh(`/repos/${repo}/commits/${cfg.REF}/check-runs?per_page=1`)
   const slim = r => ({ id: r.id, url: r.html_url, event: r.event, created: r.created_at, updated: r.updated_at, status: r.status, conclusion: r.conclusion, sha: r.head_sha })
@@ -170,6 +175,15 @@ export function diagnose(obs, cfg = {}) {
       if (!fixedSince) find('GATE_FAILED', { gate: gateAfter.url })
       else if (budgetUsed) find('GATE_BUDGET_USED', { gate: gateAfter.url, waitUntil: day(now + 24 * HOUR) + 'T00:05:00Z' })
       else find('GATE_BUDGET_USED', { gate: gateAfter.url, gateDone: gateAfter.updated, retryReady: true })
+    } else if (gateAfter?.conclusion === 'success') {
+      // The gate passed. A publisher that then failed resumes the same accepted
+      // artifact from the pending-gate head, so a retry spends no gate attempt.
+      const after = obs.pubs.filter(p => p.status === 'completed' && at(p.created) >= at(gateAfter.updated))
+      const failed = after.filter(p => p.conclusion === 'failure')
+      if (after[0]?.conclusion === 'failure' || (after.length && now - at(gateAfter.updated) >= 2 * HOUR)) {
+        facts.push(`Gate ${gateAfter.url} passed at ${gateAfter.updated}; ${failed.length} publisher runs failed since and the site does not show it`)
+        find('PUBLISH_FAILED', { gate: gateAfter.url, failed: failed.length, retryable: failed.length === 1 && after[0].conclusion === 'failure' })
+      }
     } else if (budgetUsed) {
       find('GATE_BUDGET_USED', { waitUntil: day(now + 24 * HOUR) + 'T00:05:00Z' })
     } else if (!gateAfter && now - doneAt >= 30 * MIN) {
@@ -178,8 +192,8 @@ export function diagnose(obs, cfg = {}) {
     }
   }
 
-  if (obs.previewCi?.conclusion === 'failure') {
-    facts.push(`Preview ${obs.previewCi.workflow ?? 'CI'} failed on ${String(obs.previewCi.sha).slice(0, 7)} (${obs.previewCi.url})`)
+  if (RED.has(obs.previewCi?.conclusion)) {
+    facts.push(`Preview ${obs.previewCi.workflow ?? 'CI'} ${obs.previewCi.conclusion === 'cancelled' ? 'was cut off' : 'failed'} on ${String(obs.previewCi.sha).slice(0, 7)} (${obs.previewCi.url})`)
     find('PREVIEW_RED', { run: obs.previewCi.url })
   }
 
@@ -211,6 +225,9 @@ export function plan(finding, obs, cfg = {}) {
         c.job?.conclusion === 'cancelled' && (at(c.job.completed) - at(c.job.started)) / MIN >= d.collectLimit * 0.95)
       return { step: 'collect', why: `Start one more collection (${starts.length + 1} of ${allowed} today)`, escalate: repeat ? 'repair' : 'none' }
     }
+    case 'PUBLISH_FAILED':
+      if (!finding.retryable) return { step: 'none', why: 'The publisher was already retried, or it succeeded without the site changing', escalate: 'repair' }
+      // falls through: one retry, inside the same hourly and daily limits
     case 'RELEASE_NOT_STARTED':
     case 'GATE_BUDGET_USED': {
       if (finding.waitUntil) return { step: 'none', why: `Wait for the gate budget to reset at ${finding.waitUntil}`, escalate: 'none' }

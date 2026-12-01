@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { assess, finishGate, publishHealth, overall, parseDisk, readState, HEALTH_PREFIX } from './health.js'
+import { assess, cleanDays, finishGate, publishHealth, overall, parseDisk, readState, watchdogReasons, HEALTH_PREFIX } from './health.js'
 
 const NOW = Date.parse('2026-11-06T12:00:00Z')
 const MAIN = 'a'.repeat(40)
@@ -101,7 +101,7 @@ test('a slow collection near the job limit warns', async () => {
   assert.equal(byId((await assess(cfg, gh, fetcher, NOW)).checks).collect.status, 'warn')
 })
 
-test('open bot alerts, a lagging release and missing pages warn; the request box failing fails', async () => {
+test('open bot alerts and missing pages warn, a release waiting for the daily publish is normal; the request box failing fails', async () => {
   const { gh, fetcher } = world({ live: 'b'.repeat(40), pages: 404, request: 500,
     issues: [{ number: 21, title: 'Daily market publisher needs attention', html_url: 'u21', user: { type: 'Bot' } },
              { number: 5, title: 'Company requests from the site', html_url: 'u5', user: { type: 'Bot' } },
@@ -110,7 +110,7 @@ test('open bot alerts, a lagging release and missing pages warn; the request box
   assert.equal(c.alerts.status, 'warn')
   assert.match(c.alerts.detail, /#21/)
   assert.doesNotMatch(c.alerts.detail, /#5|#6/)
-  assert.equal(c.release.status, 'warn')
+  assert.equal(c.release.status, 'ok')
   assert.equal(c.pages.status, 'warn')
   assert.equal(c.request.status, 'fail')
 })
@@ -128,9 +128,9 @@ test('the health issue is created once, then edited silently, commenting only on
   assessed = await assess(cfg, w.gh, w.fetcher, NOW)
   r = await publishHealth(cfg, w.gh, assessed, NOW)
   assert.equal(r.action, 'updated+commented')
-  assert.match(w.writes[0].body.title, /1 failing/)
-  assert.match(w.writes[1].body.body, /Collection succeeded/)
-  const badBody = w.writes[0].body.body
+  assert.match(w.writes[0].body.body, /Collection succeeded/) // the comment goes out before it is recorded
+  assert.match(w.writes[1].body.title, /1 failing/)
+  const badBody = w.writes[1].body.body
   assert.deepEqual(readState(badBody).bad, ['collect:fail'])
 
   w = world({ collectConclusion: 'failure', issues: [{ number: 30, title: `${HEALTH_PREFIX} 1 failing`, body: badBody, user: { type: 'Bot' } }] })
@@ -140,7 +140,7 @@ test('the health issue is created once, then edited silently, commenting only on
 
   w = world({ issues: [{ number: 30, title: `${HEALTH_PREFIX} 1 failing`, body: badBody, user: { type: 'Bot' } }] })
   r = await publishHealth(cfg, w.gh, await assess(cfg, w.gh, w.fetcher, NOW), NOW)
-  assert.equal(w.writes[1].body.body, 'All checks pass again.')
+  assert.equal(w.writes[0].body.body, 'Everything that was failing passes again.')
 })
 
 test('a measurement error fails that check instead of the whole report', async () => {
@@ -222,4 +222,77 @@ test('a run whose logs were deleted later counts at most six hours', async () =>
   const { gh, fetcher } = world({ runs })
   const c = byId((await assess(cfg, gh, fetcher, NOW)).checks).minutes
   assert.match(c.detail, /About 360 min used/)
+})
+
+const issue = body => [{ number: 30, title: `${HEALTH_PREFIX} OK`, body, user: { type: 'Bot' } }]
+const stateBody = s => `x\n<!-- health-state ${JSON.stringify(s)} -->`
+const run = async (over, prior) => {
+  const w = world({ ...over, issues: issue(stateBody(prior)) })
+  const r = await publishHealth(cfg, w.gh, await assess(cfg, w.gh, w.fetcher, NOW), NOW)
+  return { r, comments: w.writes.filter(x => x.path.endsWith('/comments')).map(x => x.body.body), state: readState(w.writes.at(-1).body.body) }
+}
+
+test('warnings never notify: a promotion waiting for the daily release and a slow collection stay on the table', async () => {
+  const { comments } = await run({ live: 'b'.repeat(40), collectMinutes: 110, pages: 404 }, { bad: [], notified: [] })
+  assert.deepEqual(comments, [])
+})
+
+test('the watchdog notifies on a reason it has not reported, not on a changed count or normal publish lag', async () => {
+  const note = message => [{ title: 'pipeline-watchdog', annotation_level: 'failure', message: 'needs attention; reasons: ' + message + '; tracked known gaps (D-143, not alerting): none' }]
+  assert.deepEqual(watchdogReasons(note('NEW_SOURCE_GAPS_6, COLLECTION_HAS_NOT_REACHED_PRODUCTION')[0]), ['NEW_SOURCE_GAPS'])
+  const first = await run({ watchdog: note('NEW_SOURCE_GAPS_6') }, { bad: [], notified: [] })
+  assert.match(first.comments[0], /NEW_SOURCE_GAPS/)
+  const same = await run({ watchdog: note('NEW_SOURCE_GAPS_4') }, first.state)
+  assert.deepEqual(same.comments, [])
+  const more = await run({ watchdog: note('NEW_SOURCE_GAPS_4, ContractError') }, same.state)
+  assert.match(more.comments[0], /ContractError/)
+  assert.doesNotMatch(more.comments[0].split('(')[0], /NEW_SOURCE_GAPS/)
+})
+
+test('a health comment that fails is retried next hour', async () => {
+  const w = world({ collectConclusion: 'failure', issues: issue(stateBody({ bad: [], notified: [] })) })
+  const gh = async (path, init) => { if (path.endsWith('/comments')) throw new Error('GITHUB_POST_502'); return w.gh(path, init) }
+  const assessed = await assess(cfg, w.gh, w.fetcher, NOW)
+  await assert.rejects(publishHealth(cfg, gh, assessed, NOW), /502/)
+  assert.equal(w.writes.length, 0)
+})
+
+test('one failed measurement is a blip; two in a row notify', async () => {
+  const w = world()
+  const gh = async (path, init) => { if (path.includes('funding-weekly')) throw new Error('GITHUB_GET_500'); return w.gh(path, init) }
+  const go = async prior => {
+    const a = await assess(cfg, gh, w.fetcher, NOW)
+    a.openIssues = issue(stateBody(prior))
+    w.writes.length = 0
+    await publishHealth(cfg, gh, a, NOW)
+    return { comments: w.writes.filter(x => x.path.endsWith('/comments')).length, state: readState(w.writes.at(-1).body.body) }
+  }
+  const one = await go({ bad: [], notified: [] })
+  assert.equal(one.comments, 0)
+  assert.equal((await go(one.state)).comments, 1)
+})
+
+const day = (d, h) => Date.parse(`2026-12-${String(d).padStart(2, '0')}T${String(h).padStart(2, '0')}:11:00Z`)
+const OK = { checks: [] }
+const through = (s, d, over = {}, hours = 24) => { for (let h = 0; h < hours; h++) s = cleanDays(s, over[h] ?? OK, day(d, h)); return s }
+
+test('clean days: proven good days count, a retried collection, a late day or a blind day resets', () => {
+  let s = through(through(through(null, 3), 4), 5)
+  assert.equal(s.clean, 2) // the third day is still open
+  s = through(s, 6, { 6: { checks: [], failedCollections: 1 } })
+  s = cleanDays(s, OK, day(7, 0))
+  assert.equal(s.clean, 0)
+  assert.equal(s.onTime, 4) // readers never noticed
+  assert.deepEqual(s.history.at(-1), { date: '2026-12-06', clean: false, why: ['collection retried'] })
+  s = cleanDays(through(s, 8, {}, 12), OK, day(9, 0))
+  assert.deepEqual(s.history.at(-1).why, ['only 12 checks'])
+  assert.equal(s.onTime, 0)
+})
+
+test('clean days: yesterday\'s failure showing before today is due does not count against today', () => {
+  const carried = { checks: [{ id: 'collect', status: 'fail' }, { id: 'publish', status: 'fail' }] }
+  const s = cleanDays(through(null, 3, { 0: carried, 5: carried }), OK, day(4, 0))
+  assert.equal(s.clean, 1)
+  const late = cleanDays(through(null, 3, { 11: { checks: [{ id: 'data', status: 'warn', late: true }] } }), OK, day(4, 0))
+  assert.deepEqual(late.history[0].why, ['late'])
 })

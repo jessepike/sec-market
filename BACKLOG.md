@@ -360,6 +360,24 @@ Keep the current supplier roster unchanged unless expansion is separately approv
 "public companies, private equity, startups, venture funded, etc." Queue after current reliability
 work and coverage expansion; implementation has not started.
 
+### SEC-091 · Durability: what the December 1 outside reviews left open
+
+From three independent reviews (Astra, Gemini 4 Neon, Gemini 4 Carbon). Landed: alert noise and
+delivery, alerter heartbeat, promotion preflight, clean-day count. Open, in order:
+1. Bound the evidence archive work. Restore grew from 318 s (Nov 13) to 1,306 s (Dec 1) and one
+   collection pushes the whole archive about five times. First: hash only changed files on push, skip
+   the October seed re-import, then the D-148 SQLite index.
+2. Keep a failed collection's partial downloads out of the archive head (`ops/ci/collect.py`).
+3. Prove the candidate contract's own next collection in the rehearsal (it substitutes the archived
+   contract today).
+4. Verify every static file after crash recovery and rollback, as normal publishing does.
+5. One module starts the publisher (doctor); drop the copies in finish-gate and health.
+6. Free runner disk in the gate and rehearsal, as the collector does.
+7. The ChatGPT sign-in code is posted to a check run on what is now a public repository.
+8. Remove the Oct 23 acceptance schedules, the retired probe job and the rollback drill that never runs.
+Rejected with evidence: never retrying a ContractError. Nov 30 failed with one and its retry passed
+(runs 46358605548, 46361737326).
+
 ### SEC-067 · Quarterly signed note per domain
 
 One short, dated, signed note per domain each quarter, marked "awaiting review" when a certified fact

@@ -26,6 +26,7 @@ export async function loginRenewedSince(gh, repo, since) {
 const LOGIN_REASONS = new Set(['CHATGPT_SUBSCRIPTION_LOGIN_REQUIRED', 'CHATGPT_SIGN_IN_AGAIN'])
 export const PROBLEMS = {
   DATA_STALE: 'The published data is older than the limit, or could not be read.',
+  DELIVERY_LATE: 'Today\'s collection is not on the site and it should be by now.',
   RUN_FAILED: 'The latest daily collector run failed.',
   NO_RECENT_RUN: 'No daily collector run has started within the limit.',
   CHATGPT_LOGIN_EXPIRED: 'The ChatGPT login used for AI extraction has expired. Sign in again with the "dedicated subscription account setup" workflow (ops/ci/bootstrap.py).',
@@ -107,6 +108,12 @@ export function dataAgeHours(body, now = Date.now()) {
   return Number.isFinite(at) ? (now - at) / 3600000 : null
 }
 
+export const DELIVER_BY_MINUTE = 10 * 60 + 30
+export function lateToday(now, age) {
+  const midnight = Math.floor(now / 86400000) * 86400000
+  return now - midnight >= DELIVER_BY_MINUTE * 60000 && now - age * 3600000 < midnight
+}
+
 const trusted = run => run.event === 'schedule' || (run.event === 'workflow_dispatch' && run.display_title === TIMER_TITLE)
 const collectJob = jobs => jobs.find(j => j.name === 'collect-and-reconcile')
 
@@ -131,6 +138,9 @@ export async function inspect(cfg, gh, fetcher = fetch, now = Date.now()) {
     if (r.ok) age = dataAgeHours(await r.json(), now)
   } catch { /* unreachable or unreadable data is stale, never healthy */ }
   if (age === null || age < 0 || age > cfg.MAX_AGE_HOURS) problems.push('DATA_STALE')
+  // Early warning, hours before DATA_STALE: the 05:17 collection is normally live
+  // by 08:30 UTC, so data from an earlier UTC day at 10:30 means the day is late.
+  else if (lateToday(now, age)) problems.push('DELIVERY_LATE')
   const latest = await latestCollection(cfg, gh)
   const started = latest && Date.parse(latest.run.created_at)
   if (!latest || !(now - started <= cfg.MAX_AGE_HOURS * 3600000)) problems.push('NO_RECENT_RUN')
@@ -143,6 +153,18 @@ export async function inspect(cfg, gh, fetcher = fetch, now = Date.now()) {
   return { problems, age, runUrl: latest?.run.html_url ?? null }
 }
 
+// What the owner has already been told, kept in the issue body. GitHub notifies
+// on a new issue and on a comment, never on an edit, so every new problem needs a
+// comment (Dec 1: stale data joined an open issue by a silent edit).
+const WATCH_STATE_RE = /<!-- watchdog-state (\{.*?\}) -->/
+export const REMIND_HOURS = 12
+export function readWatchState(body) {
+  try {
+    const s = JSON.parse(WATCH_STATE_RE.exec(body || '')?.[1] || '{}')
+    return { problems: Array.isArray(s.problems) ? s.problems : [], noticeAt: Date.parse(s.noticeAt) || 0 }
+  } catch { return { problems: [], noticeAt: 0 } }
+}
+
 export async function watch(cfg, fetcher = fetch, now = Date.now()) {
   const gh = client(await githubToken(cfg, fetcher, now), fetcher)
   const found = await inspect(cfg, gh, fetcher, now)
@@ -152,10 +174,23 @@ export async function watch(cfg, fetcher = fetch, now = Date.now()) {
   const facts = `Data age: ${found.age === null ? 'unreadable' : found.age.toFixed(1) + ' hours'} (limit ${cfg.MAX_AGE_HOURS}). ` +
     `Latest run: ${found.runUrl ?? 'none found'}. Checked ${new Date(now).toISOString()} from Vercel, outside GitHub Actions.`
   if (found.problems.length) {
-    const body = `${lines.join('\n')}\n\n${facts}\n\nThis issue closes itself once everything is healthy.`
-    if (open) await gh(`${base}/${open.number}`, { method: 'PATCH', body: JSON.stringify({ body }) })
-    else await gh(base, { method: 'POST', body: JSON.stringify({ title: ISSUE_TITLE, body, assignees: [cfg.ASSIGNEE] }) })
-    return { ...found, action: open ? 'updated' : 'opened' }
+    const render = noticeAt => `${lines.join('\n')}\n\n${facts}\n\nThis issue closes itself once everything is healthy.\n\n` +
+      `<!-- watchdog-state ${JSON.stringify({ problems: found.problems, noticeAt: new Date(noticeAt).toISOString() })} -->`
+    if (!open) {
+      await gh(base, { method: 'POST', body: JSON.stringify({ title: ISSUE_TITLE, body: render(now), assignees: [cfg.ASSIGNEE] }) })
+      return { ...found, action: 'opened' }
+    }
+    const told = readWatchState(open.body)
+    const fresh = found.problems.filter(p => !told.problems.includes(p))
+    const remind = now - told.noticeAt >= REMIND_HOURS * 3600000
+    // Comment first, record second: if the comment fails, the next hour tries again
+    // instead of believing the owner was told.
+    if (fresh.length || remind) {
+      const comment = (fresh.length ? `New problem:\n${fresh.map(p => `- ${PROBLEMS[p]}`).join('\n')}` : `Still not fixed:\n${lines.join('\n')}`) + `\n\n${facts}`
+      await gh(`${base}/${open.number}/comments`, { method: 'POST', body: JSON.stringify({ body: comment }) })
+    }
+    await gh(`${base}/${open.number}`, { method: 'PATCH', body: JSON.stringify({ body: render(fresh.length || remind ? now : told.noticeAt) }) })
+    return { ...found, action: fresh.length ? 'commented' : remind ? 'reminded' : 'updated' }
   }
   if (open) {
     await gh(`${base}/${open.number}/comments`, { method: 'POST', body: JSON.stringify({ body: 'Recovered. ' + facts }) })

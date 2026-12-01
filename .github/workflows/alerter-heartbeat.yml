@@ -1,0 +1,31 @@
+name: alerter heartbeat
+
+# Watches the alerter from outside it. ops/timer (Vercel) carries the daily clock,
+# the repair loop and every alert, so if it stops nothing else speaks. This uses no
+# secret and no GitHub App: it fails, and GitHub emails the owner itself. It is
+# green on any day the alerter works (ops/watchdog/heartbeat.py).
+
+on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  heartbeat:
+    if: github.repository == 'jessepike/sec-market'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: ops/watchdog
+      - name: Check the live site, its data and the Vercel timer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ops/watchdog/heartbeat.py
