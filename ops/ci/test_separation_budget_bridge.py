@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -65,6 +66,22 @@ class BudgetBridgeTests(unittest.TestCase):
         renamed = copy.deepcopy(appended)
         next(s for s in renamed['suppliers'] if s['id'] == supplier['id'])['name'] += ' Inc'
         self.assertFalse(compatible(self.current, renamed, self.source))
+
+    def test_contracts_collected_before_the_change_keep_the_exact_comparison(self):
+        # Archived receipts were judged with the exact comparison; replaying them
+        # with the looser one changed their partitions (rehearsal 46761500328).
+        import separation
+        later = copy.deepcopy(self.current)
+        later['model']['maxCallsPerRun'] = 320
+        with unittest.mock.patch.object(separation, 'STRICT_BRIDGE_CONTRACTS', frozenset({digest(later)})):
+            with self.assertRaisesRegex(ValueError, 'context differs'):
+                bridge(self.current, later, self.source)
+        self.assertTrue(compatible(self.current, later, self.source))
+
+    def test_current_contract_is_not_strict(self):
+        import separation
+        self.assertNotIn(digest(self.current), separation.STRICT_BRIDGE_CONTRACTS)
+        self.assertIn('29fd9835a46898610b58855f21c0b567afb7c2b0dc08fcdd3277115ef112b04f', separation.STRICT_BRIDGE_CONTRACTS)
 
     def test_equal_budget_digest_is_unchanged(self):
         same = copy.deepcopy(self.current)
