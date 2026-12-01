@@ -16,7 +16,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from artifacts import build_artifact, unpack, inventory
-from contracts import canonical, digest, require, utcnow, validate_contract
+from contracts import canonical, digest, instant, require, utcnow, validate_contract
 from contract_reuse import newly_refused
 from snapshot import build_snapshot, collector_continuity
 from storage import LocalStore
@@ -180,7 +180,12 @@ def prepare_data(repo, store, destination, now=None):
             previous_corrections = json.loads(files["static/factual-corrections.json"])
     if (repo / "contracts/factual-corrections.json").exists():
         with stage("corrections"):
-            prepare_corrections(repo, store, contract, coverage, previous_bundle=previous_corrections, now=now)
+            # The published bundle was checked when that release's gate ran, after
+            # the collection finished; a replay must not be earlier than that.
+            corrections_at = now
+            if now and previous_corrections and previous_corrections.get("checkedAt"):
+                corrections_at = max(now, previous_corrections["checkedAt"], key=instant)
+            prepare_corrections(repo, store, contract, coverage, previous_bundle=previous_corrections, now=corrections_at)
     # `verified` is this process's own reconcile() of the archived receipts, a few
     # lines above. Letting build_snapshot reconcile the same receipts again took
     # about 6.5 of the gate's 20 minutes on Nov 17 (rehearsal 44115789813).
