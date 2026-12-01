@@ -17,6 +17,7 @@ from pathlib import Path
 
 from artifacts import build_artifact, unpack, inventory
 from contracts import canonical, digest, require, utcnow, validate_contract
+from contract_reuse import newly_refused
 from snapshot import build_snapshot, collector_continuity
 from storage import LocalStore
 from validation import reconcile
@@ -69,11 +70,19 @@ def rehearsal_contract(repo, store):
     plan = store.read(f"runs/{coverage['runId']}/plan.json")
     require(plan is not None, "REHEARSAL_ARCHIVED_PLAN_MISSING")
     path = repo / "contracts/market.json"
-    candidate = digest(json.loads(path.read_text()))
+    candidate_contract = json.loads(path.read_text())
+    candidate = digest(candidate_contract)
     if candidate == plan["contractSha256"]:
         return {"substituted": False, "candidateContractSha256": candidate, "archivedContractSha256": candidate}
     archived = store.read(f"contracts/{plan['contractSha256']}.json")
     require(archived is not None and digest(archived) == plan["contractSha256"], "REHEARSAL_ARCHIVED_CONTRACT_MISSING")
+    # The rest of the rehearsal uses the archived contract, so check here that
+    # retained reviews still carry over to the candidate. On Dec 1 a contract
+    # change that passed every check stopped both collections (contract_reuse.py).
+    regressions = newly_refused(store.root / "contracts", archived, candidate_contract)
+    if regressions:
+        print(json.dumps({"contractReuseRegressions": {k: v[:20] for k, v in regressions.items()}}), file=sys.stderr, flush=True)
+    require(not regressions, "REHEARSAL_CONTRACT_REFUSES_RETAINED_REVIEWS")
     path.write_text(json.dumps(archived, indent=2, ensure_ascii=False) + "\n")
     # The roster transition and the correction policy stamp are paired with the
     # contract they were made from (Nov 14: "Correction build policy manifest differs").

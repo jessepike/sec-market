@@ -247,10 +247,21 @@ class GateContinuityTests(unittest.TestCase):
         repo=self.rehearsal_fixture()
         changed={**self.contract,'schedule':{'overdueHours':31}}
         (repo/'contracts/market.json').write_text(json.dumps(changed))
-        result=gate.rehearsal_contract(repo,self.store)
+        with patch.object(gate,'newly_refused',return_value={}) as reuse:
+            result=gate.rehearsal_contract(repo,self.store)
+        self.assertEqual(reuse.call_args.args[1:],(self.contract,changed))
         self.assertEqual(result,{'substituted':True,'candidateContractSha256':digest(changed),
                                  'archivedContractSha256':digest(self.contract),'restoredFrom':None})
         self.assertEqual(digest(json.loads((repo/'contracts/market.json').read_text())),digest(self.contract))
+
+    def test_rehearsal_stops_when_the_candidate_contract_refuses_retained_reviews(self):
+        # Dec 1: a contract change refused every retained review and stopped both
+        # collections. The rehearsal now catches that before the change ships.
+        repo=self.rehearsal_fixture()
+        (repo/'contracts/market.json').write_text(json.dumps({**self.contract,'schedule':{'overdueHours':31}}))
+        with patch.object(gate,'newly_refused',return_value={'abc':['s1']}):
+            with self.assertRaisesRegex(ValueError,'REHEARSAL_CONTRACT_REFUSES_RETAINED_REVIEWS'):
+                gate.rehearsal_contract(repo,self.store)
 
     def test_rehearsal_stops_when_the_archived_contract_is_missing(self):
         repo=self.rehearsal_fixture(archive_contract=False)
