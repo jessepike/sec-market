@@ -145,7 +145,7 @@ def restore_paired_files(repo, contract_sha, depth=300):
     require(False, "REHEARSAL_ARCHIVED_CONTRACT_COMMIT_MISSING")
 
 
-def prepare_data(repo, store, destination):
+def prepare_data(repo, store, destination, now=None):
     contract = validate_contract(json.loads((repo / "contracts/market.json").read_text()))
     latest = store.read("heads/latest-run.json")
     require(latest is not None, "No archived collection receipt")
@@ -154,7 +154,8 @@ def prepare_data(repo, store, destination):
     archived = [store.read(f"runs/{coverage['runId']}/attempts/{r['attemptId']}.json") for r in coverage["receipts"]]
     require(archived == coverage["receipts"], "Worker summary differs from archived receipts")
     with stage("reconcile"):
-        verified = reconcile(plan, archived, contract, utcnow(), store)
+        moment = now or utcnow()
+        verified = reconcile(plan, archived, contract, moment, store)
     collector=store.read('heads/dailySnapshot.json') or store.read('heads/cloud-snapshot.json')
     require(collector is not None, 'Archived collector continuity missing')
     with stage("collector-continuity"):
@@ -179,12 +180,12 @@ def prepare_data(repo, store, destination):
             previous_corrections = json.loads(files["static/factual-corrections.json"])
     if (repo / "contracts/factual-corrections.json").exists():
         with stage("corrections"):
-            prepare_corrections(repo, store, contract, coverage, previous_bundle=previous_corrections)
+            prepare_corrections(repo, store, contract, coverage, previous_bundle=previous_corrections, now=now)
     # `verified` is this process's own reconcile() of the archived receipts, a few
     # lines above. Letting build_snapshot reconcile the same receipts again took
     # about 6.5 of the gate's 20 minutes on Nov 17 (rehearsal 44115789813).
     with stage("snapshot"):
-        snapshot = build_snapshot(contract, plan, verified, store, utcnow(), previous=previous,continuity=continuity,
+        snapshot = build_snapshot(contract, plan, verified, store, moment, previous=previous,continuity=continuity,
                                   reconciled_here=True)
     raw = (json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n").encode()
     target = repo / "web/src/data/generated/dailyMarket.json"
@@ -241,10 +242,17 @@ def run_gate(repo, store, destination, github_run_id, app_revision, rehearsal=Fa
     destination.mkdir(parents=True, exist_ok=True)
     substitution = rehearsal_contract(repo, store) if rehearsal else None
     parser_revision = None
+    replay_at = None
     if rehearsal:
         latest = store.read("heads/latest-run.json")
         if latest is not None:
-            parser_revision = rehearsal_parser_changes(repo, store, json.loads(store.get(latest["receipt"]))["runId"])
+            archived_coverage = json.loads(store.get(latest["receipt"]))
+            parser_revision = rehearsal_parser_changes(repo, store, archived_coverage["runId"])
+            # Replay as of the newest good collection, as its release gate did. With
+            # the real clock, a rehearsal went red ("Retained latest transport is
+            # stale or future") once that collection was more than 30 hours old,
+            # so after one failed day no fix could pass its rehearsal (Dec 1).
+            replay_at = archived_coverage["checkedAt"]
         if parser_revision:
             import retained_audit
             retained_audit.REHEARSAL_PARSER_CHANGES = []
@@ -255,7 +263,7 @@ def run_gate(repo, store, destination, github_run_id, app_revision, rehearsal=Fa
             import cProfile
             import pstats
             profiler = cProfile.Profile()
-            result = profiler.runcall(prepare_data, repo, store, destination)
+            result = profiler.runcall(prepare_data, repo, store, destination, now=replay_at)
             pstats.Stats(profiler, stream=sys.stderr).sort_stats("cumulative").print_stats(35)
             pstats.Stats(profiler, stream=sys.stderr).sort_stats("tottime").print_stats(25)
             sys.stderr.flush()

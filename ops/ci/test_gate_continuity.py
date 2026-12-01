@@ -297,6 +297,32 @@ class GateContinuityTests(unittest.TestCase):
         import retained_audit
         self.assertIsNone(retained_audit.REHEARSAL_PARSER_CHANGES)
 
+    def test_rehearsal_replays_as_of_the_newest_good_collection(self):
+        # Dec 1: with the real clock every rehearsal went red once the newest good
+        # collection was over 30 hours old ("Retained latest transport is stale or future").
+        repo=Path(self.temp.name)/'replay-repo';data=repo/'web/src/data/generated';data.mkdir(parents=True)
+        (data/'certifiedCoverage.json').write_text('{"state":"complete"}')
+        (data/'certifiedVerification.json').write_text('{"verifiedClaims":[]}')
+        destination=Path(self.temp.name)/'replay-out';destination.mkdir()
+        cache=destination/'sec-cache.json';cache.write_text('{}')
+        self.store.compare_and_swap('latest-run',None,{'receipt':self.store.put(self.coverage)})
+        done=type('Done',(),{'returncode':0})()
+        def fake_run(args,stdout=None,**kwargs):
+            stdout.write(b'# tests 3\n');return done
+        with patch('gate.rehearsal_contract',return_value={'substituted':False}), \
+             patch('gate.rehearsal_parser_changes',return_value=None), \
+             patch('gate.prepare_data',return_value=(self.contract,self.coverage,{},b'{}',cache,'h')) as prepare, \
+             patch('gate.subprocess.run',side_effect=fake_run):
+            gate.run_gate(repo,self.store,destination,7,'a'*40,rehearsal=True)
+        self.assertEqual(prepare.call_args.kwargs['now'],self.coverage['checkedAt'])
+
+    def test_release_gate_uses_the_real_clock(self):
+        repo=Path(self.temp.name)/'clock-repo'
+        with patch('gate.prepare_data',side_effect=RuntimeError('stop')) as prepare:
+            with self.assertRaises(RuntimeError):
+                gate.run_gate(repo,self.store,Path(self.temp.name)/'clock-out',7,'a'*40)
+        self.assertNotIn('now',prepare.call_args.kwargs)
+
     def test_rehearsal_writes_only_a_rehearsal_receipt(self):
         repo=Path(self.temp.name)/'run-repo';data=repo/'web/src/data/generated';data.mkdir(parents=True)
         (data/'certifiedCoverage.json').write_text('{"state":"complete"}')
