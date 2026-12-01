@@ -5,7 +5,8 @@
 // and take the opening prose up to 450 characters. The
 // quote is not certified and may not state an amount; the linked filing has
 // the full text. Returns null when there is no such prose, and the caller
-// falls back to the item label.
+// falls back to the item label. When the opening does not reach the size of
+// the obligation, debtAmountQuotes() quotes the words that state it (IL-007).
 
 const ENTITIES = { '&amp;': '&', '&nbsp;': ' ', '&#160;': ' ', '&#8217;': '’', '&rsquo;': '’', '&#8220;': '“', '&#8221;': '”', '&ldquo;': '“', '&rdquo;': '”', '&#8212;': '—', '&mdash;': '—', '&#8211;': '–', '&ndash;': '–', '&quot;': '"', '&#36;': '$' }
 
@@ -51,12 +52,63 @@ const REFERENCE = /incorporated (?:herein )?by reference/i
  * Filings wrap lines mid-sentence, so lines are joined before anything is read.
  */
 export function debtExcerpt(html) {
+  return cut(obligation(html))
+}
+
+/** The whole description debtExcerpt opens: the Item 2.03 text, or the Item 1.01 text it incorporates. */
+function obligation(html) {
   const text = filingText(html)
   const own = section(text, '2.03')
   const joined = own.replace(/\s+/g, ' ')
   const ref = /Item\s*(\d\.\d{2})[^.]*?incorporated/i.exec(joined)
-  const flat = ref || REFERENCE.test(joined) ? (ref?.[1] === '1.01' ? prose(section(text, '1.01')) : '') : prose(own)
-  return cut(flat)
+  return ref || REFERENCE.test(joined) ? (ref?.[1] === '1.01' ? prose(section(text, '1.01')) : '') : prose(own)
+}
+
+// A dollar figure of at least a million, written out or in words.
+const USD = String.raw`\$\s?(?:\d[\d,]*(?:\.\d+)?\s(?:million|billion)|\d{1,3}(?:,\d{3}){2,})`
+/** Ways a filing states the size of the obligation it is reporting. */
+const SIZE = [
+  new RegExp(`aggregate principal amount of (?:up to )?${USD}`, 'i'),
+  new RegExp(`${USD} (?:in )?(?:aggregate )?principal amount`, 'i'),
+  new RegExp(`(?:facility|facilities|commitments?|term loans?) (?:in an? (?:aggregate )?(?:principal )?amount )?(?:of|totaling) (?:up to )?${USD}`, 'i'),
+  new RegExp(`${USD} (?:[a-z-]+ ){0,4}(?:credit facility|term loans?|commitments)`, 'i'),
+]
+/** One figure per series: "the aggregate principal amount of the 2028 Notes sold in the offering was $1.25 billion". */
+const SERIES = new RegExp(`the aggregate principal amount of the [^,;.$]{1,60} was ${USD}`, 'gi')
+// Figures for older debt, thresholds, optional increases and planned deals are not the size of this one.
+const OTHER = /\b(?:repa(?:y|id|yment)|repurchase|redeem|refinanc\w*|outstanding (?:aggregate )?principal|incremental|less than|at least|excess of|exceeds?|intends?|may (?:also )?(?:request|elect|increase))\b|per \$1,000|from \$/i
+const ABBREVIATED = /(?:\b(?:Inc|Corp|Co|Ltd|No|Bros)|\b[A-Z])$/
+
+function sentences(flat) {
+  const out = []
+  let start = 0
+  for (const m of flat.matchAll(/\.(?=\s+[A-Z‘(])/g)) {
+    if (ABBREVIATED.test(flat.slice(start, m.index))) continue
+    out.push(flat.slice(start, m.index + 1).trim())
+    start = m.index + 1
+  }
+  return [...out, flat.slice(start).trim()]
+}
+
+/** The size pattern must hold the sentence's first dollar figure, so the first figure is the size. */
+const statesSize = s => !OTHER.test(s) && SIZE.some(re => { const m = re.exec(s); return m && s.indexOf('$') >= m.index })
+
+/**
+ * The filing's own words for the size of the obligation, when the opening excerpt does not reach
+ * them: the first sentence of the same text that states it, or one clause per series of notes.
+ * Each entry is verbatim. Returns [] when the opening already states a size, or when the filing
+ * states none (an amendment that only changes covenants, a lease).
+ */
+export function debtAmountQuotes(html) {
+  const flat = obligation(html).replace(/[“”]/g, m => (m === '“' ? '‘' : '’'))
+  const opening = cut(flat)
+  if (!opening || SIZE.some(re => re.test(opening))) return []
+  for (const s of sentences(flat)) {
+    const series = OTHER.test(s) ? [] : [...s.matchAll(SERIES)].map(m => m[0])
+    if (series.length > 1) return series
+    if (series.length === 1 || statesSize(s)) return s.length <= 460 ? [s] : series
+  }
+  return []
 }
 
 /** Converts inner double quotes and cuts at the last sentence end within 450 characters (or at a word boundary). */

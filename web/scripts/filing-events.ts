@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { edgarRegistry } from '../src/data/edgarRegistry.ts'
 import { effectiveHandCollectedEvents } from '../src/data/tracker/events.ts'
 import { heldOnboardingIds } from '../src/data/tracker/graduation.ts'
-import { debtExcerpt, mergerExcerpt, mergerParties } from './sec-verify/debt-excerpt.mjs'
-import { quoteProblems } from './sec-verify/event-text.mjs'
+import { debtAmountQuotes, debtExcerpt, mergerExcerpt, mergerParties } from './sec-verify/debt-excerpt.mjs'
+import { amountClause, amountQuoteProblems, quoteProblems } from './sec-verify/event-text.mjs'
 import type { TrackerEvent, TrackerEventType } from '../src/data/tracker/events.ts'
 
 /**
@@ -226,11 +226,17 @@ async function main() {
       if (form === '8-K' && matchedCode === '2.03') {
         try {
           await sleep(REQUEST_INTERVAL_MS)
-          const quote = debtExcerpt(await fetchText(docUrl))
+          const html = await fetchText(docUrl)
+          const quote = debtExcerpt(html)
           const body = quote?.endsWith('…') ? quote.slice(0, -1) : quote
           const problems = body ? quoteProblems(body) : ['no description found']
           if (body && !problems.length) text = quote!.endsWith('…') ? `${text} The filing describes it as: “${body}” …` : `${text} The filing describes it as: “${body}”`
           else console.error(`WARN  ${supplier.id} ${accession}: quote not used (${problems.join('; ')}); publishing the filing label only`)
+          // IL-007: when the opening stops short of the amount, also quote the words that state it.
+          const amounts = body && !problems.length ? debtAmountQuotes(html) : []
+          const amountProblems = amounts.flatMap(amountQuoteProblems)
+          if (amounts.length && !amountProblems.length) text += amountClause(amounts)
+          else if (amounts.length) console.error(`WARN  ${supplier.id} ${accession}: amount quote not used (${amountProblems.join('; ')})`)
         } catch (error) { console.error(`WARN  ${supplier.id} ${accession}: could not read the filing for its description (${String(error)})`) }
       }
 

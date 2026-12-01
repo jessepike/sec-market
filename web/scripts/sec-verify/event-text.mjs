@@ -5,7 +5,22 @@
 // fails, so a bad line is held instead of going live.
 
 const LABEL = /^(Form 8-K \(Item \d\.\d{2}\)|Form [A-Z0-9 -]+) reporting [^.]+, filed \d{4}-\d{2}-\d{2}\.$/
-const QUOTED = /^(.*?) The filing describes it as: “(.+)”( …)?$/
+const QUOTED = /^(.*?) The filing describes it as: “(.+?)”( …)?(?: It states the amount as: “(.+)”)?$/
+
+/** Problems with a quote of the filing's amount (IL-007); empty when it may be quoted. */
+export function amountQuoteProblems(quote) {
+  const problems = []
+  if (!/\$\s?(?:\d[\d,]*(?:\.\d+)?\s(?:million|billion)|\d{1,3}(?:,\d{3}){2,})/i.test(quote)) problems.push('amount quote states no amount')
+  if (quote.length > 460) problems.push('amount quote is longer than 460 characters')
+  if (/incorporated (?:herein )?by reference/i.test(quote) || /Item\s*\d\.\d{2}/i.test(quote)) problems.push('amount quote is reference boilerplate')
+  if (/[“”]/.test(quote)) problems.push('amount quote contains unconverted inner double quotes')
+  if (/&[#a-z0-9]+;|<\/?[a-z]/i.test(quote)) problems.push('amount quote contains HTML')
+  if (/\s{2,}/.test(quote) || [...quote].some(c => c.charCodeAt(0) < 32)) problems.push('amount quote contains stray whitespace or control characters')
+  return problems
+}
+
+/** Published form of the amount quotes: “one” … “two”. */
+export const amountClause = quotes => ` It states the amount as: ${quotes.map(q => `“${q}”`).join(' … ')}`
 
 /** Problems with a filing excerpt; empty when it may be quoted. */
 export function quoteProblems(quote) {
@@ -28,5 +43,6 @@ export function eventTextProblems(text) {
   const label = m ? m[1] : text
   const problems = LABEL.test(label) ? [] : [`label is not in the standard form: "${label.slice(0, 80)}"`]
   if (m) problems.push(...quoteProblems(m[2]))
+  if (m?.[4]) problems.push(...m[4].split('” … “').flatMap(amountQuoteProblems))
   return problems
 }
