@@ -100,6 +100,9 @@ class PublisherBoundaryTests(unittest.TestCase):
         self.assertEqual(publish.safe_failure_reason(RuntimeError('VERCEL_PROMOTION_FAILED_USER_LOOKUP')),
                          'VERCEL_PROMOTION_FAILED_USER_LOOKUP')
         self.assertEqual(publish.safe_failure_reason(RuntimeError('remote secret sensitive')),'PUBLISHER_FAILED')
+        self.assertEqual(publish.safe_failure_reason(publish.ContractError('Retained context differs')),
+                         'ContractError: Retained context differs')
+        self.assertEqual(publish.safe_failure_reason(ValueError('remote secret sensitive')), 'PUBLISHER_FAILED')
     def setUp(self):
         self.env = patch.dict(os.environ, {'GITHUB_ACTIONS': 'true', 'GITHUB_REPOSITORY': 'jessepike/sec-market',
                                           'GITHUB_REF': 'refs/heads/main'}, clear=True)

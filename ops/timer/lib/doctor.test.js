@@ -220,3 +220,42 @@ test('a sign-in after the flagged collection clears the expired login (Nov 13)',
   assert.equal((await observe(cfg, route('2026-11-13T16:21:00Z'), fetcher, T('2026-11-14T00:38:00Z'))).loginExpired, false)
   assert.equal((await observe(cfg, route('2026-11-13T04:00:00Z'), fetcher, T('2026-11-14T00:38:00Z'))).loginExpired, true)
 })
+
+const previewObserve = async runsByFile => {
+  const gh = async path => {
+    for (const [file, list] of Object.entries(runsByFile)) if (path.includes(file)) return { workflow_runs: list }
+    if (path.includes('/check-runs')) return { check_runs: [{ head_sha: 'main123' }] }
+    return { workflow_runs: [] }
+  }
+  const cfg = { GITHUB_REPO: 'o/r', WORKFLOW_FILE: 'c.yml', REF: 'main', DATA_URL: 'https://site.test/d.json' }
+  return observe(cfg, gh, async () => ({ ok: true, json: async () => ({}) }), T('2026-11-30T22:00:00Z'))
+}
+const wf = (status, conclusion, sha) => ({ status, conclusion, head_sha: sha, html_url: 'r/' + sha })
+
+test('Nov 30: a rehearsal that hit its time limit (reported as cancelled) is red, not skipped for an older green one', async () => {
+  const obs = await previewObserve({ 'web.yml': [wf('completed', 'success', '8e24920')],
+    'market-gate-rehearsal.yml': [wf('completed', 'cancelled', '8e24920'), wf('completed', 'cancelled', '03323f4'), wf('completed', 'success', '1c4e35c')] })
+  assert.equal(obs.previewCi.conclusion, 'cancelled')
+  assert.ok(codes(diagnose(obs, {})).includes('PREVIEW_RED'))
+})
+
+test('a run replaced by a newer one is passed over while the newer one runs', async () => {
+  const obs = await previewObserve({ 'web.yml': [wf('completed', 'success', 'b')],
+    'market-gate-rehearsal.yml': [wf('in_progress', null, 'b'), wf('completed', 'cancelled', 'a'), wf('completed', 'success', '0')] })
+  assert.equal(obs.previewCi.conclusion, 'success')
+})
+
+test('a publisher that fails after a passed gate is retried once, then handed to repair', () => {
+  const extra = { collect: [[50, 'workflow_dispatch', 'daily timer collection', '2026-11-13T05:17:38Z', '2026-11-13T05:18:30Z', '2026-11-13T06:00:00Z', 'success']],
+    pub: [[60, 'workflow_dispatch', '2026-11-13T07:10:00Z', '2026-11-13T07:20:00Z', 'failure']] }
+  runs.gate.push([24, '2026-11-13T06:10:00Z', '2026-11-13T07:05:00Z', 'success', '1cca665'])
+  try {
+    let obs = at('2026-11-13T08:30:00Z', { extra })
+    let f = diagnose(obs, {}).findings.find(x => x.code === 'PUBLISH_FAILED')
+    assert.equal(plan(f, obs, {}).step, 'publish')
+    extra.pub.push([61, 'workflow_dispatch', '2026-11-13T08:40:00Z', '2026-11-13T08:50:00Z', 'failure'])
+    obs = at('2026-11-13T10:00:00Z', { extra })
+    f = diagnose(obs, {}).findings.find(x => x.code === 'PUBLISH_FAILED')
+    assert.deepEqual([plan(f, obs, {}).step, plan(f, obs, {}).escalate], ['none', 'repair'])
+  } finally { runs.gate.pop() }
+})

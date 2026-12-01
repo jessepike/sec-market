@@ -8,7 +8,7 @@ from pathlib import Path
 import timer
 from collect import REPO, session_runtime, recover, verified_scheduled_source
 from bootstrap import PROJECT
-from contracts import require, validate_contract, utcnow
+from contracts import ContractError, require, validate_contract, utcnow
 from provenance import GitHubAuthority
 from publisher_probe import PublisherAuth, PROJECT_ID, TEAM_ID, SCOPE
 from release import release_daily
@@ -69,7 +69,13 @@ def safe_failure_reason(error):
     allowed.update({'VERCEL_ALIAS_CHANGE_NOT_ACKNOWLEDGED', 'VERCEL_ALIAS_TARGET_NOT_READY_PROJECT_PRODUCTION',
                     'VERCEL_CONTROL_IDENTITY_OR_IGNORE_DIFFERS', 'VERCEL_CONTROL_ASSIGNMENT_NOT_CLOSED',
                     'VERCEL_OPERATION_FAILED', 'GITHUB_RELEASE_GATE_DISPATCH_FAILED', 'DAILY_GATE_BUDGET_EXHAUSTED'})
-    return reason if reason in allowed else 'PUBLISHER_FAILED'
+    if reason in allowed:
+        return reason
+    # Raised only by this project's own require() checks, whose reasons are fixed
+    # strings in the code (Dec 1: a bare "ContractError" hid which check refused).
+    if type(error) is ContractError:
+        return 'ContractError: ' + reason[:160]
+    return 'PUBLISHER_FAILED'
 
 
 def execute(root):

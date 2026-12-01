@@ -65,7 +65,8 @@ four-hour `certified-refresh.yml` and `promote.yml` workflows were removed on 20
 
 | Monitor | Where | What it catches |
 |---|---|---|
-| Outside watchdog | `ops/timer/api/watchdog`, Vercel Cron every 6 hours | Published `daily-coverage.json` older than 30 hours or unreadable, the latest collector run failed or missing, an expired ChatGPT login. Alerts through one GitHub App issue assigned to the owner; works even when Actions is blocked |
+| Outside watchdog | `ops/timer/api/watchdog`, Vercel Cron hourly | Published `daily-coverage.json` older than 30 hours or unreadable, the latest collector run failed or missing, an expired ChatGPT login. Alerts through one GitHub App issue assigned to the owner; works even when Actions is blocked |
+| Alerter heartbeat | `alerter-heartbeat.yml`, four times a day | Fails, so GitHub itself emails the owner, when the live data passes 34 hours, the Vercel timer has not started a collection in 27 hours, or the site or timer does not answer. No secret, no dependence on the timer |
 | Freshness probe | `freshness.yml`, every 6 hours at :41 | Coverage, heartbeat and public-release gaps; keeps an owner-assigned issue |
 | Job alerts | `ops/ci/job_alert.py` in collector and publisher | A failed run; one assigned issue that closes on recovery |
 | Rollback drill | `production-rollback-drill.yml` | A release that cannot be rolled back |

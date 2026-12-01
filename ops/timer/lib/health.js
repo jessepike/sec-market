@@ -2,16 +2,19 @@
 // Every hour it measures the live site, the daily clock, collection, publishing,
 // alerts, disk and Actions minutes, then rewrites one GitHub issue whose title
 // says the overall state ("Site health: OK", "Site health: 1 failing").
-// Editing the issue is silent; a comment (which notifies the owner) is posted
-// only when a check newly goes bad, and once when everything recovers.
-import { TIMER_TITLE, LOGIN_ANNOTATION, ISSUE_TITLE, loginRenewedSince } from './core.js'
+// Editing the issue is silent; a comment (which notifies the owner) is posted only
+// when a check newly fails or the in-repo watchdog reports a new reason, and once
+// when everything notified has recovered. Warnings stay on the table: until
+// 2026-12-01 every normal publish and promotion commented, and 62 comments taught
+// the owner nothing.
+import { TIMER_TITLE, LOGIN_ANNOTATION, ISSUE_TITLE, DELIVER_BY_MINUTE, lateToday, loginRenewedSince } from './core.js'
 
 export const HEALTH_PREFIX = 'Site health:'
 export const DISK_ANNOTATION = 'evidence-disk'
 export const WATCHDOG_TITLES = ['pipeline-watchdog', 'pipeline-observer']
 const HOUR = 3600000
 const GB = 1e9
-const STATE_RE = /<!-- health-state (\{.*?\}) -->/
+const STATE_RE = /<!-- health-state (\{.*\}) -->/
 
 export function healthConfig(cfg) {
   return {
@@ -66,6 +69,60 @@ async function latestJob(gh, repo, file, jobName, { branch, keep = () => true, l
 
 const trusted = run => run.event === 'schedule' || (run.event === 'workflow_dispatch' && run.display_title === TIMER_TITLE)
 
+// The watchdog's reason codes, without counts, so "NEW_SOURCE_GAPS_6" turning into
+// "_4" is not news. Publish lag is left out: "Latest collection is live" owns it.
+export function watchdogReasons(note) {
+  if (note.title !== 'pipeline-watchdog') return [note.title]
+  const list = /reasons: ([^;]*)/.exec(String(note.message))?.[1]
+  return (list ? list.split(',').map(s => s.trim().replace(/_\d+$/, '')) : ['UNREADABLE_WATCHDOG_REASONS'])
+    .filter(code => code && code !== 'COLLECTION_HAS_NOT_REACHED_PRODUCTION')
+}
+
+const utcDay = ms => new Date(ms).toISOString().slice(0, 10)
+const failedToday = (runs, now) => runs.filter(r => trusted(r) && r.status === 'completed' && r.conclusion !== 'success' &&
+  utcDay(Date.parse(r.created_at)) === utcDay(now)).length
+
+// Clean-day record (SEC-062), kept in the status issue. A clean day is one UTC day
+// seen by at least 20 hourly checks with no failing core check, no failed collection
+// (a retry that saves the day still counts as a repair) and fresh data by 10:30 UTC.
+// A day with too few checks is unproven and ends the streak, as a bad day does.
+// The on-time streak counts days the reader never noticed, repaired or not.
+export const CLEAN_TARGET = 30
+const CORE = ['site', 'timer', 'login', 'observer']
+// These still show yesterday's failure until today's run replaces it, so they
+// count only once today's delivery is due.
+const DAILY = ['data', 'collect', 'publish', 'delivered']
+const READER = ['site', 'data']
+export function cleanDays(prior, { checks, failedCollections = 0 }, now) {
+  const blank = date => ({ date, seen: 0, bad: [], reader: [] })
+  const s = { clean: 0, onTime: 0, best: 0, history: [], today: null, ...(prior || {}) }
+  const date = utcDay(now)
+  if (s.today && s.today.date !== date) {
+    const enough = s.today.seen >= 20
+    const gap = Date.parse(date) - Date.parse(s.today.date) > 24 * HOUR
+    const bad = [...s.today.bad, ...(enough ? [] : [`only ${s.today.seen} checks`]), ...(gap ? ['missing days'] : [])]
+    const reader = [...s.today.reader, ...(enough ? [] : ['unproven']), ...(gap ? ['missing days'] : [])]
+    s.clean = bad.length ? 0 : s.clean + 1
+    s.onTime = reader.length ? 0 : s.onTime + 1
+    s.best = Math.max(s.best, s.clean)
+    s.history = [...s.history, { date: s.today.date, clean: !bad.length, why: bad }].slice(-35)
+    s.today = null
+  }
+  const t = s.today ? { ...s.today, bad: [...s.today.bad], reader: [...s.today.reader] } : blank(date)
+  t.seen++
+  const due = now - Date.parse(date) >= DELIVER_BY_MINUTE * 60000
+  const note = (list, id) => { if (!list.includes(id)) list.push(id) }
+  for (const c of checks) {
+    if (c.status !== 'fail') continue
+    if (CORE.includes(c.id) || (due && DAILY.includes(c.id))) note(t.bad, c.id)
+    if (READER.includes(c.id)) note(t.reader, c.id)
+  }
+  if (failedCollections) note(t.bad, 'collection retried')
+  if (checks.some(c => c.late)) note(t.bad, 'late')
+  s.today = t
+  return s
+}
+
 export function parseDisk(message) {
   const archive = /archive=(\d+)/.exec(message || '')
   const free = /free=(\d+)/.exec(message || '')
@@ -100,7 +157,7 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
   const checks = []
   const add = (id, label, status, detail, how) => checks.push({ id, label, status, detail, how })
   const guard = async (id, label, how, fn) => {
-    try { await fn() } catch (e) { add(id, label, 'fail', `Could not measure: ${String(e.message || e).slice(0, 120)}`, how) }
+    try { await fn() } catch (e) { add(id, label, 'fail', `Could not measure: ${String(e.message || e).slice(0, 120)}`, how); checks.at(-1).unmeasured = true }
   }
 
   // 1. Live site answers.
@@ -122,6 +179,7 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
         ? `; ${coverage.successfulTasks} of ${coverage.requiredTasks} source checks succeeded` : ''
       add('data', 'Live data is fresh', age > cfg.MAX_AGE_HOURS || age < -1 ? 'fail' : age > 26 ? 'warn' : 'ok',
         `Data from ${fmtTime(liveAt)}, ${ago(now, liveAt)}${intake}`, how)
+      checks.at(-1).late = lateToday(now, age)
     }
   }
 
@@ -154,7 +212,9 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
     const started = Date.parse(job.started_at || run.created_at)
     const link = `[run](${run.html_url})`
     if (job.status !== 'completed') {
-      add('collect', 'Collection succeeded', 'ok', `Running now, ${Math.round((now - started) / 60000)} of ${h.jobLimitMinutes} min used (${link})`, how)
+      // GitHub ends the job at its limit; still unfinished well past it is stuck.
+      const stuck = now - started > (h.jobLimitMinutes + 15) * 60000
+      add('collect', 'Collection succeeded', stuck ? 'fail' : 'ok', `${stuck ? 'Stuck' : 'Running now'}, ${Math.round((now - started) / 60000)} of ${h.jobLimitMinutes} min used (${link})`, how)
     } else {
       const used = minutes(job.started_at, job.completed_at)
       const share = `${Math.round(used)} of ${h.jobLimitMinutes} min`
@@ -185,7 +245,9 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
     if (!job) { add('publish', 'Publisher released', 'fail', 'No publish run found', how); return }
     const at = Date.parse(job.started_at || run.created_at)
     const status = job.status !== 'completed' ? 'ok' : job.conclusion === 'success' ? 'ok' : 'fail'
-    const word = job.status !== 'completed' ? 'Running now' : job.conclusion === 'success' ? 'Released' : 'Failed or refused'
+    // A publisher run that only requested the gate also succeeds, so this check
+    // never claims a release; "Latest collection is live" proves that.
+    const word = job.status !== 'completed' ? 'Running now' : job.conclusion === 'success' ? 'Succeeded' : 'Failed or refused'
     add('publish', 'Publisher released', status, `${word} ${ago(now, at)} ([run](${run.html_url}))`, how)
   })
 
@@ -197,9 +259,10 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
       const startedAt = Date.parse(lastGoodCollection.job.started_at)
       const doneAt = Date.parse(lastGoodCollection.job.completed_at)
       const live = Number.isFinite(liveAt) && liveAt >= startedAt - 10 * 60000
-      const status = live ? 'ok' : now - doneAt > 3 * HOUR ? 'fail' : 'warn'
+      // The gate and publisher need up to 3 h after a collection: a normal wait.
+      const status = live || now - doneAt <= 3 * HOUR ? 'ok' : 'fail'
       add('delivered', 'Latest collection is live', status,
-        live ? `Collection of ${fmtTime(startedAt)} is on the site` : `Collected ${ago(now, doneAt)}, site still shows ${Number.isFinite(liveAt) ? fmtTime(liveAt) : 'nothing'}`, how)
+        live ? `Collection of ${fmtTime(startedAt)} is on the site` : `${status === 'ok' ? 'Publishing: c' : 'C'}ollected ${ago(now, doneAt)}, site still shows ${Number.isFinite(liveAt) ? fmtTime(liveAt) : 'nothing'}`, how)
     }
   }
 
@@ -232,10 +295,12 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
   // in-repo watchdog leaves on its newest run (the workflow token cannot write
   // issues to the private issues repo, so the watchdog reports by annotation).
   let openIssues = []
+  const reasons = new Set()
   await guard('alerts', 'No open pipeline alerts', 'Open alert issues and watchdog annotations', async () => {
     openIssues = await gh(`/repos/${cfg.ISSUES_REPO || repo}/issues?state=open&per_page=100`)
     const alerts = openIssues.filter(i => !i.pull_request && i.user?.type === 'Bot' && !i.title.startsWith(HEALTH_PREFIX) && !/^Company requests/.test(i.title))
-      .map(i => `[#${i.number}](${i.html_url}) ${i.title}`)
+      // The outside watchdog's own issue notifies by itself.
+      .map(i => { if (i.title !== ISSUE_TITLE) reasons.add(i.title); return `[#${i.number}](${i.html_url}) ${i.title}` })
     const { workflow_runs: watch = [] } = await gh(`/repos/${repo}/actions/workflows/${h.observer}/runs?status=completed&per_page=1`)
     if (watch[0]?.id) {
       const { jobs = [] } = await gh(`/repos/${repo}/actions/runs/${watch[0].id}/jobs?per_page=20`)
@@ -243,7 +308,10 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
         if (!['daily-pipeline', 'observer-alert'].includes(job.name) || job.conclusion === 'skipped') continue
         const notes = await gh(`/repos/${repo}/check-runs/${job.id}/annotations?per_page=50`)
         for (const n of notes) if (WATCHDOG_TITLES.includes(n.title) && n.annotation_level === 'failure')
+        {
+          for (const code of watchdogReasons(n)) reasons.add(code)
           alerts.push(`Watchdog ([run](${watch[0].html_url})): ${String(n.message).slice(0, 300)}`)
+        }
       }
     }
     add('alerts', 'No open pipeline alerts', alerts.length ? 'warn' : 'ok', alerts.length ? alerts.join('; ') : 'None open',
@@ -270,7 +338,7 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
 
   // 13. The code on main is what the live site runs.
   await guard('release', 'Live site runs current main', 'Compare live appRevision with main', async () => {
-    const how = 'Compares appRevision in the live /app-release.json with the commit main ran at in its newest Actions run (the GitHub-side watchdog runs on main every 6 h). A main push publishes at the next daily release, so this warns first and fails once that commit has waited over 30 h.'
+    const how = 'Compares appRevision in the live /app-release.json with the commit main ran at in its newest Actions run (the GitHub-side watchdog runs on main every 6 h). A main push publishes at the next daily release, so this fails only once that commit has waited over 30 h.'
     const { workflow_runs: runs = [] } = await gh(`/repos/${repo}/actions/runs?branch=${cfg.REF}&per_page=100`)
     const head = runs[0]?.head_sha
     const firstSeen = Math.min(...runs.filter(r => r.head_sha === head).map(r => Date.parse(r.created_at)))
@@ -278,7 +346,7 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
     const live = release?.appRevision
     if (!head || !live) { add('release', 'Live site runs current main', 'warn', !live ? 'Live app-release.json has no revision' : 'No Actions run on main found', how); return }
     if (live === head) add('release', 'Live site runs current main', 'ok', `Live and main both at ${live.slice(0, 7)}`, how)
-    else add('release', 'Live site runs current main', now - firstSeen > 30 * HOUR ? 'fail' : 'warn',
+    else add('release', 'Live site runs current main', now - firstSeen > 30 * HOUR ? 'fail' : 'ok',
       `Live ${live.slice(0, 7)}, main ${head.slice(0, 7)} since ${ago(now, firstSeen)}; goes live at the next release`, how)
   })
 
@@ -307,7 +375,7 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
       'Counts suppliers in the live /tracker.json. Information only.')
   }
 
-  return { checks, openIssues }
+  return { checks, openIssues, reasons: [...reasons].sort(), failedCollections: failedToday(collectorRuns, now) }
 }
 
 export function overall(checks) {
@@ -324,8 +392,12 @@ export function render(checks, now, state) {
   const { title } = overall(checks)
   const rows = checks.map(c => `| ${cell(c.label)} | ${ICON[c.status]} | ${cell(c.detail)} |`).join('\n')
   const how = checks.map(c => `- **${c.label}:** ${c.how}`).join('\n')
+  const d = state.days
+  const last = d?.history?.findLast(x => !x.clean)
   return `**${title.slice(HEALTH_PREFIX.length).trim()}** as of ${fmtTime(now)}. Refreshed every hour from Vercel, outside GitHub Actions. ` +
-    `This issue stays open as the status page; it comments (and notifies) only when a check newly goes bad or everything recovers.\n\n` +
+    `This issue stays open as the status page; it comments (and notifies) only when a check newly fails or everything recovers.\n\n` +
+    (d ? `**Clean days in a row: ${d.clean} of ${CLEAN_TARGET}** (best ${d.best}; ${d.onTime} days in a row with fresh data for readers)` +
+      (last ? `. Last reset ${last.date}: ${last.why.join(', ')}` : '') + (d.today?.bad.length ? `. Today so far: ${d.today.bad.join(', ')}` : '') + '.\n\n' : '') +
     `| Check | Status | Detail |\n|---|---|---|\n${rows}\n\n<details><summary>How each check is measured</summary>\n\n${how}\n\n</details>\n\n` +
     `<!-- health-state ${JSON.stringify(state)} -->\n`
 }
@@ -338,23 +410,37 @@ export async function publishHealth(cfg, gh, assessed, now = Date.now()) {
   const { checks, openIssues } = assessed
   const bad = checks.filter(c => c.status === 'fail' || c.status === 'warn').map(c => `${c.id}:${c.status}`)
   const { title } = overall(checks)
-  const body = render(checks, now, { bad })
   const base = `/repos/${cfg.ISSUES_REPO || cfg.GITHUB_REPO}/issues`
   const existing = (openIssues.length ? openIssues : await gh(`${base}?state=open&per_page=100`))
     .find(i => !i.pull_request && i.title.startsWith(HEALTH_PREFIX))
+  const prior = readState(existing?.body)
+  // What notifies: each failing check, and each watchdog reason or other alert.
+  const reasons = assessed.reasons || []
+  const failing = checks.filter(c => c.status === 'fail')
+  // One unreadable measurement is a blip; two hours in a row is a failure.
+  const firm = failing.filter(c => !c.unmeasured || (prior.bad || []).includes(`${c.id}:fail`))
+  const notified = [...firm.map(c => `${c.id}:fail`), ...reasons.map(r => `alert:${r}`)]
+  const body = render(checks, now, { bad, notified, days: cleanDays(prior.days, assessed, now) })
   if (!existing) {
     const made = await gh(base, { method: 'POST', body: JSON.stringify({ title, body, assignees: [cfg.ASSIGNEE] }) })
     return { action: 'opened', number: made?.number, title }
   }
-  const before = new Set(readState(existing.body).bad || [])
-  const fresh = bad.filter(b => !before.has(b))
-  await gh(`${base}/${existing.number}`, { method: 'PATCH', body: JSON.stringify({ title, body }) })
+  const before = new Set(prior.notified || (prior.bad || []).filter(b => b.endsWith(':fail')))
+  const fresh = notified.filter(b => !before.has(b))
   let comment = null
   if (fresh.length) {
-    const names = fresh.map(b => { const [id, s] = b.split(':'); const c = checks.find(x => x.id === id); return `- ${ICON[s]} **${c.label}:** ${c.detail}` })
+    const alerts = checks.find(c => c.id === 'alerts')
+    const names = fresh.map(b => {
+      if (b.startsWith('alert:')) return `- ${ICON.warn} **${b.slice(6)}** (${alerts?.detail ?? 'see the table'})`
+      const c = checks.find(x => `${x.id}:fail` === b)
+      return `- ${ICON.fail} **${c.label}:** ${c.detail}`
+    })
     comment = `Newly bad:\n${names.join('\n')}`
-  } else if (before.size && !bad.length) comment = 'All checks pass again.'
+  } else if (before.size && !notified.length && !failing.length) comment = 'Everything that was failing passes again.'
+  // Comment first, record second: if the comment fails, the next hour retries it
+  // instead of recording a notification the owner never got.
   if (comment) await gh(`${base}/${existing.number}/comments`, { method: 'POST', body: JSON.stringify({ body: comment }) })
+  await gh(`${base}/${existing.number}`, { method: 'PATCH', body: JSON.stringify({ title, body }) })
   return { action: comment ? 'updated+commented' : 'updated', number: existing.number, title }
 }
 

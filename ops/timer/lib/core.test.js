@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, createVerify } from 'node:crypto'
-import { appJwt, authorized, config, dataAgeHours, dispatch, githubToken, watch, ISSUE_TITLE, TIMER_TITLE, LOGIN_ANNOTATION } from './core.js'
+import { appJwt, authorized, config, dataAgeHours, dispatch, githubToken, readWatchState, watch, ISSUE_TITLE, TIMER_TITLE, LOGIN_ANNOTATION } from './core.js'
 
 const env = { CRON_SECRET: 's', GITHUB_TOKEN: 't', GITHUB_REPO: 'jessepike/sec-market',
               WORKFLOW_FILE: 'subscription-collector.yml', DATA_URL: 'https://securitymarketpulse.com/daily-coverage.json' }
@@ -142,11 +142,49 @@ test('ChatGPT login expiry is read from the collection job annotation', async ()
 })
 
 test('an open alert is updated while unhealthy and closed on recovery', async () => {
-  const open = [{ number: 7, title: ISSUE_TITLE }, { number: 8, title: 'other' }]
+  const told = `x\n<!-- watchdog-state ${JSON.stringify({ problems: ['DATA_STALE'], noticeAt: new Date(NOW - 3600000).toISOString() })} -->`
+  const open = [{ number: 7, title: ISSUE_TITLE, body: told }, { number: 8, title: 'other' }]
   const still = fakeGitHub({ data: {}, openIssues: open })
   assert.equal((await watch(config(env), still.fetcher, NOW)).action, 'updated')
   assert.ok(still.writes().every(c => c.url.endsWith('/issues/7')))
   const ok = fakeGitHub({ openIssues: open })
   assert.equal((await watch(config(env), ok.fetcher, NOW)).action, 'closed')
   assert.ok(ok.writes().some(c => c.method === 'PATCH' && c.url.endsWith('/issues/7') && c.body.state === 'closed'))
+})
+
+const openWith = (problems, hoursAgo) => [{ number: 7, title: ISSUE_TITLE,
+  body: `x\n<!-- watchdog-state ${JSON.stringify({ problems, noticeAt: new Date(NOW - hoursAgo * 3600000).toISOString() })} -->` }]
+
+test('a new problem joining an open alert comments, because an edit notifies nobody (Dec 1)', async () => {
+  const gh = fakeGitHub({ data: {}, openIssues: openWith(['RUN_FAILED'], 1) })
+  assert.equal((await watch(config(env), gh.fetcher, NOW)).action, 'commented')
+  const [comment, patch] = gh.writes()
+  assert.match(comment.url, /issues\/7\/comments$/)
+  assert.match(comment.body.body, /could not be read/)
+  assert.deepEqual(readWatchState(patch.body.body).problems, ['DATA_STALE'])
+})
+
+test('an unfixed problem is repeated every 12 hours, not every hour', async () => {
+  const quiet = fakeGitHub({ data: {}, openIssues: openWith(['DATA_STALE'], 11) })
+  assert.equal((await watch(config(env), quiet.fetcher, NOW)).action, 'updated')
+  assert.equal(quiet.writes().length, 1)
+  assert.equal(readWatchState(quiet.writes()[0].body.body).noticeAt, NOW - 11 * 3600000)
+  const due = fakeGitHub({ data: {}, openIssues: openWith(['DATA_STALE'], 12) })
+  assert.equal((await watch(config(env), due.fetcher, NOW)).action, 'reminded')
+  assert.match(due.writes()[0].body.body, /Still not fixed/)
+})
+
+test('a comment that fails is retried: the alert is not recorded as sent', async () => {
+  const gh = fakeGitHub({ data: {}, openIssues: openWith(['RUN_FAILED'], 1) })
+  const broken = async (url, init = {}) => url.endsWith('/comments') ? { ok: false, status: 502 } : gh.fetcher(url, init)
+  await assert.rejects(watch(config(env), broken, NOW), /GITHUB_POST_502/)
+  assert.equal(gh.writes().length, 0)
+})
+
+test('yesterday\'s data still live at 10:30 UTC is late, hours before the 30 h limit', async () => {
+  const data = { checkedAt: '2026-11-03T07:17:00Z' }
+  const at = s => watch(config(env), fakeGitHub({ data }).fetcher, Date.parse(s))
+  assert.deepEqual((await at('2026-11-04T10:29:00Z')).problems, [])
+  assert.deepEqual((await at('2026-11-04T10:31:00Z')).problems, ['DELIVERY_LATE'])
+  assert.deepEqual((await at('2026-11-04T13:30:00Z')).problems, ['DATA_STALE'])
 })
