@@ -20,7 +20,7 @@ Look back on the first days of automatic operation and check costs before covera
 Measured data only; flag anything unverified with the check that would settle it. Baseline:
 [docs/active/cost-review/baseline-2026-11-05.md](docs/active/cost-review/baseline-2026-11-05.md).
 **Authorization:** requested by the owner 2026-11-06; read-only review.
-Reviewed 2026-11-09. Vercel previews now build only from `preview`, and only when `web/` or `contracts/` changed (f984884, 4e4aa6b). Open: move the `market-pipeline-timer` Vercel project off Turbo builds.
+Reviewed 2026-11-09 and again 2026-11-30. Vercel previews now build only from `preview`, and only when `web/` or `contracts/` changed (f984884, 4e4aa6b). Open: move the `market-pipeline-timer` Vercel project off Turbo builds.
 
 ### SEC-072 · Make the current site consistently accurate, fresh and durable
 
@@ -49,7 +49,8 @@ box. The name goes to `ops/timer/api/request.js`, which adds it to one private G
 and notifies; at most 10 new names a day. Honeypot, a minimum fill time, an origin check and a
 name filter (no links) block spam. The token is issues-only. Nothing publishes from a request.
 Goes live when `main` advances (the timer project deploys from `main`; the site CSP allows the
-timer host). Open: confirm the first real request lands in the issue.
+timer host). Live: the hourly site health check's preflight to the endpoint answers. Open: confirm
+the first real request lands in the issue (none yet; the private issue had 0 comments on 2026-12-01).
 **Authorization:** owner request 2026-11-06; credential choice confirmed by the owner (D-137).
 
 ### SEC-060 · Email workstream
@@ -201,6 +202,9 @@ accuracy. [Report](docs/active/daily-pipeline/evaluations/2026-11-03/extraction-
 Measure actual monthly minutes per workflow (forecast about 59 Linux minutes a day for this site)
 against the $5/month budget shared with the owner's other sites (D-129). Alert before the budget
 stops workflows, as happened October 28 to 31. **Authorization:** D-129.
+Audit 2026-12-01: no longer a risk for this site. The repository is public (D-149), so standard
+GitHub-hosted runner minutes are free; the hourly site health check reports "Public repository:
+standard GitHub-hosted runner minutes are free". Keep only for sec-threat-pulse, or retire.
 
 ### SEC-063 · Retire the frozen AUTO-001 data from the build
 

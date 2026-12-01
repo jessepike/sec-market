@@ -1,10 +1,16 @@
 ---
 project: Security Market Pulse
 stage: Operate
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 
 # Current state
+
+**Repo audit (2026-12-01).** Independent audit of branches, checks, the last 7 days of runs, issues,
+backlog and hygiene. Open: the Dec 1 collection fix on preview awaits the owner's promotion; the
+in-repo watchdog (`freshness.yml`) has failed every run since 2026-11-08 22:28 UTC; the runtime
+canary fails on every contract change until a collection runs on the new contract; 33 stale remote
+branches await the owner's go to delete. Report: see the audit thread's artifact.
 
 **Debt amounts in the feed (2026-11-30, IL-007, data fix, waiting to merge to preview).** An 8-K Item 2.03 line now also quotes the words that state the size when the opening stops short, e.g. Akamai "Convertible notes $2.5B principal" (two series of $1.25B) and SentinelOne "Revolving credit line $400M available". Akamai's Nov 9 amendment states no amount, so it shows none. Figures appear with the next daily release after promotion. Trend Micro Q3 (IL-012): diagnosed, not fixed; see SEC-080 in `BACKLOG.md`.
 
@@ -48,8 +54,9 @@ updated: 2026-11-29
 
 **Coverage expansion (2026-11-06, D-138, on preview).** Eight suppliers (F5, Akamai, Aikido, 7AI, Straiker, Lumos, Skyflow, Secuvy) have sourced seed records in `web/src/data/tracker/onboarding.json` and show on preview only, in a "Being onboarded" section of `/coverage/`. Production is pixel-identical. The contract now lists them (82 suppliers, D-141) through a reusable additive transition that also adds Check Point's SEC sources and the Optiv closing release. Their daily data is held off every page until they graduate after three clean runs. Next: promote, run the first collection on the new contract, then build the graduation check.
 
-The site is live and updates itself. Production (`main`) and `preview` were level at ed9cce8 on
-November 3; preview is now ahead by the contact-email change and this docs cleanup.
+The site is live and updates itself. On 2026-12-01 at 22:00 UTC, `preview` was 6 commits ahead of
+`main` (e9aef63) with no divergence, and the live site served 4517de5 because the Dec 1 collections
+failed (see the repo audit below).
 
 ## How it runs today
 
