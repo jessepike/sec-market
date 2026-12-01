@@ -124,16 +124,29 @@ function funding(text: string): EventFact {
   return { line: parts.filter(Boolean).join(' · '), status: null, amount }
 }
 
-function debt(text: string): EventFact {
+/**
+ * The size of a debt event. A filing that quotes its amount apart from its opening words (IL-007)
+ * is read from that quote; one clause per series of notes is added up. Otherwise the first figure.
+ */
+function debtAmount(quote: string | undefined, text: string, label: string): EventFact['amount'] {
+  const series = quote ? [...quote.matchAll(/the aggregate principal amount of the ([^,;.$”]{1,60}) was (\$\s?[\d,.]*\d(?:\s(?:million|billion))?)/gi)] : []
+  if (series.length < 2) return amountWith(quote ?? text, label)
+  const values = new Map(series.map((m) => [m[1], parseAmount(m[2])]))
+  const total = [...values.values()].reduce<number | null>((sum, v) => (sum === null || v === null ? null : sum + v), 0)
+  return total === null || values.size !== series.length ? null : { value: total, text: shortUsd(total), label }
+}
+
+function debt(full: string): EventFact {
+  const [text, quote] = full.split(/ It states the amount as: (?=“)/)
   if (/revolving credit facility|credit facility|credit agreement/i.test(text) && !/notes/i.test(text)) {
     const drawn = /no outstanding revolving loans/i.test(text) ? ', none drawn' : ''
-    return { line: `Revolving credit line${drawn}`, status: null, amount: amountWith(text, 'available') }
+    return { line: `Revolving credit line${drawn}`, status: null, amount: debtAmount(quote, text, 'available') }
   }
-  if (/convertible/i.test(text)) return { line: 'Convertible notes', status: null, amount: amountWith(text, 'principal') }
-  if (/term loan/i.test(text)) return { line: 'Term loan', status: null, amount: amountWith(text, 'principal') }
-  if (/Item 2\.03/.test(text)) return { line: 'New financial obligation (8-K)', status: null, amount: amountWith(text, 'principal') }
+  if (/convertible/i.test(text)) return { line: 'Convertible notes', status: null, amount: debtAmount(quote, text, 'principal') }
+  if (/term loan/i.test(text)) return { line: 'Term loan', status: null, amount: debtAmount(quote, text, 'principal') }
+  if (/Item 2\.03/.test(text)) return { line: 'New financial obligation (8-K)', status: null, amount: debtAmount(quote, text, 'principal') }
   if (/amend|extend/i.test(text)) return { line: 'Credit agreement amended or extended', status: null, amount: null }
-  return { line: opening(text, 70), status: null, amount: amountWith(text, 'amount') }
+  return { line: opening(text, 70), status: null, amount: debtAmount(quote, text, 'amount') }
 }
 
 function leadership(text: string): EventFact {
