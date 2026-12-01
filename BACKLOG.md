@@ -168,13 +168,13 @@ archived run receipts: (1) Nov 13 to 27, every run held it on budget or time (`M
 `SUBSCRIPTION_CALL_BUDGET_EXHAUSTED`, `CI_COLLECTION_TIME_BUDGET_EXHAUSTED`, `FETCHES_BUDGET_EXHAUSTED`,
 one expired sign-in); the page itself downloaded with HTTP 200, last on Nov 27. (2) Nov 28 to 30, the
 feed returns 200 but every article page returns 403 to the GitHub runner; the owner's Mac gets 200 with
-a plain client name, so the block is on where the request comes from. (3) `parse` in `discovery.py`
+a generic client name and with a browser one. The block is probably on the runner's address, but the
+collector's exact header was not tried from the Mac. (3) `parse` in `discovery.py`
 reads no `pubDate` from RSS items, so all 18 RSS sources are undated: a new release never counts as
 current and waits in the audit queue, oldest address first. `retained_audit.py` replays old feeds and
 requires the same dates, so reading `pubDate` needs a versioned source mode (a contract change), like
 `htmlCompleteness`; changing the parser in place would fail the gate on receipts already archived.
-Reading the release would still not roll the quarter: `trend-micro.revenue.latest` has no automated
-writer.
+Reading the release would still not roll the quarter: this entry records no automated path for it.
 **Authorization:** owner said yes 2026-11-04.
 
 ### SEC-076 · Optiv source-link correction
