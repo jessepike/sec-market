@@ -373,7 +373,7 @@ delivery, alerter heartbeat, promotion preflight, clean-day count. Open, in orde
 4. Verify every static file after crash recovery and rollback, as normal publishing does.
 5. One module starts the publisher (doctor); drop the copies in finish-gate and health.
 6. Free runner disk in the gate and rehearsal, as the collector does.
-7. The ChatGPT sign-in code is posted to a check run on what is now a public repository.
+7. (Fixed on preview 2026-12-01.) The ChatGPT sign-in code went to a check run on the public repository.
 8. Remove the Oct 23 acceptance schedules, the retired probe job and the rollback drill that never runs.
 Rejected with evidence: never retrying a ContractError. Nov 30 failed with one and its retry passed
 (runs 46358605548, 46361737326).
