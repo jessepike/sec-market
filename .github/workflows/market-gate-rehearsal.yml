@@ -51,7 +51,12 @@ jobs:
           ref: refs/archive/market-evidence
           ssh-key: ${{ secrets.SMP_EVIDENCE_DEPLOY_KEY }}
           persist-credentials: false
+          # Recent history lets the next step step back past a failed collection.
+          # About 20 archive commits a day; 100 covers several bad days.
+          fetch-depth: 100
           path: evidence
+      - name: Use the archive as of the newest good collection
+        run: python3 application/ops/ci/rehearsal_archive.py --root evidence
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
