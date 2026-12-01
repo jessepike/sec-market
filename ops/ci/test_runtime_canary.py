@@ -140,11 +140,23 @@ class RuntimeCanaryTests(unittest.TestCase):
         self.assertNotIn('validSecResponse', result['sourceProbe'])
         self.assert_no_market_work()
 
-    def test_current_contract_mismatch_fails_after_verified_restore(self):
+    def test_new_contract_not_yet_collected_checks_the_archive_under_its_own_contract(self):
+        # Every contract change turned this canary red until a collection ran on
+        # it (Nov 20, Nov 30). The archive is still checked in full.
+        self.original.write_once('contracts/' + digest(self.contract) + '.json', self.contract)
         self.prepare()
         policy = {**self.contract, 'version': 'changed-current-contract'}
         (self.repo / 'contracts/market.json').write_bytes(canonical(policy))
-        with self.assertRaisesRegex(ValueError, 'another source contract'):
+        result = self.execute()
+        self.assertTrue(result['runtimeCanaryPassed'])
+        self.assertEqual(result['candidateContract'], {'sha256': digest(policy), 'collected': False})
+        self.assert_no_market_work()
+
+    def test_new_contract_without_the_archived_contract_fails(self):
+        self.prepare()
+        policy = {**self.contract, 'version': 'changed-current-contract'}
+        (self.repo / 'contracts/market.json').write_bytes(canonical(policy))
+        with self.assertRaisesRegex(ValueError, 'archived contract missing'):
             self.execute()
         self.assert_no_market_work()
 
