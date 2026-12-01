@@ -8,6 +8,8 @@ import os
 import re
 import shutil
 import subprocess
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from contracts import canonical, digest, require
@@ -18,6 +20,54 @@ from storage import LocalStore, ConflictError
 # private repository of its own while the application repository is public.
 # Runners reach it over SSH with a write deploy key scoped to that one repository.
 EVIDENCE_REMOTE = "git@github.com:jessepike/sec-market-private.git"
+
+
+class _Verified:
+    """Files this process has already read and hashed, by inode, size and mtime.
+
+    One collection pushes about five times, and each push read and hashed the whole
+    archive three times over (16 GB on 2026-12-01: restore took 5 minutes on Nov 13
+    and 22 on Dec 1). Stores and mirrors only ever replace files, never write into
+    them, and a restored store shares its inodes with the mirror, so an unchanged
+    inode, size and mtime is the byte sequence already hashed. A file touched within
+    two seconds of being hashed is never remembered (a later write could carry the
+    same mtime). Nothing is kept between processes: every restore, gate and rehearsal
+    still hashes every byte.
+    """
+    SETTLE_NS = 2_000_000_000
+
+    def __init__(self):
+        self.known = {}
+
+    @staticmethod
+    def _stamp(stat):
+        return (stat.st_size, stat.st_mtime_ns)
+
+    def hash(self, path, remembered=True):
+        """(sha256, bytes). remembered=False always reads, and records the result."""
+        stat = path.stat()
+        entry = self.known.get((stat.st_dev, stat.st_ino))
+        if remembered and entry and entry[0] == self._stamp(stat):
+            return entry[1], stat.st_size
+        began = time.time_ns()
+        body = path.read_bytes()
+        sha = digest(body)
+        after = path.stat()
+        if (after.st_ino, self._stamp(after)) == (stat.st_ino, self._stamp(stat)) and began - stat.st_mtime_ns > self.SETTLE_NS:
+            self.known[(stat.st_dev, stat.st_ino)] = (self._stamp(stat), sha)
+        else:
+            self.known.pop((stat.st_dev, stat.st_ino), None)
+        return sha, len(body)
+
+    def same(self, first, second):
+        """The two paths hold the same bytes, without reading them when that is known."""
+        a, b = first.stat(), second.stat()
+        if (a.st_dev, a.st_ino) == (b.st_dev, b.st_ino):
+            return True
+        return a.st_size == b.st_size and self.hash(first) == self.hash(second)
+
+
+VERIFIED = _Verified()
 
 
 class GitArchive:
@@ -31,7 +81,7 @@ class GitArchive:
         self.remote_ref = "refs/archive/market-evidence"
 
     def _git(self, *args, check=True):
-        result = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, timeout=180)
+        result = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, timeout=600)
         if check:
             require(result.returncode == 0, "GIT_ARCHIVE_OPERATION_FAILED")
         return result
@@ -45,13 +95,18 @@ class GitArchive:
             self._git("config", "--local", "smp.evidenceArchive", "true")
         require(self._git("config", "--local", "--get", "smp.evidenceArchive").stdout.decode().strip() == "true", "Not a dedicated evidence mirror")
         require(self._git("config", "--get", "remote.origin.url").stdout.decode().strip() == self.remote, "Archive remote differs")
+        # Restoring hard-links the mirror's files, which moves their ctime. Without
+        # this, git reads and hashes every archived file again on the next add.
+        self._git("config", "core.trustctime", "false")
         self._git("config", "user.name", "Jesse Pike")
         self._git("config", "user.email", "jesse@keatingpike.com")
         refs = self._git("ls-remote", "origin", self.remote_ref).stdout.decode().split()
         if refs:
             expected = refs[0]
             require(re.fullmatch(r"[a-f0-9]{40}", expected), "Invalid remote archive ref")
-            self._git("fetch", "--no-tags", "origin", self.remote_ref)
+            # The head is enough: each commit holds the complete archive, and a push
+            # only needs its parent.
+            self._git("fetch", "--no-tags", "--depth", "1", "origin", self.remote_ref)
             require(self._git("rev-parse", "FETCH_HEAD").stdout.decode().strip() == expected, "Archive ref changed during fetch; retry")
             self._git("checkout", "-B", self.branch, "FETCH_HEAD")
             return expected
@@ -90,7 +145,7 @@ class GitArchive:
                 raise ConflictError("ARCHIVE_CHANGED_SINCE_RESTORE")
             previous = self.root / "archive-manifest.json"
             if previous.exists():
-                self.verify(self.root)
+                self.verify(self.root, remembered=True)
             files = []
             for path in sorted(store.root.rglob("*")):
                 key = path.relative_to(store.root).as_posix()
@@ -99,20 +154,23 @@ class GitArchive:
                 require(not path.is_symlink(), "Archive state contains symlink")
                 if not path.is_file():
                     continue
-                body = path.read_bytes()
-                require(len(body) <= 50_000_000, "Archive file exceeds Git storage budget")
+                sha, size = VERIFIED.hash(path)
+                require(size <= 50_000_000, "Archive file exceeds Git storage budget")
                 if key.startswith("objects/"):
-                    require(key == "objects/" + digest(body), "Corrupted source object")
+                    require(key == "objects/" + sha, "Corrupted source object")
                 destination = self.root / "state" / key
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                existing = destination.read_bytes() if destination.exists() else None
-                if existing is not None and not key.startswith("heads/"):
-                    require(existing == body, "Immutable remote evidence differs")
-                if existing != body:
-                    if existing is not None:
+                exists = destination.exists()
+                same = exists and VERIFIED.same(path, destination)
+                if exists and not key.startswith("heads/"):
+                    require(same, "Immutable remote evidence differs")
+                if not same:
+                    if exists:
                         destination.unlink()  # never write through a link shared with restored state
+                    body = path.read_bytes()
+                    require(digest(body) == sha, "Archive state changed while it was copied")
                     destination.write_bytes(body)
-                files.append({"key": "state/" + key, "sha256": digest(body), "bytes": len(body)})
+                files.append({"key": "state/" + key, "sha256": sha, "bytes": size})
             old_files = json.loads(previous.read_text())["files"] if previous.exists() else []
             # An incomplete local restore must never delete remote evidence.
             keys = {f["key"] for f in files}
@@ -139,20 +197,27 @@ class GitArchive:
             return {"commit": commit, "parentCommit": parent, "manifestSha256": digest(manifest), "files": len(files), "ref": self.remote_ref}
 
     @staticmethod
-    def verify(root, expected_manifest=None):
+    def verify(root, expected_manifest=None, remembered=False):
+        """Check every file against the manifest. Reads every byte unless remembered,
+        which push uses for files this process has already read and hashed."""
         root = Path(root).resolve()
         manifest = json.loads((root / "archive-manifest.json").read_text())
         if expected_manifest:
             require(digest(manifest) == expected_manifest, "Remote archive root differs")
-        for item in manifest["files"]:
+        def check(item):
             key = item["key"]
             require(key.startswith("state/") and ".." not in Path(key).parts, "Archive path escapes state")
             path = root / key
             require(not path.is_symlink() and path.resolve().is_relative_to(root), "Archive symlink prohibited")
-            body = path.read_bytes()
-            require(digest(body) == item["sha256"] and len(body) == item["bytes"], "Remote archive integrity mismatch")
+            sha, size = VERIFIED.hash(path, remembered)
+            require(sha == item["sha256"] and size == item["bytes"], "Remote archive integrity mismatch")
             if key.startswith("state/objects/"):
-                require(Path(key).name == digest(body), "Remote content address differs")
+                require(Path(key).name == sha, "Remote content address differs")
+
+        # Hashing releases the interpreter lock, so the runner's other cores help.
+        with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+            for _ in pool.map(check, manifest["files"], chunksize=64):
+                pass
         return manifest
 
     def restore(self, destination, expected_commit=None, expected_manifest=None):

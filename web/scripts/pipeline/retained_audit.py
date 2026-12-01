@@ -400,6 +400,11 @@ class AuditIndex:
         for path in sorted((store.root / 'objects').glob('*')):
             if not path.is_file():
                 continue
+            # Most objects are whole pages. Only a JSON object can be a coverage
+            # receipt, so look at one byte before reading the rest.
+            with path.open('rb') as handle:
+                if handle.read(1) != b'{':
+                    continue
             raw = path.read_bytes()
             if not raw.startswith(b'{') or b'"receipts"' not in raw or b'"inventorySha256"' not in raw:
                 continue
