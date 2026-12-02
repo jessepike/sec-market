@@ -28,6 +28,23 @@ class FreshSourceOrderTests(unittest.TestCase):
         changed['model']['timeoutSeconds'] += 1
         self.assertEqual(engine.added_sources(changed), frozenset())
 
+    def test_never_reviewed_source_is_read_from_its_audit_cursor(self):
+        class Store:
+            def __init__(self, heads):
+                self.heads = heads
+
+            def read(self, name):
+                return self.heads.get(name)
+
+        reviewed = 'bigid:official:1'
+        heads = {f"heads/audit-{engine.digest(reviewed)}.json": {"documents": {"https://example.test/a": {}}}}
+        pipeline = object.__new__(engine.Pipeline)
+        pipeline.store = Store(heads)
+        self.assertFalse(pipeline._never_reviewed(reviewed))
+        self.assertTrue(pipeline._never_reviewed('claroty:official:1'))
+        pipeline.store = Store({f"heads/audit-{engine.digest(reviewed)}.json": {"documents": {}}})
+        self.assertTrue(pipeline._never_reviewed(reviewed))
+
 
 if __name__ == '__main__':
     unittest.main()

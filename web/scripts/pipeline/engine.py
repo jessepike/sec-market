@@ -64,6 +64,11 @@ class Pipeline:
         require(result.returncode == 0, "Independent SEC validation failed")
         return json.loads(result.stdout)["facts"]
 
+    def _never_reviewed(self, source_id):
+        """True when the source's audit cursor holds no reviewed page under any contract."""
+        head = self.store.read(f"heads/audit-{digest(source_id)}.json")
+        return not (head or {}).get("documents")
+
     def run(self, scheduled_at, replay=False, force_refresh=False):
         self.replay = replay
         self.force_refresh = force_refresh
@@ -105,8 +110,12 @@ class Pipeline:
                 # Sources added by the reviewed roster transition go first within their
                 # priority, so newly covered companies are not starved by the backlog.
                 fresh = added_sources(self.contract)
+                # Within those, a source that has never had a single page reviewed goes
+                # ahead of ones that already have, so one company is not starved for weeks.
+                unreviewed = {sid for sid in fresh if self._never_reviewed(sid)}
                 tasks = sorted(plan["tasks"], key=lambda t: (priority.get(self.sources.get(t["sourceId"], {}).get("kind"), 3),
-                                                             t["sourceId"] not in fresh, digest({"day": day, "task": t["taskId"]})))
+                                                             t["sourceId"] not in fresh, t["sourceId"] not in unreviewed,
+                                                             digest({"day": day, "task": t["taskId"]})))
                 if self.correction_work is None:
                     receipts = list(pool.map(lambda task: self._task(plan, task), tasks))
                 else:
