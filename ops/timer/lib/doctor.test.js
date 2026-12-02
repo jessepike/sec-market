@@ -259,3 +259,15 @@ test('a publisher that fails after a passed gate is retried once, then handed to
     assert.deepEqual([plan(f, obs, {}).step, plan(f, obs, {}).escalate], ['none', 'repair'])
   } finally { runs.gate.pop() }
 })
+
+test('Dec 2: a gate cut off at its time limit is a failed attempt; fixed code on main gets a retry', () => {
+  const obs = at('2026-11-12T21:40:00Z', { mainSha: '038472c' })
+  obs.pubs = obs.pubs.filter(p => !/^4\d$/.test(String(p.id)))
+  obs.gates[0] = { ...obs.gates[0], conclusion: 'cancelled' }
+  assert.deepEqual(codes(diagnose(obs)), ['GATE_FAILED'], 'same code as the cut-off gate needs a fix')
+  obs.mainSha = M
+  const d = diagnose(obs)
+  assert.deepEqual(codes(d), ['GATE_BUDGET_USED'])
+  assert.equal(d.findings[0].retryReady, true)
+  assert.equal(plan(d.findings[0], obs).step, 'publish')
+})

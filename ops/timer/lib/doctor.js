@@ -168,8 +168,10 @@ export function diagnose(obs, cfg = {}) {
     const doneAt = at(lastGood.job.completed)
     const gateAfter = newestGate && at(newestGate.created) >= doneAt ? newestGate : null
     const fixedSince = gateAfter && obs.mainSha && obs.mainSha !== gateAfter.sha
-    if (gateAfter?.conclusion === 'failure') {
-      facts.push(`Gate ${gateAfter.url} failed at ${gateAfter.updated} on ${String(gateAfter.sha).slice(0, 7)}; main is ${String(obs.mainSha).slice(0, 7)}`)
+    // A gate cut off at its time limit is a failed attempt too (Dec 2: a
+    // cancelled gate matched no case, so the fixed code on main never got a retry).
+    if (RED.has(gateAfter?.conclusion)) {
+      facts.push(`Gate ${gateAfter.url} ${gateAfter.conclusion === 'failure' ? 'failed' : 'was cut off'} at ${gateAfter.updated} on ${String(gateAfter.sha).slice(0, 7)}; main is ${String(obs.mainSha).slice(0, 7)}`)
       // Same code would fail the same way: that needs a fix. New code on main
       // gets one more attempt, today if the budget allows, else after 00:00 UTC.
       if (!fixedSince) find('GATE_FAILED', { gate: gateAfter.url })
