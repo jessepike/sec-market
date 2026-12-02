@@ -51,6 +51,16 @@ class PublisherBytesTests(unittest.TestCase):
             adapter.rollback('https://old.vercel.app')
         switch.assert_called_once_with('https://old.vercel.app', 'rollback')
 
+    def test_rollback_expects_the_previous_release_exact_files(self):
+        saved = {'manifest': self.manifest()}
+        store = SimpleNamespace(read=lambda key: saved if key.startswith('releases/') else {'releaseId': 'r'})
+        adapter = VercelAdapter(store, 'prj_123', 'team_123', 'pikeholdings', runner=None)
+        with patch.object(adapter, '_switch_production'), \
+                patch('vercel.stage_files', return_value={'static/index.html': b'previous'}):
+            adapter.rollback('https://old.vercel.app')
+        self.assertEqual(adapter.pending_files, {'static/index.html': b'previous'})
+        self.assertEqual(adapter.pending['dataReleaseId'], 'r')
+
     def test_alias_api_is_team_pinned_and_avoids_user_scope_discovery(self):
         for operation, version in [('promote', 'v10'), ('rollback', 'v9')]:
             commands = []

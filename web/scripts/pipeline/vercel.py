@@ -55,12 +55,28 @@ class VercelAdapter:
                 and project.get("autoAssignCustomDomains") is False
                 and project.get("commandForIgnoringBuildStep") == IGNORE_GIT_PRODUCTION)
 
-    def stage(self, manifest):
+    @staticmethod
+    def _receipt(manifest):
         receipt = {"ready": True, "appRevision": manifest["appRevision"], "dataReleaseId": manifest["releaseId"],
                    "snapshotSha256": manifest["snapshot"]["sha256"], "artifactSha256": manifest["artifact"]["sha256"],
                    "contractSha256": manifest["contractSha256"]}
         if manifest.get("factualCorrections"):
             receipt["factualCorrections"] = manifest["factualCorrections"]
+        return receipt
+
+    def expect_release(self, manifest):
+        """Check the next probes against this release's exact files, as publishing does.
+
+        Crash recovery and rollback used to probe only the two receipts, so a
+        deployment serving different static files could be accepted there but
+        not by a normal publish (outside review SEC-091 item 4).
+        """
+        receipt = self._receipt(manifest)
+        self.pending = receipt
+        self.pending_files = stage_files(self.store, manifest["artifact"], receipt)
+
+    def stage(self, manifest):
+        receipt = self._receipt(manifest)
         files = stage_files(self.store, manifest["artifact"], receipt)
         with tempfile.TemporaryDirectory(prefix="smp-prebuilt-") as directory:
             root = Path(directory)
@@ -199,6 +215,10 @@ class VercelAdapter:
         previous = self.store.read("heads/production.json")
         self.pending = {"dataReleaseId": previous["releaseId"]} if previous else None
         self.pending_files = None
+        saved = self.store.read(f"releases/{previous['releaseId']}.json") if previous and not previous.get("legacyBaseline") else None
+        if isinstance(saved, dict) and saved.get("manifest"):
+            # The restored deployment must serve the previous release's exact files.
+            self.expect_release(saved["manifest"])
         # A previously served production deployment must use instant rollback.
         self._switch_production(deployment, 'rollback')
 
