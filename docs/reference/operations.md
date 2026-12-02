@@ -6,23 +6,54 @@ How to run, check and repair Security Market Pulse. For how the system is built,
 
 ## Normal state
 
-Nothing needs a person. Vercel Cron starts the daily collector at 05:17 UTC; GitHub's own schedule
-(05:17 and a 09:47 backup) skips once the day has collected. When collection succeeds, the
-publisher runs the independent release gate on `main` and publishes the exact artifact if every
-check passes. Most days add few or no facts. Coverage gaps stay visible on the page and in
+Nothing needs a person. Checked against the code on 2026-12-02.
+
+| Time (UTC) | What happens |
+|---|---|
+| 05:17 | Vercel `/api/dispatch` starts `subscription-collector.yml`. It runs up to 120 minutes (Dec 2: 107) |
+| after collection | The publisher starts, dispatches the release gate on `main` code, and exits |
+| gate done | `/api/finish-gate` (every 10 min) starts the publisher again; it stages, checks bytes, promotes and verifies securitymarketpulse.com, then copies accepted data to `preview` |
+| by 10:30 | Data should be live. If not, the watchdog warns at 10:41 |
+| every 10 min | `/api/doctor` checks the day and takes at most one bounded step ([repair-loop.md](repair-loop.md)) |
+| 00:37, 07:37, 14:37 | Claude "Pipeline repair" task fixes what the doctor hands on |
+
+Most days add few or no facts. Coverage gaps stay visible on the page and in
 `/daily-coverage.json`. Code changes land on `preview` and reach production only after an approved
 fast-forward of `main` and the next gated publisher run.
 
+## Workflows
+
+| Workflow | Starts on | Does | Limit |
+|---|---|---|---|
+| `subscription-collector.yml` | Vercel dispatch 05:17; backup schedule 05:17 and 09:47; doctor retry | Daily collection and AI step | 120 min |
+| `subscription-publisher.yml` | Collector finished; finish-gate; doctor; 16:23 schedule | Dispatches the gate, then publishes its artifact | 55 min |
+| `market-release-gate.yml` | Publisher dispatch | Independent rebuild, 80 SEC claims, tests, exact artifact | 90 min |
+| `market-gate-rehearsal.yml` | Code push to `preview` | The gate's rebuild on candidate code, receipt only | 90 min |
+| `web.yml` | Push to `preview` touching `web/`, `contracts/`, `ops/` | Lint, data tests, build, browser tests | |
+| `subscription-runtime-canary.yml` | Push to `preview` touching the pipeline or contract | Checks the archive loads under the contract | 20 min |
+| `alerter-heartbeat.yml` | 01:23, 07:23, 13:23, 19:23 | Fails if live data passes 34 h or the timer is silent 27 h | 5 min |
+| `freshness.yml` | Every 6 h at :41 | Coverage and release gaps | 5 min |
+| `production-rollback-drill.yml` | After the publisher | Meant to prove rollback; skipped or trivially green (SEC-091 item 8) | 25 min |
+| `source-scorecard.yml` | After the publisher | Private per-source scorecard artifact | 15 min |
+| `funding-weekly.yml` | Mondays 07:41 | Funding rounds feed to `preview` | 8 min |
+| `subscription-account-bootstrap.yml`, `-probe.yml`, `subscription-publisher-probe.yml` | Push of their request file to `preview` | ChatGPT sign-in and account checks | |
+
 ## Signals that need attention
+
+All alerts arrive as comments on the "Site health" issue (#3) in `jessepike/sec-market-private`,
+assigned to the owner. Issues are off in the public repository.
 
 | Signal | Meaning | What to do |
 |---|---|---|
-| GitHub issue "Daily pipeline needs attention (outside watchdog)" | Published data older than 30 hours, the latest collector failed or never started, or the ChatGPT login expired | The issue names which. For an expired login, push `ops/ci/bootstrap-request.json` to preview with `"operation": "sign_in_again"`, the owner's approval and a new nonce, and `[bootstrap-account]` in the commit message; the device code appears on the "Dedicated subscription account setup" check (public repo: hand it to the owner at once, it expires in 15 min). It closes itself on recovery |
-| Collector or publisher job-alert issue | A run failed | Open the linked run. Fix on `preview`, promote, and let the next run recover. Never reset a daily allowance |
-| Freshness probe issue | Coverage, heartbeat or public-release gap | Read the issue; ongoing source gaps are expected and are not failures |
-| GitHub Actions spend near $5 for the month | Shared Actions budget (D-129) | Check minutes per workflow in GitHub billing before adding scheduled work |
+| "Site health: N failing" comment | A check newly went bad, or is still bad after 12 h | The comment names the check. The doctor has usually acted already; read [repair-loop.md](repair-loop.md) |
+| Watchdog: today's data not live by 10:30 | Collection, gate or publish is late or failed | Run the doctor locally (`node ops/timer/doctor-cli.mjs --json`) and follow its case |
+| `LOGIN_EXPIRED` | ChatGPT login expired; no AI step until fixed | Push `ops/ci/bootstrap-request.json` to `preview` with `"operation": "sign_in_again"`, the owner's approval, a new nonce and `[bootstrap-account]` in the message. The device code goes to a short-lived branch of the private repo; the owner signs in within 15 minutes |
+| `alerter-heartbeat.yml` failed (GitHub email) | The alerter itself is silent, or the site or timer does not answer | Check the Vercel `market-pipeline-timer` project and its cron logs |
+| `PREVIEW_RED` from the doctor | Preview web CI or rehearsal failed or was cut off | Fix before anything is promoted. Promotion is refused anyway (`promotion_preflight.py`) |
+| Gate attempts used (`DAILY_GATE_BUDGET_EXHAUSTED`) | 2 attempts on this code or 4 today | Fix the cause and promote; new code gets its own attempts. Never reset the allowance |
 
-Runbook detail, receipts and recovery rules: [github-operations.md](../active/daily-pipeline/github-operations.md).
+Detailed receipts and recovery rules: [github-operations.md](../active/daily-pipeline/github-operations.md).
+Past incidents: [failure-history.md](failure-history.md).
 
 ## Local commands
 
@@ -55,9 +86,13 @@ node scripts/shot.mjs <url> <prefix>   # full-page screenshots at 1440 and 390 (
 4. Before pushing, screenshot production and your build at 1440 and 390 (`shot.mjs`) and compare.
    If anything a reader would notice changed beyond data, or the change is otherwise major
    (AGENTS.md), end the commit message with `Owner-Review: required`.
-5. Promote reviewed code with the approved fast-forward (D-110):
+5. Wait until `web.yml` and the gate rehearsal are green and finished on the exact commit. Then
+   promote with the approved fast-forward (D-110):
    `git checkout main && git merge --ff-only preview && PROMOTE=1 git push origin main`.
-   A held major change waits for the owner's yes first.
+   The pre-push hook runs `app-release.mjs --verify` (needs `npm ci` in `web/`) and
+   `ops/ci/promotion_preflight.py`, which refuses code without green, finished preview checks.
+   A held major change waits for the owner's yes first. Do not promote while a gate or publisher
+   is running.
 6. The next gated publisher run delivers it. Confirm the acknowledged release and
    `https://securitymarketpulse.com/app-release.json` before reporting it live.
 

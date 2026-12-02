@@ -10,7 +10,11 @@
 
 | File | What it is |
 |---|---|
-| [architecture.md](reference/architecture.md) | How the site works: what is certified, the data flow, the safeguards, the repo layout |
+| [product.md](reference/product.md) | Product requirements: purpose, readers, what the site must show, rules, success measures |
+| [architecture.md](reference/architecture.md) | As built: diagram, components, schedules, run times, safeguards, monitors, the two repositories |
+| [failure-history.md](reference/failure-history.md) | Every incident since 2026-11-02, its root cause and whether the fix is live |
+| [repair-loop.md](reference/repair-loop.md) | The doctor's failure cases and what the repair step may change on its own |
+| [improvement-loop.md](reference/improvement-loop.md) | The weekly Claude improvement task |
 | [operations.md](reference/operations.md) | How to run, check, ship and repair it |
 | [dns-and-accounts.md](reference/dns-and-accounts.md) | DNS, email authentication, security headers and accounts |
 | [auto-002-proposal.md](reference/auto-002-proposal.md) | Decision record: `SEC-MARKET-AUTO-002`, why the site is automated the way it is, with the council review and owner decisions |
