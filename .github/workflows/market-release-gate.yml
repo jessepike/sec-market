@@ -32,6 +32,15 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Free runner disk for the evidence archive
+        # Same as the collector: the archive checkout grows about 200 MB a day and
+        # the runner image leaves about 12 GB free. Deleting unused toolchains in
+        # the background frees about 20 GB without adding time (outside review
+        # SEC-091 item 6).
+        continue-on-error: true
+        run: |
+          df -B1 --output=avail "$RUNNER_TEMP" | tail -1
+          nohup sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup >/dev/null 2>&1 &
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
