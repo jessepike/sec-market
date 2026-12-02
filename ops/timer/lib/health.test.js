@@ -169,29 +169,20 @@ test('Actions counts as stopped only when no workflow at all has started a run f
   assert.equal(await status(30), 'fail')
 })
 
-test('a fix reaching main after a failed gate starts the publisher once', async () => {
-  const run = async ({ conclusion = 'failure', sha = 'new', commitAge = 0.5, pubAge = 1, pubSha = 'old', checkAge = commitAge } = {}) => {
-    const writes = []
-    const gh = async (path, init = {}) => {
-      if (init.method) { writes.push({ path, body: JSON.parse(init.body) }); return null }
-      if (path.includes('market-release-gate.yml/runs')) return { workflow_runs: [{ id: 7, status: 'completed', conclusion, head_sha: 'old', updated_at: iso(2) }] }
-      if (path.includes('subscription-publisher.yml/runs')) return { workflow_runs: [{ created_at: iso(pubAge), head_sha: pubSha }] }
-      if (path === '/repos/o/r/commits/main/check-runs?per_page=100') return { check_runs: [{ head_sha: sha, completed_at: iso(commitAge + 0.1) }, { head_sha: sha, completed_at: iso(checkAge) }] }
-      throw new Error('unrouted ' + path)
-    }
-    return { r: await finishGate(cfg, gh, NOW), writes }
+test('a failed gate is left to the doctor: finish-gate never starts a retry', async () => {
+  const writes = []
+  const gh = async (path, init = {}) => {
+    if (init.method) { writes.push(path); return null }
+    if (path.includes('market-release-gate.yml/runs')) return { workflow_runs: [{ id: 7, status: 'completed', conclusion: 'failure', head_sha: 'old', updated_at: iso(2) }] }
+    if (path.includes('subscription-publisher.yml/runs')) return { workflow_runs: [] }
+    throw new Error('unrouted ' + path)
   }
-  const fixed = await run()
-  assert.equal(fixed.r.nudged, true)
-  assert.deepEqual(fixed.writes, [{ path: '/repos/o/r/actions/workflows/subscription-publisher.yml/dispatches', body: { ref: 'main' } }])
-  for (const [opts, why] of [[{ conclusion: 'success' }, 'gate passed'], [{ sha: 'old' }, 'main unchanged'],
-    [{ commitAge: 3 }, 'main CI finished before the failure'], [{ pubAge: 0.2, pubSha: 'new' }, 'publisher already ran for this commit'],
-    [{ pubAge: 0.2, pubSha: 'new', checkAge: 0.05 }, 'the publisher run itself added newer check runs to the commit']])
-    assert.equal((await run(opts)).writes.length, 0, why)
+  assert.equal((await finishGate(cfg, gh, NOW)).nudged, false)
+  assert.deepEqual(writes, [])
 })
 
 test('a finished gate with no publisher run after it gets one started, once', async () => {
-  const gate = (age, status = 'completed') => ({ id: 7, status, updated_at: iso(age) })
+  const gate = (age, status = 'completed', conclusion = 'success') => ({ id: 7, status, conclusion, updated_at: iso(age) })
   const run = async (g, pubAge) => {
     const writes = []
     const gh = async (path, init = {}) => {
@@ -206,7 +197,7 @@ test('a finished gate with no publisher run after it gets one started, once', as
   assert.equal(missed.r.nudged, true)
   assert.deepEqual(missed.writes, [{ path: '/repos/o/r/actions/workflows/subscription-publisher.yml/dispatches', body: { ref: 'main' } }])
   for (const [g, pub, why] of [[gate(1), 0.5, 'callback already ran'], [gate(0.02), 2, 'gate artifact may still be settling'],
-    [gate(1, 'in_progress'), 2, 'gate still running'], [gate(30), 40, 'too old'], [null, 2, 'no gate']])
+    [gate(1, 'in_progress'), 2, 'gate still running'], [gate(30), 40, 'too old'], [null, 2, 'no gate'], [gate(1, 'completed', 'cancelled'), 2, 'a cut-off gate is the doctor\'s']])
     assert.equal((await run(g, pub)).writes.length, 0, why)
 })
 
