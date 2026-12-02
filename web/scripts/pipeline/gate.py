@@ -209,7 +209,12 @@ def prepare_data(repo, store, destination, now=None):
             store.get(observed["body"])
             sources[observed["requestedUrl"]] = {"path": str(store._path(observed["body"]["key"])), "sha256": observed["body"]["sha256"], "checkedAt": observed.get("verifiedAt", observed["fetchedAt"]), "contentType": observed.get("contentType", "application/json")}
     cache = destination / "sec-cache.json"
-    cache.write_bytes(canonical({"overdueHours": contract["schedule"]["overdueHours"], "sources": sources}))
+    sec_manifest = {"overdueHours": contract["schedule"]["overdueHours"], "sources": sources}
+    if now:
+        # Rehearsal only: judge archived SEC ages at the replay time, as the
+        # release gate did, not at the wall clock (sec-cache-fetch.mjs).
+        sec_manifest["replayAt"] = now
+    cache.write_bytes(canonical(sec_manifest))
     return contract, verified, snapshot, raw, cache, latest["receipt"]["sha256"]
 
 
