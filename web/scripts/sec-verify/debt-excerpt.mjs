@@ -114,7 +114,8 @@ export function debtAmountQuotes(html) {
 /** Converts inner double quotes and cuts at the last sentence end within 450 characters (or at a word boundary). */
 function cut(prosed) {
   if (REFERENCE.test(prosed.slice(0, 200))) return null
-  const flat = prosed.replace(/[“”]/g, m => (m === '“' ? '‘' : '’'))
+  // Inner quotes become single quotes; EDGAR often pads defined terms, (“ Parent ”) -> (‘Parent’).
+  const flat = prosed.replace(/[“”]/g, m => (m === '“' ? '‘' : '’')).replace(/‘\s+/g, '‘').replace(/\s+’(?=\))/g, '’')
   if (flat.length < 60) return null
   if (flat.length <= 450) return flat
   const window = flat.slice(0, 450)
