@@ -1,10 +1,8 @@
 name: controlled production rollback acceptance
 
 on:
-  workflow_run:
-    workflows: ['daily exact-artifact publisher']
-    types: [completed]
-    branches: [main]
+  # Manual only. Its automatic acceptance window ended, so after every publish it
+  # started, found the date expired and stopped (outside review SEC-091 item 8).
   workflow_dispatch:
     inputs:
       expected_release:

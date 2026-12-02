@@ -33,7 +33,7 @@ fast-forward of `main` and the next gated publisher run.
 | `subscription-runtime-canary.yml` | Push to `preview` touching the pipeline or contract | Checks the archive loads under the contract | 20 min |
 | `alerter-heartbeat.yml` | 01:23, 07:23, 13:23, 19:23 | Fails if live data passes 34 h or the timer is silent 27 h | 5 min |
 | `freshness.yml` | Every 6 h at :41 | Coverage and release gaps | 5 min |
-| `production-rollback-drill.yml` | After the publisher | Meant to prove rollback; skipped or trivially green (SEC-091 item 8) | 25 min |
+| `production-rollback-drill.yml` | Manual only | Proves rollback when started by hand; no longer runs after every publish (SEC-091 item 8) | 25 min |
 | `source-scorecard.yml` | After the publisher | Private per-source scorecard artifact | 15 min |
 | `funding-weekly.yml` | Mondays 07:41 | Funding rounds feed to `preview` | 8 min |
 | `subscription-account-bootstrap.yml`, `-probe.yml`, `subscription-publisher-probe.yml` | Push of their request file to `preview` | ChatGPT sign-in and account checks | |
