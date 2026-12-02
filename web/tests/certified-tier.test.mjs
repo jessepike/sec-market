@@ -154,6 +154,10 @@ test('an Item 1.01 merger agreement becomes a quoted acquisition; other 1.01 agr
   const body = quote.replace(/…$/, '')
   const text = `Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “${body}”${quote.endsWith('…') ? ' …' : ''}`
   assert.deepEqual(eventTextProblems(text), [])
+  // Zscaler's own 8-K (0001193125-26-471211) defines the target first and pads the defined terms.
+  const padded = mergerExcerpt(`<p>Item 1.01 Entry into a Material Definitive Agreement.</p><p>On November 22, 2026, Zscaler, Inc., a Delaware corporation (the &#8220; Company &#8221;), entered into an Agreement and Plan of Merger (the &#8220; Merger Agreement &#8221;) among CrowdStrike Holdings, Inc., a Delaware corporation (&#8220; Parent &#8221;), Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (&#8220; Merger Sub &#8221;), and the Company.</p>`)
+  assert.match(padded, /\(the ‘Company’\)/)
+  assert.deepEqual(mergerParties(padded), { acquirer: 'CrowdStrike', target: 'Zscaler' })
   const credit = `<p>Item 1.01 Entry into a Material Definitive Agreement</p><p>On October 13, 2026, Example Security, Inc. (the &#8220;Company&#8221;) entered into a $400 million senior secured revolving credit facility with a group of lenders.</p>`
   assert.equal(mergerExcerpt(credit), null)
 })
