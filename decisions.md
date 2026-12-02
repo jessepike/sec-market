@@ -4,7 +4,7 @@ Append-only ledger of owner and project decisions since 2026-08-15. Past entries
 a later entry supersedes an earlier one. (Link paths were updated on 2026-10-16 when documents moved
 to `docs/archive/`; the words of each entry are unchanged.)
 
-## Decisions in force (as of 2026-11-04)
+## Decisions in force (as of 2026-12-02)
 
 Everything not listed here is history: superseded, completed, or about a phase that has ended.
 
@@ -20,7 +20,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Distribution | D-92 | Email capture and a digest of certified changes, built as one workstream |
 | Daily clock | D-127, D-128, D-143 | Vercel Cron in a separate project starts the daily collector; GitHub's schedule is a backup, and timer starts skip once the day has collected. An outside watchdog (GitHub App alerts) reports stale data, failed runs and an expired ChatGPT login. The watchdog alerts on regressions only; known coverage gaps are listed, not alerted (D-143). API-key model fallback is deferred (SEC-075) |
 | Model route | D-109, D-126 | The AI step runs on the owner's ChatGPT subscription in GitHub Actions. Standard v0.7 allows this at T2 because a failed run cannot publish anything wrong, the outside watchdog alerts, and the login secret serves one job |
-| Spend on automation | D-129 | GitHub Actions budget $5/month, shared with the owner's other sites, and watched |
+| Spend on automation | D-129, D-149 | GitHub Actions budget $5/month, shared with the owner's other sites. Since the repository went public (D-149) its minutes are free; the owner's ceiling for the whole site is $10 a month |
 | Backlog and coverage | D-130, D-131 | Documents older than 12 months are archived, not reviewed; a supplier-mention check runs before any model call. `/coverage/` lists all 74 suppliers with a tier derived from their data |
 | Agent access | D-139 | Every fact is also published as JSON, CSV and Markdown with its period, sources and certified flag, plus `/llms.txt` and a `/data/` page. Data and pages are CC BY 4.0; AI training allowed |
 | Retired code | D-133 | Codex Cloud, local-worker and Cloudflare runtimes and the legacy `promote.yml`/`certified-refresh.yml` workflows are removed; Git history keeps them |
@@ -30,6 +30,12 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Current priority | D-111, November 2 owner direction below | Continue reliable operation and cost verification while implementing company search and reducing runner usage. Reader value remains unmeasured. Search does not mask coverage gaps |
 | Freshness and history | D-112 | Separate fresh daily source intake, fact-processing progress and historical review. Preserve all 557 source obligations, every historical URL and original evidence dates. A fresh intake check cannot stand for reviewed history or complete current-event coverage |
 | Roadmap | D-94, D-104 | A quarterly owner-written note is on the backlog. Private-company extraction is now authorized within the daily pipeline workstream |
+| Repository and evidence | D-149 | The code repository is public (free Actions minutes). The evidence archive and all issues live in the private `sec-market-private`, reached with one deploy key |
+| Self-repair | D-150, D-151, D-159 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
+| AI step efficiency | D-148, D-156 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 35 minutes |
+| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
+| Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
+| Data rules | D-157, D-158 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date from the next contract change |
 | Spending and current work | D-123, D-124, D-125 | The owner reviewed company search, requested a permanently visible field and directed continued runner reductions. Complete normal release checks. Paid trial stays stopped, normal metered usage stays limited to $0.05/day, and full-day cost/actual savings remain open |
 
 Numbering note: D-34 was recorded before D-33 on 2026-08-16; both stand as written.
@@ -1760,3 +1766,20 @@ replay of archived feeds. The owner chose "Yes, next contract change" on 2026-12
 "Add RSS publish dates in the next contract change?"): the next accepted contract transition adds a
 versioned RSS date mode, like `htmlCompleteness`, for every RSS source. Trend Micro's quarter still
 needs its article pages to stop returning 403 to the runner and an automated path to roll the quarter.
+
+**D-159 · 2026-12-01 — Durability rules from the three outside reviews.**
+Three outside models (Astra, Gemini 4 Neon, Gemini 4 Carbon) reviewed the pipeline on 2026-12-01
+from the same brief. The owner's direction that day: execute and fix the root cause now, not later,
+and stop handing the owner steps a thread can do itself. The owner approved the 90-minute rehearsal
+limit on a decision card the same day (95f51de). Decided and built (4de32c2, live): (1) proof of
+durability is 30 clean days in a row; a clean day has no failed collection, data live by 10:30 UTC,
+no failing core check and at least 20 hourly checks on record, and anything less resets the count;
+(2) a promotion is refused unless `web.yml` and the gate rehearsal are green and finished on the
+exact code (`ops/ci/promotion_preflight.py`), and the owner may override only in their own words
+(`PROMOTE_OVER_RED`); (3) a rehearsal cut off by its time limit counts as red; (4) each new problem
+gets its own notification, an unfixed one repeats every 12 hours, and normal states (a release in
+progress) do not notify; (5) a GitHub-side heartbeat fails, so GitHub emails the owner, if the
+alerter goes silent; (6) a failed collection keeps its one doctor retry, because the Nov 30 failure
+passed on retry with the same code (runs 46358605548, 46361737326); (7) no outside alert service is
+added. The remaining review items are SEC-091. Synthesis:
+https://claude.ai/artifact/9bzDVEJBBtXGEViqjga7BL

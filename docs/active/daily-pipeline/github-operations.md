@@ -1,5 +1,12 @@
 # Daily operation through GitHub Actions and Vercel
 
+> Detailed rules and receipts, written mostly in October and November 2026. For the current
+> summary, read [operations.md](../../reference/operations.md) and
+> [architecture.md](../../reference/architecture.md) first (checked 2026-12-02). Where they differ,
+> those two are current. Known stale here: the 557-obligation figures date from November 2 (the
+> contract held 441 sources on 2026-12-02),
+> and the Vercel doctor, finish-gate and health crons are not described.
+
 This is the current operating route. Codex Cloud scheduling and an always-on personal computer
 are not dependencies. The dedicated subscription login and existing GitHub/Vercel secrets are
 already configured under D-109. Do not repeat credential entry or add a paid model API fallback.
@@ -9,7 +16,7 @@ already configured under D-109. Do not repeat credential entry or add a paid mod
 | Job | UTC schedule | Responsibility |
 | --- | --- | --- |
 | `subscription-collector.yml` | 05:17 daily | Restore state, recover a dead runner's lease, collect bounded current changes, verify facts, archive attempts and coverage. |
-| `subscription-publisher.yml` | After verified scheduled collection; after the independent gate finishes; 00:23, 06:23 and 16:23 daily | Split release (2026-11-07): the first run reserves a gate attempt, dispatches the independent main gate, records the open `pending-gate` head and ends, so no job is billed while the gate runs. The outside timer's `/api/finish-gate` check (every 10 minutes) starts the publisher once the gate has finished, because GitHub does not start the workflow_run callback for a gate dispatched by the workflow token. That run, or the next scheduled publisher run, validates its exact artifact, stages production without assigning domains, promotes, acknowledges and archives. A newer collection or code revision supersedes a pending gate. Identical acknowledged collection/code skips another gate. The two-attempt daily cap remains. |
+| `subscription-publisher.yml` | After verified scheduled collection; after the independent gate finishes (started by the Vercel finish-gate cron); 16:23 daily | Split release (2026-11-07): the first run reserves a gate attempt, dispatches the independent main gate, records the open `pending-gate` head and ends, so no job is billed while the gate runs. The outside timer's `/api/finish-gate` check (every 10 minutes) starts the publisher once the gate has finished, because GitHub does not start the workflow_run callback for a gate dispatched by the workflow token. That run, or the next scheduled publisher run, validates its exact artifact, stages production without assigning domains, promotes, acknowledges and archives. A newer collection or code revision supersedes a pending gate. Identical acknowledged collection/code skips another gate. The two-attempt daily cap remains. |
 | `freshness.yml` | Every six hours at minute 41 | Independently inspect the actual timer, archived coverage, heartbeat and public release; maintain an owner-assigned alert. |
 
 05:17 UTC is 22:17 Pacific daylight time on the preceding calendar date. The schedules use UTC

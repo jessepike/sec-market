@@ -8,6 +8,9 @@ onboarding) it shows reported revenue and growth, funding rounds, acquisitions, 
 leadership changes, each with its source and date. It is written for security leaders and the people
 who advise and sell to them. It publishes facts, not opinions.
 
+**Reviewing this project?** Start at [REVIEW.md](REVIEW.md): the key documents in reading order
+and the open questions to test.
+
 ## How it works
 
 - **Certified figures.** For 16 public companies that file structured data with the SEC, the site
@@ -16,7 +19,7 @@ who advise and sell to them. It publishes facts, not opinions.
   publishes.
 - **Everything else** was collected from company releases and pages, keeps its own source and date,
   and is labeled as not certified on the page.
-- **Daily operation.** A Vercel Cron timer starts the private GitHub Actions collector at 05:17 UTC
+- **Daily operation.** A Vercel Cron timer starts the GitHub Actions collector at 05:17 UTC
   (GitHub's own schedule is the backup). The model step runs the Codex CLI on the owner's ChatGPT
   subscription. After a successful collection the publisher runs an independent gate that replays
   the SEC claims, tests the exact artifact, publishes it to Vercel and verifies production bytes.
@@ -24,13 +27,16 @@ who advise and sell to them. It publishes facts, not opinions.
   stay visible on the page and on `/coverage/`. An outside watchdog on Vercel alerts the owner
   through a GitHub issue. Codex Cloud and a running laptop are not dependencies.
 
-Current operation: [GitHub/Vercel runbook](docs/active/daily-pipeline/github-operations.md).
-Architecture: [docs/reference/architecture.md](docs/reference/architecture.md).
+Product: [docs/reference/product.md](docs/reference/product.md).
+Architecture as built: [docs/reference/architecture.md](docs/reference/architecture.md).
+Operations: [docs/reference/operations.md](docs/reference/operations.md).
+Incidents and their fixes: [docs/reference/failure-history.md](docs/reference/failure-history.md).
 
 ## Status
 
-The daily pipeline is live and publishes on its own. Source coverage is incomplete (262 of 557
-source checks on November 2). Current state: [status.md](status.md).
+The daily pipeline is live and publishes on its own, but is not yet durable: see
+[failure-history.md](docs/reference/failure-history.md). The goal is 30 clean days in a row.
+Current state: [status.md](status.md).
 
 ## Repository
 
@@ -39,6 +45,7 @@ source checks on November 2). Current state: [status.md](status.md).
 | [intent.md](intent.md) | Why the project exists, who it serves, what it must never do |
 | [AGENTS.md](AGENTS.md) | Rules for any agent working here: deploy path, visual review, content rules |
 | [CLAUDE.md](CLAUDE.md) | Claude-specific additions to AGENTS.md |
+| [REVIEW.md](REVIEW.md) | Entry point for outside reviewers |
 | [status.md](status.md) | Current state, one page |
 | [BACKLOG.md](BACKLOG.md) | Open work |
 | [decisions.md](decisions.md) | Every decision since 2026-08-15, with an index of those in force |
