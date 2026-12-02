@@ -262,9 +262,11 @@ def run_gate(repo, store, destination, github_run_id, app_revision, rehearsal=Fa
             import retained_audit
             retained_audit.REHEARSAL_PARSER_CHANGES = []
     with stage("prepare-data"):
-        if rehearsal:
-            # Rehearsals profile the data rebuild (97% of gate time on Nov 17) so the
-            # slow functions show in the job log. The release gate itself is not profiled.
+        if rehearsal and os.environ.get("SMP_REHEARSAL_PROFILE") == "1":
+            # Profiling the data rebuild (97% of gate time on Nov 17) shows the slow
+            # functions in the job log, but cProfile slows it by about a quarter: on a
+            # slow runner the Dec 2 rehearsal 46770097036 hit its 90-minute limit in
+            # the snapshot step. Opt in with SMP_REHEARSAL_PROFILE=1.
             import cProfile
             import pstats
             profiler = cProfile.Profile()
@@ -272,6 +274,8 @@ def run_gate(repo, store, destination, github_run_id, app_revision, rehearsal=Fa
             pstats.Stats(profiler, stream=sys.stderr).sort_stats("cumulative").print_stats(35)
             pstats.Stats(profiler, stream=sys.stderr).sort_stats("tottime").print_stats(25)
             sys.stderr.flush()
+        elif rehearsal:
+            result = prepare_data(repo, store, destination, now=replay_at)
         else:
             result = prepare_data(repo, store, destination)
         contract, coverage, snapshot, raw, cache, collection_hash = result
