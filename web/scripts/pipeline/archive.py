@@ -20,6 +20,37 @@ from storage import LocalStore, ConflictError
 EVIDENCE_REMOTE = "git@github.com:jessepike/sec-market-private.git"
 
 
+# One run pushes the archive several times (bootstrap, seeding, collection,
+# finish), and every push re-verified and re-read every archived file: about
+# five full passes over a 2.6 GB archive that only grows (collection took 107
+# of its 120 minutes on Dec 2, mostly restore and push). Evidence files are
+# never written in place: the store writes a new file and renames or links it,
+# Git checkout writes new files, and push() replaces a mirror file rather than
+# writing into it. So a file whose inode, size and modification time are what they
+# were when this process last hashed it still holds the same bytes. Each file
+# is read and hashed once per process; later passes check only new files.
+_SEEN = {}
+
+
+def _stat_key(path):
+    st = os.stat(path, follow_symlinks=False)
+    # No change time: linking a file (restore, push) changes it, not the bytes.
+    return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+
+
+def _digest_file(path):
+    """(sha256, bytes) of a file, hashing it only if it changed since last seen."""
+    key = _stat_key(path)
+    known = _SEEN.get(key)
+    if known is not None:
+        return known
+    body = Path(path).read_bytes()
+    result = (digest(body), len(body))
+    # Keyed by identity, not name: a replaced file gets a new key.
+    _SEEN[_stat_key(path)] = result
+    return result
+
+
 class GitArchive:
     def __init__(self, mirror, remote, branch="data/archive"):
         require(branch == "data/archive", "Evidence must use the dedicated archive ref")
@@ -99,11 +130,18 @@ class GitArchive:
                 require(not path.is_symlink(), "Archive state contains symlink")
                 if not path.is_file():
                     continue
+                destination = self.root / "state" / key
+                if destination.exists() and _stat_key(path)[:2] == _stat_key(destination)[:2]:
+                    # The same file (restore hard-links state to the mirror, and a
+                    # pushed file is linked back below): the mirror already holds
+                    # these bytes, which verify() just checked against the manifest.
+                    sha, size = _digest_file(path)
+                    files.append({"key": "state/" + key, "sha256": sha, "bytes": size})
+                    continue
                 body = path.read_bytes()
                 require(len(body) <= 50_000_000, "Archive file exceeds Git storage budget")
                 if key.startswith("objects/"):
                     require(key == "objects/" + digest(body), "Corrupted source object")
-                destination = self.root / "state" / key
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 existing = destination.read_bytes() if destination.exists() else None
                 if existing is not None and not key.startswith("heads/"):
@@ -111,7 +149,14 @@ class GitArchive:
                 if existing != body:
                     if existing is not None:
                         destination.unlink()  # never write through a link shared with restored state
-                    destination.write_bytes(body)
+                    try:
+                        # Share the state file's inode so the next push skips it.
+                        # Safe for the same reason restore links: neither tree
+                        # is ever written in place.
+                        os.link(path, destination)
+                    except OSError:
+                        destination.write_bytes(body)
+                    _SEEN[_stat_key(destination)] = (digest(body), len(body))
                 files.append({"key": "state/" + key, "sha256": digest(body), "bytes": len(body)})
             old_files = json.loads(previous.read_text())["files"] if previous.exists() else []
             # An incomplete local restore must never delete remote evidence.
@@ -149,10 +194,10 @@ class GitArchive:
             require(key.startswith("state/") and ".." not in Path(key).parts, "Archive path escapes state")
             path = root / key
             require(not path.is_symlink() and path.resolve().is_relative_to(root), "Archive symlink prohibited")
-            body = path.read_bytes()
-            require(digest(body) == item["sha256"] and len(body) == item["bytes"], "Remote archive integrity mismatch")
+            sha, size = _digest_file(path)
+            require(sha == item["sha256"] and size == item["bytes"], "Remote archive integrity mismatch")
             if key.startswith("state/objects/"):
-                require(Path(key).name == digest(body), "Remote content address differs")
+                require(Path(key).name == sha, "Remote content address differs")
         return manifest
 
     def restore(self, destination, expected_commit=None, expected_manifest=None):
