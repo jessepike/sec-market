@@ -447,9 +447,13 @@ export async function publishHealth(cfg, gh, assessed, now = Date.now()) {
 // Split release: the publisher dispatches the gate and ends. GitHub does not
 // start the publisher's workflow_run callback for a gate the workflow token
 // dispatched (seen 2026-11-07), so when a finished gate has no publisher run
-// after it, start one. /api/finish-gate runs this every 10 minutes and the
-// hourly health check runs it too. A publisher run with nothing pending exits without
-// spending a gate attempt, so a needless nudge is harmless.
+// after it, start one. Only /api/finish-gate runs this (every 10 minutes). A
+// publisher run with nothing pending exits without spending a gate attempt, so
+// a needless nudge is harmless.
+//
+// Retrying after a failed or cut-off gate is the doctor's decision alone
+// (doctor.js GATE_BUDGET_USED); this function and the hourly health check used
+// to start their own retries too (outside review SEC-091 item 5).
 export async function finishGate(cfg, gh, now = Date.now()) {
   const h = healthConfig(cfg)
   const repo = cfg.GITHUB_REPO
@@ -457,38 +461,20 @@ export async function finishGate(cfg, gh, now = Date.now()) {
   const gate = gates[0]
   const done = Date.parse(gate?.updated_at)
   if (!gate || gate.status !== 'completed' || !(now - done >= 2 * 60000 && now - done <= 26 * HOUR)) return { nudged: false }
+  // Only a passed gate has an accepted artifact to publish; anything else is
+  // the doctor's to retry or hand on.
+  if (gate.conclusion !== 'success') return { nudged: false }
   const { workflow_runs: pubs = [] } = await gh(`/repos/${repo}/actions/workflows/${h.publisher}/runs?per_page=20`)
   const lastPub = pubs[0] ? Date.parse(pubs[0].created_at) : 0
-  if (lastPub >= done) {
-    // A failed gate leaves the day unpublished until the publisher's 16:23
-    // recovery run, which GitHub often starts hours late (Nov 8). When a fix
-    // reaches main after the failure, start the publisher once for that commit;
-    // it re-gates within the daily budget. Once is judged by the publisher's
-    // own runs: one for this commit after the failed gate means it was started.
-    // Comparing times with main's check runs repeated every 10 minutes on
-    // Nov 12, because each publisher run adds new check runs to the commit.
-    if (gate.conclusion !== 'failure') return { nudged: false }
-    // Main's check runs give its commit with the Checks read access the timer
-    // already has. Main only moves after its CI passed, so the commit counts as
-    // new when its last check finished after the failed gate.
-    const { check_runs: checks = [] } = await gh(`/repos/${repo}/commits/${cfg.REF}/check-runs?per_page=100`)
-    const sha = checks[0]?.head_sha
-    const ready = Math.max(0, ...checks.map(c => Date.parse(c.completed_at) || 0))
-    const started = pubs.some(p => p.head_sha === sha && Date.parse(p.created_at) >= done)
-    if (!sha || sha === gate.head_sha || !(ready > done) || started) return { nudged: false }
-    await gh(`/repos/${repo}/actions/workflows/${h.publisher}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: cfg.REF }) })
-    return { nudged: true, gateRunId: gate.id, retry: sha }
-  }
+  if (lastPub >= done) return { nudged: false }
   await gh(`/repos/${repo}/actions/workflows/${h.publisher}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: cfg.REF }) })
   return { nudged: true, gateRunId: gate.id }
 }
 
 export async function health(cfg, gh, fetcher = fetch, now = Date.now()) {
-  let nudge
-  try { nudge = await finishGate(cfg, gh, now) } catch (e) { nudge = { nudged: false, error: String(e.message || e) } }
   const assessed = await assess(cfg, gh, fetcher, now)
   const published = await publishHealth(cfg, gh, assessed, now)
-  return { ...published, nudge, checks: assessed.checks }
+  return { ...published, checks: assessed.checks }
 }
 
 export { ISSUE_TITLE }
