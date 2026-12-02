@@ -30,41 +30,53 @@ def document_marker(receipt, url):
             'origin': {'runId': receipt['runId'], 'taskId': receipt['taskId'], 'attemptId': receipt['attemptId'], 'receipt': ref}}
 
 
-def verify_document_marker(item, store):
+def _verified_receipt(store, origin, source_id, at, memo):
+    """Verify one archived receipt once per process.
+
+    Every revalidation marker from the same collection task points at the same
+    receipt. Verifying that receipt again for each marker, in continuity and
+    twice more in the snapshot, grew the gate's data rebuild with the queue:
+    the Dec 2 gate spent 46 minutes in the snapshot with 44 markers queued, and
+    that collection left 197. The checks are unchanged; only repeats are skipped.
+    A failed check is never cached, so it raises again for every marker.
+    """
     from retained_audit import HistoricalStoreView, resolve_origin, verify_receipt, separated_details
     from separation import original_contract
-    policy = original_contract(store, item['origin'])
-    receipt = resolve_origin(store, item['origin'], policy, item['sourceId'])
+    key = (digest(origin), source_id, at)
+    if memo is not None and key in memo:
+        return memo[key]
+    policy = original_contract(store, origin)
+    receipt = resolve_origin(store, origin, policy, source_id)
+    source = next(s for s in policy['sources'] if s['id'] == source_id)
+    plan = store.read('runs/' + receipt['runId'] + '/plan.json')
+    view = HistoricalStoreView(store, receipt)
+    verify_receipt(receipt, plan, policy, source, receipt['completedAt'] if at is None else at, view)
+    details = separated_details(receipt, policy, source, receipt['completedAt'] if at is None else at, view)
+    partitions = json.loads(store.get(receipt['processingManifest']))
+    require(partitions == {'schemaVersion': 2, 'sourceId': source['id'], 'runId': receipt['runId'], **details['partitions']},
+            'DOCUMENT_REVALIDATION_PARTITION_DIFFERS')
+    result = (receipt, policy, source, view, partitions)
+    if memo is not None:
+        memo[key] = result
+    return result
+
+
+def verify_document_marker(item, store, memo=None):
+    receipt, _, _, _, partitions = _verified_receipt(store, item['origin'], item['sourceId'], None, memo)
     require(receipt.get('retainedAuditVersion') == 2 and item == document_marker(receipt, item['url']),
             'DOCUMENT_REVALIDATION_MARKER_PROVENANCE_DIFFERS')
-    source = next(s for s in policy['sources'] if s['id'] == item['sourceId'])
-    plan = store.read('runs/' + receipt['runId'] + '/plan.json')
-    historical = HistoricalStoreView(store, receipt)
-    verify_receipt(receipt, plan, policy, source, receipt['completedAt'], historical)
-    details = separated_details(receipt, policy, source, receipt['completedAt'], historical)
-    partitions = json.loads(store.get(receipt['processingManifest']))
-    require(partitions == {'schemaVersion': 2, 'sourceId': source['id'], 'runId': receipt['runId'], **details['partitions']}
-            and item['url'] in partitions['revalidationRequired'], 'DOCUMENT_REVALIDATION_PARTITION_DIFFERS')
+    require(item['url'] in partitions['revalidationRequired'], 'DOCUMENT_REVALIDATION_PARTITION_DIFFERS')
     return receipt
 
 
-def document_resolution(item, receipt, resolved_at, store):
-    from retained_audit import HistoricalStoreView, resolve_origin, reference, verify_receipt, separated_details, current_transport, index_for
-    from separation import original_contract
-    original = verify_document_marker(item, store)
+def document_resolution(item, receipt, resolved_at, store, memo=None):
+    from retained_audit import reference, current_transport, index_for
+    original = verify_document_marker(item, store, memo)
     origin = {'runId': receipt['runId'], 'taskId': receipt['taskId'], 'attemptId': receipt['attemptId'], 'receipt': reference(receipt)}
-    policy = original_contract(store, origin)
-    require(resolve_origin(store, origin, policy, receipt['sourceId']) == receipt and
-            receipt['sourceId'] == item['sourceId'] and receipt['supplierId'] == item['supplierId'],
+    resolved, policy, source, view, partitions = _verified_receipt(store, origin, receipt['sourceId'], resolved_at, memo)
+    require(resolved == receipt and receipt['sourceId'] == item['sourceId'] and receipt['supplierId'] == item['supplierId'],
             'DOCUMENT_REVALIDATION_RESOLUTION_SUBJECT_DIFFERS')
-    source = next(s for s in policy['sources'] if s['id'] == receipt['sourceId'])
-    plan = store.read('runs/' + receipt['runId'] + '/plan.json')
-    view = HistoricalStoreView(store, receipt)
-    verify_receipt(receipt, plan, policy, source, resolved_at, view)
-    details = separated_details(receipt, policy, source, resolved_at, view)
-    partitions = json.loads(store.get(receipt['processingManifest']))
-    require(partitions == {'schemaVersion': 2, 'sourceId': source['id'], 'runId': receipt['runId'], **details['partitions']}
-            and item['url'] in partitions['processingReviewed'] and item['url'] not in partitions['revalidationRequired'],
+    require(item['url'] in partitions['processingReviewed'] and item['url'] not in partitions['revalidationRequired'],
             'DOCUMENT_REVALIDATION_CURRENT_REVIEW_REQUIRED')
     current = index_for(view).latest_observation(source['id'], item['url'])
     current_transport(current, {**source, 'overdueHours': policy['schedule']['overdueHours']}, resolved_at, view)
@@ -76,18 +88,19 @@ def document_resolution(item, receipt, resolved_at, store):
     return {**record, 'resolutionSha256': digest(record)}
 
 
-def verify_document_resolution(record, store):
+def verify_document_resolution(record, store, memo=None):
     from retained_audit import resolve_origin
     from separation import original_contract
     policy = original_contract(store, record['currentOrigin'])
     receipt = resolve_origin(store, record['currentOrigin'], policy, record['marker']['sourceId'])
-    require(document_resolution(record['marker'], receipt, record['resolvedAt'], store) == record,
+    require(document_resolution(record['marker'], receipt, record['resolvedAt'], store, memo) == record,
             'DOCUMENT_REVALIDATION_RESOLUTION_DIFFERS')
     return record
 
 
-def collector_continuity(collector, contract, coverage, store):
+def collector_continuity(collector, contract, coverage, store, memo=None):
     """Verify saved collector history without conferring publication authority."""
+    memo = {} if memo is None else memo
     require(collector.get('enabled') is True and collector.get('contractSha256') == digest(contract)
             and collector.get('runId') == coverage['runId'], 'CONTINUITY_COLLECTOR_RUN_OR_POLICY_DIFFERS')
     require(collector.get('snapshotSha256') == digest({k:v for k,v in collector.items() if k != 'snapshotSha256'}),
@@ -115,7 +128,7 @@ def collector_continuity(collector, contract, coverage, store):
         return fact
     for item in collector.get('reviewQueue',[]):
         if item.get('kind') == 'source_document_revalidation':
-            verify_document_marker(item, store)
+            verify_document_marker(item, store, memo)
             queue.append(dict(item))
             continue
         if item.get('reason') == 'ROUND_DETAILS_HELD_EVENT_ONLY' and not item.get('receiptSha256'):
@@ -178,7 +191,7 @@ def collector_continuity(collector, contract, coverage, store):
     result = {'reviewQueue':queue,'pendingFacts':pending,'sourceSnapshotSha256':collector['snapshotSha256'],
               'sourceCheckedAt':collector['checkedAt']}
     if 'documentReviewResolutions' in collector:
-        result['documentReviewResolutions'] = [verify_document_resolution(record, store)
+        result['documentReviewResolutions'] = [verify_document_resolution(record, store, memo)
                                                for record in collector['documentReviewResolutions']]
     return result
 
@@ -227,12 +240,13 @@ def review_resolution(store, contract, held_sha, fact_ref, policy, resolved_at):
 
 
 def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous=None, continuity=None,
-                   reconciled_here=False):
+                   reconciled_here=False, memo=None):
     # Recompute from raw receipts and evidence, not a worker's completion flag.
     # reconciled_here: the caller passes the reconcile() result it computed in
     # this same process moments ago (the collector). Repeating it cost about 8
     # minutes of the collector's closing work on November 8. The independent
     # release gate still recomputes everything from the archive.
+    memo = {} if memo is None else memo
     verified = coverage if reconciled_here else reconcile(plan, coverage["receipts"], contract, now, store)
     require(verified["runId"] == coverage["runId"], "Snapshot run differs")
     age = (instant(now) - instant(coverage["checkedAt"])).total_seconds() / 3600
@@ -261,11 +275,11 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
                 pending[item['factId']]=item
     document_resolutions = {}
     for record in [*previous.get('documentReviewResolutions', []), *(continuity or {}).get('documentReviewResolutions', [])]:
-        verify_document_resolution(record, store)
+        verify_document_resolution(record, store, memo)
         document_resolutions[digest(record['marker'])] = record
     for item in queue:
         if item.get('kind') == 'source_document_revalidation':
-            verify_document_marker(item, store)
+            verify_document_marker(item, store, memo)
     for receipt in verified["receipts"]:
         for ref in receipt.get("heldClaims", []):
             held = json.loads(store.get(ref))
@@ -284,7 +298,7 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
         receipt = current_receipts.get(item['sourceId'])
         if receipt is not None:
             try:
-                document_resolutions[digest(item)] = document_resolution(item, receipt, now, store)
+                document_resolutions[digest(item)] = document_resolution(item, receipt, now, store, memo)
             except (ValueError, KeyError, TypeError):
                 pass
     queue = [item for item in queue if item.get('kind') != 'source_document_revalidation' or

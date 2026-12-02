@@ -156,10 +156,12 @@ def prepare_data(repo, store, destination, now=None):
     with stage("reconcile"):
         moment = now or utcnow()
         verified = reconcile(plan, archived, contract, moment, store)
+    # One receipt verification per process, shared by continuity and the snapshot.
+    memo = {}
     collector=store.read('heads/dailySnapshot.json') or store.read('heads/cloud-snapshot.json')
     require(collector is not None, 'Archived collector continuity missing')
     with stage("collector-continuity"):
-        continuity=collector_continuity(collector,contract,coverage,store)
+        continuity=collector_continuity(collector,contract,coverage,store,memo)
     previous = json.loads((repo / "web/src/data/generated/dailyMarket.json").read_text())
     previous_corrections = None
     production = store.read("heads/production.json")
@@ -191,7 +193,7 @@ def prepare_data(repo, store, destination, now=None):
     # about 6.5 of the gate's 20 minutes on Nov 17 (rehearsal 44115789813).
     with stage("snapshot"):
         snapshot = build_snapshot(contract, plan, verified, store, moment, previous=previous,continuity=continuity,
-                                  reconciled_here=True)
+                                  reconciled_here=True, memo=memo)
     raw = (json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n").encode()
     target = repo / "web/src/data/generated/dailyMarket.json"
     target.write_bytes(raw)
