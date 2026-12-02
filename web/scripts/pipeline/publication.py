@@ -124,6 +124,11 @@ def recover_publication(store, adapter):
         staged = store.read(f"deployment-attempts/{release_id}.json")
         require(manifest and staged and manifest["parentReleaseId"] == previous["releaseId"], "Production differs without a recoverable tested journal")
         require(digest({k: v for k, v in manifest.items() if k != "releaseId"}) == release_id, "Recovery manifest hash differs")
+        if hasattr(adapter, "expect_release"):
+            # Recovery accepts the live release only if every static file is the
+            # tested one, the same check a normal publish makes.
+            adapter.expect_release(manifest)
+            live = adapter.probe_production()
         verify_acknowledgement(manifest, live)
         try:
             # A crash can interrupt publish's post-promotion midnight check.

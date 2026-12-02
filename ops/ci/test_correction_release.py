@@ -122,11 +122,10 @@ class CorrectionReleaseTests(unittest.TestCase):
         f.store.write_once('release-attempts/' + release_id + '.json', manifest)
         f.store.write_once('deployment-attempts/' + release_id + '.json', {'deploymentId': 'new-deployment'})
         adapter = unittest.mock.Mock()
-        adapter.probe_production.side_effect = [
-            {'ready': True, 'appRevision': 'a' * 40, 'dataReleaseId': release_id, 'snapshotSha256': 's',
-             'artifactSha256': 't', 'contractSha256': 'c', 'factualCorrections': self.proof()},
-            {'ready': True, 'dataReleaseId': previous['releaseId']},
-        ]
+        live = {'ready': True, 'appRevision': 'a' * 40, 'dataReleaseId': release_id, 'snapshotSha256': 's',
+                'artifactSha256': 't', 'contractSha256': 'c', 'factualCorrections': self.proof()}
+        # Recovery probes again once it expects the release's exact files.
+        adapter.probe_production.side_effect = [live, live, {'ready': True, 'dataReleaseId': previous['releaseId']}]
         with patch('contracts.utcnow', return_value='2026-10-24T00:00:01Z'), self.assertRaisesRegex(ValueError, 'ROLLED_OVER'):
             recover_publication(f.store, adapter)
         adapter.rollback.assert_called_once_with('old-deployment')
