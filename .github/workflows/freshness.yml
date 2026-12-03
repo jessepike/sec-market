@@ -1,18 +1,15 @@
 name: freshness probe
 
-# Watches the whole publishing chain (D-103) and the live site. Every 6 hours
-# it asks five questions; any "no" opens or updates one GitHub issue, "Site
-# freshness", which reaches the owner's phone and closes itself on recovery.
-#   1. Did certified-refresh.yml run in the last 10 hours? (scheduled every 4)
-#   2. Did promote.yml complete a run without error in the last 30 hours?
-#      (scheduled every 4; a run that waits or holds still counts)
-#   3. Is certified data on preview reaching production? Alert when a
-#      data(auto) commit has waited more than 48 hours to reach main.
-#   4. Does production serve what main says? Alert when the live release
-#      differs from main's newest commit for more than 2 hours.
-#   5. Does the live site answer?
-# Failures inside a run are reported by that workflow's own issue; this probe
-# catches the runs that never happen and the gaps between the steps.
+# The GitHub-side watchdog. It runs ops/watchdog/probe.py against the evidence
+# archive and the deployed release, and leaves a pipeline-watchdog annotation
+# that the hourly outside health check (ops/timer/lib/health.js) reads and
+# carries to the owner. GitHub drops many scheduled runs, so it really runs
+# about once or twice a day. The workflow token cannot write issues to the
+# private issues repository, so nothing here opens an issue.
+#
+# The old fallback job that checked certified-refresh.yml and promote.yml was
+# removed 2026-12-03: both workflows were retired (D-110, D-133) and the job had
+# been skipped on every run since daily publication was enabled.
 
 on:
   schedule:
@@ -33,7 +30,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      legacy_retired: ${{ steps.publication_route.outputs.legacy_retired }}
       tests_outcome: ${{ steps.watchdog_tests.outcome }}
       probe_outcome: ${{ steps.watchdog_probe.outcome }}
       probe_acknowledged: ${{ steps.watchdog_probe.outputs.acknowledged }}
@@ -44,58 +40,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Read the active publication route before observer tests
-        id: publication_route
-        run: |
-          # BEGIN WATCHDOG_PUBLICATION_ROUTE
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          MAX_BYTES = 1_000_000
-
-
-          def unique_object(pairs):
-              value = {}
-              for key, item in pairs:
-                  if key in value:
-                      raise ValueError('DUPLICATE_CONTRACT_KEY')
-                  value[key] = item
-              return value
-
-
-          def reject_constant(_):
-              raise ValueError('NONFINITE_CONTRACT_VALUE')
-
-
-          def legacy_retired(raw):
-              if type(raw) is not bytes or not 0 < len(raw) <= MAX_BYTES:
-                  return False
-              try:
-                  value = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object,
-                                     parse_constant=reject_constant)
-              except (ValueError, UnicodeError):
-                  return False
-              return (type(value) is dict and type(value.get('publication')) is dict
-                      and value['publication'].get('enabled') is True)
-
-
-          def main():
-              try:
-                  with Path('contracts/market.json').open('rb') as source:
-                      retired = legacy_retired(source.read(MAX_BYTES + 1))
-              except OSError:
-                  retired = False
-              with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
-                  output.write('legacy_retired=' + str(retired).lower() + '\n')
-              print('Legacy publication checks retired: ' + str(retired).lower())
-
-
-          if __name__ == '__main__':
-              main()
-          PY
-          # END WATCHDOG_PUBLICATION_ROUTE
       - name: Test the independent coverage and publication observer
         id: watchdog_tests
         run: python3 -m unittest discover -s ops/watchdog -p 'test_*.py' -v
@@ -238,94 +182,3 @@ jobs:
               raise SystemExit(main())
           PY
           # END WATCHDOG_OBSERVER_REPORTER
-
-  probe:
-    needs: daily-pipeline
-    # Only explicit, strictly parsed daily-publication activation retires this old route.
-    # Missing route output retains the legacy fallback even after observer failure.
-    if: always() && needs.daily-pipeline.outputs.legacy_retired != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: read
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Measure
-        id: measure
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -uo pipefail
-          if jq -e '.publication.enabled == true' contracts/market.json >/dev/null; then
-            echo "state=fresh" >> "$GITHUB_OUTPUT"
-            echo "detail=Legacy publication checks are retired; the daily-pipeline job independently checks collection, coverage and the deployed release." >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          problems=""
-          last=$(gh run list -R "$REPO" --workflow certified-refresh.yml --limit 1 --json createdAt,conclusion,url --jq '.[0] // empty')
-          if [ -z "$last" ]; then
-            problems="No run of certified-refresh.yml exists yet."
-          else
-            created=$(echo "$last" | jq -r .createdAt)
-            hours=$(( ( $(date -u +%s) - $(date -u -d "$created" +%s) ) / 3600 ))
-            echo "last certified refresh: $created ($hours h ago), $(echo "$last" | jq -r .conclusion)"
-            if [ "$hours" -gt "$MAX_HOURS" ]; then problems="The certified refresh last ran **$hours hours** ago ($created). It is scheduled every 4 hours. Check that the workflow is enabled under Actions."; fi
-          fi
-          now=$(date -u +%s)
-          ok=$(gh run list -R "$REPO" --workflow promote.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null || true)
-          added=$(git log -1 --format=%ct origin/main -- .github/workflows/promote.yml)
-          if [ -z "$ok" ]; then
-            if [ -n "$added" ] && [ $(( (now - added) / 3600 )) -lt "$PROMOTE_MAX_HOURS" ]; then echo "promote.yml is new; no successful run expected yet"
-            else problems="$problems No successful run of promote.yml yet."; fi
-          else
-            h=$(( (now - $(date -u -d "$ok" +%s)) / 3600 ))
-            echo "last successful promote run: $ok ($h h ago)"
-            [ "$h" -le "$PROMOTE_MAX_HOURS" ] || problems="$problems promote.yml last succeeded **$h hours** ago ($ok)."
-          fi
-          oldest=$(git log origin/main..origin/preview --grep '^data(auto)' --format=%ct | tail -1)
-          if [ -n "$oldest" ]; then
-            h=$(( (now - oldest) / 3600 ))
-            echo "oldest unpromoted certified data: $h h"
-            [ "$h" -le "$DATA_LAG_HOURS" ] || problems="$problems Certified data has waited **$h hours** on preview without reaching production. Check the open promotion issues."
-          fi
-          main_sha=$(git rev-parse origin/main)
-          # Age from when main was last pushed (GitHub activity), not from the commit date:
-          # a promoted commit is always older than its push.
-          pushed=$(gh api "repos/$REPO/activity?ref=refs/heads/main&per_page=1" --jq '.[0].timestamp // empty' 2>/dev/null || true)
-          if [ -n "$pushed" ]; then main_age=$(( (now - $(date -u -d "$pushed" +%s)) / 3600 )); else main_age=$(( (now - $(git log -1 --format=%ct origin/main)) / 3600 )); fi
-          live_sha=$(curl -sS --max-time 20 "$SITE/app-release.json" | jq -r '.appRevision // empty' || true)
-          echo "main $main_sha ($main_age h old), live ${live_sha:-unknown}"
-          if [ "$live_sha" != "$main_sha" ] && [ "$main_age" -ge "$DEPLOY_LAG_HOURS" ]; then problems="$problems Production serves \`${live_sha:-unknown}\` but main is \`$main_sha\` ($main_age h old). Check the Vercel deployment."; fi
-          code=$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/" || echo 000)
-          if [ "$code" != "200" ]; then problems="$problems The live site returned HTTP $code."; fi
-          if [ -z "$problems" ]; then echo "state=fresh" >> "$GITHUB_OUTPUT"; else echo "state=stale" >> "$GITHUB_OUTPUT"; fi
-          { echo "detail<<EOF"; echo "${problems:-All five checks passed: refresh ran, promotion succeeded, data is not waiting, production matches main, the site answered 200.}"; echo "EOF"; } >> "$GITHUB_OUTPUT"
-
-      - name: Raise or clear the alert
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          STATE: ${{ steps.measure.outputs.state }}
-          DETAIL: ${{ steps.measure.outputs.detail }}
-        run: |
-          set -euo pipefail
-          title="Site freshness"
-          number=$(gh issue list -R "$REPO" --state open --label freshness --json number,title --jq "map(select(.title==\"$title\")) | .[0].number // empty")
-          if [ "$STATE" = "fresh" ]; then
-            if [ -n "$number" ]; then gh issue comment "$number" -R "$REPO" --body "Recovered. $DETAIL"; gh issue close "$number" -R "$REPO"; fi
-            exit 0
-          fi
-          if [ -n "$number" ]; then
-            gh issue comment "$number" -R "$REPO" --body "Still stale. $DETAIL"
-          else
-            gh label create freshness -R "$REPO" --description "Site freshness probe" --color d93f0b 2>/dev/null || true
-            gh issue create -R "$REPO" --title "$title" --label freshness --body "$DETAIL
-
-          This issue closes itself when all five checks pass again."
-          fi
