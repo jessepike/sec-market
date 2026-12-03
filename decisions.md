@@ -1769,3 +1769,12 @@ alerter goes silent; (6) a failed collection keeps its one doctor retry, because
 passed on retry with the same code (runs 46358605548, 46361737326); (7) no outside alert service is
 added. The remaining review items are SEC-091. Synthesis:
 https://claude.ai/artifact/9bzDVEJBBtXGEViqjga7BL
+
+**D-160 · 2026-12-03 — blog.github.com alternates for GitHub Advanced Security.**
+github.blog has answered GitHub runners with a 302 to blog.github.com (same paths) since 2026-12-02, so
+`github-advanced-security:official:2` and `:citation:TR-ghas-1` fail with "Unapproved source/redirect
+host". Following the owner's execute-now rule (D-159), two additive sources on blog.github.com were
+added: `:official:3` (the company-news RSS feed) and `:citation:TR-ghas-1-alt` (each URL returned 200 on
+2026-12-03). The transition stays additive and inverts to J; the old sources stay as known gaps.
+D-158's RSS date mode changes existing sources, so it is not additive and is not part of this change;
+it still waits for its own transition. Promotion waits for the owner's card.

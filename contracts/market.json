@@ -9480,6 +9480,43 @@
       ],
       "supplierId": "zscaler",
       "url": "https://www.zscaler.com/sitemap.xml"
+    },
+    {
+      "allowedHosts": [
+        "blog.github.com"
+      ],
+      "family": "official_announcements",
+      "id": "github-advanced-security:official:3",
+      "kind": "rss",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/news-insights/company-news/"
+      ],
+      "seedEvidenceUrls": [
+        "https://blog.github.com/news-insights/company-news/github-availability-report-september-2026/"
+      ],
+      "supplierId": "github-advanced-security",
+      "url": "https://blog.github.com/news-insights/company-news/feed/"
+    },
+    {
+      "allowedHosts": [
+        "blog.github.com"
+      ],
+      "evidenceId": "TR-ghas-1",
+      "family": "citation_integrity",
+      "id": "github-advanced-security:citation:TR-ghas-1-alt",
+      "kind": "citation",
+      "maxPages": 1,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "github-advanced-security",
+      "url": "https://blog.github.com/news-insights/company-news/goodbye-github/"
     }
   ],
   "suppliers": [
@@ -10731,7 +10768,9 @@
       "sourceIds": [
         "github-advanced-security:official:1",
         "github-advanced-security:citation:TR-ghas-1",
-        "github-advanced-security:official:2"
+        "github-advanced-security:official:2",
+        "github-advanced-security:official:3",
+        "github-advanced-security:citation:TR-ghas-1-alt"
       ],
       "startupStatus": "unclassified"
     },
