@@ -271,3 +271,20 @@ test('Dec 2: a gate cut off at its time limit is a failed attempt; fixed code on
   assert.equal(d.findings[0].retryReady, true)
   assert.equal(plan(d.findings[0], obs).step, 'publish')
 })
+
+test('Dec 3: a publisher that failed before the gate (npm timeout) on main\'s new code gets one more start', () => {
+  const obs = at('2026-11-12T21:40:00Z', { mainSha: '038472c' })
+  obs.pubs = obs.pubs.filter(p => !/^4\d$/.test(String(p.id)))
+  obs.gates[0] = { ...obs.gates[0], conclusion: 'cancelled' }
+  obs.mainSha = M
+  const f = diagnose(obs).findings[0]
+  const pub = (id, created, conclusion) => ({ id, event: 'workflow_dispatch', created, updated: created, status: 'completed', conclusion, sha: M })
+  obs.now = T('2026-11-12T23:00:00Z')
+  obs.pubs = [pub(70, '2026-11-12T21:45:00Z', 'failure'), ...obs.pubs]
+  assert.equal(plan(f, obs).step, 'publish', 'no gate ran after it: retry once')
+  obs.gates = [{ ...obs.gates[0], id: 71, created: '2026-11-12T21:50:00Z' }, ...obs.gates]
+  assert.deepEqual([plan(f, obs).step, plan(f, obs).escalate], ['none', 'repair'], 'it reached the gate: no retry')
+  obs.gates.shift()
+  obs.pubs = [pub(72, '2026-11-12T21:55:00Z', 'failure'), ...obs.pubs]
+  assert.equal(plan(f, obs).step, 'none', 'second pre-gate failure: hand to repair')
+})

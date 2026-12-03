@@ -238,8 +238,12 @@ export function plan(finding, obs, cfg = {}) {
       if (obs.pubs.some(p => obs.now - at(p.created) < 60 * MIN)) return { step: 'none', why: 'A publisher run started in the last hour', escalate: 'none' }
       // New code on main after a failed gate: one start for that commit, whatever ran before it.
       if (finding.retryReady) {
-        if (obs.pubs.some(p => p.sha === obs.mainSha && at(p.created) >= at(finding.gateDone)))
+        // A run that failed before it reached the gate (e.g. npm install timed out) gets one more start.
+        const tries = obs.pubs.filter(p => p.sha === obs.mainSha && at(p.created) >= at(finding.gateDone))
+        const reachedGate = tries.some(p => p.conclusion !== 'failure' || obs.gates.some(g => at(g.created) >= at(p.created)))
+        if (reachedGate || tries.length >= 2)
           return { step: 'none', why: 'The publisher already ran for main\'s new code', escalate: 'repair' }
+        if (tries.length) return { step: 'publish', why: 'The publisher failed before the gate on main\'s new code; start it once more' }
         return { step: 'publish', why: 'Start the publisher once for the fix on main' }
       }
       if (dispatched.length >= 3) return { step: 'none', why: 'Publisher already started 3 times today', escalate: 'repair' }
