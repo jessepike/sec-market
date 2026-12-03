@@ -475,6 +475,11 @@ def execute(root, maximum_seconds=1200, publisher_config=None, *, source_probe=F
         mark = phase_timer(started)
         mark("restore")
         collected = collector.run(scheduled_at, replay=work is not None, force_refresh=scheduled_source_refresh())
+        try:
+            # Where the daily AI budget went (log only; never part of a receipt).
+            print(json.dumps({"modelBudgetSpend": collector.budget_spend_summary()}), flush=True)
+        except Exception:  # noqa: BLE001 - diagnostics must never fail a collection
+            pass
         mark("collection")
         session_runtime.checkpoint(root, state, session, "collection", session_runtime.summary(state))
         mark("collectionArchivePush")
