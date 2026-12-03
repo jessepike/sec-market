@@ -179,6 +179,14 @@ Reading the release would still not roll the quarter: this entry records no auto
 **RSS date mode: owner approved 2026-12-01 (D-158)** for the next accepted contract transition, all 18 RSS sources.
 **Authorization:** owner said yes 2026-11-04.
 
+
+**GitHub blog host move (2026-12-03).** Since 2026-12-02, github.blog answers GitHub runners with a 302
+to blog.github.com, with the same paths. The two GitHub Advanced Security sources
+(`github-advanced-security:official:2`, the company-news feed, and `:citation:TR-ghas-1`) only allow
+github.blog, so both fail with "Unapproved source/redirect host". blog.github.com/feed/ serves RSS 2.0
+(checked 2026-12-03). Fix: a contract transition that adds blog.github.com to both sources' allowed
+hosts, batched with the next source change, not on its own. Listed in ops/watchdog/known-gaps.json
+until then.
 **Idea (2026-11-30, not approved):** a debt line for a credit agreement amendment (Akamai, 2026-11-09)
 reads "Revolving credit line"; "Credit agreement amended" would be more accurate (`debt()` in `eventFacts.ts`).
 
