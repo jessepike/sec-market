@@ -159,6 +159,7 @@ class Pipeline:
         return bool(getattr(self, "cancelled", False) or time.monotonic() >= self.deadline)
 
     def _task(self, plan, task):
+        self._spend_context().source = task["sourceId"]
         if not self.force_refresh:
             reusable = self._reusable_receipt(plan, task)
             if reusable is not None:
@@ -633,6 +634,27 @@ class Pipeline:
                 require(counts.get(kind, 0) < limit, f"{kind.upper()}_BUDGET_EXHAUSTED")
                 counts[kind] = counts.get(kind, 0) + 1
                 self.store.compare_and_swap(self.budget_name, previous, counts)
+            self._tally_spend(kind)
+
+    def _spend_context(self):
+        if not hasattr(self, "_spend_local"):
+            self._spend_local = threading.local()
+        return self._spend_local
+
+    def _tally_spend(self, kind):
+        """Count model budget per source kind and source, for the run log only."""
+        source_id = getattr(self._spend_context(), "source", None) or "outside-task"
+        source_kind = self.sources.get(source_id, {}).get("kind", "outside-task") if hasattr(self, "sources") else "outside-task"
+        spend = self.__dict__.setdefault("budget_spend", {})
+        for key in (f"{kind}|kind:{source_kind}", f"{kind}|source:{source_id}"):
+            spend[key] = spend.get(key, 0) + 1
+
+    def budget_spend_summary(self):
+        """Where this run's model calls and documents went, largest first. Not part of any receipt."""
+        spend = getattr(self, "budget_spend", {})
+        by_kind = {k: v for k, v in spend.items() if "|kind:" in k}
+        top = sorted(((v, k) for k, v in spend.items() if "|source:" in k), reverse=True)[:25]
+        return {"byKind": dict(sorted(by_kind.items())), "topSources": {k: v for v, k in top}}
 
     def _reusable_receipt(self, plan, task):
         candidates = {r['attemptId']: r for r in self.prior_receipts.values() if r.get('taskId') == task['taskId']}

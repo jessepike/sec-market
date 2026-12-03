@@ -45,6 +45,18 @@ class FreshSourceOrderTests(unittest.TestCase):
         pipeline.store = Store({f"heads/audit-{engine.digest(reviewed)}.json": {"documents": {}}})
         self.assertTrue(pipeline._never_reviewed(reviewed))
 
+    def test_budget_spend_is_tallied_per_source_kind_and_source(self):
+        pipeline = object.__new__(engine.Pipeline)
+        pipeline.sources = {'bigid:official:1': {'kind': 'rss'}}
+        pipeline._spend_context().source = 'bigid:official:1'
+        pipeline._tally_spend('calls')
+        pipeline._tally_spend('calls')
+        pipeline._spend_context().source = None
+        pipeline._tally_spend('documents')
+        summary = pipeline.budget_spend_summary()
+        self.assertEqual(summary['byKind'], {'calls|kind:rss': 2, 'documents|kind:outside-task': 1})
+        self.assertEqual(summary['topSources']['calls|source:bigid:official:1'], 2)
+
 
 if __name__ == '__main__':
     unittest.main()
