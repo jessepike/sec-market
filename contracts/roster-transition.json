@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "9e5972d17f85d80e80154e3592ef17ab6508a54c6683bd8a47cad1f3296c188e",
+  "activatedContractSha256": "d3c8a119be4371b00fbeb1c31b3632d06c4d2dfa690fdb8321ab73bb941b4a8f",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -166,7 +166,9 @@
     "s1:official:1",
     "sailpoint:official:1",
     "tenable:official:1",
-    "zscaler:official:1"
+    "zscaler:official:1",
+    "github-advanced-security:official:3",
+    "github-advanced-security:citation:TR-ghas-1-alt"
   ],
   "appendedSourceIds": {
     "checkpoint-sase": [
@@ -244,7 +246,9 @@
       "trend-micro:official:2"
     ],
     "github-advanced-security": [
-      "github-advanced-security:official:2"
+      "github-advanced-security:official:2",
+      "github-advanced-security:official:3",
+      "github-advanced-security:citation:TR-ghas-1-alt"
     ],
     "jfrog": [
       "jfrog:official:2"
