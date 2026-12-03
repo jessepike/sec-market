@@ -61,8 +61,13 @@ class GitArchive:
         # evidence history. Keep large source bodies out of routine app clones.
         self.remote_ref = "refs/archive/market-evidence"
 
+    # Commands that move or write the whole archive (about 15 GB, 311k files on 2026-12-03) get
+    # 20 minutes; a cold runner's full fetch crossed the old 3-minute limit in the Dec 3 publisher.
+    _SLOW = {"fetch", "checkout", "add", "commit", "push"}
+
     def _git(self, *args, check=True):
-        result = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, timeout=180)
+        limit = 1200 if args and args[0] in self._SLOW else 180
+        result = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, timeout=limit)
         if check:
             require(result.returncode == 0, "GIT_ARCHIVE_OPERATION_FAILED")
         return result
