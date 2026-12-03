@@ -4,7 +4,7 @@
     "supplierId": "crwd",
     "date": "2026-11-23",
     "type": "acquisition",
-    "text": "Form 8-K (Item 1.01) reporting a merger agreement, filed 2026-11-23. The filing describes it as: “On November 22, 2026, CrowdStrike Holdings, Inc., a Delaware corporation (‘ Parent ’), entered into an Agreement and Plan of Merger (the ‘ Merger Agreement ’) among Parent, Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘ Merger Sub ’), and Zscaler, Inc., a Delaware corporation (the ‘ Company ’), pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time,” …",
+    "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among Parent, Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and Zscaler, Inc., a Delaware corporation (the ‘Company’), pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time, Merger Sub” …",
     "evidenceIds": [
       "TR-filing-crwd-0001104659-26-130785"
     ],
@@ -37,7 +37,7 @@
     "supplierId": "zscaler",
     "date": "2026-11-23",
     "type": "acquisition",
-    "text": "Form 8-K (Item 1.01) reporting a merger agreement, filed 2026-11-23. The filing describes it as: “On November 22, 2026, Zscaler, Inc., a Delaware corporation (the ‘ Company ’), entered into an Agreement and Plan of Merger (the ‘ Merger Agreement ’) among CrowdStrike Holdings, Inc., a Delaware corporation (‘ Parent ’), Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘ Merger Sub ’), and the Company, pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective” …",
+    "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, Zscaler, Inc., a Delaware corporation (the ‘Company’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and the Company, pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time,” …",
     "evidenceIds": [
       "TR-filing-zscaler-0001193125-26-471211"
     ],
@@ -293,6 +293,17 @@
     "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-02.",
     "evidenceIds": [
       "TR-filing-varonis-0001171843-26-003887"
+    ],
+    "rung": 1
+  },
+  {
+    "id": "EV-filing-netskope-0001193125-26-485197",
+    "supplierId": "netskope",
+    "date": "2026-12-02",
+    "type": "exec-change",
+    "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-02.",
+    "evidenceIds": [
+      "TR-filing-netskope-0001193125-26-485197"
     ],
     "rung": 1
   },
