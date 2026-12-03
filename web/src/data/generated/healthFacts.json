@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T03:12:57.709Z",
+ "generatedAt": "2026-12-03T08:01:12.409Z",
  "method": {
   "operatingMargin": "OperatingIncomeLoss over revenue, trailing four quarters ending on the latest revenue quarter. Year-to-date facts are converted with the prior fiscal year: FY + YTD - prior YTD.",
   "fcfMargin": "NetCashProvidedByUsedInOperatingActivities minus PaymentsToAcquirePropertyPlantAndEquipment (PaymentsToAcquireProductiveAssets when PP&E is not tagged) minus capitalized software (PaymentsToDevelopSoftware or PaymentsForSoftware), over revenue, trailing four quarters.",
@@ -30,23 +30,23 @@
   },
   "zscaler": {
    "operatingMargin": {
-    "value": -4,
-    "periodEnd": "2026-07-31",
-    "form": "10-K",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/0001713683-26-000157-index.htm"
+    "value": -3.7,
+    "periodEnd": "2026-10-31",
+    "form": "10-Q",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm"
    },
    "fcfMargin": {
-    "value": 23.2,
-    "periodEnd": "2026-07-31",
-    "form": "10-K",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/0001713683-26-000157-index.htm"
+    "value": 22.3,
+    "periodEnd": "2026-10-31",
+    "form": "10-Q",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm"
    },
    "balance": {
-    "cash": 3474151000,
-    "debt": 1696355000,
-    "asOf": "2026-07-31",
-    "form": "10-K",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/0001713683-26-000157-index.htm"
+    "cash": 3891241000,
+    "debt": 1696705000,
+    "asOf": "2026-10-31",
+    "form": "10-Q",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm"
    }
   },
   "panw": {
@@ -114,23 +114,23 @@
   },
   "okta": {
    "operatingMargin": {
-    "value": 7.5,
-    "periodEnd": "2026-07-31",
+    "value": 9.9,
+    "periodEnd": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000069/0001660134-26-000069-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm"
    },
    "fcfMargin": {
-    "value": 31.3,
-    "periodEnd": "2026-07-31",
+    "value": 30.8,
+    "periodEnd": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000069/0001660134-26-000069-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm"
    },
    "balance": {
-    "cash": 2299000000,
+    "cash": 2251000000,
     "debt": 0,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000069/0001660134-26-000069-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm"
    }
   },
   "sailpoint": {
@@ -177,23 +177,23 @@
   },
   "rubrik": {
    "operatingMargin": {
-    "value": -18.3,
-    "periodEnd": "2026-07-31",
+    "value": -16,
+    "periodEnd": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000060/0001943896-26-000060-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm"
    },
    "fcfMargin": {
-    "value": 18.6,
-    "periodEnd": "2026-07-31",
+    "value": 18.5,
+    "periodEnd": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000060/0001943896-26-000060-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm"
    },
    "balance": {
-    "cash": 1747649000,
-    "debt": 1132895000,
-    "asOf": "2026-07-31",
+    "cash": 1775839000,
+    "debt": 1133997000,
+    "asOf": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000060/0001943896-26-000060-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm"
    }
   },
   "varonis": {
@@ -219,23 +219,23 @@
   },
   "netskope": {
    "operatingMargin": {
-    "value": -94.7,
-    "periodEnd": "2026-07-31",
+    "value": -45,
+    "periodEnd": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526380428/0001193125-26-380428-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm"
    },
    "fcfMargin": {
-    "value": -9,
-    "periodEnd": "2026-07-31",
+    "value": -6.8,
+    "periodEnd": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526380428/0001193125-26-380428-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm"
    },
    "balance": {
-    "cash": 1067363000,
-    "debt": 698116000,
-    "asOf": "2026-07-31",
+    "cash": 1090466000,
+    "debt": 765126000,
+    "asOf": "2026-10-31",
     "form": "10-Q",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526380428/0001193125-26-380428-index.htm"
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm"
    }
   },
   "tenable": {
