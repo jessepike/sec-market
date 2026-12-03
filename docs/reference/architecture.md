@@ -183,7 +183,7 @@ installs (`./.githooks/install`). This is a known gap reviewers should weigh.
 | Outside watchdog | `/api/watchdog`, hourly | Same issue route. Warns by 10:41 UTC when today's data is not live |
 | Alerter heartbeat | `alerter-heartbeat.yml` | The workflow fails, which makes GitHub email the owner. Email delivery not yet proven |
 | Doctor | `/api/doctor` | Acts; hands what it cannot fix to the repair step |
-| Freshness probe | `freshness.yml` | Red on every run since 2026-11-08 (known gaps and lag). Fixes landed Dec 1 (4fcc91e, c00b389); not yet shown green |
+| Freshness probe | `freshness.yml` | Leaves a `pipeline-watchdog` annotation that the hourly health check reads. Red on every run since 2026-11-08. The first run on the Dec 1 fixes (2026-12-03, run 47005662132) no longer fails on a contract mismatch; it is red on `WORKER_PHASE_FAILED` and `REVIEW_STALLED`, which describe the Dec 2 collection, not the probe. The dead legacy job was removed 2026-12-03 |
 | Runtime canary | `subscription-runtime-canary.yml` | Was red on every contract change until a collection ran. Fixed Dec 1 (c94c205) |
 | Source scorecard | `source-scorecard.yml` | Builds a private per-source page after each publisher run |
 
