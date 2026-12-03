@@ -94,7 +94,12 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || !inputs.source_probe
         run: |
           npm ci --prefix web --no-audit --no-fund
-          npm install --prefix "$RUNNER_TEMP/smp-cli" --no-save --package-lock=false @openai/codex@0.163.0
+          # The registry sometimes idles out (Dec 3 00:41, EIDLETIMEOUT); try three times before failing.
+          for try in 1 2 3; do
+            npm install --prefix "$RUNNER_TEMP/smp-cli" --no-save --package-lock=false --fetch-timeout=120000 @openai/codex@0.163.0 && break
+            [ "$try" = 3 ] && exit 1
+            sleep 20
+          done
           echo "$RUNNER_TEMP/smp-cli/node_modules/.bin" >> "$GITHUB_PATH"
           command -v pdftotext
       - name: Verify worker and persistence guards
