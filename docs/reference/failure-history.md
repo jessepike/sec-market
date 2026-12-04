@@ -39,6 +39,8 @@ fixes address the kind, not only the instance.
 | Dec 1 | Nothing (security) | ChatGPT sign-in code posted to a check run on the public repo | Repo went public Nov 11; this path was missed | e19cb14 | Live |
 | Dec 1 to 2 | Nothing (code only) | 6 rehearsals failed, 6 cancelled | Replay-time checks (E), slow runners, profiling overhead | 6253e67, 5b846cc, d6f6491, f1b0330; rehearsal limit 90 min | Live |
 | Dec 2 | Dec 2 collection not published as of 16:30 UTC; site shows the Dec 1 late-evening collection | Collector took 107 of 120 min; gate cut off at 90 min; 2 attempts used on that code; two publisher starts refused (`DAILY_GATE_BUDGET_EXHAUSTED`) | The snapshot step re-verified the same receipt once per queued document, so the rebuild grew with the queue (A); then the doctor did not treat "cancelled" as a failed attempt (D) | 3dff905 (verify each receipt once) is on `main`; 4ebf924 (doctor counts a cut-off gate) is on `preview` | **Open, being repaired** |
+| Dec 3 | Release 3 h late (published 08:25) | Publisher failed twice before the gate: npm registry timeout, then a 180 s limit on the 15 GB archive fetch | Fixed limits too tight for a growing archive (A); doctor missed a pre-gate failure (D) | 116e0cc, 57cba5e | Preview |
+| Dec 4 | No Dec 4 data; all 3 collections failed | One model amount Decimal() could not parse raised InvalidOperation, which the engine does not catch | Unparseable model output crashed the run instead of being held | 37163a0 | Preview |
 
 ## Still open (from SEC-091 and the Dec 1 reviews)
 
