@@ -373,6 +373,11 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             verify_statement(c, obs, self.store, review(c, obs, digest(self.c)), self.c["suppliers"][0], digest(self.c))
 
+    def test_unparseable_amount_is_held_not_a_crash(self):
+        # Dec 4 2026: "$1.2 billion" raised decimal.InvalidOperation and failed three collections.
+        for text in ("$1.2 billion", "1.2bn", "1,000", "about 5"):
+            self.assert_bad_candidate(lambda c, t=text: c.update(amount=t))
+
     def test_canonical_hash_has_no_key_order_dependency(self):
         self.assertEqual(digest({"b": 2, "a": 1}), digest({"a": 1, "b": 2}))
 
