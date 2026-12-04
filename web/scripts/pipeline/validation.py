@@ -1,10 +1,10 @@
 """Fail-closed cross-record evidence and coverage checks independent of models."""
 import re
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlsplit
 
-from contracts import canonical, digest, instant, require, unique
+from contracts import ContractError, canonical, digest, instant, require, unique
 from discovery import Page, decoded_discovery_body
 from documents import article_input, verify_article_input
 from selection import NOT_ABOUT_OUTCOME, NOT_ABOUT_RULE, collection_policy, mentions_supplier, windowed
@@ -28,6 +28,20 @@ def numbers(text):
         factor = {"billion": 10**9, "bn": 10**9, "b": 10**9, "million": 10**6, "m": 10**6, "thousand": 1000, "k": 1000}.get(unit, 1)
         result.add(Decimal(amount.replace(",", "")) * factor)
     return result
+
+
+def candidate_amount(value):
+    """The model's amount as a Decimal, or a held claim, never a crash.
+
+    The model answers amount as a string. One Decimal() could not parse (for example
+    "$1.2 billion") raised InvalidOperation, which is not a ValueError, so on 2026-12-04 a
+    single candidate failed three whole collections instead of being held. Every amount
+    Decimal() parsed before is still parsed the same way, so archived facts replay unchanged.
+    """
+    try:
+        return Decimal(str(value))
+    except InvalidOperation:
+        raise ContractError("Candidate amount is not a number") from None
 
 
 def source_dates(text):
@@ -73,7 +87,7 @@ def verify_statement(candidate, observation, store, review, supplier, policy_has
     require(not re.search(r"\b(rumou?r|denied|not confirmed)\b", lowered), "Unresolved source claim")
     if candidate["amount"] is not None:
         require(candidate["currency"] in ("USD", "EUR", "GBP", "JPY", "CAD", "AUD"), "Currency missing or unsupported")
-        require(Decimal(str(candidate["amount"])) in numbers(quote), "Source number does not match candidate")
+        require(candidate_amount(candidate["amount"]) in numbers(quote), "Source number does not match candidate")
         marker = {"USD": r"\$|USD|US dollars", "EUR": r"€|EUR|euros", "GBP": r"£|GBP|pounds", "JPY": r"¥|JPY|yen", "CAD": r"CAD|C\$", "AUD": r"AUD|A\$"}[candidate["currency"]]
         require(re.search(marker, quote, re.I) is not None, "Currency is not evidenced")
     if "up to" in lowered:
