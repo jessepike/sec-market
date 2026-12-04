@@ -295,9 +295,17 @@ def run_gate(repo, store, destination, github_run_id, app_revision, rehearsal=Fa
     checks, logs = {}, []
     for name in ("refresh:edgar", "refresh:filing-events", "certify:sec", "test"):
         child_env = dict(env)
+        imports = []
         if name != "test":
             child_env["SMP_SEC_CACHE_MANIFEST"] = str(cache)
-            child_env["NODE_OPTIONS"] = "--import=" + str(repo / "web/scripts/pipeline/sec-cache-fetch.mjs")
+            imports.append("--import=" + str(repo / "web/scripts/pipeline/sec-cache-fetch.mjs"))
+        if rehearsal and replay_at:
+            # Read the clock as of the replayed collection (rehearsal-clock.mjs). The
+            # release gate never sets this and keeps the real clock.
+            child_env["SMP_REHEARSAL_NOW"] = replay_at
+            imports.append("--import=" + str(repo / "web/scripts/pipeline/rehearsal-clock.mjs"))
+        if imports:
+            child_env["NODE_OPTIONS"] = " ".join(imports)
         log = destination / (name.replace(":", "-") + ".log")
         with log.open("wb") as output, stage(name):
             result = subprocess.run(["npm", "run", name], cwd=repo / "web", env=child_env, stdout=output, stderr=output, timeout=1800)
