@@ -315,15 +315,10 @@
     ]
   },
   "modelChanges": {
-    "maxCallsPerRun": {
-      "base": 80,
-      "activated": 160
-    },
-    "maxDocumentsPerRun": {
-      "base": 40,
-      "activated": 80
-    }
-  },
+    "maxCallsPerRun": {"base": 80, "activated": 160},
+    "maxDocumentsPerRun": {"base": 40, "activated": 80}
+  }
+,
   "rssDateModeSourceIds": [
     "rubrik:official:2",
     "trend-micro:official:2",

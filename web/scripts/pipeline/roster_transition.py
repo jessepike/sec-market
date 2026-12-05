@@ -1,11 +1,11 @@
-"""Additive roster transition (D-138, SEC-083).
+"""Roster transition (D-138, SEC-083) and RSS publication-date activation (D-158).
 
 The authority chain (H to J, see q4_qualification_origin) pins exact contract
 bytes. A roster change adds suppliers and sources without touching anything J
 already contains, so this module proves the current contract is exactly J plus
 the reviewed additions in contracts/roster-transition.json, and hands the
 qualification and seeding authorities J itself. Every addition is reversible by
-inversion: removing the listed rows must give back J byte for byte.
+inversion: removing the listed rows must give back J byte for byte. D-158\nadditionally removes only the explicitly enumerated publication-date mode\nbefore applying the existing inverse.
 """
 import copy
 import json
@@ -52,7 +52,7 @@ def load_transition(path=TRANSITION):
 
 
 def invert(contract, transition):
-    """Remove exactly the declared additions and return the base contract."""
+    """Undo exactly the declared date-mode change and roster additions."""
     added_suppliers, added_sources = set(transition['addedSuppliers']), set(transition['addedSources'])
     appended = transition['appendedSourceIds']
     base = copy.deepcopy(contract)
@@ -102,7 +102,7 @@ def is_roster_successor(contract, transition=None):
 
 
 def base_contract(contract, transition=None):
-    """J for J or for its declared additive successor; anything else is refused."""
+    """J for J or its explicitly declared successor; anything else is refused."""
     if digest(contract) == BASE_SHA256:
         return contract
     transition = transition if transition is not None else load_transition()

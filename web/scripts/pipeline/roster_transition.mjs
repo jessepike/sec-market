@@ -1,4 +1,4 @@
-// Additive roster transition (D-138, SEC-083). Mirrors web/scripts/pipeline/roster_transition.py.
+// Roster transition (D-138, SEC-083) and RSS date activation (D-158). Mirrors the Python inverse.
 // A snapshot produced under the base contract J stays valid after J's reviewed
 // additive successor lands, because removing the declared additions from the
 // current contract must give back J byte for byte.

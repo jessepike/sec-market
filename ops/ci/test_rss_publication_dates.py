@@ -2,6 +2,8 @@
 import copy
 import gzip
 import json
+import os
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import unittest
@@ -13,6 +15,7 @@ from discovery import discover, xml_links
 from selection import date_partitions
 from separation import compatible
 import roster_transition as roster
+import retained_audit
 
 BASE = 'https://example.test/feed'
 URL = 'https://example.test/news/current'
@@ -90,6 +93,50 @@ class RSSPublicationDateTests(unittest.TestCase):
         self.assertEqual(xml_links(body, BASE), {'kind': 'urlset', 'links': [URL],
                                                 'indexes': [], 'modified': {URL: '2026-12-03'}})
 
+    def test_original_discovery_replays_under_pinned_source_mode(self):
+        from types import SimpleNamespace
+        old_source = source()
+        new_source = source(rssDateMode=RSS_DATE_MODE)
+        original = {'sources': [old_source], 'collection': {'mode': 'daily_intake_with_separate_history'},
+                    'schedule': {'overdueHours': 30}}
+        current = dict(original, sources=[new_source])
+        observation = {'status': 'fetched', 'requestedUrl': BASE, 'finalUrl': BASE,
+                       'sourceId': old_source['id'], 'fetchedAt': NOW, 'body': 'fixture-body'}
+        manifest = dict(replay(old_source), observations=['fixture-observation'])
+        receipt = {'itemManifest': 'fixture-manifest', 'completedAt': NOW, 'discoveryComplete': True}
+        store = SimpleNamespace(read=lambda key: observation, get=lambda key: BODY)
+        with patch.object(retained_audit, 'resolve_origin', return_value=receipt), \
+             patch.object(retained_audit, 'original_contract', return_value=original), \
+             patch.object(retained_audit, '_object', return_value=manifest):
+            found = retained_audit._original_discovery({'origin': {}}, current, new_source, store)
+            self.assertEqual(found['items'], manifest['items'])
+            self.assertEqual(found['itemDates'], {})
+            self.assertEqual(found['itemModified'], {})
+            manifest['itemDates'] = {URL: '2026-12-04'}
+            with self.assertRaisesRegex(ContractError, 'Original discovery signature differs'):
+                retained_audit._original_discovery({'origin': {}}, current, new_source, store)
+
+    def test_future_publication_is_not_current(self):
+        body = BODY.replace(b'Thu, 03 Dec 2026 23:30:00 -0800', b'Sat, 05 Dec 2026 12:00:00 GMT')
+        result = replay(source(rssDateMode=RSS_DATE_MODE), body)
+        self.assertEqual(date_partitions(result['items'], result['itemModified'],
+                                         {'currentWindowDays': 30}, NOW),
+                         (set(), {OLD}, {URL, UNKNOWN}))
+
+    def test_conflicting_dates_across_pages_keep_inventory(self):
+        next_url = BASE + '?page=2'
+        body1 = BODY.replace(b'</channel>', b'<link rel="next" href="https://example.test/feed?page=2"/></channel>')
+        body2 = b'<rss><channel><item><link>https://example.test/news/current</link><pubDate>Thu, 01 Oct 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        pages = {BASE: body1, next_url: body2}
+        registered = source(rssDateMode=RSS_DATE_MODE)
+        result = discover(registered, lambda url: (
+            {'status': 'fetched', 'requestedUrl': url, 'finalUrl': url, 'fetchedAt': NOW}, pages[url]))
+        self.assertTrue(result['complete'])
+        self.assertIn(URL, result['items'])
+        self.assertNotIn(URL, result['itemModified'])
+
+    @unittest.skipIf(os.environ.get('SMP_REHEARSAL_CONTRACT_SUBSTITUTED') == '1',
+                     'The rehearsal intentionally substitutes the historical contract')
     def test_contract_transition_and_directional_semantic_bridge(self):
         current = json.loads((ROOT / 'contracts/market.json').read_bytes())
         validate_contract(copy.deepcopy(current))
@@ -102,6 +149,10 @@ class RSSPublicationDateTests(unittest.TestCase):
             s.pop('rssDateMode', None)
         self.assertEqual(digest(old), 'd3c8a119be4371b00fbeb1c31b3632d06c4d2dfa690fdb8321ab73bb941b4a8f')
         self.assertEqual(digest(roster.base_contract(current)), roster.BASE_SHA256)
+        transition = roster.load_transition()
+        forged = dict(transition, rssDateModeSourceIds=transition['rssDateModeSourceIds'][:-1])
+        with self.assertRaises(ContractError):
+            roster.base_contract(current, forged)
         sid = rss[0]['id']
         self.assertTrue(compatible(old, current, sid))
         self.assertFalse(compatible(current, old, sid))

@@ -697,39 +697,9 @@
         "delinea.com"
       ],
       "family": "official_announcements",
-      "htmlCompleteness": "delinea-news-pagination-v5",
       "id": "delinea:official:1",
       "kind": "html_index",
       "maxPages": 60,
-      "qualificationOrigin": {
-        "activationBaseSha256": "34888dde5b3c0d9a4c2f75b1d3c23de983b922d10a1e009cd7217f1de2a0e82c",
-        "diagnostic": {
-          "bytes": 318196,
-          "key": "ci/source-probe-runs/40116695719-1.json",
-          "sha256": "d8bbbab003961a40ea99408ac908f537211562da3b25772381e33e1724cb51be"
-        },
-        "inventoryManifest": {
-          "bytes": 7591,
-          "key": "objects/a08e0148be17108b185a7d82d9408a0e569bc7ce460ff8842f2eddd0db73a5a7",
-          "sha256": "a08e0148be17108b185a7d82d9408a0e569bc7ce460ff8842f2eddd0db73a5a7"
-        },
-        "kind": "bounded_html_qualification",
-        "originalContract": {
-          "bytes": 200746,
-          "key": "contracts/79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60.json",
-          "sha256": "79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60"
-        },
-        "originalSourceSha256": "d6130aaaa8b1b04cb3324289c5befe7f76de687d297b3774b33629914babdee5",
-        "plan": {
-          "bytes": 5338,
-          "key": "objects/ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3",
-          "sha256": "ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3"
-        },
-        "proposedAdapterSha256": "f82ba9671a5f1a6289860efa4997d672a68acc678953d6ae6b32722b41976b53",
-        "schemaVersion": 1,
-        "sourceResultIndex": 1,
-        "sourceResultSha256": "52d89f2e1a944824f0d57395aa6b75ef6a417688aadd88068a2090a8f9d4d7ee"
-      },
       "registration": "verified",
       "required": true,
       "scopePrefixes": [
@@ -745,7 +715,37 @@
         "https://delinea.com/news/thycotic-and-centrify-merge-to-become-a-leading-cloud-privileged-identity-security-vendor"
       ],
       "supplierId": "delinea",
-      "url": "https://delinea.com/news"
+      "url": "https://delinea.com/news",
+      "htmlCompleteness": "delinea-news-pagination-v5",
+      "qualificationOrigin": {
+        "schemaVersion": 1,
+        "kind": "bounded_html_qualification",
+        "originalContract": {
+          "bytes": 200746,
+          "key": "contracts/79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60.json",
+          "sha256": "79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60"
+        },
+        "diagnostic": {
+          "bytes": 318196,
+          "key": "ci/source-probe-runs/40116695719-1.json",
+          "sha256": "d8bbbab003961a40ea99408ac908f537211562da3b25772381e33e1724cb51be"
+        },
+        "plan": {
+          "bytes": 5338,
+          "key": "objects/ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3",
+          "sha256": "ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3"
+        },
+        "sourceResultIndex": 1,
+        "sourceResultSha256": "52d89f2e1a944824f0d57395aa6b75ef6a417688aadd88068a2090a8f9d4d7ee",
+        "originalSourceSha256": "d6130aaaa8b1b04cb3324289c5befe7f76de687d297b3774b33629914babdee5",
+        "proposedAdapterSha256": "f82ba9671a5f1a6289860efa4997d672a68acc678953d6ae6b32722b41976b53",
+        "activationBaseSha256": "34888dde5b3c0d9a4c2f75b1d3c23de983b922d10a1e009cd7217f1de2a0e82c",
+        "inventoryManifest": {
+          "key": "objects/a08e0148be17108b185a7d82d9408a0e569bc7ce460ff8842f2eddd0db73a5a7",
+          "sha256": "a08e0148be17108b185a7d82d9408a0e569bc7ce460ff8842f2eddd0db73a5a7",
+          "bytes": 7591
+        }
+      }
     },
     {
       "allowedHosts": [
@@ -1308,33 +1308,6 @@
       "id": "jfrog:official:1",
       "kind": "q4_press_list",
       "maxPages": 60,
-      "qualificationOrigin": {
-        "adapterSha256": "1806af8e93712f07da5a28bf590ecdce8f2b352c63559a2d0a46d90afcb01744",
-        "descriptor": {
-          "bytes": 6105,
-          "key": "objects/0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b",
-          "sha256": "0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b"
-        },
-        "inventoryManifest": {
-          "bytes": 30669,
-          "key": "objects/db6cb99b0b9be266702686a607108080c0d77cca06340a624bba3e7fbc17a1f4",
-          "sha256": "db6cb99b0b9be266702686a607108080c0d77cca06340a624bba3e7fbc17a1f4"
-        },
-        "kind": "bounded_q4_press_qualification",
-        "originalContract": {
-          "bytes": 204449,
-          "key": "contracts/8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db.json",
-          "sha256": "8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db"
-        },
-        "originalSourceSha256": "1e8d43d1828092f65a14bf90b7a5e222d2e4e8e12bccaab23c2a7052f0da7bff",
-        "proof": {
-          "bytes": 7571,
-          "key": "objects/eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714",
-          "sha256": "eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714"
-        },
-        "schemaVersion": 1,
-        "sourceResultIndex": 0
-      },
       "registration": "verified",
       "required": true,
       "scopePrefixes": [
@@ -1349,7 +1322,34 @@
         "https://investors.jfrog.com/news/news-details/2026/JFrog-Announces-Second-Quarter-2026-Results/default.aspx"
       ],
       "supplierId": "jfrog",
-      "url": "https://investors.jfrog.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&year=-1&excludeSelection=1"
+      "url": "https://investors.jfrog.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&year=-1&excludeSelection=1",
+      "qualificationOrigin": {
+        "schemaVersion": 1,
+        "kind": "bounded_q4_press_qualification",
+        "originalContract": {
+          "key": "contracts/8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db.json",
+          "sha256": "8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db",
+          "bytes": 204449
+        },
+        "descriptor": {
+          "key": "objects/0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b",
+          "sha256": "0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b",
+          "bytes": 6105
+        },
+        "proof": {
+          "key": "objects/eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714",
+          "sha256": "eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714",
+          "bytes": 7571
+        },
+        "sourceResultIndex": 0,
+        "originalSourceSha256": "1e8d43d1828092f65a14bf90b7a5e222d2e4e8e12bccaab23c2a7052f0da7bff",
+        "adapterSha256": "1806af8e93712f07da5a28bf590ecdce8f2b352c63559a2d0a46d90afcb01744",
+        "inventoryManifest": {
+          "key": "objects/db6cb99b0b9be266702686a607108080c0d77cca06340a624bba3e7fbc17a1f4",
+          "sha256": "db6cb99b0b9be266702686a607108080c0d77cca06340a624bba3e7fbc17a1f4",
+          "bytes": 30669
+        }
+      }
     },
     {
       "allowedHosts": [
@@ -1646,39 +1646,9 @@
         "press.pingidentity.com"
       ],
       "family": "official_announcements",
-      "htmlCompleteness": "ping-release-pagination-v3",
       "id": "ping-identity:official:1",
       "kind": "html_index",
       "maxPages": 60,
-      "qualificationOrigin": {
-        "activationBaseSha256": "ec451ef128579c92e4942a9ca4c65704620012ca7357f814c10c06fd818c2ba8",
-        "diagnostic": {
-          "bytes": 318196,
-          "key": "ci/source-probe-runs/40116695719-1.json",
-          "sha256": "d8bbbab003961a40ea99408ac908f537211562da3b25772381e33e1724cb51be"
-        },
-        "inventoryManifest": {
-          "bytes": 28411,
-          "key": "objects/0a4c4ff4dd5b7b98aff24dc388ad4a95cca214f0bb9950094b089d599763573b",
-          "sha256": "0a4c4ff4dd5b7b98aff24dc388ad4a95cca214f0bb9950094b089d599763573b"
-        },
-        "kind": "bounded_html_qualification",
-        "originalContract": {
-          "bytes": 200746,
-          "key": "contracts/79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60.json",
-          "sha256": "79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60"
-        },
-        "originalSourceSha256": "b38afb84403d53cadcda401c89b10a1f66ef57ec4e119466a89daea6cee3998e",
-        "plan": {
-          "bytes": 5338,
-          "key": "objects/ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3",
-          "sha256": "ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3"
-        },
-        "proposedAdapterSha256": "b071ca029730ddd2dfaf7e7f41a6073b89f4e54979da3cc7fddb7c9c509e7700",
-        "schemaVersion": 1,
-        "sourceResultIndex": 0,
-        "sourceResultSha256": "06bd006b38fbded414dc44b06b8c840209b8d2f3e081314ad5927c9061d9360e"
-      },
       "registration": "verified",
       "required": true,
       "scopePrefixes": [
@@ -1694,7 +1664,37 @@
         "https://press.pingidentity.com/2022-10-18-Thoma-Bravo-Completes-Acquisition-of-Ping-Identity"
       ],
       "supplierId": "ping-identity",
-      "url": "https://press.pingidentity.com/news-releases"
+      "url": "https://press.pingidentity.com/news-releases",
+      "htmlCompleteness": "ping-release-pagination-v3",
+      "qualificationOrigin": {
+        "schemaVersion": 1,
+        "kind": "bounded_html_qualification",
+        "originalContract": {
+          "bytes": 200746,
+          "key": "contracts/79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60.json",
+          "sha256": "79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60"
+        },
+        "diagnostic": {
+          "bytes": 318196,
+          "key": "ci/source-probe-runs/40116695719-1.json",
+          "sha256": "d8bbbab003961a40ea99408ac908f537211562da3b25772381e33e1724cb51be"
+        },
+        "plan": {
+          "bytes": 5338,
+          "key": "objects/ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3",
+          "sha256": "ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3"
+        },
+        "sourceResultIndex": 0,
+        "sourceResultSha256": "06bd006b38fbded414dc44b06b8c840209b8d2f3e081314ad5927c9061d9360e",
+        "originalSourceSha256": "b38afb84403d53cadcda401c89b10a1f66ef57ec4e119466a89daea6cee3998e",
+        "proposedAdapterSha256": "b071ca029730ddd2dfaf7e7f41a6073b89f4e54979da3cc7fddb7c9c509e7700",
+        "activationBaseSha256": "ec451ef128579c92e4942a9ca4c65704620012ca7357f814c10c06fd818c2ba8",
+        "inventoryManifest": {
+          "key": "objects/0a4c4ff4dd5b7b98aff24dc388ad4a95cca214f0bb9950094b089d599763573b",
+          "sha256": "0a4c4ff4dd5b7b98aff24dc388ad4a95cca214f0bb9950094b089d599763573b",
+          "bytes": 28411
+        }
+      }
     },
     {
       "allowedHosts": [
@@ -1877,33 +1877,6 @@
       "id": "rapid7:official:1",
       "kind": "q4_press_list",
       "maxPages": 60,
-      "qualificationOrigin": {
-        "adapterSha256": "e33f08be7a81675ce1d8c925dd78d5165ac6b87eaf3ad71f1264856744f27cf3",
-        "descriptor": {
-          "bytes": 6105,
-          "key": "objects/0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b",
-          "sha256": "0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b"
-        },
-        "inventoryManifest": {
-          "bytes": 49495,
-          "key": "objects/ac5b63569ed84b28053cc4f7cbda1c09abcb11866be40ba8e02f984ed21dcc25",
-          "sha256": "ac5b63569ed84b28053cc4f7cbda1c09abcb11866be40ba8e02f984ed21dcc25"
-        },
-        "kind": "bounded_q4_press_qualification",
-        "originalContract": {
-          "bytes": 204449,
-          "key": "contracts/8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db.json",
-          "sha256": "8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db"
-        },
-        "originalSourceSha256": "05a6202088ab48d007b5969e9230844aa716749d7b9442d145953a51446209b5",
-        "proof": {
-          "bytes": 7571,
-          "key": "objects/eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714",
-          "sha256": "eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714"
-        },
-        "schemaVersion": 1,
-        "sourceResultIndex": 1
-      },
       "registration": "verified",
       "required": true,
       "scopePrefixes": [
@@ -1918,7 +1891,34 @@
         "https://investors.rapid7.com/news/news-details/2026/Rapid7-Appoints-Wael-Mohamed-Chief-Executive-Officer-Corey-Thomas-to-Become-Executive-Chairman/default.aspx"
       ],
       "supplierId": "rapid7",
-      "url": "https://investors.rapid7.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&categoryId=1cb807d2-208f-4bc3-9133-6a9ad45ac3b0&pageSize=-1&pageNumber=0&tagList=&includeTags=true&year=-1&excludeSelection=1"
+      "url": "https://investors.rapid7.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&categoryId=1cb807d2-208f-4bc3-9133-6a9ad45ac3b0&pageSize=-1&pageNumber=0&tagList=&includeTags=true&year=-1&excludeSelection=1",
+      "qualificationOrigin": {
+        "schemaVersion": 1,
+        "kind": "bounded_q4_press_qualification",
+        "originalContract": {
+          "key": "contracts/8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db.json",
+          "sha256": "8b44bcbec679c178836408c4d98c7230a85572784b0257ef21d21d3b03b445db",
+          "bytes": 204449
+        },
+        "descriptor": {
+          "key": "objects/0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b",
+          "sha256": "0223ae2af8878aecf73b5b6a5665d7840d592e7e299470e44bd31cedf7a12c1b",
+          "bytes": 6105
+        },
+        "proof": {
+          "key": "objects/eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714",
+          "sha256": "eb82ff6f74ffd0461a74cc6590e3cb1ef52adae2be698f4421b904c79d25d714",
+          "bytes": 7571
+        },
+        "sourceResultIndex": 1,
+        "originalSourceSha256": "05a6202088ab48d007b5969e9230844aa716749d7b9442d145953a51446209b5",
+        "adapterSha256": "e33f08be7a81675ce1d8c925dd78d5165ac6b87eaf3ad71f1264856744f27cf3",
+        "inventoryManifest": {
+          "key": "objects/ac5b63569ed84b28053cc4f7cbda1c09abcb11866be40ba8e02f984ed21dcc25",
+          "sha256": "ac5b63569ed84b28053cc4f7cbda1c09abcb11866be40ba8e02f984ed21dcc25",
+          "bytes": 49495
+        }
+      }
     },
     {
       "allowedHosts": [
@@ -2202,39 +2202,9 @@
         "www.sonatype.com"
       ],
       "family": "official_announcements",
-      "htmlCompleteness": "sonatype-press-pagination-v5",
       "id": "sonatype:official:1",
       "kind": "html_index",
       "maxPages": 60,
-      "qualificationOrigin": {
-        "activationBaseSha256": "164b5bf3ee95554ecdfc0ecf63c70392e5c63e0c47ff510f2a3974f2adca8b05",
-        "diagnostic": {
-          "bytes": 318196,
-          "key": "ci/source-probe-runs/40116695719-1.json",
-          "sha256": "d8bbbab003961a40ea99408ac908f537211562da3b25772381e33e1724cb51be"
-        },
-        "inventoryManifest": {
-          "bytes": 7599,
-          "key": "objects/e0a1bbfeaaff1ed8e05fdc45810f244101c8df649db6473e2d552d1cba42fffb",
-          "sha256": "e0a1bbfeaaff1ed8e05fdc45810f244101c8df649db6473e2d552d1cba42fffb"
-        },
-        "kind": "bounded_html_qualification",
-        "originalContract": {
-          "bytes": 200746,
-          "key": "contracts/79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60.json",
-          "sha256": "79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60"
-        },
-        "originalSourceSha256": "19596f68dcf01c09d6a043dc47cd67ebbde0bdc079b5a7b42cad057f518da17e",
-        "plan": {
-          "bytes": 5338,
-          "key": "objects/ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3",
-          "sha256": "ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3"
-        },
-        "proposedAdapterSha256": "eff087aaa5493dd6fa588f92877a767e5c0edcdcce72789fb0f35dd06cb4ec74",
-        "schemaVersion": 1,
-        "sourceResultIndex": 2,
-        "sourceResultSha256": "326d94819f4fbdecc30008f25ee094203f34d0cf492100079d4c261df79175f3"
-      },
       "registration": "verified",
       "required": true,
       "scopePrefixes": [
@@ -2250,7 +2220,37 @@
         "https://www.sonatype.com/press-releases/sonatype-strengthens-leadership-team-for-ai-driven-growth"
       ],
       "supplierId": "sonatype",
-      "url": "https://www.sonatype.com/press-releases"
+      "url": "https://www.sonatype.com/press-releases",
+      "htmlCompleteness": "sonatype-press-pagination-v5",
+      "qualificationOrigin": {
+        "schemaVersion": 1,
+        "kind": "bounded_html_qualification",
+        "originalContract": {
+          "bytes": 200746,
+          "key": "contracts/79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60.json",
+          "sha256": "79cdd19b962ee3adbb5d9e1a43cbc389b3c9196a6c0a2105ea455c8bd70f9f60"
+        },
+        "diagnostic": {
+          "bytes": 318196,
+          "key": "ci/source-probe-runs/40116695719-1.json",
+          "sha256": "d8bbbab003961a40ea99408ac908f537211562da3b25772381e33e1724cb51be"
+        },
+        "plan": {
+          "bytes": 5338,
+          "key": "objects/ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3",
+          "sha256": "ddb59635145bcbe3a5a01e65a339fb602f719af2ea2e75fa1b8bf0844f41a7b3"
+        },
+        "sourceResultIndex": 2,
+        "sourceResultSha256": "326d94819f4fbdecc30008f25ee094203f34d0cf492100079d4c261df79175f3",
+        "originalSourceSha256": "19596f68dcf01c09d6a043dc47cd67ebbde0bdc079b5a7b42cad057f518da17e",
+        "proposedAdapterSha256": "eff087aaa5493dd6fa588f92877a767e5c0edcdcce72789fb0f35dd06cb4ec74",
+        "activationBaseSha256": "164b5bf3ee95554ecdfc0ecf63c70392e5c63e0c47ff510f2a3974f2adca8b05",
+        "inventoryManifest": {
+          "key": "objects/e0a1bbfeaaff1ed8e05fdc45810f244101c8df649db6473e2d552d1cba42fffb",
+          "sha256": "e0a1bbfeaaff1ed8e05fdc45810f244101c8df649db6473e2d552d1cba42fffb",
+          "bytes": 7599
+        }
+      }
     },
     {
       "allowedHosts": [
@@ -8224,10 +8224,10 @@
       "family": "official_announcements",
       "id": "rubrik:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/news-events/press-releases/"
       ],
@@ -8244,10 +8244,10 @@
       "family": "official_announcements",
       "id": "trend-micro:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -8262,10 +8262,10 @@
       "family": "official_announcements",
       "id": "github-advanced-security:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/news-insights/company-news/"
       ],
@@ -8282,10 +8282,10 @@
       "family": "official_announcements",
       "id": "semgrep:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/blog/"
       ],
@@ -8302,10 +8302,10 @@
       "family": "official_announcements",
       "id": "black-duck:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -8340,10 +8340,10 @@
       "family": "official_announcements",
       "id": "jfrog:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/news/"
       ],
@@ -8360,10 +8360,10 @@
       "family": "official_announcements",
       "id": "rapid7:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/news/"
       ],
@@ -8452,10 +8452,10 @@
       "family": "official_announcements",
       "id": "checkpoint-email:official:3",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/email-security/"
       ],
@@ -8472,10 +8472,10 @@
       "family": "official_announcements",
       "id": "ping-identity:official:3",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -8492,10 +8492,10 @@
       "family": "official_announcements",
       "id": "sonatype:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/press-releases/"
       ],
@@ -8512,10 +8512,10 @@
       "family": "official_announcements",
       "id": "xage:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/press/"
       ],
@@ -8532,10 +8532,10 @@
       "family": "official_announcements",
       "id": "tines:official:2",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/blog/"
       ],
@@ -8706,10 +8706,10 @@
       "family": "official_announcements",
       "id": "cdw:official:1",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/news/news-details/"
       ],
@@ -8798,10 +8798,10 @@
       "family": "official_announcements",
       "id": "insight:official:1",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/news-releases/news-release-details/"
       ],
@@ -9072,10 +9072,10 @@
       "family": "official_announcements",
       "id": "guidepoint:official:1",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/newsroom/"
       ],
@@ -9167,10 +9167,10 @@
       "family": "official_announcements",
       "id": "xalient:official:1",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -9204,10 +9204,10 @@
       "family": "official_announcements",
       "id": "tekstream:official:1",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/blog/",
         "/resources/newsroom/"
@@ -9467,10 +9467,10 @@
       "family": "official_announcements",
       "id": "tenable:official:1",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/press-releases/"
       ],
@@ -9506,10 +9506,10 @@
       "family": "official_announcements",
       "id": "github-advanced-security:official:3",
       "kind": "rss",
+      "rssDateMode": "publication-date-v1",
       "maxPages": 60,
       "registration": "verified",
       "required": true,
-      "rssDateMode": "publication-date-v1",
       "scopePrefixes": [
         "/news-insights/company-news/"
       ],
