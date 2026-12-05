@@ -19,6 +19,7 @@ import { escapeHtmlAttr } from '../src/data/htmlEscape.ts'
 import { issueById } from '../src/data/issues/index.ts'
 import { routes, type RouteEntry } from '../src/data/routes.ts'
 import { companyDescription, companyView } from '../src/data/companyPages.ts'
+import { HOME_TITLE } from '../src/data/meta.ts'
 
 const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const serverEntry = resolve(webRoot, 'dist-ssr/entry-server.js')
@@ -229,7 +230,7 @@ function headFor(routeEntry: RouteEntry): RouteHead {
   // on a live page under fit-for-purpose blocker 3. Replaced with a plain
   // description of what the page is.
   return {
-    title: 'Security Market Pulse — a facts-only supplier tracker',
+    title: HOME_TITLE,
     description:
       'Sourced facts about the business of the security market: who is growing, stalling, ' +
       'consolidating, being bought, or in financial trouble. Collected, checked and published ' +

@@ -46,6 +46,13 @@ Phase 1 (D-155) is on `main` too; its domain stays hidden until three providers 
 the outside reviews' "fixes and features share one branch" finding, and an open question in
 [REVIEW.md](REVIEW.md).
 
+## Agent readiness (2026-12-05, D-161)
+
+On `preview`, waiting for promotion: Markdown at the same address for agents (`Accept:
+text/markdown`), a Markdown 404, `/index.md` split into `/suppliers.md` and `/events.md`, a "when to
+use" section in `/llms.txt`, and a plainer front page title with JSON-LD keywords. Negotiation lives in
+the release package's routes, so it can only be checked on production after the next release.
+
 ## Open owner decisions
 
 - Email digest inputs (SEC-060).

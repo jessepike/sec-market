@@ -25,7 +25,9 @@ export interface DataFile {
 /** Every file an agent or program can read, in the order the data page lists them. */
 export const dataFiles: DataFile[] = [
   { path: '/llms.txt', format: 'Text', what: 'A short guide to this site for language models and agents.' },
-  { path: '/index.md', format: 'Markdown', what: 'The tracker as Markdown: every supplier, figure, period, source and recent event.' },
+  { path: '/index.md', format: 'Markdown', what: 'The front page as Markdown: what the site covers, the market domains and an index of every supplier, linking the focused pages below.' },
+  { path: '/suppliers.md', format: 'Markdown', what: 'Every supplier with each figure, its period, source and certified flag.' },
+  { path: '/events.md', format: 'Markdown', what: 'Every dated event for the trailing 12 months as one table, with sources.' },
   { path: '/tracker.json', format: 'JSON', what: 'Suppliers, market domains and every tracker figure with its period, sources and certified flag.' },
   { path: '/tracker.csv', format: 'CSV', what: 'The same figures as tracker.json, one row per figure.' },
   { path: '/events.json', format: 'JSON', what: 'Dated events for the trailing 12 months: funding, acquisitions, layoffs, restructuring, debt, leadership changes and more.' },
@@ -161,7 +163,40 @@ function absolute(path: string): string {
   return `${SITE_URL}${path}`
 }
 
-/** `/llms.txt`, in the llmstxt.org shape: title, summary, then link sections. */
+/** Kept under this many characters so an agent can read each Markdown page whole (about 25K tokens). */
+export const MARKDOWN_PAGE_BUDGET = 100_000
+
+/**
+ * When an agent should reach for this site, and when it should not. Each line
+ * names a job the data answers or does not answer; none of it is a claim about
+ * the market.
+ */
+const WHEN_TO_USE = [
+  'Reported revenue, ARR or quarterly revenue for a covered security supplier, with the period it is true for and the filing or release it comes from.',
+  'Year-over-year revenue growth for public security companies, re-derived from their SEC filings.',
+  'Funding rounds, acquisitions, layoffs and restructuring, debt and leadership changes at security suppliers in the trailing 12 months, each dated and sourced.',
+  'Which covered suppliers sit in a market domain, such as cloud security, identity, or endpoint and XDR.',
+  'A primary source to cite for one of these figures or events.',
+]
+
+const NOT_FOR = [
+  'Stock prices, market capitalization or valuations beyond what a funding event reports.',
+  'Forecasts, rankings, vendor recommendations or product comparisons. The site publishes none.',
+  'Companies outside its coverage. Check /tracker.json for the covered suppliers first.',
+  'News newer than the "data last checked" date given at the top of this guide.',
+]
+
+function howToCall(): string[] {
+  return [
+    `1. Find the company in [/tracker.json](${absolute('/tracker.json')}) (\`suppliers[].name\`, \`id\`, \`pageUrl\`), or in the supplier index in [/index.md](${absolute('/index.md')}).`,
+    `2. Read that company: \`GET ${SITE_URL}/companies/<company>/data.json\` for JSON, or \`index.md\` in the same folder for Markdown.`,
+    `3. For events across all suppliers, read [/events.json](${absolute('/events.json')}) and filter by \`supplierId\`, \`type\` or \`date\`.`,
+    '4. Any page that has a Markdown copy returns it when the request sends `Accept: text/markdown`.',
+    '5. Quote each figure with its period and source, and say "certified" only when the file marks it so.',
+  ]
+}
+
+/** `/llms.txt`, in the llmstxt.org shape: title, summary, notes, then link sections. */
 export function llmsTxt(payload: TrackerJsonPayload, eventCount: number): string {
   const lines = [
     `# ${PRODUCT_TITLE}`,
@@ -172,9 +207,25 @@ export function llmsTxt(payload: TrackerJsonPayload, eventCount: number): string
       `It holds ${payload.figures.length} figures and ${eventCount} dated events from the trailing 12 months. ` +
       `Data last checked ${payload.runStatus.lastChecked}. License: ${DATA_LICENSE} (${DATA_LICENSE_URL}). Credit "${PRODUCT_TITLE}" with a link.`,
     '',
+    'Everything is static files over HTTPS GET. No API key, account or rate plan is needed.',
+    '',
     'Rules for using this data:',
     '',
     ...RULES.map((rule) => `- ${rule}`),
+    '',
+    '## When to use this site',
+    '',
+    'Use it when a task needs:',
+    '',
+    ...WHEN_TO_USE.map((line) => `- ${line}`),
+    '',
+    'Do not use it for:',
+    '',
+    ...NOT_FOR.map((line) => `- ${line}`),
+    '',
+    '## How to call it',
+    '',
+    ...howToCall(),
     '',
     '## Data',
     '',
@@ -201,8 +252,61 @@ function sourceLinks(urls: string[], dates: string[]): string {
   return urls.map((url, i) => `[${dates[i] || 'source'}](${url})`).join(', ')
 }
 
-/** `/index.md`: the tracker as one Markdown document an agent can read whole. */
+function frontMatter(title: string, path: string, payload: TrackerJsonPayload): string[] {
+  return ['---', `title: ${title}`, `url: ${SITE_URL}${path}`, `data_checked: ${payload.runStatus.lastChecked}`, `license: ${DATA_LICENSE}`, '---', '']
+}
+
+function supplierMarkdownPath(pageUrl: string): string {
+  return `${pageUrl.replace(/\/?$/, '/')}index.md`
+}
+
+/**
+ * `/index.md`: the front page as Markdown, and the answer to `Accept:
+ * text/markdown` on `/`. It is an index, not the whole dataset: each supplier's
+ * figures are on /suppliers.md and its own page, and the events on /events.md,
+ * so every page stays under MARKDOWN_PAGE_BUDGET as coverage grows.
+ */
 export function trackerMarkdown(payload: TrackerJsonPayload, events: EventsJsonPayload): string {
+  const domainNames = new Map(payload.domains.map((d) => [d.id, d.name]))
+  const out: string[] = [
+    ...frontMatter(PRODUCT_TITLE, '/', payload),
+    `# ${PRODUCT_TITLE}`,
+    '',
+    SITE_DESCRIPTION,
+    '',
+    ...RULES.map((rule) => `- ${rule}`),
+    '',
+    '## Read next',
+    '',
+    `- [Every supplier with its figures](${absolute('/suppliers.md')}): each figure, its period, source and certified flag.`,
+    `- [Events, ${events.window.from} to ${events.window.to}](${absolute('/events.md')}): ${events.events.length} dated events with sources.`,
+    `- [Guide for agents](${absolute('/llms.txt')}): when to use this site and how to read it.`,
+    `- Machine-readable copies: [tracker.json](${absolute('/tracker.json')}), [tracker.csv](${absolute('/tracker.csv')}), ` +
+      `[events.json](${absolute('/events.json')}), [events.csv](${absolute('/events.csv')}). Field guide: [/data/](${absolute('/data/')}).`,
+    '',
+    '## Market domains',
+    '',
+    ...payload.domains.map((d) => `- **${d.name}** (\`${d.id}\`): ${d.scope}`),
+    '',
+    '## Suppliers',
+    '',
+    'Each supplier links its own page as Markdown, with its figures, quarterly revenue and events.',
+    '',
+    '| Supplier | Type | Market domains | Figures |',
+    '|---|---|---|---|',
+  ]
+  const figureCount = new Map<string, number>()
+  for (const f of payload.figures) figureCount.set(f.supplierId, (figureCount.get(f.supplierId) ?? 0) + 1)
+  for (const s of [...payload.suppliers].sort((a, b) => a.name.localeCompare(b.name))) {
+    const domains = displayDomainIds(s).map((id) => domainNames.get(id) ?? id).join(', ')
+    out.push(`| [${mdCell(s.name)}](${supplierMarkdownPath(s.pageUrl)}) | ${s.kind} | ${mdCell(domains)} | ${figureCount.get(s.id) ?? 0} |`)
+  }
+  out.push('')
+  return out.join('\n')
+}
+
+/** `/suppliers.md`: every supplier with each of its figures, period and source. */
+export function suppliersMarkdown(payload: TrackerJsonPayload): string {
   const domainNames = new Map(payload.domains.map((d) => [d.id, d.name]))
   const figuresBySupplier = new Map<string, TrackerJsonPayload['figures']>()
   for (const f of payload.figures) {
@@ -211,31 +315,16 @@ export function trackerMarkdown(payload: TrackerJsonPayload, events: EventsJsonP
     figuresBySupplier.set(f.supplierId, list)
   }
   const out: string[] = [
-    '---',
-    `title: ${PRODUCT_TITLE}`,
-    `url: ${SITE_URL}/`,
-    `data_checked: ${payload.runStatus.lastChecked}`,
-    `license: ${DATA_LICENSE}`,
-    '---',
+    ...frontMatter(`Suppliers · ${PRODUCT_TITLE}`, '/suppliers.md', payload),
+    `# Suppliers and their figures`,
     '',
-    `# ${PRODUCT_TITLE}`,
-    '',
-    SITE_DESCRIPTION,
+    `Part of ${PRODUCT_TITLE}. Index: [${SITE_URL}/index.md](${absolute('/index.md')}). Events: [${SITE_URL}/events.md](${absolute('/events.md')}).`,
     '',
     ...RULES.map((rule) => `- ${rule}`),
     '',
-    `Machine-readable copies: [tracker.json](${SITE_URL}/tracker.json), [tracker.csv](${SITE_URL}/tracker.csv), ` +
-      `[events.json](${SITE_URL}/events.json), [events.csv](${SITE_URL}/events.csv). Guide: [/data/](${SITE_URL}/data/).`,
-    '',
-    '## Market domains',
-    '',
-    ...payload.domains.map((d) => `- **${d.name}** (\`${d.id}\`): ${d.scope}`),
-    '',
-    `## Suppliers (${payload.suppliers.length})`,
-    '',
   ]
   for (const s of [...payload.suppliers].sort((a, b) => a.name.localeCompare(b.name))) {
-    out.push(`### ${s.name}`, '')
+    out.push(`## ${s.name}`, '')
     out.push(`- id: \`${s.id}\` · type: ${s.kind} · domains: ${displayDomainIds(s).map((id) => domainNames.get(id) ?? id).join(', ')} · page: ${s.pageUrl}`)
     for (const f of figuresBySupplier.get(s.id) ?? []) {
       const period = f.period ? ` (${f.period})` : ''
@@ -244,13 +333,40 @@ export function trackerMarkdown(payload: TrackerJsonPayload, events: EventsJsonP
     }
     out.push('')
   }
-  out.push(`## Events, ${events.window.from} to ${events.window.to} (${events.events.length})`, '')
-  out.push('| Date | Supplier | Type | Event | Source |', '|---|---|---|---|---|')
+  return out.join('\n')
+}
+
+/** `/events.md`: the trailing 12 months of events as one table. */
+export function eventsMarkdown(payload: TrackerJsonPayload, events: EventsJsonPayload): string {
+  const out: string[] = [
+    ...frontMatter(`Events · ${PRODUCT_TITLE}`, '/events.md', payload),
+    `# Events, ${events.window.from} to ${events.window.to}`,
+    '',
+    `Part of ${PRODUCT_TITLE}. Index: [${SITE_URL}/index.md](${absolute('/index.md')}). The same events as JSON: [events.json](${absolute('/events.json')}).`,
+    '',
+    '| Date | Supplier | Type | Event | Source |',
+    '|---|---|---|---|---|',
+  ]
   for (const e of events.events) {
     out.push(`| ${e.date} | ${mdCell(e.supplierName)} | ${e.type} | ${mdCell(e.text)} | ${sourceLinks(e.sourceUrls, e.sourceDates)} |`)
   }
   out.push('')
   return out.join('\n')
+}
+
+/** `/404.md`: the body served with HTTP 404 when a missing path is requested with `Accept: text/markdown`. */
+export function notFoundMarkdown(): string {
+  return [
+    '# Page not found',
+    '',
+    `There is no page at this address on ${PRODUCT_TITLE}. The HTTP status is 404.`,
+    '',
+    `- Start with the guide for agents: [${SITE_URL}/llms.txt](${absolute('/llms.txt')})`,
+    `- The front page as Markdown: [${SITE_URL}/index.md](${absolute('/index.md')})`,
+    `- Every page: [${SITE_URL}/sitemap.xml](${absolute('/sitemap.xml')})`,
+    `- Company pages are at ${SITE_URL}/companies/<company>/. Each company's address is pageUrl in [/tracker.json](${absolute('/tracker.json')}).`,
+    '',
+  ].join('\n')
 }
 
 /** `/data/index.md`: the data page as Markdown. */
@@ -279,7 +395,7 @@ export function dataPageMarkdown(payload: TrackerJsonPayload): string {
     '',
     '## Markdown',
     '',
-    `The front page as Markdown is ${SITE_URL}/index.md, and this page is ${SITE_URL}/data/index.md. Each HTML page links its Markdown copy in its head and in an HTTP Link header.`,
+    `The front page as Markdown is ${SITE_URL}/index.md, and this page is ${SITE_URL}/data/index.md. Each HTML page links its Markdown copy in its head and in an HTTP Link header. The front page, this page and each company page also return their Markdown copy at the same address when the request sends \`Accept: text/markdown\`. Each Markdown page stays under about 25,000 tokens.`,
     '',
     '## License',
     '',

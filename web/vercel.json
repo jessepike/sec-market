@@ -28,13 +28,21 @@
     {
       "source": "/",
       "headers": [
-        { "key": "Link", "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </tracker.json>; rel=\"alternate\"; type=\"application/json\", </llms.txt>; rel=\"help\"" }
+        { "key": "Link", "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </tracker.json>; rel=\"alternate\"; type=\"application/json\", </llms.txt>; rel=\"help\"" },
+        { "key": "Vary", "value": "Accept" }
       ]
     },
     {
       "source": "/data/",
       "headers": [
-        { "key": "Link", "value": "</data/index.md>; rel=\"alternate\"; type=\"text/markdown\"" }
+        { "key": "Link", "value": "</data/index.md>; rel=\"alternate\"; type=\"text/markdown\"" },
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    {
+      "source": "/companies/([a-z0-9-]+)/",
+      "headers": [
+        { "key": "Vary", "value": "Accept" }
       ]
     },
     {

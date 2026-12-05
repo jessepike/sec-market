@@ -1778,3 +1778,16 @@ added: `:official:3` (the company-news RSS feed) and `:citation:TR-ghas-1-alt` (
 2026-12-03). The transition stays additive and inverts to J; the old sources stay as known gaps.
 D-158's RSS date mode changes existing sources, so it is not additive and is not part of this change;
 it still waits for its own transition. Promotion waits for the owner's card.
+
+**D-161 · 2026-12-05 — Agent readiness: Markdown at the same address, Markdown 404, split index.md.**
+The owner asked (2026-12-05) to fix five agent-readiness findings from an outside audit (score 75/100).
+Done without a new service or cost: (1) the release package's static routes, built by
+`web/scripts/pipeline/artifacts.py`, now send a page's prebuilt Markdown copy when a request's Accept
+header names `text/markdown` (`/`, `/data/`, `/companies/<slug>/`), with `Vary: Accept`, and a missing path
+gets `/404.md` with status 404. The gate's route allowlist gains `has`, limited to request-header
+conditions. vercel.json rewrites could not do this because Vercel checks files first (D-139 note), so
+the Vercel Git preview does not negotiate; production does. (2) `/index.md` is now an index (about 14K
+characters) linking `/suppliers.md` and `/events.md`; no value was dropped. (3) `/llms.txt` gains
+"When to use this site" and "How to call it". (4) The front page title becomes "Security Market
+Pulse: a facts-only security market tracker" and its JSON-LD gains keywords. Search ranking for the
+brand still needs outside links, which only the owner can earn.

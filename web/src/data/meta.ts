@@ -37,6 +37,13 @@ export const JUDGED_AS_OF_ISO = '2026-08-17'
 export const WEEK_MOVES_ENDING_ISO = '2026-08-17'
 export const PRODUCT_TITLE = 'Security Market Pulse'
 export const SITE_URL = 'https://securitymarketpulse.com'
+/** Front page <title>. Names the product in plain words so the brand and what it is can be found together. */
+export const HOME_TITLE = 'Security Market Pulse: a facts-only security market tracker'
+/**
+ * Front page JSON-LD keywords, most specific first. Each one appears in the
+ * front page's title or body text; generate-seo.ts fails the build if not.
+ */
+export const HOME_KEYWORDS = ['security market tracker', 'revenue', 'funding', 'acquisitions', 'SEC filings']
 export const AUTHOR_NAME = 'Jesse Pike'
 export const CONTACT_EMAIL = 'jp@jessepike.dev'
 /** License for the published data and pages (owner decision, 2026-11-06, D-139). */
