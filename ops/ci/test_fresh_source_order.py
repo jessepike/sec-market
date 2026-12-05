@@ -57,6 +57,21 @@ class FreshSourceOrderTests(unittest.TestCase):
         self.assertEqual(summary['byKind'], {'calls|kind:rss': 2, 'documents|kind:outside-task': 1})
         self.assertEqual(summary['topSources']['calls|source:bigid:official:1'], 2)
 
+    def test_never_reviewed_sources_keep_a_slice_of_the_model_budget(self):
+        pipeline = object.__new__(engine.Pipeline)
+        pipeline.held_for = {'bigid:official:1', 'claroty:official:1'}
+        pipeline._spend_context().source = 'orca:official:2'
+        self.assertEqual(pipeline._held_slice('calls', 160), 8)
+        self.assertEqual(pipeline._held_slice('documents', 80), 4)
+        self.assertEqual(pipeline._held_slice('fetches', 999), 0)
+        pipeline._spend_context().source = 'bigid:official:1'
+        self.assertEqual(pipeline._held_slice('calls', 160), 0)
+        pipeline._spend_context().source = 'orca:official:2'
+        pipeline.held_for = {f'x:{i}' for i in range(100)}
+        self.assertEqual(pipeline._held_slice('calls', 160), 80)
+        pipeline.held_for = set()
+        self.assertEqual(pipeline._held_slice('calls', 160), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
