@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "kind": "additive_roster_transition",
+  "kind": "roster_and_rss_date_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "d3c8a119be4371b00fbeb1c31b3632d06c4d2dfa690fdb8321ab73bb941b4a8f",
+  "activatedContractSha256": "f663d8e2a29048c0229e58e3a5060b8e2090416a280e75b94476d1f0113c3476",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -315,7 +315,34 @@
     ]
   },
   "modelChanges": {
-    "maxCallsPerRun": {"base": 80, "activated": 160},
-    "maxDocumentsPerRun": {"base": 40, "activated": 80}
-  }
+    "maxCallsPerRun": {
+      "base": 80,
+      "activated": 160
+    },
+    "maxDocumentsPerRun": {
+      "base": 40,
+      "activated": 80
+    }
+  },
+  "rssDateModeSourceIds": [
+    "rubrik:official:2",
+    "trend-micro:official:2",
+    "github-advanced-security:official:2",
+    "semgrep:official:2",
+    "black-duck:official:2",
+    "jfrog:official:2",
+    "rapid7:official:2",
+    "checkpoint-email:official:3",
+    "ping-identity:official:3",
+    "sonatype:official:2",
+    "xage:official:2",
+    "tines:official:2",
+    "cdw:official:1",
+    "insight:official:1",
+    "guidepoint:official:1",
+    "xalient:official:1",
+    "tekstream:official:1",
+    "tenable:official:1",
+    "github-advanced-security:official:3"
+  ]
 }

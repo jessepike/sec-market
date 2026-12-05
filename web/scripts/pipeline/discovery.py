@@ -5,11 +5,12 @@ import io
 import re
 import zlib
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
-from contracts import digest, require, instant, utcnow
+from contracts import RSS_DATE_MODE, digest, require, instant, utcnow
 from regulatory import SEC_FILING_FORMS
 
 
@@ -944,7 +945,26 @@ def scoped(url, source):
     return p.scheme == "https" and p.hostname in source["allowedHosts"] and any(p.path.startswith(prefix) for prefix in source["scopePrefixes"])
 
 
-def xml_links(body, base):
+def rss_publication_day(value, kind):
+    """Publication only; UTC day. Missing, malformed or timezone-free dates are unknown."""
+    if not value or not value.strip():
+        return None
+    try:
+        if kind == 'rss':
+            timestamp = parsedate_to_datetime(value.strip())
+        else:
+            if 'T' not in value:
+                return None
+            timestamp = instant(value.strip())
+        if timestamp.tzinfo is None:
+            return None
+        return timestamp.astimezone(timezone.utc).date().isoformat()
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def xml_links(body, base, rss_date_mode=None):
+    require(rss_date_mode in (None, RSS_DATE_MODE), "Unknown RSS date mode")
     body = decoded_discovery_body(body)
     class NoDoctypeTreeBuilder(ET.TreeBuilder):
         def doctype(self, name, pubid, system):
@@ -952,6 +972,7 @@ def xml_links(body, base):
     root = ET.fromstring(body, parser=ET.XMLParser(target=NoDoctypeTreeBuilder()))
     kind = root.tag.rsplit("}", 1)[-1]
     links, indexes, modified = [], [], {}
+    publication_dates = {}
     if kind in ("urlset", "sitemapindex"):
         for element in root.iter():
             if element.tag.rsplit("}", 1)[-1] == "loc" and element.text:
@@ -968,14 +989,26 @@ def xml_links(body, base):
         for entry in root.iter():
             if entry.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
                 continue
+            dates = set()
+            if rss_date_mode == RSS_DATE_MODE:
+                tags = ('pubDate',) if kind == 'rss' else (
+                    '{http://www.w3.org/2005/Atom}published', 'published')
+                dates = {day for e in entry if e.tag in tags
+                         if (day := rss_publication_day(e.text, kind)) is not None}
             for element in entry:
                 if element.tag.rsplit("}", 1)[-1] == "link":
                     value = element.attrib.get("href") or element.text
                     if value and element.attrib.get("rel", "alternate") == "alternate":
-                        links.append(urljoin(base, value.strip()))
+                        target = urljoin(base, value.strip())
+                        links.append(target)
+                        if dates:
+                            publication_dates.setdefault(target, set()).update(dates)
     else:
         raise ValueError("Unsupported XML discovery format")
-    return {"kind": kind, "links": sorted(set(links)), "indexes": sorted(set(indexes)), "modified": modified}
+    result = {"kind": kind, "links": sorted(set(links)), "indexes": sorted(set(indexes)), "modified": modified}
+    if rss_date_mode == RSS_DATE_MODE:
+        result["publicationDates"] = {url: sorted(days) for url, days in publication_dates.items()}
+    return result
 
 
 def discover_q4_press_list(source, request):
@@ -1076,6 +1109,10 @@ def discover(source, request):
     if source["kind"] == "sec_index" or source["kind"] == "sec_documents" and 'regulatoryIssuer' in source:
         return discover_regulatory_index(source, request)
     queue, seen, items, observations, item_dates, item_modified = [source["url"]], set(), set(), [], {}, {}
+    rss_date_mode = source.get("rssDateMode")
+    require("rssDateMode" not in source or
+            (source["kind"] == "rss" and rss_date_mode == RSS_DATE_MODE), "Invalid RSS date mode")
+    rss_dates = {}
     highest_orca_page = 1
     orca_mode = source.get("htmlCompleteness") == ORCA_HTML_MODE
     source_html_mode = source.get('htmlCompleteness') in (PING_HTML_MODE, PING_HTML_MODE_V2, PING_HTML_MODE_V3,
@@ -1190,8 +1227,19 @@ def discover(source, request):
             raise
         content = body.lstrip()
         if content.startswith(b"<?xml") or re.match(br"<(rss|feed|urlset|sitemapindex)\b", content):
-            parsed = xml_links(body, url)
+            parsed = xml_links(body, url, rss_date_mode)
             item_modified.update(parsed["modified"])
+            if rss_date_mode == RSS_DATE_MODE:
+                for target, days in parsed.get("publicationDates", {}).items():
+                    if scoped(target, source):
+                        rss_dates.setdefault(target, set()).update(days)
+                        if len(rss_dates[target]) == 1:
+                            day = next(iter(rss_dates[target]))
+                            item_dates[target] = item_modified[target] = day
+                        else:
+                            # Conflicting duplicate publication dates are unknown.
+                            item_dates.pop(target, None)
+                            item_modified.pop(target, None)
             for index in parsed["indexes"]:
                 require(urlsplit(index).hostname in source["allowedHosts"], "Unapproved sitemap host")
                 if index not in seen:

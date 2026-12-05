@@ -53,6 +53,10 @@ text/markdown`), a Markdown 404, `/index.md` split into `/suppliers.md` and `/ev
 use" section in `/llms.txt`, and a plainer front page title with JSON-LD keywords. Negotiation lives in
 the release package's routes, so it can only be checked on production after the next release.
 
+## D-158 candidate
+
+Versioned RSS dates and reversible transition prepared on an isolated branch; full offline suites and archived-evidence rehearsal remain required before integration. No production changes or runs. Trend Micro article access and quarter rollover remain separate SEC-080 work.
+
 ## Open owner decisions
 
 - Email digest inputs (SEC-060).

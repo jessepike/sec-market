@@ -6,6 +6,9 @@ from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 
+RSS_DATE_MODE = 'publication-date-v1'
+
+
 class ContractError(ValueError):
     pass
 
@@ -81,6 +84,9 @@ def validate_contract(contract):
         require(source["supplierId"] in supplier_ids, "Orphan source binding")
         require(source["registration"] in ("verified", "candidate"), "Unknown source registration")
         require(source["kind"] in ("sec_facts", "sec_submissions", "sec_documents", "sec_index", "official_discovery", "rss", "sitemap", "html_index", "q4_press_list", "citation"), "Unknown collector kind")
+        if "rssDateMode" in source:
+            require(source["kind"] == "rss" and source["rssDateMode"] == RSS_DATE_MODE,
+                    "Invalid RSS date mode")
         if source['kind'] == 'q4_press_list':
             from q4_qualification_origin import validate_source
             validate_source(source)

@@ -15,6 +15,18 @@ export function invertRoster(contract, transition) {
   const suppliers = new Set(transition.addedSuppliers), sources = new Set(transition.addedSources)
   const appended = transition.appendedSourceIds
   const base = JSON.parse(JSON.stringify(contract))
+  if (transition.kind === 'roster_and_rss_date_transition') {
+    const ids = transition.rssDateModeSourceIds
+    const rss = base.sources.filter(s => s.kind === 'rss')
+    demand(Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length &&
+      ids.length === rss.length && rss.every(s => ids.includes(s.id)), 'RSS_DATE_TRANSITION_INVENTORY_DIFFERS')
+    demand(base.sources.every(s => ids.includes(s.id) ? s.rssDateMode === 'publication-date-v1' :
+      !Object.hasOwn(s, 'rssDateMode')), 'RSS_DATE_TRANSITION_MODE_DIFFERS')
+    for (const s of rss) delete s.rssDateMode
+  } else {
+    demand(transition.kind === 'additive_roster_transition' && !Object.hasOwn(transition, 'rssDateModeSourceIds'),
+      'RSS_DATE_TRANSITION_KIND_DIFFERS')
+  }
   demand([...suppliers].every(id => contract.suppliers.some(s => s.id === id)) &&
     [...sources].every(id => contract.sources.some(s => s.id === id)), 'ROSTER_TRANSITION_ADDITION_MISSING')
   base.suppliers = base.suppliers.filter(s => !suppliers.has(s.id))
@@ -39,7 +51,7 @@ export function rosterBaseFor(web, current, wanted) {
   const path = resolve(web, '../contracts/roster-transition.json')
   if (!existsSync(path)) return null
   const transition = JSON.parse(readFileSync(path, 'utf8'))
-  if (transition.kind !== 'additive_roster_transition' || transition.baseContractSha256 !== wanted ||
+  if (!['additive_roster_transition', 'roster_and_rss_date_transition'].includes(transition.kind) || transition.baseContractSha256 !== wanted ||
     transition.activatedContractSha256 !== hash(current)) return null
   const base = invertRoster(current, transition)
   demand(hash(base) === wanted, 'ROSTER_TRANSITION_INVERSE_DIFFERS')

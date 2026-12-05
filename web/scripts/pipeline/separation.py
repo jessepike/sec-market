@@ -2,7 +2,7 @@
 import copy
 import json
 
-from contracts import digest, instant, require
+from contracts import RSS_DATE_MODE, digest, instant, require
 from selection import collection_policy
 
 MODE = 'daily_intake_with_separate_history'
@@ -112,6 +112,11 @@ def _judged(context, current):
     ids, now = context['supplier'].get('sourceIds'), current['supplier'].get('sourceIds')
     if isinstance(ids, list) and isinstance(now, list) and len(ids) < len(now) and now[:len(ids)] == ids:
         judged['supplier'] = dict(context['supplier'], sourceIds=now)
+    # D-158 changes scheduling only. Historical target contracts retain their old rules.
+    source, target = context['source'], current['source']
+    if (source.get('kind') == target.get('kind') == 'rss' and
+            target.get('rssDateMode') == RSS_DATE_MODE and 'rssDateMode' not in source):
+        judged['source'] = dict(source, rssDateMode=RSS_DATE_MODE)
     return judged
 
 

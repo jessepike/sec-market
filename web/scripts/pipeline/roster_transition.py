@@ -11,10 +11,11 @@ import copy
 import json
 from pathlib import Path
 
-from contracts import digest, require
+from contracts import RSS_DATE_MODE, digest, require
 
 BASE_SHA256 = '47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a'
 KIND = 'additive_roster_transition'
+RSS_KIND = 'roster_and_rss_date_transition'
 # D-148: the daily AI budget may change with the roster, as a declared base-to-activated pair
 # that inversion restores. Nothing else in J's model block may change.
 MODEL_BUDGET_KEYS = frozenset({'maxCallsPerRun', 'maxDocumentsPerRun'})
@@ -26,16 +27,22 @@ def load_transition(path=TRANSITION):
     if not path.exists():
         return None
     value = json.loads(path.read_bytes())
-    require(type(value) is dict and set(value) - {'modelChanges'} == {'schemaVersion', 'kind', 'baseContractSha256',
+    require(type(value) is dict and set(value) - {'modelChanges', 'rssDateModeSourceIds'} == {'schemaVersion', 'kind', 'baseContractSha256',
                                                   'activatedContractSha256', 'addedSuppliers', 'addedSources',
                                                   'appendedSourceIds'} and
-            value['schemaVersion'] == 1 and value['kind'] == KIND and value['baseContractSha256'] == BASE_SHA256,
+            value['schemaVersion'] == 1 and value['kind'] in (KIND, RSS_KIND) and value['baseContractSha256'] == BASE_SHA256,
             'ROSTER_TRANSITION_SHAPE_DIFFERS')
     require(all(type(value[k]) is list and all(type(x) is str for x in value[k]) and len(set(value[k])) == len(value[k])
                 for k in ('addedSuppliers', 'addedSources')), 'ROSTER_TRANSITION_LISTS_INVALID')
     require(type(value['appendedSourceIds']) is dict and all(
         type(ids) is list and ids and all(type(i) is str for i in ids) for ids in value['appendedSourceIds'].values()),
         'ROSTER_TRANSITION_APPENDS_INVALID')
+    require((value['kind'] == RSS_KIND) == ('rssDateModeSourceIds' in value),
+            'RSS_DATE_TRANSITION_KIND_DIFFERS')
+    if value['kind'] == RSS_KIND:
+        ids = value['rssDateModeSourceIds']
+        require(type(ids) is list and ids and all(type(x) is str for x in ids) and
+                len(ids) == len(set(ids)), 'RSS_DATE_TRANSITION_LIST_INVALID')
     changes = value.get('modelChanges', {})
     require(type(changes) is dict and set(changes) <= MODEL_BUDGET_KEYS and all(
         type(change) is dict and set(change) == {'base', 'activated'} and
@@ -49,6 +56,20 @@ def invert(contract, transition):
     added_suppliers, added_sources = set(transition['addedSuppliers']), set(transition['addedSources'])
     appended = transition['appendedSourceIds']
     base = copy.deepcopy(contract)
+    if transition['kind'] == RSS_KIND:
+        ids = transition['rssDateModeSourceIds']
+        require(len(ids) == len(set(ids)) and set(ids) ==
+                {s['id'] for s in base['sources'] if s['kind'] == 'rss'},
+                'RSS_DATE_TRANSITION_INVENTORY_DIFFERS')
+        require(all(('rssDateMode' not in s) if s['id'] not in ids else
+                    s.get('rssDateMode') == RSS_DATE_MODE for s in base['sources']),
+                'RSS_DATE_TRANSITION_MODE_DIFFERS')
+        for source in base['sources']:
+            if source['id'] in ids:
+                del source['rssDateMode']
+    else:
+        require(transition['kind'] == KIND and 'rssDateModeSourceIds' not in transition,
+                'RSS_DATE_TRANSITION_KIND_DIFFERS')
     present_suppliers = {s['id'] for s in contract['suppliers']}
     present_sources = {s['id'] for s in contract['sources']}
     require(added_suppliers <= present_suppliers and added_sources <= present_sources,
