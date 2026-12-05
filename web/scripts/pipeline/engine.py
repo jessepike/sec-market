@@ -113,6 +113,10 @@ class Pipeline:
                 # Within those, a source that has never had a single page reviewed goes
                 # ahead of ones that already have, so one company is not starved for weeks.
                 unreviewed = {sid for sid in fresh if self._never_reviewed(sid)}
+                # Hold back a small slice of the daily model budget for each of them until
+                # its own task has run. Without this, sources that finish fetching sooner
+                # spend the whole budget first (Dec 5: 154 of 160 calls went to sitemaps).
+                self.held_for = {t["sourceId"] for t in plan["tasks"] if t["sourceId"] in unreviewed}
                 tasks = sorted(plan["tasks"], key=lambda t: (priority.get(self.sources.get(t["sourceId"], {}).get("kind"), 3),
                                                              t["sourceId"] not in fresh, t["sourceId"] not in unreviewed,
                                                              digest({"day": day, "task": t["taskId"]})))
@@ -160,6 +164,14 @@ class Pipeline:
 
     def _task(self, plan, task):
         self._spend_context().source = task["sourceId"]
+        try:
+            return self._run_task(plan, task)
+        finally:
+            self._spend_context().source = None
+            with self.budget_lock:
+                self.__dict__.get("held_for", set()).discard(task["sourceId"])
+
+    def _run_task(self, plan, task):
         if not self.force_refresh:
             reusable = self._reusable_receipt(plan, task)
             if reusable is not None:
@@ -631,10 +643,21 @@ class Pipeline:
             with self.store.lock("daily-budget-reservation", blocking=True):
                 previous = self.store.read(f"heads/{self.budget_name}.json")
                 counts = dict(previous or {"calls": 0, "documents": 0, "fetches": 0})
-                require(counts.get(kind, 0) < limit, f"{kind.upper()}_BUDGET_EXHAUSTED")
+                require(counts.get(kind, 0) < limit - self._held_slice(kind, limit), f"{kind.upper()}_BUDGET_EXHAUSTED")
                 counts[kind] = counts.get(kind, 0) + 1
                 self.store.compare_and_swap(self.budget_name, previous, counts)
             self._tally_spend(kind)
+
+    HELD_PER_SOURCE = {"calls": 4, "documents": 2}
+
+    def _held_slice(self, kind, limit):
+        """Budget kept back for never-reviewed new sources whose task has not run yet.
+        A held source spends from its own slice; everyone else stops short of it."""
+        held = self.__dict__.get("held_for", set())
+        per = self.HELD_PER_SOURCE.get(kind, 0)
+        if not held or not per or getattr(self._spend_context(), "source", None) in held:
+            return 0
+        return min(per * len(held), limit // 2)
 
     def _spend_context(self):
         if not hasattr(self, "_spend_local"):
@@ -653,7 +676,7 @@ class Pipeline:
         """Where this run's model calls and documents went, largest first. Not part of any receipt."""
         spend = getattr(self, "budget_spend", {})
         by_kind = {k: v for k, v in spend.items() if "|kind:" in k}
-        top = sorted(((v, k) for k, v in spend.items() if "|source:" in k), reverse=True)[:25]
+        top = sorted(((v, k) for k, v in spend.items() if "|source:" in k and not k.startswith("fetches|")), reverse=True)[:25]
         return {"byKind": dict(sorted(by_kind.items())), "topSources": {k: v for v, k in top}}
 
     def _reusable_receipt(self, plan, task):
