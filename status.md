@@ -1,7 +1,7 @@
 ---
 project: Security Market Pulse
 stage: Operate
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Current state
@@ -9,7 +9,18 @@ updated: 2026-12-02
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 
-## Today (2026-12-02, 16:30 UTC)
+## Dec 4 collector incident (19:55 PST)
+
+- Run 47277819281 failed with InvalidOperation. The retained summary identifies no exact candidate.
+- Preview already contains 37163a0 (malformed amounts held instead of crashing) and bfa3e17 (successful gate rehearsal). Main remains 28f158ca.
+- Scheduled run 47397166151 completed with gaps: 373/738 intake tasks, zero model calls.
+  Independent gate 47412322624 passed and publisher 47419336892 acknowledged release 41.
+  This is operational recovery, not full coverage or proof that the permanent fix is live.
+- This isolated review branch adds a finite-amount guard and regression tests for live/replay
+  and mixed candidates. Local Decimal membership reproduction verified; full suite pending.
+  Do not promote or run production under this investigation's authorization.
+
+## Previous checkpoint (2026-12-02, 16:30 UTC)
 
 - The site is live and updates itself, but it is **not yet durable**. Collections failed on Nov 23,
   Nov 30 and Dec 1; the Dec 2 release was missed. Every incident and its fix:
