@@ -1,7 +1,8 @@
 /**
  * Agent access files (D-139). Called from generate-feed.ts after
  * dist/tracker.json is written. Writes, beside the HTML site:
- *   dist/llms.txt, dist/index.md, dist/data/index.md,
+ *   dist/llms.txt, dist/index.md, dist/suppliers.md, dist/events.md,
+ *   dist/404.md, dist/data/index.md,
  *   dist/tracker.csv, dist/events.json, dist/events.csv, dist/filings.csv.
  * Every value comes from the builders in src/data/agentExport.ts, which read
  * the same data the page renders. verify-dist.ts checks each file.
@@ -11,9 +12,12 @@ import { resolve } from 'node:path'
 import {
   dataPageMarkdown,
   eventsCsv,
+  eventsMarkdown,
   eventsJsonPayload,
   filingsCsv,
   llmsTxt,
+  notFoundMarkdown,
+  suppliersMarkdown,
   trackerCsv,
   trackerJsonPayload,
   trackerMarkdown,
@@ -26,7 +30,7 @@ import type { TrackerDomain } from '../src/data/tracker/domains.ts'
 import type { TrackerEvent } from '../src/data/tracker/events.ts'
 import type { TrackerSupplier } from '../src/data/tracker/suppliers.ts'
 
-export const AGENT_FILES = ['llms.txt', 'index.md', 'data/index.md', 'tracker.csv', 'events.json', 'events.csv', 'filings.csv'] as const
+export const AGENT_FILES = ['llms.txt', 'index.md', 'suppliers.md', 'events.md', '404.md', 'data/index.md', 'tracker.csv', 'events.json', 'events.csv', 'filings.csv'] as const
 
 export function writeAgentFiles(
   suppliers: TrackerSupplier[],
@@ -43,6 +47,9 @@ export function writeAgentFiles(
   const files: Record<(typeof AGENT_FILES)[number], string> = {
     'llms.txt': llmsTxt(tracker, eventsPayload.events.length),
     'index.md': trackerMarkdown(tracker, eventsPayload),
+    'suppliers.md': suppliersMarkdown(tracker),
+    'events.md': eventsMarkdown(tracker, eventsPayload),
+    '404.md': notFoundMarkdown(),
     'data/index.md': dataPageMarkdown(tracker),
     'tracker.csv': trackerCsv(tracker),
     'events.json': JSON.stringify(eventsPayload, null, 2) + '\n',

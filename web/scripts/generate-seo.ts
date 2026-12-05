@@ -33,6 +33,8 @@ import { marketCall } from '../src/data/market.ts'
 import {
   AUTHOR_NAME,
   DATA_LICENSE_URL,
+  HOME_KEYWORDS,
+  HOME_TITLE,
   LAST_UPDATED_ISO,
   PRODUCT_TITLE,
   SITE_DESCRIPTION,
@@ -81,6 +83,15 @@ function readTitle(html: string): string {
 }
 
 const frontHtml = readFileSync(htmlPath, 'utf8')
+
+// Front page keywords must name things the page itself says (title or text),
+// or search engines and agents read them as unsupported.
+{
+  const frontText = frontHtml.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').toLowerCase()
+  if (!frontHtml.includes(`<title>${HOME_TITLE}</title>`)) fail(`front page <title> is not HOME_TITLE ("${HOME_TITLE}")`)
+  const missing = HOME_KEYWORDS.filter((k) => !frontText.includes(k.toLowerCase()))
+  if (missing.length > 0) fail(`front page keywords not found in the page: ${missing.join(', ')}`)
+}
 
 // --- OG staleness gate (front page only) ------------------------------------
 // assets-src/og.svg bakes SITE_HEADLINE into the image as literal text; it is
@@ -305,6 +316,9 @@ function structuredDataFor(routeEntry: RouteEntry, html: string) {
     headline: SITE_HEADLINE,
     description: readDescription(html),
     abstract: SITE_DESCRIPTION,
+    // Product terms for search engines and agents that look up the brand with
+    // what it is. Each term also appears on the page (title or body text).
+    keywords: HOME_KEYWORDS,
     inLanguage: 'en',
     isAccessibleForFree: true,
     datePublished: LAST_UPDATED_ISO,

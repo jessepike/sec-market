@@ -3,6 +3,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import subprocess
 import sys
@@ -821,6 +822,77 @@ class PipelineTests(unittest.TestCase):
         artifact=self.static_artifact();files=unpack(self.store.get(artifact['archive']))
         for path in ['../escape','functions/injected.func/index.js']:
             with self.assertRaises(ContractError):unpack(pack({**files,path:b'malicious'}))
+
+    def markdown_artifact_routes(self):
+        dist=Path(self.temp.name)/'dist-md';(dist/'companies/crowdstrike').mkdir(parents=True);(dist/'data').mkdir()
+        for name in ['index.html','index.md','404.md','data/index.html','data/index.md','companies/crowdstrike/index.html','companies/crowdstrike/index.md']:
+            (dist/name).write_text(name)
+        (dist/'app-release.json').write_text(json.dumps({'appRevision':'a'*40}))
+        config=json.loads((Path(__file__).resolve().parents[1]/'vercel.json').read_text())
+        artifact=build_artifact(self.store,dist,config)
+        return json.loads(unpack(self.store.get(artifact['archive']))['config.json'])['routes']
+
+    @staticmethod
+    def route_request(routes,files,path,accept):
+        """A small model of Vercel's static route phases, enough to check the intent of the routes:
+        routes before the filesystem handle run first, then the filesystem, then routes after it on a miss."""
+        def match(route,p):
+            if not re.fullmatch(route['src'],p):return None
+            for c in route.get('has',[]):
+                value={'accept':accept}.get(c['key'],'')
+                if not re.fullmatch(c['value'],value):return None
+            return re.fullmatch(route['src'],p)
+        split=routes.index({'handle':'filesystem'});headers={}
+        def resolve(p):
+            name=p.lstrip('/')+('index.html' if p.endswith('/') else '')
+            return name if 'static/'+name in files else None
+        for route in routes[:split]:
+            m=match(route,path)
+            if not m:continue
+            headers.update(route.get('headers',{}))
+            if 'dest' in route:
+                dest=m.expand(route['dest'].replace('$1',r'\1'));found=resolve(dest)
+                return (200 if found else 404),headers,found
+        found=resolve(path)
+        if found:return 200,headers,found
+        for route in routes[split+1:]:
+            m=match(route,path)
+            if m:
+                headers.update(route.get('headers',{}))
+                return route.get('status',200),headers,resolve(route['dest'])
+        return 404,headers,None
+
+    def test_markdown_negotiation_routes_serve_markdown_copies_and_a_markdown_404(self):
+        routes=self.markdown_artifact_routes()
+        files={'static/'+n for n in ['index.html','index.md','404.md','data/index.html','data/index.md','companies/crowdstrike/index.html','companies/crowdstrike/index.md']}
+        md='text/markdown, text/plain;q=0.5';html='text/html,application/xhtml+xml,*/*;q=0.8'
+        self.assertEqual(self.route_request(routes,files,'/',md)[0::2],(200,'index.md'))
+        self.assertEqual(self.route_request(routes,files,'/',md)[1]['Content-Type'],'text/markdown; charset=utf-8')
+        self.assertEqual(self.route_request(routes,files,'/',md)[1]['Vary'],'Accept')
+        status,headers,body=self.route_request(routes,files,'/',html)
+        self.assertEqual((status,body),(200,'index.html'));self.assertEqual(headers['Vary'],'Accept')
+        self.assertEqual(self.route_request(routes,files,'/data/',md)[0::2],(200,'data/index.md'))
+        self.assertEqual(self.route_request(routes,files,'/companies/crowdstrike/',md)[0::2],(200,'companies/crowdstrike/index.md'))
+        self.assertEqual(self.route_request(routes,files,'/companies/crowdstrike/',html)[0::2],(200,'companies/crowdstrike/index.html'))
+        status,headers,body=self.route_request(routes,files,'/__missing-probe',md)
+        self.assertEqual((status,body,headers['Content-Type'],headers['Vary']),(404,'404.md','text/markdown; charset=utf-8','Accept'))
+        self.assertEqual(self.route_request(routes,files,'/__missing-probe',html)[0::2],(404,None))
+        # Direct file URLs keep working for every client.
+        self.assertEqual(self.route_request(routes,files,'/index.md',html)[0::2],(200,'index.md'))
+
+    def test_markdown_routes_are_absent_without_markdown_copies(self):
+        artifact=self.static_artifact()
+        routes=json.loads(unpack(self.store.get(artifact['archive']))['config.json'])['routes']
+        self.assertEqual(routes,[{'handle':'filesystem'}])
+
+    def test_prebuilt_archive_allows_only_request_header_conditions(self):
+        artifact=self.static_artifact();files=unpack(self.store.get(artifact['archive']))
+        for condition in [{'type':'cookie','key':'session','value':'x'},{'type':'host','value':'evil.example'},{'type':'query','key':'q'}]:
+            config={'version':3,'routes':[{'src':'^/$','has':[condition],'dest':'/index.md'},{'handle':'filesystem'}]}
+            with self.assertRaises(ContractError):unpack(pack({**files,'config.json':json.dumps(config).encode()}))
+        for route in [{'src':'^/$','middlewarePath':'mw'},{'src':'^/$','missing':[]},{'src':'^/$','has':[{'type':'header','key':'accept'}],'dest':'https://evil.example/'}]:
+            config={'version':3,'routes':[route,{'handle':'filesystem'}]}
+            with self.assertRaises(ContractError):unpack(pack({**files,'config.json':json.dumps(config).encode()}))
 
     def test_official_vercel_adapter_uploads_only_prebuilt_output(self):
         artifact=self.static_artifact();seen=[]

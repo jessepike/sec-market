@@ -13,6 +13,26 @@ from contracts import canonical, digest, require
 
 RECEIPT = "static/deployment-receipt.json"
 
+# Markdown content negotiation, done in static routing so the deployment stays
+# files only (no function or middleware). A request whose Accept header names
+# text/markdown gets the page's prebuilt Markdown copy at the same URL, and a
+# missing path gets /404.md with status 404. Browsers never send text/markdown,
+# so HTML responses are unchanged. vercel.json rewrites cannot do this: Vercel
+# checks the filesystem before rewrites, so index.html always won.
+MARKDOWN_ACCEPT = [{"type": "header", "key": "accept", "value": ".*text/markdown.*"}]
+MARKDOWN_HEADERS = {"Content-Type": "text/markdown; charset=utf-8", "Vary": "Accept"}
+MARKDOWN_PAGES = r"^/((?:data/|companies/[a-z0-9-]+/)?)$"
+
+
+def markdown_routes(files):
+    """(before filesystem, after filesystem) routes for the Markdown copies present in the build."""
+    before, after = [], []
+    if "static/index.md" in files:
+        before.append({"src": MARKDOWN_PAGES, "has": MARKDOWN_ACCEPT, "dest": "/$1index.md", "headers": MARKDOWN_HEADERS})
+    if "static/404.md" in files:
+        after.append({"src": "^/.*$", "has": MARKDOWN_ACCEPT, "status": 404, "dest": "/404.md", "headers": MARKDOWN_HEADERS})
+    return before, after
+
 
 def inventory(files):
     return [{"path": name, "sha256": digest(body), "bytes": len(body)} for name, body in sorted(files.items()) if name != RECEIPT]
@@ -35,7 +55,10 @@ def unpack(body):
     config = json.loads(result["config.json"])
     require(config.get("version") == 3 and set(config).issubset({"version", "routes", "overrides"}), "Unexpected executable build configuration")
     for route in config.get("routes", []):
-        require(set(route).issubset({"src", "headers", "continue", "handle", "status", "dest"}), "Unexpected route capability")
+        require(set(route).issubset({"src", "headers", "continue", "handle", "status", "dest", "has"}), "Unexpected route capability")
+        # A condition may only read request headers (Markdown negotiation), never cookies, query or host.
+        require(all(isinstance(c, dict) and c.get("type") == "header" and set(c).issubset({"type", "key", "value"})
+                    for c in route.get("has", [])), "Unexpected route condition")
         require(not route.get("dest", "").startswith(("http:", "https:", "//")), "External rewrite prohibited")
     return result
 
@@ -61,7 +84,10 @@ def build_artifact(store, dist, vercel_config):
             require(key != RECEIPT, "Receipt must be detached after payload testing")
             files[key] = path.read_bytes()
     routes = [{"src": h["source"], "headers": {v["key"]: v["value"] for v in h["headers"]}, "continue": True} for h in vercel_config.get("headers", [])]
+    before, after = markdown_routes(files)
+    routes.extend(before)
     routes.append({"handle": "filesystem"})
+    routes.extend(after)
     files["config.json"] = canonical({"version": 3, "routes": routes})
     archive = pack(files)
     unpack(archive)
