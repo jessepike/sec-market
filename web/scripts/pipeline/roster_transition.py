@@ -11,7 +11,7 @@ import copy
 import json
 from pathlib import Path
 
-from contracts import digest, require
+from contracts import ContractError, digest, require
 
 BASE_SHA256 = '47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a'
 KIND = 'additive_roster_transition'
@@ -75,6 +75,40 @@ def invert(contract, transition):
     return base
 
 
+def earlier_successor(contract, transition):
+    """The declared transition narrowed to what an earlier successor of J contains.
+
+    A roster change only adds: each later transition keeps every earlier addition and
+    adds more. Old receipts are re-verified under the contract they ran with, so the
+    contract one roster change back (for example D-157, before D-160 added two sources)
+    must still resolve to J. It does only through additions listed in today's reviewed
+    transition, in the same order, and only when removing them gives J byte for byte;
+    anything else is refused. Dec 5 2026: without this, the first collection after D-160
+    failed with QUALIFICATION_ACTIVATION_NOT_EXTERNALLY_AUTHENTICATED.
+    """
+    suppliers = {s['id'] for s in contract['suppliers']}
+    sources = {s['id'] for s in contract['sources']}
+    narrowed = copy.deepcopy(transition)
+    narrowed['addedSuppliers'] = [s for s in transition['addedSuppliers'] if s in suppliers]
+    narrowed['addedSources'] = [s for s in transition['addedSources'] if s in sources]
+    appended = {}
+    for owner, ids in transition['appendedSourceIds'].items():
+        present = [i for i in ids if i in sources]
+        require(present == ids[:len(present)], 'ROSTER_TRANSITION_EARLIER_APPEND_ORDER_DIFFERS')
+        if present:
+            appended[owner] = present
+    narrowed['appendedSourceIds'] = appended
+    changes = {}
+    for key, change in transition.get('modelChanges', {}).items():
+        value = contract['model'].get(key)
+        require(value in (change['base'], change['activated']), 'ROSTER_TRANSITION_MODEL_CHANGE_DIFFERS')
+        if value == change['activated']:
+            changes[key] = change
+    narrowed['modelChanges'] = changes
+    narrowed['activatedContractSha256'] = digest(contract)
+    return narrowed
+
+
 def is_roster_successor(contract, transition=None):
     transition = transition if transition is not None else load_transition()
     return bool(transition) and digest(contract) == transition['activatedContractSha256']
@@ -85,8 +119,9 @@ def base_contract(contract, transition=None):
     if digest(contract) == BASE_SHA256:
         return contract
     transition = transition if transition is not None else load_transition()
-    require(transition is not None and digest(contract) == transition['activatedContractSha256'],
-            'ROSTER_TRANSITION_NOT_AUTHORIZED')
+    require(transition is not None, 'ROSTER_TRANSITION_NOT_AUTHORIZED')
+    if digest(contract) != transition['activatedContractSha256']:
+        transition = earlier_successor(contract, transition)
     base = invert(contract, transition)
     require(digest(base) == BASE_SHA256, 'ROSTER_TRANSITION_INVERSE_DIFFERS')
     return base
@@ -97,4 +132,11 @@ def authority_contract(contract):
     transition = load_transition()
     if transition and digest(contract) == transition['activatedContractSha256']:
         return base_contract(contract, transition)
+    if (transition and type(contract) is dict and {'suppliers', 'sources', 'model'} <= set(contract)
+            and digest(contract) != BASE_SHA256):
+        # An earlier roster successor (an old receipt's own contract) also judges as J.
+        try:
+            return base_contract(contract, transition)
+        except ContractError:
+            pass
     return contract
