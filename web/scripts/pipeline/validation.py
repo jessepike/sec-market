@@ -87,7 +87,9 @@ def verify_statement(candidate, observation, store, review, supplier, policy_has
     require(not re.search(r"\b(rumou?r|denied|not confirmed)\b", lowered), "Unresolved source claim")
     if candidate["amount"] is not None:
         require(candidate["currency"] in ("USD", "EUR", "GBP", "JPY", "CAD", "AUD"), "Currency missing or unsupported")
-        require(candidate_amount(candidate["amount"]) in numbers(quote), "Source number does not match candidate")
+        amount = candidate_amount(candidate["amount"])
+        # Signaling NaN is unhashable; preserve the existing rejection reason for nonfinite amounts on replay.
+        require(amount.is_finite() and amount in numbers(quote), "Source number does not match candidate")
         marker = {"USD": r"\$|USD|US dollars", "EUR": r"€|EUR|euros", "GBP": r"£|GBP|pounds", "JPY": r"¥|JPY|yen", "CAD": r"CAD|C\$", "AUD": r"AUD|A\$"}[candidate["currency"]]
         require(re.search(marker, quote, re.I) is not None, "Currency is not evidenced")
     if "up to" in lowered:
