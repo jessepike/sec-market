@@ -1,101 +1,113 @@
 {
-  "checkedAt": "2026-10-21T04:45:24.489Z",
-  "windowEnd": "2026-10-21",
+  "checkedAt": "2026-12-06T08:24:13.743Z",
+  "windowEnd": "2026-12-06",
   "checks": [
     {
       "supplierId": "crwd",
       "url": "https://data.sec.gov/submissions/CIK0001535527.json",
-      "checkedAt": "2026-10-21T04:45:18.215Z",
+      "checkedAt": "2026-12-06T05:32:26.971501Z",
       "status": "checked"
     },
     {
       "supplierId": "zscaler",
       "url": "https://data.sec.gov/submissions/CIK0001713683.json",
-      "checkedAt": "2026-10-21T04:45:18.534Z",
+      "checkedAt": "2026-12-06T05:32:28.761643Z",
       "status": "checked"
     },
     {
       "supplierId": "panw",
       "url": "https://data.sec.gov/submissions/CIK0001327567.json",
-      "checkedAt": "2026-10-21T04:45:18.862Z",
+      "checkedAt": "2026-12-06T05:32:24.668099Z",
       "status": "checked"
     },
     {
       "supplierId": "fortinet",
       "url": "https://data.sec.gov/submissions/CIK0001262039.json",
-      "checkedAt": "2026-10-21T04:45:19.877Z",
+      "checkedAt": "2026-12-06T05:32:33.859013Z",
       "status": "checked"
     },
     {
       "supplierId": "cloudflare",
       "url": "https://data.sec.gov/submissions/CIK0001477333.json",
-      "checkedAt": "2026-10-21T04:45:20.190Z",
+      "checkedAt": "2026-12-06T05:32:35.188794Z",
       "status": "checked"
     },
     {
       "supplierId": "okta",
       "url": "https://data.sec.gov/submissions/CIK0001660134.json",
-      "checkedAt": "2026-10-21T04:45:20.508Z",
+      "checkedAt": "2026-12-06T05:32:24.950131Z",
       "status": "checked"
     },
     {
       "supplierId": "sailpoint",
       "url": "https://data.sec.gov/submissions/CIK0002030781.json",
-      "checkedAt": "2026-10-21T04:45:20.838Z",
+      "checkedAt": "2026-12-06T05:32:24.063450Z",
       "status": "checked"
     },
     {
       "supplierId": "s1",
       "url": "https://data.sec.gov/submissions/CIK0001583708.json",
-      "checkedAt": "2026-10-21T04:45:21.149Z",
+      "checkedAt": "2026-12-06T05:32:29.653800Z",
       "status": "checked"
     },
     {
       "supplierId": "rubrik",
       "url": "https://data.sec.gov/submissions/CIK0001943896.json",
-      "checkedAt": "2026-10-21T04:45:21.908Z",
+      "checkedAt": "2026-12-06T05:32:29.078360Z",
       "status": "checked"
     },
     {
       "supplierId": "varonis",
       "url": "https://data.sec.gov/submissions/CIK0001361113.json",
-      "checkedAt": "2026-10-21T04:45:22.220Z",
+      "checkedAt": "2026-12-06T05:32:26.591708Z",
       "status": "checked"
     },
     {
       "supplierId": "netskope",
       "url": "https://data.sec.gov/submissions/CIK0002063196.json",
-      "checkedAt": "2026-10-21T04:45:22.550Z",
+      "checkedAt": "2026-12-06T05:32:27.643461Z",
       "status": "checked"
     },
     {
       "supplierId": "tenable",
       "url": "https://data.sec.gov/submissions/CIK0001660280.json",
-      "checkedAt": "2026-10-21T04:45:22.984Z",
+      "checkedAt": "2026-12-06T05:32:25.535854Z",
       "status": "checked"
     },
     {
       "supplierId": "qualys",
       "url": "https://data.sec.gov/submissions/CIK0001107843.json",
-      "checkedAt": "2026-10-21T04:45:23.300Z",
+      "checkedAt": "2026-12-06T05:32:21.774059Z",
       "status": "checked"
     },
     {
       "supplierId": "rapid7",
       "url": "https://data.sec.gov/submissions/CIK0001560327.json",
-      "checkedAt": "2026-10-21T04:45:23.726Z",
+      "checkedAt": "2026-12-06T05:32:26.288085Z",
       "status": "checked"
     },
     {
       "supplierId": "commvault",
       "url": "https://data.sec.gov/submissions/CIK0001169561.json",
-      "checkedAt": "2026-10-21T04:45:24.174Z",
+      "checkedAt": "2026-12-06T05:32:24.396852Z",
       "status": "checked"
     },
     {
       "supplierId": "jfrog",
       "url": "https://data.sec.gov/submissions/CIK0001800667.json",
-      "checkedAt": "2026-10-21T04:45:24.486Z",
+      "checkedAt": "2026-12-06T05:32:22.260561Z",
+      "status": "checked"
+    },
+    {
+      "supplierId": "f5",
+      "url": "https://data.sec.gov/submissions/CIK0001048695.json",
+      "checkedAt": "2026-12-06T05:32:17.236376Z",
+      "status": "checked"
+    },
+    {
+      "supplierId": "akamai",
+      "url": "https://data.sec.gov/submissions/CIK0001086222.json",
+      "checkedAt": "2026-12-06T05:32:19.060211Z",
       "status": "checked"
     }
   ]
