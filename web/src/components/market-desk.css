@@ -230,7 +230,8 @@
 .company-momentum__chart time { font-size: 11px; color: #62676a; }
 .company-momentum__peers { margin: 20px 0 8px; }
 .company-momentum__grid { background: white; border: 1px solid #dfe1de; border-radius: 10px; overflow: hidden; border-top: 1px solid #dfe1de; }
-.momentum__row.is-highlight { background: #eef4ff; box-shadow: inset 3px 0 #1f5fc8; }
+/* The marker sits in the card padding, left of the name, so it never covers the first letter. */
+.momentum__row.is-highlight { background: #eef4ff; box-shadow: -8px 0 #eef4ff, 8px 0 #eef4ff, -11px 0 #1f5fc8; }
 .momentum__others li.is-highlight { background: #eef4ff; }
 @media(max-width:640px) {
   .company-momentum__stats { grid-template-columns: repeat(2,minmax(0,1fr)); }.company-momentum__stat { border-bottom: 1px solid #e6e7e3; padding: 10px; }.company-momentum__stat strong { font-size: 21px; }
