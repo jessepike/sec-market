@@ -10,7 +10,7 @@
  */
 import health from '../generated/healthFacts.json' with { type: 'json' }
 import { isCertifiedSupplier } from './certification'
-import { formatOwnershipCompact, suppliersForDomain } from './derive'
+import { abbreviateDollar, formatOwnershipCompact, suppliersForDomain } from './derive'
 import { trackerDomains } from './domains'
 import type { TrackerDomain } from './domains'
 import { joinNames, shortSupplierName } from './names'
@@ -183,9 +183,9 @@ function others(domainId: string, ranked: Set<string>): OtherCompany[] {
       ? `Public company. Bought ${joinNames(bought)}`
       : supplier.revenue && !isCertifiedSupplier(supplier.id)
         ? `${supplier.revenue.latest.yoyGrowth} revenue growth, company-reported`
-        : supplier.headlineMetric && !supplier.lastRound ? `${supplier.headlineMetric.label} ${supplier.headlineMetric.value}`
+        : supplier.headlineMetric && !supplier.lastRound ? `${supplier.headlineMetric.label} ${abbreviateDollar(supplier.headlineMetric.value)}`
           // A short company-stated figure rides beside the last round; a long one stays on the company page.
-          : supplier.headlineMetric && supplier.headlineMetric.value.length <= 40 ? `${fmt(supplier)} · ${supplier.headlineMetric.label.replace(/ \(company-stated[^)]*\)/, '')} ${supplier.headlineMetric.value}, company-stated`
+          : supplier.headlineMetric && supplier.headlineMetric.value.length <= 40 ? `${fmt(supplier)} · ${supplier.headlineMetric.label.replace(/ \(company-stated[^)]*\)/, '')} ${abbreviateDollar(supplier.headlineMetric.value)}, company-stated`
             : fmt(supplier)
     // The card keeps round, amount and date; the asides stay in the tooltip and on the company page.
     const fact = factWith(compactRound), full = factWith(formatOwnershipCompact)

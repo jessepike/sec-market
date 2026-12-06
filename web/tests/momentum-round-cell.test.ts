@@ -15,3 +15,9 @@ test('domain cards show round, amount and date; the full text stays in the toolt
     if (o.detail) assert.ok(o.detail.length > o.fact.length, o.supplier.id)
   }
 })
+
+test('company-stated amounts in the domain cards read in the site unit ("$415M", not "$415 million")', () => {
+  for (const d of domainMomentum()) for (const g of d.otherGroups) for (const o of g.companies) {
+    assert.ok(!/\$[\d.,]+\s*(million|billion)\b/i.test(o.fact), `${o.supplier.id}: ${o.fact}`)
+  }
+})
