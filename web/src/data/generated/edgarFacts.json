@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:24:03.977Z",
+  "generatedAt": "2026-12-07T07:19:37.377Z",
   "suppliers": [
     {
       "id": "crwd",
@@ -164,7 +164,7 @@
         "2018-01-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2020)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:21.523153Z",
+        "checkedAt": "2026-12-07T05:31:13.730886Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
       }
@@ -333,7 +333,7 @@
         "2017-07-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2019)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:28.756404Z",
+        "checkedAt": "2026-12-07T05:31:03.257100Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "sha256": "48d48a36d610d10fcceb1dc09ad003a30d0d4dbe7e99ab78992c631a9570ac3f"
       }
@@ -501,7 +501,7 @@
         "2017-07-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2019)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:23.421898Z",
+        "checkedAt": "2026-12-07T05:31:04.092314Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "sha256": "a1e58d53a63189c6a2ff057acc503008366212e312d0eb429c0cdea613c5561c"
       }
@@ -669,7 +669,7 @@
         "2017-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2019)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:32.461100Z",
+        "checkedAt": "2026-12-07T05:31:01.200927Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "sha256": "b29f9cfd9dc88b77b7ee4e957ac36599da40d1923ff1102ae0c82f3c2c78f1ae"
       }
@@ -838,7 +838,7 @@
         "2018-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2020)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:37.743471Z",
+        "checkedAt": "2026-12-07T05:31:15.230237Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "sha256": "133dc2f16d0c041aed84439f6f5569235b26a75006c02a74aa8cd2d891994fc0"
       }
@@ -1007,7 +1007,7 @@
         "2018-01-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2020)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:21.232513Z",
+        "checkedAt": "2026-12-07T05:31:11.073708Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "sha256": "25f74ade034fc0e909b26538087a483ff908af4d088165b47445a83db5acf7c9"
       }
@@ -1175,7 +1175,7 @@
         "2024-01-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2026)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:32.484123Z",
+        "checkedAt": "2026-12-07T05:31:10.219613Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "sha256": "d31f2c9865a8a3e2e3e362086ba45eddd4b8ad52a892aba51d0738d3a3742ac5"
       }
@@ -1344,7 +1344,7 @@
         "2021-01-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2023)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:35.114410Z",
+        "checkedAt": "2026-12-07T05:31:09.531921Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "sha256": "31648c6be5245580507fdd468b17d29cee6ed0a410f8efddd102675120633b31"
       }
@@ -1512,7 +1512,7 @@
         "2023-01-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2025)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:33.323537Z",
+        "checkedAt": "2026-12-07T05:31:02.241131Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "sha256": "22594f09569e09dc6bacd4816706066abe23542ded75ac5141bce01a8ef45f05"
       }
@@ -1680,7 +1680,7 @@
         "2016-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2018)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:34.819086Z",
+        "checkedAt": "2026-12-07T05:31:10.095781Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "sha256": "bfcd7bb0d7ebbc168c3d1974f7fafd3a2c3b72a9655df45f01e7cba6de8f0a0c"
       }
@@ -1849,7 +1849,7 @@
         "2025-01-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2026)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:28.174879Z",
+        "checkedAt": "2026-12-07T05:31:13.396222Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "sha256": "e2c18e4b7a66efcd03b4ba1df3eeabbb0d3886b09f29ed1d1e440cd550afe939"
       }
@@ -2017,7 +2017,7 @@
         "2016-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2018)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:21.622416Z",
+        "checkedAt": "2026-12-07T05:31:00.566254Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "sha256": "d467a41c772a3448377f486f745ec049c8b81ae3530390431290579b335dd8c2"
       }
@@ -2183,7 +2183,7 @@
       },
       "notes": [],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:23.045496Z",
+        "checkedAt": "2026-12-07T05:31:08.148218Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "sha256": "f0605b424ef3ff4e4fe6e967e97ab2448726645c7705c3099e899a4cd87fe553"
       }
@@ -2352,7 +2352,7 @@
         "2017-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2019)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:22.869911Z",
+        "checkedAt": "2026-12-07T05:31:01.834056Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "sha256": "66f936c003cac75cf1dbb8a568f0791058a56523422e5510a12a21da4bcb9330"
       }
@@ -2520,7 +2520,7 @@
         "2016-03-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2018)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:30.680990Z",
+        "checkedAt": "2026-12-07T05:31:00.158713Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "sha256": "7634bf7644061fe22fb4db05267a53aad02f017507bffd6515616b2cbbad125b"
       }
@@ -2689,7 +2689,7 @@
         "2019-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2021)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:33.126710Z",
+        "checkedAt": "2026-12-07T05:31:12.587264Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "sha256": "e1085e12a4946c54c29082884e58309d21125af08720cd7e19dd2dfcb9326916"
       }
@@ -2857,7 +2857,7 @@
         "2017-09-30: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2019)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:15.176272Z",
+        "checkedAt": "2026-12-07T05:30:59.290594Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001048695.json",
         "sha256": "bd670c10466cdd2b35e18dbd83ac246e8811d6c58110c21d7e4e4069860f7fc2"
       }
@@ -3025,7 +3025,7 @@
         "2016-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2018)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:19.761362Z",
+        "checkedAt": "2026-12-07T05:30:54.789257Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001086222.json",
         "sha256": "a95d270abe638614e4bad75ddf18922cde37fc1f03091696a25f51e54e90a755"
       }
@@ -3193,7 +3193,7 @@
         "2016-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2018)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:17.120379Z",
+        "checkedAt": "2026-12-07T05:30:55.124971Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001402057.json",
         "sha256": "b2af9df23455df5608379c082784d59870917207ff1b865024964232e1abd6b0"
       }
@@ -3361,7 +3361,7 @@
         "2016-12-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2018)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:18.678750Z",
+        "checkedAt": "2026-12-07T05:30:56.150660Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000932696.json",
         "sha256": "749d6b7391e6546de7584426a96ed5f5fa1829984980cf52ef9eb188d4cbe30b"
       }
@@ -3535,7 +3535,7 @@
         "2017-03-31: annual fact present but could not find all three preceding quarters to derive Q4 (fy 2019)."
       ],
       "sourceCheck": {
-        "checkedAt": "2026-12-06T05:32:15.677113Z",
+        "checkedAt": "2026-12-07T05:30:58.436834Z",
         "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001022408.json",
         "sha256": "ae91428e8354dff271f114f4adcb7f78b3d2f4700d0fa0a26cdfb876e80a1fee"
       }
@@ -3575,147 +3575,147 @@
   "checks": [
     {
       "supplierId": "crwd",
-      "checkedAt": "2026-12-06T05:32:21.523153Z",
+      "checkedAt": "2026-12-07T05:31:13.730886Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
       "status": "checked",
       "sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
     },
     {
       "supplierId": "zscaler",
-      "checkedAt": "2026-12-06T05:32:28.756404Z",
+      "checkedAt": "2026-12-07T05:31:03.257100Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
       "status": "checked",
       "sha256": "48d48a36d610d10fcceb1dc09ad003a30d0d4dbe7e99ab78992c631a9570ac3f"
     },
     {
       "supplierId": "panw",
-      "checkedAt": "2026-12-06T05:32:23.421898Z",
+      "checkedAt": "2026-12-07T05:31:04.092314Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
       "status": "checked",
       "sha256": "a1e58d53a63189c6a2ff057acc503008366212e312d0eb429c0cdea613c5561c"
     },
     {
       "supplierId": "fortinet",
-      "checkedAt": "2026-12-06T05:32:32.461100Z",
+      "checkedAt": "2026-12-07T05:31:01.200927Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
       "status": "checked",
       "sha256": "b29f9cfd9dc88b77b7ee4e957ac36599da40d1923ff1102ae0c82f3c2c78f1ae"
     },
     {
       "supplierId": "cloudflare",
-      "checkedAt": "2026-12-06T05:32:37.743471Z",
+      "checkedAt": "2026-12-07T05:31:15.230237Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
       "status": "checked",
       "sha256": "133dc2f16d0c041aed84439f6f5569235b26a75006c02a74aa8cd2d891994fc0"
     },
     {
       "supplierId": "okta",
-      "checkedAt": "2026-12-06T05:32:21.232513Z",
+      "checkedAt": "2026-12-07T05:31:11.073708Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
       "status": "checked",
       "sha256": "25f74ade034fc0e909b26538087a483ff908af4d088165b47445a83db5acf7c9"
     },
     {
       "supplierId": "sailpoint",
-      "checkedAt": "2026-12-06T05:32:32.484123Z",
+      "checkedAt": "2026-12-07T05:31:10.219613Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
       "status": "checked",
       "sha256": "d31f2c9865a8a3e2e3e362086ba45eddd4b8ad52a892aba51d0738d3a3742ac5"
     },
     {
       "supplierId": "s1",
-      "checkedAt": "2026-12-06T05:32:35.114410Z",
+      "checkedAt": "2026-12-07T05:31:09.531921Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
       "status": "checked",
       "sha256": "31648c6be5245580507fdd468b17d29cee6ed0a410f8efddd102675120633b31"
     },
     {
       "supplierId": "rubrik",
-      "checkedAt": "2026-12-06T05:32:33.323537Z",
+      "checkedAt": "2026-12-07T05:31:02.241131Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
       "status": "checked",
       "sha256": "22594f09569e09dc6bacd4816706066abe23542ded75ac5141bce01a8ef45f05"
     },
     {
       "supplierId": "varonis",
-      "checkedAt": "2026-12-06T05:32:34.819086Z",
+      "checkedAt": "2026-12-07T05:31:10.095781Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
       "status": "checked",
       "sha256": "bfcd7bb0d7ebbc168c3d1974f7fafd3a2c3b72a9655df45f01e7cba6de8f0a0c"
     },
     {
       "supplierId": "netskope",
-      "checkedAt": "2026-12-06T05:32:28.174879Z",
+      "checkedAt": "2026-12-07T05:31:13.396222Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
       "status": "checked",
       "sha256": "e2c18e4b7a66efcd03b4ba1df3eeabbb0d3886b09f29ed1d1e440cd550afe939"
     },
     {
       "supplierId": "tenable",
-      "checkedAt": "2026-12-06T05:32:21.622416Z",
+      "checkedAt": "2026-12-07T05:31:00.566254Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
       "status": "checked",
       "sha256": "d467a41c772a3448377f486f745ec049c8b81ae3530390431290579b335dd8c2"
     },
     {
       "supplierId": "qualys",
-      "checkedAt": "2026-12-06T05:32:23.045496Z",
+      "checkedAt": "2026-12-07T05:31:08.148218Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
       "status": "checked",
       "sha256": "f0605b424ef3ff4e4fe6e967e97ab2448726645c7705c3099e899a4cd87fe553"
     },
     {
       "supplierId": "rapid7",
-      "checkedAt": "2026-12-06T05:32:22.869911Z",
+      "checkedAt": "2026-12-07T05:31:01.834056Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
       "status": "checked",
       "sha256": "66f936c003cac75cf1dbb8a568f0791058a56523422e5510a12a21da4bcb9330"
     },
     {
       "supplierId": "commvault",
-      "checkedAt": "2026-12-06T05:32:30.680990Z",
+      "checkedAt": "2026-12-07T05:31:00.158713Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
       "status": "checked",
       "sha256": "7634bf7644061fe22fb4db05267a53aad02f017507bffd6515616b2cbbad125b"
     },
     {
       "supplierId": "jfrog",
-      "checkedAt": "2026-12-06T05:32:33.126710Z",
+      "checkedAt": "2026-12-07T05:31:12.587264Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
       "status": "checked",
       "sha256": "e1085e12a4946c54c29082884e58309d21125af08720cd7e19dd2dfcb9326916"
     },
     {
       "supplierId": "f5",
-      "checkedAt": "2026-12-06T05:32:15.176272Z",
+      "checkedAt": "2026-12-07T05:30:59.290594Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001048695.json",
       "status": "checked",
       "sha256": "bd670c10466cdd2b35e18dbd83ac246e8811d6c58110c21d7e4e4069860f7fc2"
     },
     {
       "supplierId": "akamai",
-      "checkedAt": "2026-12-06T05:32:19.761362Z",
+      "checkedAt": "2026-12-07T05:30:54.789257Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001086222.json",
       "status": "checked",
       "sha256": "a95d270abe638614e4bad75ddf18922cde37fc1f03091696a25f51e54e90a755"
     },
     {
       "supplierId": "cdw",
-      "checkedAt": "2026-12-06T05:32:17.120379Z",
+      "checkedAt": "2026-12-07T05:30:55.124971Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001402057.json",
       "status": "checked",
       "sha256": "b2af9df23455df5608379c082784d59870917207ff1b865024964232e1abd6b0"
     },
     {
       "supplierId": "insight",
-      "checkedAt": "2026-12-06T05:32:18.678750Z",
+      "checkedAt": "2026-12-07T05:30:56.150660Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000932696.json",
       "status": "checked",
       "sha256": "749d6b7391e6546de7584426a96ed5f5fa1829984980cf52ef9eb188d4cbe30b"
     },
     {
       "supplierId": "eplus",
-      "checkedAt": "2026-12-06T05:32:15.677113Z",
+      "checkedAt": "2026-12-07T05:30:58.436834Z",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001022408.json",
       "status": "checked",
       "sha256": "ae91428e8354dff271f114f4adcb7f78b3d2f4700d0fa0a26cdfb876e80a1fee"
