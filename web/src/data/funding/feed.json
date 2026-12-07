@@ -1,6 +1,101 @@
 {
   "held": [
     {
+      "amountUsd": 500000,
+      "checkedAt": "2026-12-07",
+      "company": "OpenHack",
+      "companyUrl": "https://openhack.com",
+      "confirmation": "source does not state the amount",
+      "country": "US",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "openhack:2026-11-30:pre-seed-led-by-y-combinator",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.ycombinator.com/companies/openhack",
+      "stage": "Pre-Seed led by Y Combinator",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 27000000,
+      "checkedAt": "2026-12-07",
+      "company": "Mint",
+      "companyUrl": "https://mint.security",
+      "confirmation": "source does not state the amount",
+      "country": "IL",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "mint:2026-11-30:series-a-led-by-accel-and-dell-technologies-capital",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.mint.security/blog/introducing-mint-security",
+      "stage": "Series A led by Accel and Dell Technologies Capital",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 16000000,
+      "checkedAt": "2026-12-07",
+      "company": "Core Technology Systems",
+      "companyUrl": "https://www.core.co.uk",
+      "confirmation": "source does not state the amount",
+      "country": "GB",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "core-technology-systems:2026-11-30:private-equity-round-led-by-bgf",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.bgf.co.uk/posts/news/core-investment/",
+      "stage": "Private Equity round led by BGF",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 152500000,
+      "checkedAt": "2026-12-07",
+      "company": "A10 Networks",
+      "companyUrl": "http://www.a10networks.com",
+      "confirmation": "Form D total amount sold not found",
+      "country": "US",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "a10-networks:2026-11-30:in-post-ipo-equity",
+      "lead": null,
+      "sourceKind": "sec-form-d",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1580808/000119312526485967/d196590dfwp.htm",
+      "stage": "In post-IPO equity",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 500000,
+      "checkedAt": "2026-12-07",
+      "company": "0security",
+      "companyUrl": "https://0.security",
+      "confirmation": "source does not name the company",
+      "country": "CH",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "0security:2026-11-30:pre-seed-led-by-y-combinator",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.ycombinator.com/companies/0security",
+      "stage": "Pre-Seed led by Y Combinator",
+      "weekOf": "2026-11-30"
+    },
+    {
       "amountUsd": 547600,
       "checkedAt": "2026-11-30",
       "company": "Valega Chain Analytics",
@@ -862,6 +957,10 @@
           "baseline": true,
           "firstSeen": "2026-11-06"
         },
+        "qiz-security": {
+          "baseline": false,
+          "firstSeen": "2026-12-07"
+        },
         "sygnia": {
           "baseline": true,
           "firstSeen": "2026-11-06"
@@ -972,18 +1071,190 @@
   },
   "postsProcessed": [
     267,
-    268
+    268,
+    273
   ],
   "retries": {
     "akamai-technologies:2026-11-09:convertible-notes": 1,
     "dreeze:2026-11-09:seed": 1,
     "enginsight:2026-11-02:venture-round": 1,
     "extrordinas:2026-11-16:angel": 2,
-    "inqase:2026-11-23:venture-round-led-by-scalefund": 1,
-    "q-security:2026-11-23:seed-led-by-castle-island-ventures": 1,
-    "stav-ai:2026-11-23:venture-round": 1
+    "inqase:2026-11-23:venture-round-led-by-scalefund": 2,
+    "q-security:2026-11-23:seed-led-by-castle-island-ventures": 2,
+    "stav-ai:2026-11-23:venture-round": 2
   },
   "rounds": [
+    {
+      "amountUsd": 370000000,
+      "checkedAt": "2026-12-07",
+      "company": "Aikido Security",
+      "companyUrl": "https://www.aikido.dev",
+      "confirmation": "company and amount stated on the source",
+      "country": "BE",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "aikido-security:2026-11-30:series-c-led-by-psg-equity",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.aikido.dev/blog/funding-series-c",
+      "stage": "Series C led by PSG Equity",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 250000000,
+      "checkedAt": "2026-12-07",
+      "company": "Eon",
+      "companyUrl": "https://eon.io/",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "eon:2026-11-30:series-e-led-by-georgian",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.eon.io/blog/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era",
+      "stage": "Series E led by Georgian",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 140000000,
+      "checkedAt": "2026-12-07",
+      "company": "Method Security",
+      "companyUrl": "http://www.method.security",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "method-security:2026-11-30:series-b-led-by-elad-gil-and-thrive-capital",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.newswire.com/newsroom/en/computers-technology-and-internet/method-security-raises-140-million-to-shift-the-balance-of-cyber-power-1548130",
+      "stage": "Series B led by Elad Gil and Thrive Capital",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 25000000,
+      "checkedAt": "2026-12-07",
+      "company": "Cyrebro",
+      "companyUrl": "https://www.cyrebro.io/",
+      "confirmation": "company and amount stated on the source",
+      "country": "IL",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "cyrebro:2026-11-30:venture-round-led-by-cipher-ridge-capital",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.cyrebro.io/news/agentic-soc-os",
+      "stage": "Venture Round led by Cipher Ridge Capital",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 10000000,
+      "checkedAt": "2026-12-07",
+      "company": "Rival Security",
+      "companyUrl": "https://rival.security",
+      "confirmation": "company and amount stated on the source",
+      "country": "IL",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "rival-security:2026-11-30:seed-led-by-crv",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://fortune.com/press-releases/rival-security-pay-per-success-cybersecurity-agent-harness-2026-11-30/",
+      "stage": "Seed led by CRV",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 8000000,
+      "checkedAt": "2026-12-07",
+      "company": "Defendify",
+      "companyUrl": "http://www.defendify.com",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "defendify:2026-11-30:series-b-led-by-advantage-capital",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.defendify.com/newsroom/defendify-secures-series-b-to-bring-smarter-stronger-cybersecurity-to-more-organizations/",
+      "stage": "Series B led by Advantage Capital",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 5000000,
+      "checkedAt": "2026-12-07",
+      "company": "KonaSense",
+      "companyUrl": "https://www.konasense.com/",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "konasense:2026-11-30:seed-led-by-14b",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.konasense.com/blog/konasense-raises-5-million-seed",
+      "stage": "Seed led by 14B",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 5000000,
+      "checkedAt": "2026-12-07",
+      "company": "Hardshell",
+      "companyUrl": "https://hardshell.ai/",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "hardshell:2026-11-30:seed-led-by-moonshots-capital-and-good-growth-capital",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://hardshell.ai/posts/hardshell-raises-5m-seed-round",
+      "stage": "Seed led by Moonshots Capital and Good Growth Capital",
+      "weekOf": "2026-11-30"
+    },
+    {
+      "amountUsd": 3500000,
+      "checkedAt": "2026-12-07",
+      "company": "Isomorph",
+      "companyUrl": "https://isomorph.ai",
+      "confirmation": "company and amount stated on the source",
+      "country": "IN",
+      "foundVia": {
+        "issue": 273,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-273"
+      },
+      "id": "isomorph:2026-11-30:seed-led-by-rtp-global",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://techfundingnews.com/isomorph-raises-3-5m-employee-built-ai-apps/",
+      "stage": "Seed led by RTP Global",
+      "weekOf": "2026-11-30"
+    },
     {
       "amountUsd": 12000000,
       "checkedAt": "2026-11-30",
@@ -1537,5 +1808,5 @@
     }
   ],
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30"
+  "updatedAt": "2026-12-07"
 }
