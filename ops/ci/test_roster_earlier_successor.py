@@ -28,7 +28,7 @@ class EarlierSuccessorTests(unittest.TestCase):
         self.assertEqual(digest(rt.base_contract(current, self.transition)), rt.BASE_SHA256)
 
     def test_earlier_roster_contracts_resolve_to_J(self):
-        for commit in ("8e249204", "71a029fc"):  # D-157, D-156
+        for commit in ("79af51f", "8e249204", "71a029fc"):  # D-160, D-157, D-156
             try:
                 old = at(commit)
             except subprocess.CalledProcessError:
