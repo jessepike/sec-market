@@ -596,6 +596,29 @@
           ]
         }
       ]
+    },
+    {
+      "id": "anomali",
+      "name": "Anomali",
+      "domainIds": [
+        "secops"
+      ],
+      "kind": "private",
+      "lastRound": {
+        "date": "2018-01-17",
+        "stage": "Series D",
+        "amount": "$40 million",
+        "lead": "Lumia Capital",
+        "evidenceIds": [
+          "OB-anomali-1"
+        ]
+      },
+      "ownership": {
+        "status": "Independent, venture-backed. It had raised $96 million in total as of January 2018.",
+        "evidenceIds": [
+          "OB-anomali-1"
+        ]
+      }
     }
   ],
   "evidence": [
@@ -1326,6 +1349,26 @@
         "partner"
       ],
       "retrievedAt": "2026-11-20"
+    },
+    {
+      "id": "OB-anomali-1",
+      "title": "Anomali secures $40 million Series D led by Lumia Capital to scale threat detection solution",
+      "organization": "TechCrunch",
+      "publicationDate": "2018-01-17",
+      "economicPeriod": "January 2018",
+      "canonicalUrl": "https://techcrunch.com/2018/01/17/anomali-secures-40-million-series-d-led-by-lumia-capital-to-scale-threat-detection-solution/",
+      "excerpt": "Anomali, a threat detection and mitigation company, announced a hefty $40 million Series D investment today led by Lumia Capital.",
+      "sourceClass": "INDEPENDENT",
+      "interpretation": "",
+      "limitations": "News report by Ron Miller. The same article says: \"Anomali has now raised a total of $96 million.\" No later round found on Anomali's press page as of 2026-12-08.",
+      "conflictingEvidenceIds": [],
+      "artifactLabel": "SEC-MARKET-ONBOARDING-2026-12 / OB-anomali-1",
+      "tags": [
+        "tracker",
+        "onboarding",
+        "secops"
+      ],
+      "retrievedAt": "2026-12-08"
     }
   ],
   "events": [

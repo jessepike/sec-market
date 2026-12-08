@@ -1203,14 +1203,14 @@ class PipelineTests(unittest.TestCase):
         snapshot['secCertification']['claimKeys']=['fixture.revenue'];coverage['checkedAt']='2026-10-16T16:00:00Z'
         with self.assertRaises(ContractError):prepare()
 
-    def test_real_roster_has_all_97_and_honest_gaps(self):
-        # 74 live suppliers plus the 8 onboarding under D-138, the 5 added for application and AI security
-        # and the 10 security solution providers (D-153).
+    def test_real_roster_has_all_98_and_honest_gaps(self):
+        # 74 live suppliers plus the 8 onboarding under D-138, the 5 added for application and AI security,
+        # the 10 security solution providers (D-153) and Anomali (D-162).
         c=validate_contract(json.loads((SCRIPTS.parents[2]/'contracts/market.json').read_text()))
         p=plan_run(c,T)
         # A gate rehearsal swaps in the archived contract, which may predate the newest suppliers;
         # the release gate never sets the flag, so the count stays pinned there.
-        expected=len(c['suppliers']) if os.environ.get('SMP_REHEARSAL_CONTRACT_SUBSTITUTED')=='1' else 97
+        expected=len(c['suppliers']) if os.environ.get('SMP_REHEARSAL_CONTRACT_SUBSTITUTED')=='1' else 98
         self.assertEqual(len(p['supplierIds']),expected)
         self.assertTrue(any(t['kind']=='missing_discovery' for t in p['tasks']))
 

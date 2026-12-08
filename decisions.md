@@ -1791,3 +1791,14 @@ characters) linking `/suppliers.md` and `/events.md`; no value was dropped. (3) 
 "When to use this site" and "How to call it". (4) The front page title becomes "Security Market
 Pulse: a facts-only security market tracker" and its JSON-LD gains keywords. Search ranking for the
 brand still needs outside links, which only the owner can earn.
+
+**D-162 · 2026-12-08 — Add Anomali (security operations).**
+The owner asked (2026-12-08): "can we add https://www.anomali.com/ to marketpulse?" Anomali joins
+through the additive roster transition (still inverts to J) as a private, venture-backed company in
+the security operations domain, with two sources: `anomali:official:1`, its sitemap limited to
+`/press/` (the press list at /press-room/press-releases has no feed), and
+`anomali:citation:OB-anomali-1`, TechCrunch's 2018-01-17 report of its $40 million Series D led by
+Lumia Capital ($96 million raised in total). The round is older than 12 months, so no funding event
+is needed. It shows only in the preview onboarding section until one clean daily run plus all checks
+graduate it. Correction policy restamped and generated data reset to the base-contract set, as in
+D-160.

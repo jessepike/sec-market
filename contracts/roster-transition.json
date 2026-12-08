@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "d3c8a119be4371b00fbeb1c31b3632d06c4d2dfa690fdb8321ab73bb941b4a8f",
+  "activatedContractSha256": "d800c5913adc625697659ccd1e9a278dbed7426397dcd06eee383f7e4c71738b",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -26,7 +26,8 @@
     "trace3",
     "xalient",
     "tekstream",
-    "bitsio"
+    "bitsio",
+    "anomali"
   ],
   "addedSources": [
     "f5:official:1",
@@ -168,7 +169,9 @@
     "tenable:official:1",
     "zscaler:official:1",
     "github-advanced-security:official:3",
-    "github-advanced-security:citation:TR-ghas-1-alt"
+    "github-advanced-security:citation:TR-ghas-1-alt",
+    "anomali:official:1",
+    "anomali:citation:OB-anomali-1"
   ],
   "appendedSourceIds": {
     "checkpoint-sase": [
