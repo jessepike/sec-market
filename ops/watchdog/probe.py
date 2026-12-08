@@ -42,6 +42,20 @@ TRACKED_REASON = re.compile(r"(PUBLIC_)?(DAILY_INTAKE_INCOMPLETE|PROCESSING_PEND
 PUBLISH_GRACE_HOURS = 6
 
 
+def newly_reviewed(coverage, previous):
+    """Pages reviewed since the previous run, summed per source; None without per-source counts."""
+    def counts(receipt):
+        out = {}
+        for row in receipt.get("tasks", []):
+            value = (row.get("processing") or {}).get("reviewedDocuments")
+            if type(value) is int and row.get("sourceId"):
+                out[row["sourceId"]] = value
+        return out
+    now, before = counts(coverage), counts(previous)
+    if not now or not before:
+        return None
+    return sum(max(0, value - before.get(source, 0)) for source, value in now.items())
+
 def collected_contract(main_contract, read_archive, changed_at, now, overdue_hours):
     """Judge the archive under the contract it was collected with.
 
@@ -519,7 +533,15 @@ def triage(result, contract, coverage, previous, known, now):
                 alerts.append("REVIEW_TREND_UNREADABLE")
         else:
             before = previous["processing"]
-            if (now_p["pendingDocuments"] and now_p["reviewedDocuments"] <= before["reviewedDocuments"]
+            newly = newly_reviewed(coverage, previous)
+            if newly is not None:
+                # Totals move when a source's page list comes back partial one day and
+                # whole the next, or when pages age out of the window (Dec 7: 372 "new"
+                # pages were three such sources). Count pages each source newly reviewed.
+                result["newlyReviewedDocuments"] = newly
+                if now_p["pendingDocuments"] and newly == 0:
+                    alerts.append("REVIEW_STALLED")
+            elif (now_p["pendingDocuments"] and now_p["reviewedDocuments"] <= before["reviewedDocuments"]
                     and now_p["pendingDocuments"] >= before["pendingDocuments"]):
                 alerts.append("REVIEW_STALLED")
             result["reviewedSincePreviousRun"] = now_p["reviewedDocuments"] - before["reviewedDocuments"]

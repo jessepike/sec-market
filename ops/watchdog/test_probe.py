@@ -378,6 +378,18 @@ class RegressionTriageTests(unittest.TestCase):
         self.previous["processing"].update(pendingDocuments=100, reviewedDocuments=50)
         self.assertEqual(self.triage()["reasons"], ["REVIEW_STALLED"])
 
+    def test_review_is_judged_per_source_when_counts_are_present(self):
+        # Totals fell because a page list came back partial, but one source reviewed 3 pages.
+        self.previous["processing"].update(pendingDocuments=100, reviewedDocuments=50)
+        self.previous["tasks"] = [dict(t, processing={"reviewedDocuments": 5}) for t in self.previous["tasks"]]
+        self.coverage["tasks"] = [dict(t, processing={"reviewedDocuments": 5}) for t in self.coverage["tasks"]]
+        self.coverage["tasks"][0]["processing"]["reviewedDocuments"] = 8
+        result = self.triage()
+        self.assertTrue(result["healthy"])
+        self.assertEqual(result["newlyReviewedDocuments"], 3)
+        self.coverage["tasks"][0]["processing"]["reviewedDocuments"] = 5
+        self.assertEqual(self.triage()["reasons"], ["REVIEW_STALLED"])
+
     def test_unreadable_review_trend_is_not_counted_as_progress(self):
         self.assertEqual(self.triage(previous=None)["reasons"], ["REVIEW_TREND_UNREADABLE"])
         self.coverage["processing"]["pendingDocuments"] = 0
