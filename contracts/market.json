@@ -9517,6 +9517,43 @@
       "seedEvidenceUrls": [],
       "supplierId": "github-advanced-security",
       "url": "https://blog.github.com/news-insights/company-news/goodbye-github/"
+    },
+    {
+      "allowedHosts": [
+        "www.anomali.com"
+      ],
+      "family": "official_announcements",
+      "id": "anomali:official:1",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/press/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.anomali.com/press/anomali-secures-fedramp-in-process-status"
+      ],
+      "supplierId": "anomali",
+      "url": "https://www.anomali.com/sitemap.xml"
+    },
+    {
+      "allowedHosts": [
+        "techcrunch.com"
+      ],
+      "evidenceId": "OB-anomali-1",
+      "family": "citation_integrity",
+      "id": "anomali:citation:OB-anomali-1",
+      "kind": "citation",
+      "maxPages": 1,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "anomali",
+      "url": "https://techcrunch.com/2018/01/17/anomali-secures-40-million-series-d-led-by-lumia-capital-to-scale-threat-detection-solution/"
     }
   ],
   "suppliers": [
@@ -12996,6 +13033,41 @@
       "sourceIds": [
         "bitsio:official:1",
         "bitsio:citation:OB-bitsio-1"
+      ],
+      "startupStatus": "unclassified"
+    },
+    {
+      "aliases": [
+        "Anomali Inc.",
+        "ThreatStream"
+      ],
+      "domainIds": [
+        "secops"
+      ],
+      "fundingStage": "Series D",
+      "id": "anomali",
+      "kind": "private",
+      "name": "Anomali",
+      "requiredCategories": [
+        "identity_listing",
+        "revenue_growth_history",
+        "operating_metrics",
+        "funding_valuation",
+        "ownership_acquisitions",
+        "leadership",
+        "distress_debt_restructuring",
+        "announcements_results"
+      ],
+      "requiredFamilies": [
+        "official_announcements",
+        "release_distribution",
+        "independent_reporting",
+        "citation_integrity",
+        "investor_acquirer"
+      ],
+      "sourceIds": [
+        "anomali:official:1",
+        "anomali:citation:OB-anomali-1"
       ],
       "startupStatus": "unclassified"
     }
