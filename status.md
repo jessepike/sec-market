@@ -53,6 +53,12 @@ text/markdown`), a Markdown 404, `/index.md` split into `/suppliers.md` and `/ev
 use" section in `/llms.txt`, and a plainer front page title with JSON-LD keywords. Negotiation lives in
 the release package's routes, so it can only be checked on production after the next release.
 
+## Sources and freshness strip (2026-12-08)
+
+On `preview` (ee62b86, `Owner-Review: required`), waiting for the owner's go: a front page panel
+that shows, per kind of source, how many registered sources the last daily check read and why the
+rest were not. Built from `/daily-coverage.json` only. Idea from the Doomsday Desk review.
+
 ## Open owner decisions
 
 - Email digest inputs (SEC-060).
