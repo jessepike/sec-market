@@ -18,6 +18,7 @@ import { entriesInGroup, feedEntries, ledgerNoticeCount, tileSnapshots } from '.
 import type { FeedEntry } from '../data/tracker/feed'
 import { EventIcon } from './EventIcon'
 import { MomentumByDomain } from './MomentumByDomain'
+import { SourceFreshness } from './SourceFreshness'
 import './market-desk.css'
 
 const yearItems = yearChanges()
@@ -297,6 +298,7 @@ export function MarketDesk({ view = 'front' }: { view?: 'front' | 'market' }) {
       </section>
     </div>
     <MomentumByDomain openSupplier={setSupplierId} />
+    <SourceFreshness />
     <nav className="desk-deep-links" aria-label="More detail"><a href="/market/#event-timeline">Twelve months of events</a><a href="/market/#reported-growth">Growth for all public suppliers</a><a href="/market/#market">Every company by domain</a><a href="/coverage/">Companies</a><a href="/funding/">Venture rounds</a></nav>
     {dialogs}
   </div>
