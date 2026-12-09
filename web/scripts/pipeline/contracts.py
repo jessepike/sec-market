@@ -131,6 +131,15 @@ def validate_contract(contract):
                     source['url'] == ('https://www.barracuda.com/content/barracuda-corp/us/en/company/news/'
                                       'jcr:content/root/container/container/news_room.news_room.json') and
                     source['maxPages'] == 1, 'Barracuda newsroom mode requires its exact source and data endpoint')
+        if source.get('htmlCompleteness') == 'prnewswire-issuer-calendar-window-v1':
+            from prnewswire_press_list import LIVE_SOURCES, index_url
+            require(source['kind'] == 'html_index' and source['id'] in LIVE_SOURCES and
+                    source['supplierId'] == source['id'].split(':')[0] and
+                    source['family'] == 'release_distribution' and
+                    source['allowedHosts'] == ['www.prnewswire.com'] and source['url'] == index_url(source['id']) and
+                    source['scopePrefixes'] == ['/news-releases/'] and
+                    type(source['maxPages']) is int and 1 <= source['maxPages'] <= 8,
+                    'PR Newswire issuer mode requires its exact issuer page')
         for mode, supplier_id, host, index in (
                 ('delinea-news-pagination-v1', 'delinea', 'delinea.com', 'https://delinea.com/news'),
                 ('delinea-news-pagination-v2', 'delinea', 'delinea.com', 'https://delinea.com/news'),

@@ -11,6 +11,15 @@ SOURCES = {
     "cato:official:1": ("cato-networks", "Cato Networks"),
     "chainguard:official:1": ("chainguard", "Chainguard"),
 }
+# Live issuer pages read by the daily collector (D-163). SOURCES above stays the sealed
+# Cato/Chainguard set that the retained-window evidence was built on.
+LIVE_SOURCES = {
+    "black-duck:official:3": ("black-duck-software", "Black Duck Software"),
+    "trend-micro:official:3": ("trendai", "TrendAI"),
+    "trend-micro:official:4": ("trend-micro-incorporated", "Trend Micro Incorporated"),
+    "ping-identity:official:4": ("ping-identity", "Ping Identity"),
+}
+ISSUERS = {**SOURCES, **LIVE_SOURCES}
 HOST = "https://www.prnewswire.com"
 MAX_BYTES, MAX_PAGES, MAX_CARDS = 2_000_000, 8, 25
 INERT = {"script", "style", "template", "noscript", "iframe", "object", "textarea", "xmp", "plaintext", "svg", "math"}
@@ -20,6 +29,7 @@ LANGUAGE_PATHS = {
         "no": ("/news-releases/",), "fi": ("/news-releases/",), "sv": ("/news-releases/",),
         "nl": ("/nl/persberichten/",), "da": ("/news-releases/",)},
     "chainguard:official:1": {"en-US": ("/news-releases/",), "in": ("/in/news-releases/",)},
+    **{source_id: {"en-US": ("/news-releases/",)} for source_id in LIVE_SOURCES},
 }
 
 
@@ -79,13 +89,27 @@ def _path(node, ancestors):
 
 
 def index_url(source_id, number=1, *, query_one=False):
-    require(source_id in SOURCES and type(number) is int and 1 <= number <= MAX_PAGES, "PRN_SOURCE_OR_PAGE_INVALID")
-    root = HOST + "/news/" + SOURCES[source_id][0] + "/"
+    require(source_id in ISSUERS and type(number) is int and 1 <= number <= MAX_PAGES, "PRN_SOURCE_OR_PAGE_INVALID")
+    root = HOST + "/news/" + ISSUERS[source_id][0] + "/"
     return root if number == 1 and not query_one else root + "?page=" + str(number) + "&pagesize=25"
 
 
+def _pager_hrefs(source_id, number):
+    """The pager link as PR Newswire writes it: relative query (2025-2026) or issuer path (late 2026)."""
+    query = "?page=" + str(number) + "&pagesize=25"
+    if source_id not in LIVE_SOURCES:
+        return (query,)
+    return (query, "/news/" + ISSUERS[source_id][0] + "/" + query)
+
+
+def _head_hrefs(source_id, expected):
+    if source_id not in LIVE_SOURCES or "?page=" not in expected:
+        return (expected,)
+    return (expected, expected + "&pagesize=25")
+
+
 def page_number(source_id, url, *, navigation=False):
-    require(source_id in SOURCES and isinstance(url, str), "PRN_SOURCE_OR_URL_INVALID")
+    require(source_id in ISSUERS and isinstance(url, str), "PRN_SOURCE_OR_URL_INVALID")
     if url == index_url(source_id):
         return 1
     for number in range(1 if navigation else 2, MAX_PAGES + 1):
@@ -165,13 +189,13 @@ def parse_page(source_id, url, raw, as_of):
                    {"next", "prev"} & set(n.attrs.get("rel", "").lower().split())]
     h1 = _one([n for n in nodes if n.tag == "h1"], "ISSUER_H1")
     require(_path(h1, [("section", {"container"})]).parent is main and
-            _direct(h1) == "News from " + SOURCES[source_id][1] and
+            _direct(h1) == "News from " + ISSUERS[source_id][1] and
             len([c for c in h1.children if isinstance(c, IndexNode)]) == 1 and
             h1.children[next(i for i, c in enumerate(h1.children) if isinstance(c, IndexNode))].tag == "small",
             "PRN_ISSUER_HEADING_DIFFERS")
     listing = _one([n for n in nodes if "card-list" in n.classes], "CARD_LIST")
     require(listing.tag == "div" and listing.classes == {"card-list", "card-list-hr", "nativo-section"} and
-            _path(listing, [("div", {"col-md-8", "col-sm-12"}), ("div", {"row"}),
+            _path(listing, [("div", {"col-md-8"} if source_id in LIVE_SOURCES else {"col-md-8", "col-sm-12"}), ("div", {"row"}),
                             ("section", {"container"})]).parent is main, "PRN_LIST_CONTAINER_DIFFERS")
     latest = _one([n for n in nodes if n.tag == "h2" and "section-header" in n.classes], "LATEST")
     require(latest.parent is listing and _direct(latest) == "Latest" and
@@ -248,7 +272,7 @@ def parse_page(source_id, url, raw, as_of):
                 out.append(None)
             else:
                 target = urljoin(url, href or "")
-                require(href == "?page=" + str(expected) + "&pagesize=25" and
+                require(href in _pager_hrefs(source_id, expected) and
                         page_number(source_id, target, navigation=True) == expected, "PRN_DIRECTION_TARGET_DIFFERS")
                 out.append(target)
         else:
@@ -258,7 +282,7 @@ def parse_page(source_id, url, raw, as_of):
             if "active" in li.classes:
                 require(value == number and href is None, "PRN_ACTIVE_PAGE_DIFFERS")
             else:
-                require(href == "?page=" + label + "&pagesize=25" and value != number and
+                require(href in _pager_hrefs(source_id, label) and value != number and
                         page_number(source_id, urljoin(url, href), navigation=True) == value, "PRN_NUMBER_TARGET_DIFFERS")
             numbered.append(value)
         controls.append({"text": label, "classes": sorted(li.classes), "href": href})
@@ -276,13 +300,15 @@ def parse_page(source_id, url, raw, as_of):
         expected_head["prev"] = index_url(source_id) + ("?page=" + str(number - 1) if number > 2 else "")
     if following[0] is not None:
         expected_head["next"] = index_url(source_id) + "?page=" + str(number + 1)
+    # Live issuer pages (late 2026) write "&pagesize=25" in head links, the issuer path in pager
+    # links and col-sm-8 on the list column. The sealed Cato/Chainguard layout stays exact.
     require(len(head_paging) == len(expected_head) and all(
             n.parent is head and n.attrs.get("rel") in expected_head and
-            n.attrs.get("href") == expected_head[n.attrs["rel"]] for n in head_paging) and
+            n.attrs.get("href") in _head_hrefs(source_id, expected_head[n.attrs["rel"]]) for n in head_paging) and
             {n.attrs["rel"] for n in head_paging} == set(expected_head), "PRN_HEAD_BODY_PAGING_CONFLICT")
     dates = _classify(records, as_of)
     return {"parserVersion": VERSION, "sourceId": source_id, "url": url, "pageNumber": number,
-            "bodySha256": digest(raw), "bodyBytes": len(raw), "issuer": SOURCES[source_id][1],
+            "bodySha256": digest(raw), "bodyBytes": len(raw), "issuer": ISSUERS[source_id][1],
             "publisherOrdering": "recognized_issuer_latest_nonincreasing_written_dates",
             "records": records, "items": [r["url"] for r in records], "asOf": as_of,
             "controls": controls, "next": following[0], "terminalProved": following == [None],
