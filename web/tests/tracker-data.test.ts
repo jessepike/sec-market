@@ -40,9 +40,10 @@ function bannedWordsIn(text: string): string[] {
 }
 
 describe('tracker domains and suppliers', () => {
-  it('declares exactly thirteen domains with unique ids', () => {
-    assert.equal(trackerDomains.length, 13)
-    assert.equal(new Set(trackerDomainIds).size, 13)
+  it('declares exactly fourteen domains with unique ids', () => {
+    // Fourteenth: security solution providers, live once three of its companies graduated (Dec 9).
+    assert.equal(trackerDomains.length, 14)
+    assert.equal(new Set(trackerDomainIds).size, 14)
   })
 
   it('gives every domain at least three suppliers', () => {

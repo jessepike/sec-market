@@ -407,6 +407,7 @@
       "kind": "pe-owned",
       "ownership": {
         "status": "PE-owned. Clayton Dubilier & Rice agreed to buy a majority stake from BC Partners, announced April 2, 2024; BC Partners kept a minority stake.",
+        "acquirer": "Clayton Dubilier & Rice",
         "announced": "2024-04-02",
         "evidenceIds": [
           "OB-presidio-2"
@@ -431,7 +432,7 @@
       ],
       "kind": "private",
       "ownership": {
-        "status": "Private company, founded in 1990. Completed its purchase of Softchoice, about US$1.3 billion, on March 13, 2025.",
+        "status": "Private company, founded in 1990. Completed its purchase of Softchoice, about $1.3B, on March 13, 2025.",
         "evidenceIds": [
           "OB-wwt-1"
         ]
@@ -497,6 +498,7 @@
       "kind": "pe-owned",
       "ownership": {
         "status": "PE-owned. Funds managed by affiliates of Apollo completed the purchase from American Securities on November 3, 2025; American Securities kept a significant minority stake.",
+        "acquirer": "Apollo",
         "closed": "2025-11-03",
         "evidenceIds": [
           "OB-trace3-2"
@@ -526,7 +528,7 @@
           "value": "£85.0 million",
           "priorYearValue": "£52.2 million",
           "yoyGrowth": "+62.9%",
-          "period": "FY2024, filed annual accounts",
+          "period": "Year ended December 31, 2024, filed annual accounts",
           "periodEnd": "2024-12-31",
           "releaseDate": "2025-09-09",
           "evidenceIds": [
@@ -537,13 +539,13 @@
       "headlineMetric": {
         "label": "Loss for the year",
         "value": "£1.6 million",
-        "period": "FY2024, filed annual accounts",
+        "period": "Year ended December 31, 2024, filed annual accounts",
         "evidenceIds": [
           "OB-xalient-1"
         ]
       },
       "ownership": {
-        "status": "PE-owned. Its FY2024 group accounts name Volpi Capital LLP as the ultimate controlling party.",
+        "status": "PE-owned. Its group accounts for the year ended December 31, 2024 name Volpi Capital LLP as the ultimate controlling party.",
         "evidenceIds": [
           "OB-xalient-1"
         ]
@@ -1505,6 +1507,66 @@
       "date": "2026-11-11",
       "runIds": [
         "b8e45e7bdfa6397e92c2eee10d6b32e2d5c9216819354a10568700cddd2500a1"
+      ]
+    },
+    "cdw": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "insight": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "eplus": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "presidio": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "wwt": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "guidepoint": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "trace3": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "xalient": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "bitsio": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
+      ]
+    },
+    "anomali": {
+      "date": "2026-12-09",
+      "runIds": [
+        "593bb0fe1bf2b8ed5c69c9fa03112f6146d534f0299a7b497070edf67d65b0b4"
       ]
     }
   }

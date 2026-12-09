@@ -45,18 +45,20 @@ describe('vendor partner tags', () => {
 })
 
 describe('security solution providers domain', () => {
-  it('stays pending, so production shows no new domain, while its companies are onboarding', () => {
+  it('is live now that at least three of its companies have graduated (Dec 9)', () => {
     assert.ok(pendingDomains.some(d => d.id === 'solution-providers'))
-    assert.ok(!trackerDomains.some(d => d.id === 'solution-providers'))
+    assert.ok(trackerDomains.some(d => d.id === 'solution-providers'))
     assert.ok(knownDomains.some(d => d.id === 'solution-providers'))
   })
 
   it('releases its companies only when three of them have graduated', () => {
     const marked = (ids: string[]) => Object.fromEntries(ids.map(id => [id, { date: '2026-11-21', runIds: [] }]))
     const file = onboarding as unknown as Parameters<typeof splitOnboarding>[0]
-    const two = splitOnboarding({ ...file, graduated: { ...(file.graduated ?? {}), ...marked(['cdw', 'insight']) } })
+    const providers = new Set(file.suppliers.filter(s => (s.domainIds ?? []).includes('solution-providers')).map(s => s.id))
+    const others = Object.fromEntries(Object.entries(file.graduated ?? {}).filter(([id]) => !providers.has(id)))
+    const two = splitOnboarding({ ...file, graduated: { ...others, ...marked(['cdw', 'insight']) } })
     assert.ok(!two.graduatedIds.has('cdw') && two.heldIds.includes('cdw'))
-    const three = splitOnboarding({ ...file, graduated: { ...(file.graduated ?? {}), ...marked(['cdw', 'insight', 'eplus']) } })
+    const three = splitOnboarding({ ...file, graduated: { ...others, ...marked(['cdw', 'insight', 'eplus']) } })
     assert.ok(three.graduatedIds.has('cdw') && three.graduatedIds.has('eplus'))
   })
 })
