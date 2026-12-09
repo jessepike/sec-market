@@ -47,6 +47,7 @@
     "noma:official:1": "SOURCE_BINDING_UNVERIFIED",
     "nozomi:official:1": "SOURCE_BINDING_UNVERIFIED",
     "orca:official:1": "SOURCE_BINDING_UNVERIFIED",
+    "orca:official:2": "HTTP_302 to the collector since Dec 8 (sitemap returns 200 to other clients; likely bot redirect)",
     "ping-identity:citation:TR-ping-1": "HTTP_403",
     "ping-identity:citation:TR-ping-2": "HTTP_403",
     "ping-identity:official:1": "HTTP_403",
