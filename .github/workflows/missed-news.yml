@@ -1,0 +1,68 @@
+name: missed-news check
+
+# Catches news the site should carry but does not (ops/newscheck/check.py).
+# Outside in: Google News and Bing News RSS for every tracked company, compared
+# with the live /events.json. Inside out: facts held, new pages left unread and
+# sources not read, from the evidence archive. Each miss says where it dropped.
+# Read-only: writes nothing to either repository. Free sources only, no AI.
+# The hourly health check (ops/timer/lib/health.js, "No missed news") reads the
+# missed-news annotation of the newest run; the Pipeline repair task reads the
+# artifact and fixes the causes (docs/reference/missed-news.md).
+
+on:
+  schedule:
+    # After the 06:23 and 16:23 UTC publication windows.
+    - cron: '29 9,19 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: News window in days
+        default: '14'
+  push:
+    branches: [preview]
+    paths:
+      - 'ops/newscheck/**'
+      - '.github/workflows/missed-news.yml'
+
+permissions: {}
+
+concurrency:
+  group: missed-news
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'jessepike/sec-market'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: application
+      - name: Read the evidence archive
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: jessepike/sec-market-private
+          # The archive lives on its own ref, not a branch (archive.py).
+          ref: refs/archive/market-evidence
+          ssh-key: ${{ secrets.SMP_EVIDENCE_DEPLOY_KEY }}
+          persist-credentials: false
+          path: evidence
+      - name: Test the check
+        run: python3 -m unittest discover -s application/ops/newscheck -p 'test_*.py'
+      - name: Compare the news with the live site
+        env:
+          DAYS: ${{ inputs.days || '14' }}
+        run: |
+          git -C evidence update-ref refs/archive/market-evidence HEAD
+          python3 application/ops/newscheck/check.py "$RUNNER_TEMP/missed-news" --archive evidence --days "$DAYS"
+          cat "$RUNNER_TEMP/missed-news/missed-news.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: missed-news
+          path: ${{ runner.temp }}/missed-news
+          retention-days: 30

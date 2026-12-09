@@ -32,6 +32,9 @@ function world(over = {}) {
     '/repos/o/r/check-runs/50/annotations': w.watchdog ?? [],
     '/repos/o/r/check-runs/51/annotations': [{ title: 'pipeline-observer', annotation_level: 'notice', message: 'completed' }],
     '/repos/o/r/actions/workflows/funding-weekly.yml/runs': { workflow_runs: [] },
+    '/repos/o/r/actions/workflows/missed-news.yml/runs': { workflow_runs: w.news ? [{ id: 7, conclusion: 'success', created_at: iso(w.newsAge ?? 2), html_url: 'https://gh/run/7' }] : [] },
+    '/repos/o/r/actions/runs/7/jobs': { jobs: [{ id: 70, name: 'check' }] },
+    '/repos/o/r/check-runs/70/annotations': w.news ?? [],
     '/repos/o/r': { private: w.public ? false : true },
     '/repos/o/r/issues': w.issues,
     '/repos/o/r/actions/runs': { workflow_runs: w.runs ?? [{ status: 'completed', run_started_at: iso(5), updated_at: iso(4.9), head_sha: MAIN, created_at: iso(5), name: 'web' }] },
@@ -286,4 +289,19 @@ test('clean days: yesterday\'s failure showing before today is due does not coun
   assert.equal(s.clean, 1)
   const late = cleanDays(through(null, 3, { 11: { checks: [{ id: 'data', status: 'warn', late: true }] } }), OK, day(4, 0))
   assert.deepEqual(late.history[0].why, ['late'])
+})
+
+test('missed news warns from its annotation, fails when the check stops running', async () => {
+  const run = async (opts) => {
+    const w = world(opts)
+    return byId((await assess(cfg, w.gh, w.fetcher, NOW)).checks).news
+  }
+  assert.equal((await run({})).status, 'none')
+  const found = [{ title: 'missed-news', annotation_level: 'warning', message: '2 news stories not on the site' }]
+  const c = await run({ news: found })
+  assert.equal(c.status, 'warn')
+  assert.match(c.detail, /2 news stories/)
+  assert.equal((await run({ news: [{ title: 'missed-news', annotation_level: 'notice', message: '0 news stories' }] })).status, 'ok')
+  assert.equal((await run({ news: found, newsAge: 31 })).status, 'fail')
+  assert.equal((await run({ news: [{ title: 'missed-news', annotation_level: 'failure', message: 'could not reach any news search' }] })).status, 'fail')
 })
