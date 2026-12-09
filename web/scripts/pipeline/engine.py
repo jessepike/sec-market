@@ -652,10 +652,11 @@ class Pipeline:
 
     def _held_slice(self, kind, limit):
         """Budget kept back for never-reviewed new sources whose task has not run yet.
-        A held source spends from its own slice; everyone else stops short of it."""
-        held = self.__dict__.get("held_for", set())
+        A held source spends from its own slice but stops short of the other held
+        sources' slices (Dec 9: BigID, running beside Claroty, spent Claroty's share)."""
+        held = self.__dict__.get("held_for", set()) - {getattr(self._spend_context(), "source", None)}
         per = self.HELD_PER_SOURCE.get(kind, 0)
-        if not held or not per or getattr(self._spend_context(), "source", None) in held:
+        if not held or not per:
             return 0
         return min(per * len(held), limit // 2)
 
