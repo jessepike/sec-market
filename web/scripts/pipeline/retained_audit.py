@@ -269,7 +269,9 @@ def separated_details(receipt, contract, source, at, store):
                  document_context(source, original, article_input(store.get(original['body']), original))))
             # A page reviewed before printed publication dates were read, that the parser
             # now dates, is read again: its held facts may now have a grounded date.
-            context_changed = context_changed or newly_printed_date(prior, original, store)
+            # Receipts made before this rule carry no marker and replay exactly as made.
+            context_changed = context_changed or (receipt.get('printedDateRevalidation') == 1
+                                                  and newly_printed_date(prior, original, store))
             if context_changed or (url in manifest['items'] and
                     manifest.get('itemModified', {}).get(url, '') != semantic_signature(prior, contract, source, store, old_found)):
                 changed.add(url)
