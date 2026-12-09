@@ -188,7 +188,8 @@ class Pipeline:
                 return self._finish(receipt)
             source = self.sources[task["sourceId"]]
             if audit_bounded(source, self.contract):
-                receipt.update(retainedAuditVersion=audit_version(self.contract), retainedAuditCompatibility=self.audit_compatibility)
+                receipt.update(retainedAuditVersion=audit_version(self.contract), retainedAuditCompatibility=self.audit_compatibility,
+                               printedDateRevalidation=1)
             previous_head = self.store.read(f"heads/source-{digest(source['id'])}.json")
             previous = previous_head or {"observations": {}, "items": [], "validatedHashes": {}}
             observations = {}
