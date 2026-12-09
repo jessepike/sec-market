@@ -17,7 +17,7 @@ def article_input(body, observation):
     decoded = decoded_discovery_body(body) if compressed else body
     source_url = observation.get('finalUrl') or observation['requestedUrl']
     page = Page(decoded.decode('utf8', errors='strict' if compressed else 'replace'), source_url=source_url)
-    base = 5 if page.scoped_extraction else 4 if page.published_from_time else 3
+    base = 5 if page.scoped_extraction else 4 if page.published_from_time else 6 if page.published_from_text else 3
     model_text = (f'Source publication date metadata: {page.published}\n' if page.published else '') + page.readable
     descriptor = None
     if compressed:

@@ -389,7 +389,8 @@ class Pipeline:
                         empty_review = None
                         try:
                             extracted = self.store.read(f"document-extractions/{cache_key}.json")
-                            if (extracted is None and self.model_budget_spent and not self.store.read(
+                            if (extracted is None and self.model_budget_spent and not getattr(self._spend_context(), "fresh", False)
+                                    and not self.store.read(
                                     f"document-reservations/{plan['scheduledAt'][:10]}/{cache_key}.json")):
                                 # Budget spent: leave the document pending for a later run, not failed.
                                 pending.append(url)
@@ -457,6 +458,7 @@ class Pipeline:
                         receipt.setdefault("documentValidations", []).append({"url": url, "validation": self.store.put(validation)})
                         validated_hashes[url] = cache_key
                 ordered = sorted(found["items"], key=lambda u: found.get("itemModified", {}).get(u, ""), reverse=True)
+                fresh_urls = set()
                 audit_name = f"audit-{digest(source['id'])}"
                 audit_head = self.store.read(f"heads/{audit_name}.json")
                 audit_history = dict((audit_head or {}).get("documents", {})) if (audit_head or {}).get("contractSha256") == plan["contractSha256"] else {}
@@ -517,6 +519,11 @@ class Pipeline:
                         selected_inventory['requiredRevalidation'] = sorted(required_revalidation)
                     ordered, deferred = select_documents(selected_inventory, selection_history, self.collection, self.clock(),
                         supplier=self.suppliers[source['supplierId']] if source['family'] in ('investor_acquirer', 'release_distribution') else None)
+                    # Never-reviewed pages the index dates inside the current window are the
+                    # day's news. They may spend the budget slice that older work leaves for them.
+                    window_start = (instant(self.clock()) - timedelta(days=self.collection["currentWindowDays"])).date().isoformat()
+                    fresh_urls = {url for url in ordered if url not in audit_history and url not in required_revalidation
+                                  and window_start <= found.get("itemModified", {}).get(url, "")[:10] <= self.clock()[:10]}
                     pending.extend(deferred)
                     if deferred:
                         # Archived URLs stay in the pending manifest as retained queue entries.
@@ -551,6 +558,7 @@ class Pipeline:
                         pending.extend(ordered[index:])
                         pending_errors.append(self.model_unavailable)
                         break
+                    self._spend_context().fresh = url in fresh_urls
                     try:
                         process_item(url)
                     except (ValueError, ModelUnavailable, OSError, TimeoutError) as exc:
@@ -559,6 +567,8 @@ class Pipeline:
                         pending.append(url)
                         pending_errors.append(str(exc)[:160] if isinstance(exc, (ValueError, ModelUnavailable)) else type(exc).__name__)
                         receipt.setdefault("heldDocuments", []).append({"url": url, "reason": pending_errors[-1]})
+                    finally:
+                        self._spend_context().fresh = False
                 if bounded:
                     # This is an audit work cursor, never the source's successful
                     # completeness cursor. Failed/pending checks are not advanced.
@@ -649,16 +659,25 @@ class Pipeline:
             self._tally_spend(kind)
 
     HELD_PER_SOURCE = {"calls": 4, "documents": 2}
+    # Kept for the day's news: never-reviewed pages dated inside the current window.
+    # Dec 9: F5's Dec 3 Zenity release and Zenity's own news waited while older pages
+    # and revalidations spent the whole budget first.
+    FRESH_RESERVE = {"calls": 24, "documents": 12}
 
     def _held_slice(self, kind, limit):
         """Budget kept back for never-reviewed new sources whose task has not run yet.
         A held source spends from its own slice but stops short of the other held
-        sources' slices (Dec 9: BigID, running beside Claroty, spent Claroty's share)."""
-        held = self.__dict__.get("held_for", set()) - {getattr(self._spend_context(), "source", None)}
+        sources' slices (Dec 9: BigID, running beside Claroty, spent Claroty's share).
+        Older work also stops short of the slice kept for the day's news."""
+        context = self._spend_context()
+        fresh = 0
+        if self.__dict__.get("windowed") and not getattr(context, "fresh", False):
+            fresh = min(self.FRESH_RESERVE.get(kind, 0), limit // 4)
+        held = self.__dict__.get("held_for", set()) - {getattr(context, "source", None)}
         per = self.HELD_PER_SOURCE.get(kind, 0)
         if not held or not per:
-            return 0
-        return min(per * len(held), limit // 2)
+            return fresh
+        return min(per * len(held), limit // 2) + fresh
 
     def _spend_context(self):
         if not hasattr(self, "_spend_local"):

@@ -59,6 +59,17 @@ On `preview` (ee62b86, `Owner-Review: required`), waiting for the owner's go: a 
 that shows, per kind of source, how many registered sources the last daily check read and why the
 rest were not. Built from `/daily-coverage.json` only. Idea from the Doomsday Desk review.
 
+## Missing news and acquisitions (2026-12-09)
+
+F5's Dec 3 deal to buy Zenity was read by the AI step but held: the date check needs the date
+inside the quote or a date tag, and F5 prints it only as "Published December 3, 2026". 396 found
+facts were held for date reasons; 54 of the 152 "date not grounded" ones are real dated events
+(F5/Zenity, F5/CalypsoAI, Palo Alto Networks/Console, Dragos/Accenture, Cloudflare, Insight notes).
+On `preview`, waiting for promotion: pages with no date tag are dated by the one date they print
+(extractor 6, so only those pages are re-read), and brand-new pages in the 30-day window keep a
+slice of the daily AI budget (12 documents, 24 calls) that older work cannot spend. Earnings
+figures dated to the period end stay held by design.
+
 ## Open owner decisions
 
 - Email digest inputs (SEC-060).
