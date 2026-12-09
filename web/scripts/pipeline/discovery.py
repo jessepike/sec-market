@@ -25,6 +25,7 @@ DELINEA_HTML_MODE_V3 = 'delinea-news-pagination-v3'
 DELINEA_HTML_MODE_V4 = 'delinea-news-pagination-v4'
 DELINEA_HTML_MODE_V5 = 'delinea-news-pagination-v5'
 BARRACUDA_JSON_MODE = 'barracuda-newsroom-json-v1'
+PRNEWSWIRE_ISSUER_MODE = 'prnewswire-issuer-calendar-window-v1'
 BARRACUDA_NEWSROOM_JSON = ('https://www.barracuda.com/content/barracuda-corp/us/en/company/news/'
                            'jcr:content/root/container/container/news_room.news_room.json')
 DELINEA_INDEX = 'https://delinea.com/news'
@@ -1110,6 +1111,44 @@ def discover_barracuda_newsroom(source, request):
                 'observations': observations, 'reason': 'BARRACUDA_NEWSROOM_INCOMPLETE:' + str(error)[:160]}
 
 
+def discover_prnewswire_issuer(source, request):
+    """A company's PR Newswire issuer page, newest first, read until a release older than 30 days
+    proves the daily window is complete (D-163)."""
+    from prnewswire_press_list import LIVE_SOURCES, MAX_PAGES, derive_stream, index_url
+    observations, pages, as_of = [], [], None
+    try:
+        require(source['id'] in LIVE_SOURCES and source['url'] == index_url(source['id']) and
+                source['allowedHosts'] == ['www.prnewswire.com'], 'PRN_SOURCE_BINDING_DIFFERS')
+        for number in range(1, min(MAX_PAGES, source['maxPages']) + 1):
+            url = index_url(source['id'], number)
+            observed, body = request(url)
+            observations.append(observed)
+            if observed.get('status') not in ('fetched', 'not_modified'):
+                return {'complete': False, 'items': [], 'itemDates': {}, 'itemModified': {},
+                        'observations': observations, 'reason': observed.get('errorCode', 'FETCH_FAILED')}
+            require(observed.get('requestedUrl') == url and observed.get('finalUrl', url) == url,
+                    'PRN_INDEX_REDIRECTED')
+            as_of = as_of or observed.get('fetchedAt') or utcnow()
+            pages.append({'url': url, 'body': decoded_discovery_body(body)})
+            stream = derive_stream(source['id'], pages, as_of)
+            if stream['dailyWindowComplete'] or stream['historicalEnumerationComplete']:
+                break
+        else:
+            return {'complete': False, 'items': [], 'itemDates': {}, 'itemModified': {},
+                    'observations': observations, 'reason': 'PRN_DAILY_WINDOW_UNPROVED'}
+        items = [r['url'] for r in stream['records'] if scoped(r['url'], source)]
+        dates = {r['url']: r['calendarDay'] for r in stream['records'] if r['url'] in items and r['calendarDay']}
+        return {'complete': True, 'items': sorted(items), 'itemDates': dates, 'itemModified': dict(dates),
+                'observations': observations, 'reason': None,
+                'undeterminedWindowItems': stream['undeterminedWindowItems'],
+                'boundaryAmbiguousItems': stream['boundaryAmbiguousItems'],
+                'sourceDateAnomalies': stream['sourceDateAnomalies'],
+                'currentWindowQuiet': stream['currentWindowQuiet']}
+    except (ValueError, KeyError, TypeError, OSError, UnicodeError) as error:
+        return {'complete': False, 'items': [], 'itemDates': {}, 'itemModified': {},
+                'observations': observations, 'reason': 'PRN_ISSUER_INCOMPLETE:' + str(error)[:160]}
+
+
 def discover(source, request):
     """request(url) archives every response and returns an observation plus bytes."""
     if source["registration"] != "verified":
@@ -1118,6 +1157,8 @@ def discover(source, request):
         return discover_q4_press_list(source, request)
     if source.get('htmlCompleteness') == BARRACUDA_JSON_MODE:
         return discover_barracuda_newsroom(source, request)
+    if source.get('htmlCompleteness') == PRNEWSWIRE_ISSUER_MODE:
+        return discover_prnewswire_issuer(source, request)
     if source["kind"] == "sec_index" or source["kind"] == "sec_documents" and 'regulatoryIssuer' in source:
         return discover_regulatory_index(source, request)
     queue, seen, items, observations, item_dates, item_modified = [source["url"]], set(), set(), [], {}, {}

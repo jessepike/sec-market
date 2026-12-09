@@ -9554,6 +9554,78 @@
       "seedEvidenceUrls": [],
       "supplierId": "anomali",
       "url": "https://techcrunch.com/2018/01/17/anomali-secures-40-million-series-d-led-by-lumia-capital-to-scale-threat-detection-solution/"
+    },
+    {
+      "allowedHosts": [
+        "www.prnewswire.com"
+      ],
+      "family": "release_distribution",
+      "htmlCompleteness": "prnewswire-issuer-calendar-window-v1",
+      "id": "black-duck:official:3",
+      "kind": "html_index",
+      "maxPages": 4,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/news-releases/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "black-duck",
+      "url": "https://www.prnewswire.com/news/black-duck-software/"
+    },
+    {
+      "allowedHosts": [
+        "www.prnewswire.com"
+      ],
+      "family": "release_distribution",
+      "htmlCompleteness": "prnewswire-issuer-calendar-window-v1",
+      "id": "trend-micro:official:3",
+      "kind": "html_index",
+      "maxPages": 4,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/news-releases/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "trend-micro",
+      "url": "https://www.prnewswire.com/news/trendai/"
+    },
+    {
+      "allowedHosts": [
+        "www.prnewswire.com"
+      ],
+      "family": "release_distribution",
+      "htmlCompleteness": "prnewswire-issuer-calendar-window-v1",
+      "id": "trend-micro:official:4",
+      "kind": "html_index",
+      "maxPages": 4,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/news-releases/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "trend-micro",
+      "url": "https://www.prnewswire.com/news/trend-micro-incorporated/"
+    },
+    {
+      "allowedHosts": [
+        "www.prnewswire.com"
+      ],
+      "family": "release_distribution",
+      "htmlCompleteness": "prnewswire-issuer-calendar-window-v1",
+      "id": "ping-identity:official:4",
+      "kind": "html_index",
+      "maxPages": 4,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/news-releases/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "ping-identity",
+      "url": "https://www.prnewswire.com/news/ping-identity/"
     }
   ],
   "suppliers": [
@@ -9969,7 +10041,8 @@
         "black-duck:official:1",
         "black-duck:citation:OB-black-duck-1",
         "black-duck:official:2",
-        "black-duck:citation:OB-black-duck-1-alt"
+        "black-duck:citation:OB-black-duck-1-alt",
+        "black-duck:official:3"
       ],
       "startupStatus": "unclassified"
     },
@@ -11495,7 +11568,8 @@
         "ping-identity:citation:TR-ping-1",
         "ping-identity:citation:TR-ping-2",
         "ping-identity:citation:TR-ping-3",
-        "ping-identity:official:3"
+        "ping-identity:official:3",
+        "ping-identity:official:4"
       ],
       "startupStatus": "unclassified"
     },
@@ -12334,7 +12408,9 @@
       "sourceIds": [
         "trend-micro:official:1",
         "trend-micro:citation:TR-trend-1",
-        "trend-micro:official:2"
+        "trend-micro:official:2",
+        "trend-micro:official:3",
+        "trend-micro:official:4"
       ],
       "startupStatus": "unclassified"
     },
