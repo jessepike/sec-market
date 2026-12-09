@@ -1,0 +1,4 @@
+{"events": [
+ {"id": "EV-1", "supplierId": "expel", "date": "2026-11-28", "type": "exec-change", "text": "Expel appointed Jane Roe as Chief Executive Officer", "sourceUrls": []},
+ {"id": "EV-2", "supplierId": "f5", "date": "2025-09-11", "type": "acquisition", "text": "F5 will acquire CalypsoAI", "sourceUrls": []}
+]}

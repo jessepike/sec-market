@@ -1,0 +1,15 @@
+{
+ "f5": [
+  {"title": "F5 to acquire AI agent security leader Zenity", "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity", "outlet": "F5", "date": "2026-12-03", "engine": "google"},
+  {"title": "F5 buys Zenity for about $700 million", "url": "https://example.com/a", "outlet": "SecurityWeek", "date": "2026-12-04", "engine": "bing"},
+  {"title": "F5, Inc. $FFIV Shares Bought by Vanguard Group", "url": "https://example.com/b", "outlet": "MarketBeat", "date": "2026-12-05", "engine": "google"},
+  {"title": "F5 launches new AI gateway", "url": "https://example.com/c", "outlet": "F5", "date": "2026-12-05", "engine": "google"}
+ ],
+ "zenity": [
+  {"title": "F5 to acquire AI agent security leader Zenity", "url": "https://example.com/d", "outlet": "PR Newswire", "date": "2026-12-03", "engine": "google"}
+ ],
+ "expel": [
+  {"title": "Expel names Jane Roe chief executive officer", "url": "https://example.com/e", "outlet": "Business Wire", "date": "2026-12-01", "engine": "google"},
+  {"title": "How to expel a student: Expel guidance raises questions", "url": "https://example.com/f", "outlet": "x", "date": "2026-11-12", "engine": "bing"}
+ ]
+}

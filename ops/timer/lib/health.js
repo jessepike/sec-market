@@ -11,6 +11,7 @@ import { TIMER_TITLE, LOGIN_ANNOTATION, ISSUE_TITLE, DELIVER_BY_MINUTE, lateToda
 
 export const HEALTH_PREFIX = 'Site health:'
 export const DISK_ANNOTATION = 'evidence-disk'
+export const NEWS_ANNOTATION = 'missed-news'
 export const WATCHDOG_TITLES = ['pipeline-watchdog', 'pipeline-observer']
 const HOUR = 3600000
 const GB = 1e9
@@ -22,6 +23,7 @@ export function healthConfig(cfg) {
     publisher: cfg.PUBLISHER_FILE ?? 'subscription-publisher.yml',
     gate: cfg.GATE_FILE ?? 'market-release-gate.yml',
     funding: cfg.FUNDING_FILE ?? 'funding-weekly.yml',
+    news: cfg.NEWS_FILE ?? 'missed-news.yml',
     observer: cfg.OBSERVER_FILE ?? 'freshness.yml',
     livePaths: (cfg.LIVE_PATHS ?? '/coverage/,/data/,/funding/,/llms.txt,/tracker.json,/events.json,/og.png,/favicon.svg')
       .split(',').map(s => s.trim()).filter(s => s.startsWith('/')),
@@ -367,7 +369,30 @@ export async function assess(cfg, gh, fetcher = fetch, now = Date.now()) {
     add('request', 'Company request box answers', code === 204 ? 'ok' : 'fail', code === 204 ? 'Endpoint answers' : `Endpoint returned ${code || 'no answer'}`, how)
   }
 
-  // 16. Coverage counts (information).
+  // 16. Missed news: the outside-in news check (ops/newscheck) found stories the
+  // site does not carry, facts held, or new pages left unread. Warn only: the
+  // Pipeline repair task reads its artifact and fixes the causes. Fail when the
+  // check itself stops running or cannot reach any news search.
+  if (h.news) await guard('news', 'No missed news', 'Newest missed-news run', async () => {
+    const how = 'Reads the missed-news annotation of the newest completed missed-news check run (twice a day). It compares Google News and Bing News headlines about every tracked company with the live /events.json, and lists facts held and new pages unread from the evidence archive. Warn when it finds any; fail when it has not run for 30 h, failed, or reached no news search.'
+    const { workflow_runs: runs = [] } = await gh(`/repos/${repo}/actions/workflows/${h.news}/runs?status=completed&per_page=5`)
+    const r = runs[0]
+    if (!r) { add('news', 'No missed news', 'none', 'Has not run yet', how); return }
+    const at = Date.parse(r.created_at)
+    const link = `([run](${r.html_url}))`
+    if (r.conclusion !== 'success' || now - at > 30 * HOUR) {
+      add('news', 'No missed news', 'fail', `${r.conclusion === 'success' ? 'Last ran' : 'Failed'} ${ago(now, at)} ${link}`, how); return
+    }
+    const { jobs = [] } = await gh(`/repos/${repo}/actions/runs/${r.id}/jobs?per_page=20`)
+    const job = jobs.find(j => j.name === 'check')
+    const notes = job ? await gh(`/repos/${repo}/check-runs/${job.id}/annotations?per_page=50`) : []
+    const note = notes.find(n => n.title === NEWS_ANNOTATION)
+    if (!note) { add('news', 'No missed news', 'warn', `No result recorded ${ago(now, at)} ${link}`, how); return }
+    const level = { failure: 'fail', warning: 'warn' }[note.annotation_level] ?? 'ok'
+    add('news', 'No missed news', level, `${String(note.message).slice(0, 400)} ${ago(now, at)} ${link}`, how)
+  })
+
+  // 17. Coverage counts (information).
   {
     const tracker = await getJson(fetcher, h.site + '/tracker.json')
     const n = Array.isArray(tracker?.suppliers) ? tracker.suppliers.length : null

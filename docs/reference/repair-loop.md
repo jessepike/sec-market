@@ -6,7 +6,7 @@ with the cause. Nothing stops at "reported".
 | Layer | Where | How often | Does |
 |---|---|---|---|
 | Doctor | `ops/timer/lib/doctor.js`, Vercel Cron `/api/doctor` | every 10 min | Sorts the day into a known case and takes one bounded step. No AI, no Actions minutes |
-| Repair step | Claude scheduled task "Pipeline repair" (this runbook) | 00:37, 07:37 and 14:37 UTC | Fixes the cause of anything the doctor hands on, ships the fix, checks it worked |
+| Repair step | Claude scheduled task "Pipeline repair" (this runbook) | 00:37, 07:37 and 14:37 UTC | Fixes the cause of anything the doctor hands on, and of anything the missed-news check finds; ships the fix, checks it worked |
 | Owner | Jess, in the project thread | only for a decision | Picks an option from a recommendation |
 
 The health issue ("Site health: ...") and the watchdog stay as they are. They describe the state.
@@ -56,6 +56,13 @@ Each run:
 5. Record a new failure kind in `lessons.md` and add its case to the doctor if it can be handled
    without judgment.
 6. Message the owner only for a decision: what broke, the cause, the options, and a recommendation.
+7. Missed news, every run, even when the doctor says `OK`: read the newest `missed-news.yml` run
+   (its `missed-news` annotation, and the job summary on the run page in Chrome when the cloud
+   cannot download the artifact). For each story or alarm act on its stage, per
+   [missed-news.md](missed-news.md): `HELD` fix the check that held it, `NOT_READ` fix the reading
+   order or report the reading limit, `NOT_LISTED` repair the source or recommend a new one to the
+   owner, a headline that is not news goes in `dismissed` in `ops/newscheck/config.json`. A story
+   that stays missing for 3 days goes to the owner with the cause.
 
 ### What the repair step may change on its own
 

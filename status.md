@@ -70,6 +70,15 @@ On `preview`, waiting for promotion: pages with no date tag are dated by the one
 slice of the daily AI budget (12 documents, 24 calls) that older work cannot spend. Earnings
 figures dated to the period end stay held by design.
 
+## Missed-news check (2026-12-09)
+
+On `preview`, waiting for promotion: `missed-news.yml` compares Google News and Bing News headlines
+about every tracked company with the live `/events.json` twice a day, and lists facts held, new pages
+unread and newsrooms not read from the evidence archive. Each miss says where it dropped. The health
+issue shows it as "No missed news"; the Pipeline repair task acts on it (repair-loop.md step 7).
+First pass: 23 stories missing, 8 real facts held, 408 new pages unread, 15 newsrooms out of reading
+budget for 10 runs. Detail: [missed-news.md](docs/reference/missed-news.md).
+
 ## Open owner decisions
 
 - Email digest inputs (SEC-060).
