@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'web/scripts/pipeline'))
 from discovery import Page, text_publication_date
-from documents import article_input
+from documents import article_input, verify_article_input
 import engine
 
 BODY = 'F5 (NASDAQ: FFIV) today announced its intent to acquire Zenity for approximately $700 million. ' * 3
@@ -77,6 +77,24 @@ class FreshNewsReserveTests(unittest.TestCase):
     def test_unwindowed_policy_keeps_no_slice(self):
         p = self.pipeline(False); p.windowed = False
         self.assertEqual(p._held_slice('documents', 80), 0)
+
+
+class OldRecordReplayTests(unittest.TestCase):
+    """Validations made before extractor 6 replay with the old parser, exactly."""
+    HTML = ('<main><p>Published December 3, 2026</p><p>' + BODY + '</p></main>').encode()
+    OBS = {'requestedUrl': 'https://example.com/a', 'contentType': 'text/html'}
+
+    def test_old_record_replays_without_printed_date(self):
+        view = verify_article_input({'inputContext': {'extractor': 3}}, self.HTML, self.OBS)
+        self.assertEqual(view['extractor'], 3)
+        self.assertIsNone(view['page'].published)
+
+    def test_record_without_extractor_replays_without_printed_date(self):
+        self.assertEqual(verify_article_input({}, self.HTML, self.OBS)['extractor'], 3)
+
+    def test_new_record_replays_with_printed_date(self):
+        view = verify_article_input({'inputContext': {'extractor': 6}}, self.HTML, self.OBS)
+        self.assertEqual(view['page'].published, '2026-12-03')
 
 
 if __name__ == '__main__':

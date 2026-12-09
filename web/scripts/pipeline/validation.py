@@ -54,7 +54,7 @@ def source_dates(text):
     return values
 
 
-def verify_statement(candidate, observation, store, review, supplier, policy_hash, read_only=False):
+def verify_statement(candidate, observation, store, review, supplier, policy_hash, read_only=False, printed_dates=True):
     required = {"supplierId", "predicate", "valueText", "quote", "effectiveDate", "amount", "currency", "qualifier", "eventStatus", "scope"}
     require(set(candidate) == required, "Candidate schema mismatch")
     require(candidate["supplierId"] == supplier["id"], "Candidate entity mismatch")
@@ -65,13 +65,14 @@ def verify_statement(candidate, observation, store, review, supplier, policy_has
     require(observation["status"] in ("fetched", "not_modified"), "Unsuccessful source observation")
     body = store.get(observation['body'])
     if body.startswith(b'\x1f\x8b'):
-        view = article_input(body, observation)
+        view = article_input(body, observation, printed_dates=printed_dates)
         raw = view['decoded'].decode('utf8')
         page = view['page'] if 'html' in observation.get('contentType', '') else None
         text = page.readable if page else normalize(raw)
     else:
         raw = body.decode('utf8')
-        page = Page(raw, source_url=observation.get('finalUrl') or observation['requestedUrl']) if 'html' in observation.get('contentType', '') else None
+        page = Page(raw, source_url=observation.get('finalUrl') or observation['requestedUrl'],
+                    printed_dates=printed_dates) if 'html' in observation.get('contentType', '') else None
         text = page.readable if page else normalize(raw)
     quote, statement = normalize(candidate["quote"]), normalize(candidate["valueText"])
     require(len(quote) >= 20 and len(quote) <= 6000 and quote in text, "Exact source excerpt missing")

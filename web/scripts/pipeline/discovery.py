@@ -823,7 +823,7 @@ def text_publication_date(text):
 
 
 class Page(HTMLParser):
-    def __init__(self, html, source_url=None):
+    def __init__(self, html, source_url=None, printed_dates=True):
         super().__init__(convert_charrefs=True)
         self.source_url = source_url
         source = urlsplit(source_url or '')
@@ -847,7 +847,7 @@ class Page(HTMLParser):
         # Last resort, only when the page has no date tag of any kind: the date it prints.
         # A page that carries any structured date (even one rejected above, or a WebPage
         # node) is left to the rules above. eSentire pages have their own verified rule.
-        if (source_url and not self.publication_ambiguous and not self.published and not self.json_dates
+        if (printed_dates and source_url and not self.publication_ambiguous and not self.published and not self.json_dates
                 and not self.time_dates and not self.structured_dates and urlsplit(source_url).hostname != 'www.esentire.com'):
             printed = text_publication_date(self.readable)
             if printed:

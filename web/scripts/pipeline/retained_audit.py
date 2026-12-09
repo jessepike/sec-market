@@ -12,7 +12,7 @@ from contracts import canonical, digest, instant, plan_run, require, unique
 # Set to a list only by a gate rehearsal whose candidate changed a discovery parser
 # (gate.rehearsal_parser_changes). None in every release gate and collection.
 REHEARSAL_PARSER_CHANGES = None
-from documents import article_input, verify_article_input
+from documents import PRINTED_DATE_EXTRACTOR, article_input, record_printed_dates, recorded_extractor, verify_article_input
 from selection import (NOT_ABOUT_OUTCOME, NOT_ABOUT_RULE, collection_policy, mentions_supplier,
                        outside_history_window, windowed)
 from separation import (enabled as separated, audit_version, original_contract, bridge, compatible, summary,
@@ -231,6 +231,15 @@ def binding_changes(receipt, contract, source, at, store, found=None):
     return changed, sorted(cursors, key=lambda cursor: cursor['url']), sorted(signatures, key=lambda item: item['url'])
 
 
+def newly_printed_date(prior, original, store):
+    if not prior.get('validation') or not original:
+        return False
+    recorded = recorded_extractor(_object(store, prior['validation']))
+    current = article_input(store.get(original['body']), original)['extractor']
+    current = current['extractor'] if isinstance(current, dict) else current
+    return recorded is not None and recorded != PRINTED_DATE_EXTRACTOR and current == PRINTED_DATE_EXTRACTOR
+
+
 def changed_bindings(receipt, contract, source, at, store, found=None):
     return binding_changes(receipt, contract, source, at, store, found)[0]
 
@@ -258,6 +267,9 @@ def separated_details(receipt, contract, source, at, store):
             context_changed = latest and (latest.get('body') != original.get('body') or
                 (latest.get('body') and document_context(source, latest, article_input(store.get(latest['body']), latest)) !=
                  document_context(source, original, article_input(store.get(original['body']), original))))
+            # A page reviewed before printed publication dates were read, that the parser
+            # now dates, is read again: its held facts may now have a grounded date.
+            context_changed = context_changed or newly_printed_date(prior, original, store)
             if context_changed or (url in manifest['items'] and
                     manifest.get('itemModified', {}).get(url, '') != semantic_signature(prior, contract, source, store, old_found)):
                 changed.add(url)
@@ -760,13 +772,15 @@ def replay_document(receipt, document, observed, contract, source, at, store, re
                     'Retained semantic review binding differs')
             if kind == 'accepted':
                 require(ref['sha256'] in fact_hashes, 'Retained accepted fact missing from original receipt')
-                require(verify_statement(candidate, original, store, review, supplier, policy, read_only=True) == fact,
+                require(verify_statement(candidate, original, store, review, supplier, policy, read_only=True,
+                                         printed_dates=record_printed_dates(validation)) == fact,
                         'Retained accepted fact full replay differs')
             else:
                 require(ref['sha256'] in held_hashes, 'Retained held claim missing from original receipt')
                 reason = None
                 try:
-                    verify_statement(candidate, original, store, review, supplier, policy, read_only=True)
+                    verify_statement(candidate, original, store, review, supplier, policy, read_only=True,
+                                     printed_dates=record_printed_dates(validation))
                 except ValueError as exc:
                     reason = str(exc)[:160]
                 require(reason == fact['reason'], 'Retained held disposition no longer matches')

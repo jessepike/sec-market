@@ -15,7 +15,7 @@ from documents import article_input, readable_document, verify_article_input
 from selection import (NOT_ABOUT_OUTCOME, NOT_ABOUT_RULE, collection_policy, history_binding,
                        mentions_supplier, select_documents, windowed)
 from validation import reconcile, verify_statement, mentions_entity
-from retained_audit import (VERSION as AUDIT_VERSION, activate_compatibility, bounded as audit_bounded,
+from retained_audit import (VERSION as AUDIT_VERSION, activate_compatibility, newly_printed_date, bounded as audit_bounded,
                             index_for, predecessor_inventory, replay_binding, replay_document, verify_receipt,
                             changed_bindings, binding_changes, separated_details)
 from separation import enabled as separated, audit_version, compatible, document_context, document_cache_key
@@ -333,7 +333,8 @@ class Pipeline:
                             original = self.store.read('observations/' + binding['sourceObservationId'] + '.json')
                             original_view = article_input(self.store.get(original['body']), original)
                             require(original['body'] == observation['body'] and
-                                    document_context(source, original, original_view) == document_context(source, observation, input_view),
+                                    document_context(source, original, original_view) == document_context(source, observation, input_view)
+                                    and not newly_printed_date(binding, original, self.store),
                                     'Changed primary input context requires current semantic review')
                             _, validation = replay_binding(binding, self.contract, source['id'], self.clock(), self.store, self.audit_index)
                             receipt.setdefault('retainedAuditBindings', []).append(binding)
