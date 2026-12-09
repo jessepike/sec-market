@@ -65,6 +65,8 @@ class FreshSourceOrderTests(unittest.TestCase):
         self.assertEqual(pipeline._held_slice('documents', 80), 4)
         self.assertEqual(pipeline._held_slice('fetches', 999), 0)
         pipeline._spend_context().source = 'bigid:official:1'
+        self.assertEqual(pipeline._held_slice('calls', 160), 4)
+        pipeline.held_for = {'bigid:official:1'}
         self.assertEqual(pipeline._held_slice('calls', 160), 0)
         pipeline._spend_context().source = 'orca:official:2'
         pipeline.held_for = {f'x:{i}' for i in range(100)}
