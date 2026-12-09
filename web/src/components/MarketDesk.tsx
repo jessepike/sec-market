@@ -184,7 +184,7 @@ function DomainBrowser({ openSupplier }: { openSupplier: (id: string) => void })
       <h3>{domain.name}</h3><p className="desk-note">{domain.scope}</p><ul>{suppliersForDomain(domain.id).filter(s => `${s.name} ${s.ticker ?? ''}`.toLowerCase().includes(search.toLowerCase())).map(supplier => {
         const summary = eventSummaryForSupplier(supplier.id)
         return <li key={supplier.id}><button type="button" className="desk-supplier-link" title={supplier.name} onClick={() => openSupplier(supplier.id)}>{shortSupplierName(supplier.name)}</button>
-          <span className="desk-domain__fact">{supplier.revenue ? `${supplier.revenue.latest.yoyGrowth} revenue growth · quarter ended ${supplier.revenue.latest.periodEnd}` : supplier.headlineMetric ? `${supplier.headlineMetric.label}: ${supplier.headlineMetric.value} · ${supplier.headlineMetric.period}` : formatOwnershipCompact(supplier)}</span>
+          <span className="desk-domain__fact">{supplier.revenue ? `${supplier.revenue.latest.yoyGrowth} revenue growth · ${/^year ended/i.test(supplier.revenue.latest.period ?? '') ? 'year' : 'quarter'} ended ${supplier.revenue.latest.periodEnd}` : supplier.headlineMetric ? `${supplier.headlineMetric.label}: ${supplier.headlineMetric.value} · ${supplier.headlineMetric.period}` : formatOwnershipCompact(supplier)}</span>
           <span className="desk-note">{plural(summary.count, 'event')} in 12 months{summary.latest ? ` · last ${summary.latest.date}` : ''}</span>
         </li>
       })}</ul></article>)}</div>

@@ -7,6 +7,7 @@ import type { EdgarFiling } from './derive'
 import { trackerEvents } from './events'
 import type { TrackerEventType } from './events'
 import { trackerSuppliers } from './suppliers'
+import { knownDomains } from './domains'
 import type { TrackerSupplier } from './suppliers'
 
 export const eventGroups: { id: string; label: string; types: TrackerEventType[] }[] = [
@@ -181,8 +182,13 @@ export function growthCurrency(basis: string | undefined): string | null {
 }
 
 /** Public companies only. Segments, ARR and other own metrics are never mixed into this comparison. */
+// Domains drawn without revenue bars (solution providers, D-155) stay out of the market-wide
+// growth chart too: their totals are mostly resale revenue, not security product revenue.
+const noBarDomains = new Set(knownDomains.filter(d => d.revenueBars === false).map(d => d.id))
+
 export function revenueGrowthRows(): GrowthRow[] {
   return trackerSuppliers.flatMap(supplier => {
+    if ((supplier.domainIds ?? []).length > 0 && supplier.domainIds!.every(d => noBarDomains.has(d))) return []
     const latest = parseGrowthPercent(supplier.revenue?.latest.yoyGrowth)
     // Qualified strings describe bounds, not exact chart coordinates.
     if (supplier.kind !== 'public' || latest === null || !/^[+-]?\d+(?:\.\d+)?%$/.test(supplier.revenue!.latest.yoyGrowth)) return []
