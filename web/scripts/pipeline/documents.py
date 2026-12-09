@@ -7,7 +7,7 @@ from contracts import digest, require
 from discovery import Page, decoded_discovery_body
 
 
-def article_input(body, observation):
+def article_input(body, observation, printed_dates=True):
     """Return one parser/model view, leaving original evidence bytes untouched.
 
     Plain input keeps the existing extractor identity and has no descriptor.
@@ -16,8 +16,9 @@ def article_input(body, observation):
     compressed = body.startswith(b'\x1f\x8b')
     decoded = decoded_discovery_body(body) if compressed else body
     source_url = observation.get('finalUrl') or observation['requestedUrl']
-    page = Page(decoded.decode('utf8', errors='strict' if compressed else 'replace'), source_url=source_url)
-    base = 5 if page.scoped_extraction else 4 if page.published_from_time else 6 if page.published_from_text else 3
+    page = Page(decoded.decode('utf8', errors='strict' if compressed else 'replace'), source_url=source_url,
+                printed_dates=printed_dates)
+    base = 5 if page.scoped_extraction else 4 if page.published_from_time else PRINTED_DATE_EXTRACTOR if page.published_from_text else 3
     model_text = (f'Source publication date metadata: {page.published}\n' if page.published else '') + page.readable
     descriptor = None
     if compressed:
@@ -30,9 +31,32 @@ def article_input(body, observation):
             'compressedInput': descriptor}
 
 
+PRINTED_DATE_EXTRACTOR = 6
+
+
+def recorded_extractor(record):
+    """The extractor a stored validation or extraction was made with, when it says."""
+    for key in ('inputContext', 'compressedInput'):
+        value = (record.get(key) or {}).get('extractor')
+        value = value.get('extractor') if isinstance(value, dict) else value
+        if value is not None:
+            return value
+    return None
+
+
+def record_printed_dates(record):
+    """Replay a stored record with the page parser it was made with.
+
+    Records from before printed publication dates (extractor 6, 2026-12-09), and records
+    that do not name their extractor, replay without them, so their input context, cache
+    key and held reasons stay exact.
+    """
+    return recorded_extractor(record) == PRINTED_DATE_EXTRACTOR
+
+
 def verify_article_input(record, body, observation):
     """Require exact decoded-input provenance only for compressed articles."""
-    view = article_input(body, observation)
+    view = article_input(body, observation, printed_dates=record_printed_dates(record))
     if view['compressedInput'] is not None:
         require(record.get('compressedInput') == view['compressedInput'], 'COMPRESSED_ARTICLE_INPUT_DIFFERS_OR_MISSING')
     return view
