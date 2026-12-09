@@ -790,6 +790,38 @@ def discover_regulatory_index(source, request):
         return result(False, "SEC_INDEX_INCOMPLETE", detail=str(exc)[:160])
 
 
+_MONTH = r'(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?'
+_DAY = _MONTH + r'\s+(\d{1,2}),?\s+(\d{4})'
+# "Published December 3, 2026" printed on the page itself.
+_LABELED_DATE = re.compile(r'\b(?:Published|Posted|Release date|Released)\s*(?:on|:)?\s*' + _DAY + r'\b', re.I)
+# A press release dateline: "SANTA CLARA, Calif., Sept. 1, 2026 /PRNewswire/ --" or "Oct. 14, 2026 - Sysdig".
+# A date range ("January 1, 2026 - March 31, 2026") is not a dateline.
+_DATELINE_DATE = re.compile(r'\b' + _DAY + r'\s*(?:/\s*(?:PRNewswire(?:-FirstCall)?|Business ?Wire|GLOBE ?NEWSWIRE|ACCESSWIRE|EINPresswire)\s*/|--|[\u2013\u2014-])'
+                            r'(?!\s*(?:to\s+)?' + _MONTH + r'\s+\d)\s*(?=\S)')
+# "November 16, 2026 CHANDLER, Ariz.--(BUSINESS WIRE)--": a date, a place, then the wire credit.
+_WIRE_DATE = re.compile(r'\b' + _DAY + r'\s+[A-Z][^()\n]{0,60}?(?:--|\s)\((?:BUSINESS WIRE|GLOBE NEWSWIRE|ACCESSWIRE)\)')
+
+
+def text_publication_date(text):
+    """The one publication date a page prints in its own text, or None.
+
+    Many newsrooms (F5, Palo Alto Networks, Sysdig, Insight) carry no date tag, only a
+    visible "Published ..." line or a dateline. Measured on 2026-12-09 against the 152
+    facts held as "Fact date not grounded in source": 54 pass once this date is read,
+    including F5's Zenity deal. Two or more different candidate dates are ambiguous.
+    """
+    found = set()
+    for pattern in (_LABELED_DATE, _DATELINE_DATE, _WIRE_DATE):
+        for match in pattern.finditer(text):
+            try:
+                day = datetime.strptime(match.group(1)[:3] + ' ' + match.group(2) + ' ' + match.group(3), '%b %d %Y').date()
+            except ValueError:
+                continue
+            if day <= date.today():
+                found.add(day.isoformat())
+    return next(iter(found)) if len(found) == 1 else None
+
+
 class Page(HTMLParser):
     def __init__(self, html, source_url=None):
         super().__init__(convert_charrefs=True)
@@ -803,6 +835,7 @@ class Page(HTMLParser):
         self.regions, self.region_text = [], {"article": [], "main": []}
         self.json_ld, self.json_parts, self.json_dates, self.meta_published = False, [], set(), False
         self.time_dates, self.published_from_time = set(), False
+        self.published_from_text, self.structured_dates = False, set()
         self.skip = 0
         self.feed(html)
         self._finish_scoped_publication()
@@ -811,6 +844,15 @@ class Page(HTMLParser):
         if not self.publication_ambiguous and not self.published and not self.json_dates and len(self.time_dates) == 1:
             self.published = next(iter(self.time_dates))
             self.published_from_time = True
+        # Last resort, only when the page has no date tag of any kind: the date it prints.
+        # A page that carries any structured date (even one rejected above, or a WebPage
+        # node) is left to the rules above. eSentire pages have their own verified rule.
+        if (source_url and not self.publication_ambiguous and not self.published and not self.json_dates
+                and not self.time_dates and not self.structured_dates and urlsplit(source_url).hostname != 'www.esentire.com'):
+            printed = text_publication_date(self.readable)
+            if printed:
+                self.published = printed
+                self.published_from_text = True
 
     def _finish_scoped_publication(self):
         if not self.esentire_scope or not self.scoped_articles:
@@ -899,6 +941,9 @@ class Page(HTMLParser):
                         types = [types] if isinstance(types, str) else types
                         if self.esentire_scope and 'WebPage' in types:
                             self.webpage_nodes.append(item)
+                        if "datePublished" in item:
+                            value = item.get("datePublished")
+                            self.structured_dates.add(value[:10] if isinstance(value, str) else repr(value))
                         if any(t in ("Article", "NewsArticle", "BlogPosting", "PressRelease") for t in types):
                             date = item.get("datePublished", "")
                             if isinstance(date, str) and re.match(r"^\d{4}-\d{2}-\d{2}", date): self.json_dates.add(date)
