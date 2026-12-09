@@ -11,6 +11,10 @@ ROW_FIELDS = set('Attachments Body Category DocumentFileSize DocumentFileType Do
                  'Headline LanguageId LinkToDetailPage LinkToPage LinkToUrl MediaCollection MediaFiles MetaData '
                  'OpenInNewWindow PressReleaseDate PressReleaseId ProjectWorkflowId RelatedDocumentContentFileWorkflowId '
                  'RevisionNumber SeoName ShortBody ShortDescription Subheadline SubheadlineHtml TagsList ThumbnailPath WorkflowId'.split())
+# Q4 added this field to every row around 2026-11-29 (JFrog and Rapid7 failed for 10 runs,
+# found by the missed-news check). It is optional so archived rows without it still replay.
+OPTIONAL_ROW_FIELDS = {'UrlOverrideContentFileWorkflowId'}
+GUID = r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}'
 
 
 def _object(pairs):
@@ -44,7 +48,9 @@ def parse_press_list(raw, source_id, as_of, window_days=30):
     records, ids, workflows, urls = [], set(), set(), set()
     previous = None
     for index, row in enumerate(envelope['GetPressReleaseListResult']):
-        require(type(row) is dict and set(row) == ROW_FIELDS, 'Q4_LIST_ROW_SCHEMA_INVALID')
+        require(type(row) is dict and ROW_FIELDS <= set(row) <= ROW_FIELDS | OPTIONAL_ROW_FIELDS, 'Q4_LIST_ROW_SCHEMA_INVALID')
+        override = row.get('UrlOverrideContentFileWorkflowId')
+        require(override is None or (isinstance(override, str) and re.fullmatch(GUID, override)), 'Q4_LIST_ROW_SCHEMA_INVALID')
         title, literal, href = row['Headline'], row['PressReleaseDate'], row['LinkToDetailPage']
         require(type(row['LanguageId']) is int and row['LanguageId'] == 1 and
                 type(row['PressReleaseId']) is int and row['PressReleaseId'] > 0 and

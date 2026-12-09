@@ -52,6 +52,18 @@ def encoded(rows): return canonical({'GetPressReleaseListResult': rows})
 class PressListTests(unittest.TestCase):
     def parse(self, rows, **kwargs):
         return parse_press_list(encoded(rows), 'jfrog:official:1', AS_OF, **kwargs)
+    def test_q4_url_override_field_added_2026_11(self):
+        # Live Q4 rows gained UrlOverrideContentFileWorkflowId (null) about 2026-11-29.
+        with_field = [dict(row(), UrlOverrideContentFileWorkflowId=None), dict(row(2, '09/02/2026 08:30:00'), UrlOverrideContentFileWorkflowId=None)]
+        self.assertEqual(self.parse(with_field)['items'], self.parse([row(), row(2, '09/02/2026 08:30:00')])['items'])
+        guid = dict(row(), UrlOverrideContentFileWorkflowId='274a1cd4-ebb6-4094-94b4-f778daa0caee')
+        self.assertEqual(len(self.parse([guid])['items']), 1)
+        for bad in ('not-a-guid', 7):
+            with self.assertRaisesRegex(Exception, 'Q4_LIST_ROW_SCHEMA_INVALID'):
+                self.parse([dict(row(), UrlOverrideContentFileWorkflowId=bad)])
+        with self.assertRaisesRegex(Exception, 'Q4_LIST_ROW_SCHEMA_INVALID'):
+            self.parse([dict(row(), SomethingElse=None)])
+
     def test_every_old_record_and_original_unzoned_date_is_retained(self):
         result = self.parse([row(), row(2, '09/02/2026 08:30:00')])
         self.assertEqual(len(result['items']), 2); self.assertEqual(len(result['currentWindowItems']), 1)
