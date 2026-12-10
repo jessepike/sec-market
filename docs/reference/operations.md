@@ -86,13 +86,14 @@ node scripts/shot.mjs <url> <prefix>   # full-page screenshots at 1440 and 390 (
 4. Before pushing, screenshot production and your build at 1440 and 390 (`shot.mjs`) and compare.
    If anything a reader would notice changed beyond data, or the change is otherwise major
    (AGENTS.md), end the commit message with `Owner-Review: required`.
-5. Wait until `web.yml` and the gate rehearsal are green and finished on the exact commit. Then
-   promote with the approved fast-forward (D-110):
-   `git checkout main && git merge --ff-only preview && PROMOTE=1 git push origin main`.
-   The pre-push hook runs `app-release.mjs --verify` (needs `npm ci` in `web/`) and
-   `ops/ci/promotion_preflight.py`, which refuses code without green, finished preview checks.
-   A held major change waits for the owner's yes first. Do not promote while a gate or publisher
-   is running.
+5. Stop. `auto-promote.yml` (D-165) fast-forwards `main` once `web.yml` and the gate rehearsal are
+   green and finished on the exact commit, `app-release.mjs --verify` passes and no collector, gate
+   or publisher has run in the last 25 minutes. It runs after each check finishes and at :05 and
+   :35 every hour; its run summary says what it promoted or why it waited. A major change waits for
+   the owner's approval (`Owner-Approved:` trailer or `docs/release-approvals.md`); the commits under
+   it still ship. Emergency route, on the owner's typed go only:
+   `git checkout main && git merge --ff-only preview && PROMOTE=1 git push origin main`
+   (the pre-push hook runs the same checks). Off switch: repository variable `AUTO_PROMOTE=off`.
 6. The next gated publisher run delivers it. Confirm the acknowledged release and
    `https://securitymarketpulse.com/app-release.json` before reporting it live.
 

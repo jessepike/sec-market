@@ -64,11 +64,14 @@ delete it:
 3. Decide whether the change is major (below). If it is, end the commit message with the trailer
    `Owner-Review: required`.
 4. Push `preview`. Vercel rebuilds the preview URL.
-5. Advance reviewed code only through an approved fast-forward from preview:
+5. Stop there. `auto-promote.yml` fast-forwards `main` to `preview` once preview's web CI and gate
+   rehearsal are green on the exact code, the certified gate passes, and no release is running
+   (D-165, `ops/ci/auto_promote.py`). Nobody types a go for a routine change. A major change waits
+   until the owner approves it: record their words as an `Owner-Approved: "<words>" (<date>)` trailer
+   when they approved before the commit, or as a line in `docs/release-approvals.md` after. The
+   commits under it still ship. The manual route stays for emergencies:
    `git checkout main && git merge --ff-only preview && PROMOTE=1 git push origin main`.
-   The owner approved the daily pipeline activation and verification under D-110. Continue that
-   approved scope without asking for activation again. Observe the current daily gate allowance;
-   changing main creates a new code-bound gate requirement.
+   Observe the current daily gate allowance; changing main creates a new code-bound gate requirement.
 6. Vercel Cron (`ops/timer`, project `market-pipeline-timer`, D-127) starts the daily collector at
    05:17 UTC; GitHub's schedule is the backup. The collector feeds `subscription-publisher.yml`, which invokes the independent
    main gate, verifies its exact static artifact, stages production without assigning domains,
@@ -81,14 +84,17 @@ D-110 supersedes the former four-hour branch promotion route. The legacy `promot
 production paths. Production is delivered through existing GitHub Actions and Vercel; Codex Cloud
 and an always-on personal computer are not dependencies.
 
-**Major changes** need the owner and must carry the trailer:
+**Major changes** need the owner and must carry the trailer. The trailer now holds the change off
+production until the owner approves it, so use it for these and nothing else:
 
 - anything a reader would notice beyond data: layout, sections, navigation, headings, page wording
 - adding or removing suppliers, domains, data sources, claim types or certified companies
 - anything that sends email, adds an external service or uses a secret
 - `intent.md`, `.claude/rules/`, this deploy policy, security headers, the promotion rules
+- the release gate's checks or its daily attempt budget, and the certification chain (below)
 
-The retired branch promoter held these paths automatically. They remain sensitive review surfaces:
+A change that only touches a sensitive path below, such as a job time limit or a watchdog fix, is
+routine unless it is in the list above. Review these paths with care:
 
 - protected paths: `intent.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.githooks/`, all of
   `.github/`, `web/vercel.json`, `web/package.json` and its lock file, the promotion scripts, and the
@@ -98,7 +104,7 @@ The retired branch promoter held these paths automatically. They remain sensitiv
   links, the stylesheet, or the text of the dated records (thesis, issue `2026-w36`, corrections)
 
 The structural guard does not detect every wording or chart change. Mark reader-visible changes
-for owner review. Routine code still advances through preview and the approved main promotion;
+for owner review. Routine code advances through preview and the automatic promotion;
 the independent publisher delivers only the accepted artifact. Never backdate a commit.
 
 A `pre-push` hook refuses a manual push to `main` without `PROMOTE=1`. Install it once per clone with
@@ -107,8 +113,10 @@ earlier state of the trunk, so "what is live" is answered by one `git log`.
 
 Do **not**:
 
-- commit or push directly to `main`, except the owner-approved promotion command above
-- leave the trailer off a change you are unsure about
+- commit or push directly to `main`, except the emergency promotion command above
+- record an owner approval in a trailer or `docs/release-approvals.md` that is not the owner's own
+  words, typed or picked by the owner in a thread or on GitHub
+- leave the trailer off a change you are unsure is major
 - deploy with `vercel --prod` or upload a working tree from the CLI
 - treat `origin/main` as live until that commit has deployed
 - force-push `preview` or `main`

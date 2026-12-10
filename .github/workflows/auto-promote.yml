@@ -1,0 +1,106 @@
+name: auto-promote preview to main
+
+# Fast-forwards main to preview once preview's checks pass, so a routine fix ships
+# with no one typing a go (D-165). Major changes ("Owner-Review: required") still
+# wait for the owner's approval, recorded as an "Owner-Approved:" trailer or a line
+# in docs/release-approvals.md. The checks are the pre-push hook's own
+# (ops/ci/auto_promote.py). The daily publisher then delivers main exactly as
+# before: independent gate, byte check, automatic rollback.
+#
+# Off switch: set the repository variable AUTO_PROMOTE to "off".
+
+on:
+  workflow_run:
+    workflows: ['web', 'gate rehearsal on preview']
+    types: [completed]
+  push:
+    # An approval needs no CI run, so it starts a promotion itself.
+    branches: [preview]
+    paths: ['docs/release-approvals.md']
+  schedule:
+    # Picks up a promotion that waited for a release to finish.
+    - cron: '5,35 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Decide and verify, but do not push main
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: auto-promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.repository == 'jessepike/sec-market' && vars.AUTO_PROMOTE != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # fallback push when no deploy key is set
+      actions: read   # read preview's check runs and running releases
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: preview
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Choose the commit main may move to
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --no-tags origin main preview
+          python3 ops/ci/auto_promote.py --main origin/main --preview origin/preview
+      - name: Check out the target
+        if: steps.decide.outputs.target != ''
+        run: git checkout --detach "${{ steps.decide.outputs.target }}"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.decide.outputs.target != ''
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Certified gate on the target (the pre-push hook's check)
+        if: steps.decide.outputs.target != ''
+        working-directory: web
+        run: |
+          npm ci
+          node scripts/app-release.mjs --verify
+      - name: Fast-forward main
+        if: steps.decide.outputs.target != '' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        env:
+          TARGET: ${{ steps.decide.outputs.target }}
+          PROMOTE_DEPLOY_KEY: ${{ secrets.PROMOTE_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # No --force and no "+": GitHub refuses anything but a fast-forward.
+          if [ -n "$PROMOTE_DEPLOY_KEY" ]; then
+            # A deploy key can also ship commits that change workflows, which
+            # the workflow token may not.
+            key="$RUNNER_TEMP/promote_key"
+            printf '%s\n' "$PROMOTE_DEPLOY_KEY" > "$key"
+            chmod 600 "$key"
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git push git@github.com:${{ github.repository }}.git "$TARGET:refs/heads/main"
+            rm -f "$key"
+          else
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$TARGET:refs/heads/main"
+          fi
+          live=$(gh api repos/${{ github.repository }}/branches/main --jq .commit.sha)
+          [ "$live" = "$TARGET" ] || { echo "main is $live, expected $TARGET" >&2; exit 1; }
+      - name: Summary
+        if: always()
+        env:
+          TARGET: ${{ steps.decide.outputs.target }}
+          REASON: ${{ steps.decide.outputs.reason }}
+        run: |
+          {
+            echo "### Auto-promote"
+            echo
+            echo "${REASON:-no decision}"
+            [ -n "$TARGET" ] && echo && echo "Target: \`$TARGET\`"
+          } >> "$GITHUB_STEP_SUMMARY"
