@@ -45,6 +45,9 @@ class AutoPromoteTests(unittest.TestCase):
         self.assertEqual(a.release_busy([run('in_progress', '2026-12-10T05:20:00Z')], now)[0][0], 'in_progress')
         self.assertEqual(len(a.release_busy([run('completed', '2026-12-10T05:50:00Z')], now)), 1)
         self.assertEqual(a.release_busy([run('completed', '2026-12-10T05:30:00Z')], now), [])
+        done = dict(run('completed', '2026-12-10T05:55:00Z'), conclusion='success')
+        self.assertEqual(a.release_busy([done], now, chain_end=True), [])
+        self.assertEqual(len(a.release_busy([dict(done, conclusion='failure')], now, chain_end=True)), 1)
 
 
 if __name__ == '__main__':

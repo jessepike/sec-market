@@ -97,16 +97,19 @@ def busy_release_runs(now=None):
     for workflow in RELEASE_WORKFLOWS:
         raw = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/workflows/{workflow}/runs?per_page=10'],
                              capture_output=True, text=True, timeout=60, check=True).stdout
-        busy += [f'{workflow} {reason} ({url})' for reason, url in release_busy(json.loads(raw)['workflow_runs'], now)]
+        busy += [f'{workflow} {reason} ({url})' for reason, url in release_busy(json.loads(raw)['workflow_runs'], now,
+                                                                               chain_end=workflow == 'subscription-publisher.yml')]
     return busy
 
 
-def release_busy(runs, now):
+def release_busy(runs, now, chain_end=False):
     out = []
     for run in runs:
         if run['status'] != 'completed':
             out.append((run['status'], run['html_url']))
             continue
+        if chain_end and run.get('conclusion') == 'success':
+            continue  # a finished publish ends the chain; nothing starts after it
         ended = datetime.fromisoformat(run['updated_at'].replace('Z', '+00:00'))
         if now - ended < QUIET:
             out.append((f'ended {int((now - ended).total_seconds() // 60)} min ago', run['html_url']))
