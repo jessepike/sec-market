@@ -102,5 +102,5 @@ jobs:
             echo "### Auto-promote"
             echo
             echo "${REASON:-no decision}"
-            [ -n "$TARGET" ] && echo && echo "Target: \`$TARGET\`"
+            if [ -n "$TARGET" ]; then echo; echo "Target: \`$TARGET\`"; fi
           } >> "$GITHUB_STEP_SUMMARY"
