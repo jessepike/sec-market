@@ -29,8 +29,8 @@ changed files, then the SQLite index from D-148) is not started.
 
 ## How it runs
 
-Vercel timer 05:17 UTC starts the collector (GitHub Actions, public repo) → evidence to the private
-repo `sec-market-private` → AI step on the owner's ChatGPT login (80 pages, 160 calls a day) →
+Vercel timer 05:17 UTC starts the collector (GitHub Actions, public repo) → evidence to private
+working storage → scheduled AI step (80 pages, 160 calls a day) →
 independent release gate on `main` code → publisher stages, checks bytes and promotes. A doctor on
 the timer acts every 10 minutes; a Claude repair task runs three times a day. Detail:
 [architecture.md](docs/reference/architecture.md), [operations.md](docs/reference/operations.md),

@@ -1,0 +1,3 @@
+ops/evaluation/** linguist-vendored
+docs/archive/** linguist-documentation
+web/tests/**/*.html linguist-vendored

@@ -73,6 +73,7 @@ Decisions changed by the site are welcome evidence and may be logged, but are no
 
 - Daily security news, vulnerabilities, breaches as events, product reviews and technical evaluations. It is a market pulse, not a news site.
 - Revenue is not a current goal. It may be explored once an audience exists, never at the expense of an unbought reading of the evidence.
+- Client-identifying or confidential third-party information in the initial core.
 - Investment advice.
 - Partner-risk monitoring as the primary project outcome.
 - A requirement to perfect regional or audience-specific tuning before the core proves useful.
@@ -118,6 +119,7 @@ Decisions changed by the site are welcome evidence and may be logged, but are no
 | Email digest of certified changes, with signup on this site and jessepike.dev; list held by jessepike.dev (D-92) | Decided; build waits on owner inputs | Distribution | New accepted intent version |
 | Audience- or region-specific views | Exploring | Presentation | Learn from actual use |
 | Partner-risk monitor | Exploring | Potential backlog | Separate prioritization and scope decision |
+| Confidential client overlay | Exploring, with a decided boundary: built downstream in private surfaces, never in the core, never on this domain | Potential future product boundary | Explicit reconciliation and governance decision |
 
 ## Dual acceptance
 
@@ -147,6 +149,7 @@ Decisions changed by the site are welcome evidence and may be logged, but are no
 - **Date:** 2026-08-15
 - **Reconfirmed for v1.1:** ready: website delivery, attribution, and evidence-access requirements are explicit
 - **Reconfirmed:** 2026-08-16
+- **Reconfirmed for v1.2:** ready: the weekly issue, the machine-proposes / person-signs line, the pilot list and the downstream confidential-overlay boundary are explicit; purpose, beneficiaries and the public-evidence boundary are unchanged
 - **Agent or model:** Claude Fable 5.1, sec-market orchestrator session
 - **Reconfirmed:** 2026-09-03
 - **Reconfirmed for v1.3 and v1.4:** ready: facts publish automatically with checks as the only gate, no machine judgments, security leaders first, distress and consolidation in scope, freshness as the first test of success
@@ -170,6 +173,7 @@ Decisions changed by the site are welcome evidence and may be logged, but are no
 |---|---|---|---|---|---|
 | 1.0 | accepted | Establish governing authority for the new project | accepted, 2026-08-15 | ready, 2026-08-15 | Existing working and build specifications require downstream review |
 | 1.1 | accepted | Promote the responsive evidence-linked website from Exploring to Decided for MVP delivery | accepted, 2026-08-16 | ready, 2026-08-16 | Website becomes the primary MVP consumption surface; purpose and evidence boundaries unchanged |
+| 1.2 | accepted | Weekly issue as the unit of product; agent-drafted gather with a named person signing; newsletter to a named pilot list; confidential overlay bounded downstream | accepted, 2026-09-03 | ready, 2026-09-03 | Episode 002 call becomes a standing thesis; purpose, beneficiaries and evidence boundaries unchanged |
 | 1.3 | accepted | Remove the human approval step: sourced, machine-validated facts publish automatically; the machine publishes no judgments; judgments appear only when the owner writes them (D-76) | accepted, 2026-09-25 | ready, 2026-09-25 | The publish-on-approval path, signing and dated machine-proposed stances are superseded; purpose, beneficiaries and the public-evidence boundary unchanged |
 | 1.4 | accepted | Purpose becomes a credibility asset and working instrument for supplier and domain decisions; security leaders first, investors out; scope adds distress and consolidation and excludes news; success led by freshness; standing tracker replaces the signed weekly issue (D-77) | accepted, 2026-09-25 | ready, 2026-09-25 | Account-team GTM timing is no longer the organizing purpose; the thesis becomes a dated record; the public-evidence boundary and v1.3 autonomy rule unchanged |
 | 1.5 | accepted | Record AUTO-002: certified SEC tier gated at 100%, automatic promotion of certified data, named byline, email digest authorized, weekly issue retired; traceability points to current documents (D-88 to D-101) | accepted, 2026-11-04 | ready, 2026-10-16 | No change to purpose, readers or boundaries |

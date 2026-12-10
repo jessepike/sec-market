@@ -20,8 +20,8 @@ and the open questions to test.
 - **Everything else** was collected from company releases and pages, keeps its own source and date,
   and is labeled as not certified on the page.
 - **Daily operation.** A Vercel Cron timer starts the GitHub Actions collector at 05:17 UTC
-  (GitHub's own schedule is the backup). The model step runs the Codex CLI on the owner's ChatGPT
-  subscription. After a successful collection the publisher runs an independent gate that replays
+  (GitHub's own schedule is the backup). The model step runs Codex CLI in GitHub Actions under fixed
+  daily page and call limits. After a successful collection the publisher runs an independent gate that replays
   the SEC claims, tests the exact artifact, publishes it to Vercel and verifies production bytes.
   Public facts may publish after these checks; market judgments remain owner-written. Coverage gaps
   stay visible on the page and on `/coverage/`. An outside watchdog on Vercel alerts the owner
@@ -61,9 +61,9 @@ Current state: [status.md](status.md).
 ## Working on it
 
 ```bash
-orb run -m dev bash -lc 'cd /mnt/mac/Users/jessepike/code/projects/sec-market/web && npm ci && npm run dev'
+cd web && npm ci && npm run dev
 # In another terminal, run lint, data tests, gated build and browser tests:
-orb run -m dev bash -lc 'cd /mnt/mac/Users/jessepike/code/projects/sec-market/web && npm test'
+cd web && npm test
 ```
 
 Shipping goes through `preview`, then an approved fast-forward of `main`: see [AGENTS.md](AGENTS.md) and
@@ -71,9 +71,9 @@ Shipping goes through `preview`, then an approved fast-forward of `main`: see [A
 
 ## Hosting
 
-Vercel (`pikeholdings/security-market-pulse`, root `web`; timer project `market-pipeline-timer`,
-root `ops/timer`), Cloudflare DNS, GitHub Actions. The author hub lives at
-[jessepike.dev](https://jessepike.dev); public contact is jp@jessepike.dev.
+Vercel (root `web`; timer project `market-pipeline-timer`, root `ops/timer`), Cloudflare DNS,
+GitHub Actions. The author hub lives at [jessepike.dev](https://jessepike.dev); public contact is
+jp@jessepike.dev.
 
 The legacy SEC-only refresh and promotion schedules are disabled. The daily collector covers the
 declared roster subject to explicit source and budget gaps; it does not claim every supplier is
