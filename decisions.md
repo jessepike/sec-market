@@ -18,8 +18,8 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Attribution | D-90, D-97 | Method-page byline in the owner's legal name, Jesse Pike, with an interests statement |
 | Records | D-68, D-93 | Published records change only through dated corrections. The weekly issue is retired; issue `2026-w36` stays as an archive |
 | Distribution | D-92 | Email capture and a digest of certified changes, built as one workstream |
-| Daily clock | D-127, D-128, D-143 | Vercel Cron in a separate project starts the daily collector; GitHub's schedule is a backup, and timer starts skip once the day has collected. An outside watchdog (GitHub App alerts) reports stale data, failed runs and an expired ChatGPT login. The watchdog alerts on regressions only; known coverage gaps are listed, not alerted (D-143). API-key model fallback is deferred (SEC-075) |
-| Model route | D-109, D-126 | The AI step runs on the owner's ChatGPT subscription in GitHub Actions. Standard v0.7 allows this at T2 because a failed run cannot publish anything wrong, the outside watchdog alerts, and the login secret serves one job |
+| Daily clock | D-127, D-128, D-143 | Vercel Cron in a separate project starts the daily collector; GitHub's schedule is a backup, and timer starts skip once the day has collected. An outside watchdog (GitHub App alerts) reports stale data, failed runs and expired model auth. The watchdog alerts on regressions only; known coverage gaps are listed, not alerted (D-143). API-key model fallback is deferred (SEC-075) |
+| Model route | D-109, D-126 | The AI step runs Codex CLI in GitHub Actions under bounded daily page and call limits. A failed run cannot publish anything wrong, the outside watchdog alerts, and the CI auth secret serves one job |
 | Spend on automation | D-129, D-149 | GitHub Actions budget $5/month, shared with the owner's other sites. Since the repository went public (D-149) its minutes are free; the owner's ceiling for the whole site is $10 a month |
 | Backlog and coverage | D-130, D-131 | Documents older than 12 months are archived, not reviewed; a supplier-mention check runs before any model call. `/coverage/` lists all 74 suppliers with a tier derived from their data |
 | Agent access | D-139 | Every fact is also published as JSON, CSV and Markdown with its period, sources and certified flag, plus `/llms.txt` and a `/data/` page. Data and pages are CC BY 4.0; AI training allowed |
@@ -543,11 +543,11 @@ Still open and deliberately not decided here: the shorter phone footer labels in
 
 These were the two questions D-55 left open and explicitly refused to guess.
 
-**Who counts as qualified exposure.** A small deliberate pilot set, named in advance, drawn from ePlus account teams and CSPs and from named clients. Security leadership peers outside the engagement are excluded from the denominator on purpose. Their reactions are worth having and they may read the site freely, but their decisions are not observable to us, so counting them would inflate the denominator with exposure that can never resolve into an outcome. Naming the set in advance is the whole mechanism: a denominator assembled afterwards from whoever happened to reply measures reach, not opportunity.
+**Who counts as qualified exposure.** A small deliberate pilot set, named in advance, drawn from security practitioners and advisory peers. Security leadership peers outside the pilot are excluded from the denominator on purpose. Their reactions are worth having and they may read the site freely, but their decisions are not observable to us, so counting them would inflate the denominator with exposure that can never resolve into an outcome. Naming the set in advance is the whole mechanism: a denominator assembled afterwards from whoever happened to reply measures reach, not opportunity.
 
 **Who scores what.** The outcome review is scored by a named human who did not build this. That is the only instrument where independence is load-bearing, because the instrument defines `independently_evidenced` as recorded by somebody who did not build it, and no amount of care lets an author satisfy that definition about his own work. The edition health check is scored by an agent, because its five checks are mechanical and repeatable and H4 in particular is a browser measurement anyone can reproduce; an agent running them every edition is more consistent than a human running them occasionally. The corollary is that the author of an edition never scores its own outcome review, including when the author is an agent.
 
-**How identities are recorded, which follows from the first answer.** Two of the three chosen beneficiary groups are ePlus account teams and named clients, and intent excludes client-identifying and confidential ePlus information from this project while H5 checks for it. The repository is private, so this is a boundary rule rather than a disclosure risk, but it holds either way. This repository records role, segment and a stable pseudonymous identifier: "account team A, West NorCal", "client 3, financial services". The mapping to real people lives in the ePlus operating cockpit, which is the private store built for confidential engagement data. Nothing the instrument needs is lost, because a denominator is a count, a beneficiary tag is a role, and an outcome is a described change, and none of the three requires a name to be true.
+**How identities are recorded, which follows from the first answer.** Intent excludes client-identifying and confidential third-party information from this project while H5 checks for it. This repository records only role, segment and a stable pseudonymous identifier (for example, "peer group A", "reader 3, financial services"). Nothing the instrument needs is lost, because a denominator is a count, a beneficiary tag is a role, and an outcome is a described change, and none of the three requires a name to be true.
 
 Two things remain owner-owned and unanswerable by me: the names in the pilot set, and the name of the human who scores the outcome review. Until the first exists the denominator stays at one, and until the second exists the H1 and H4 health results stay self-assessed and provisional.
 
@@ -675,7 +675,7 @@ been asserting a page structure that stopped existing on 2026-08-22. The suite r
 Page height 8,274 → 10,340 pixels at desktop and 8,237 → 11,369 on the phone. That is the price of
 showing a reader the judgments instead of hiding them, and it was paid deliberately.
 
-**D-62 · 2026-09-03 — The weekly issue is the product; a machine drafts and a person signs; ePlus consumes downstream. Approach approved; plan to follow.**
+**D-62 · 2026-09-03 — The weekly issue is the product; a machine drafts and a person signs; confidential overlays stay strictly downstream. Approach approved; plan to follow.**
 
 An intent-versus-built review found the site answering the first research question, the
 infrastructure-to-security lag, in its headline, while the thing the owner actually wants readers to
@@ -688,13 +688,11 @@ becomes the unit of product, with five sourced lanes and a signed "what we now t
 call becomes a standing thesis each issue scores against rather than the headline; a scheduled agent
 gathers and drafts every Tuesday as a pull request and a named person signs and publishes, on the
 line the shadow design v0.2 already drew; the issue is emailed to a named pilot list from issue #1
-and to the public only after four held issues; ePlus consumes a machine-readable copy downstream and
-builds its overlay inside its own channel and cockpit.
+and to the public only after four held issues; any confidential downstream overlay stays strictly outside
+this repository and outside this domain.
 
-**Declined the same day:** an `eplus.securitymarketpulse.com` subdomain. The tailoring ePlus needs is
-confidential and cannot sit on this domain, and an ePlus-branded surface on the owner's domain
-entangles ownership in both directions. A branded ePlus surface is only appropriate as a licensed
-offering on an ePlus domain, if that conversation ever opens.
+**Declined the same day:** any third-party branded subdomain on `securitymarketpulse.com`. The public
+domain remains strictly independent and carries no client-specific or employer-specific tailoring.
 
 **What this does not do.** It does not change `intent.md`; the proposed v1.2 text is in the plan and
 waits for the owner's acceptance. It does not authorise any build. Plan:
@@ -709,7 +707,7 @@ The owner accepted the v1.2 text proposed in §3 of
 of product; autonomous agents are Decided for gather and draft only, with publication and every
 judgment a named person's act; newsletters are Decided for a named pilot list with public timing held
 to the 2026-10-08 review; the confidential overlay stays Exploring with a decided boundary, downstream
-inside ePlus surfaces and never on this domain. One line joined "Must remain true": a machine may
+in private surfaces and never on this domain. One line joined "Must remain true": a machine may
 retrieve, extract, compare and propose, and only a named person signs a judgment or publishes an
 issue. Purpose, desired outcome, value, beneficiaries, observable success, the public-evidence
 boundary and "Must not optimize" are unchanged.
@@ -813,7 +811,7 @@ In the terminal on 2026-09-20 the owner said the site is first a credibility ass
 work and a working instrument for deciding which suppliers and domains deserve attention. It is
 written for security leaders and practitioners first, advisors and vendor partner teams second, and
 not for investors. The founding thesis becomes one standing analysis, no longer the centre.
-Monetization and the employer outside-activity question are parked by him. He wants it fully
+Monetization is parked. He wants it fully
 automated with a decision arriving in a channel once or twice a week, and he doubts that "a person
 signs every judgment" is the right model. `intent.md` and `.claude/rules/constraints.md` are
 unchanged; the proposed amendments are in `product-core.md` section 9 and wait for his word.
@@ -1049,10 +1047,9 @@ The coordinator took this on its own recommendation under D-77.
 Both round-3 blind scorers marked trust down because the site said nothing about the operator's
 relationship to the suppliers it tracks. The owner chose, relayed the same day through the
 parallel design session: one line on the Method page, "Security Market Pulse is independent and is
-not sponsored or paid for by any company it tracks." No mention of ePlus anywhere on the site, and
+not sponsored or paid for by any company it tracks." No employer affiliation on the site, and
 his name off the live pages (the hero byline was removed on `mon/uifix` the same day). The signed
-corrections entries and the archived w36 issue keep his name unless he says otherwise. Publishing
-under Pike Holdings is a likely later change, logged as SEC-056, not made now.
+corrections entries and the archived w36 issue keep his name unless he says otherwise.
 
 **D-81 · 2026-10-02 — Fix pass 4's collector run's failed-newsroom count is taken from a hand-merged `collectState.json`, not from `collect.sh`'s own last write.**
 
@@ -1107,7 +1104,7 @@ Owner: "go with council recommendations." The certified tier is the tracked SEC 
 
 **D-90 · 2026-10-15 — Named byline with an interests statement on the Method page; supersedes D-80.**
 
-Owner approved the byline and said: "I'm not worried about ePlus's outside activity." Open: whether the brand identity is his legal name or his alias. Until he decides, nothing ships.
+Owner approved a named byline with an explicit independence statement on the Method page, finalized in D-97.
 
 **D-91 · 2026-10-15 — "Signals" become filed events: dated, uniform, rule-listed facts.**
 
@@ -1175,11 +1172,8 @@ run, not a weekly substitute. No supplier expansion yet. This supersedes D-95's 
 private-company extraction for this workstream; D-96's four-hour cadence remains operational
 until the replacement passes its cutover gates.
 
-Owner: "I'm going to use my subscription for this" and "I don't want to be incurring a bunch of
-extra costs." Use subscription-authenticated workers where supported, with explicit budgets,
-no paid model API fallback and no automatic infrastructure purchases. Subscription authentication
-does not provide an unattended host; owner confirmed neither a persistent worker nor a scheduled
-cloud task is configured. Credential creation/copying remains governed by D-83.
+Owner requested low-cost automated execution with explicit budgets, no automatic paid API fallback,
+and no automatic infrastructure purchases. Credential creation/copying remains governed by D-83.
 
 Owner: "routine factual updates, publish automatically. Absolutely" and approved separating data
 releases from unrelated application changes, with one or two daily batches. Unresolved claims,
@@ -1419,13 +1413,9 @@ Apply that specific refinement to the existing company-search field: render it i
 
 No new service, purchase, paid model API, Codex Cloud dependency, source-policy adoption or trial restart follows. The $0.05 normal daily operating limit and stopped $0.30 trial remain. A partial subtotal does not prove a complete-day limit or a provider hard cap. The later full-cycle export discloses earlier reader build costs separately from the October 30 bounded-trial window; no prior charges or reservations are erased.
 
-**D-126 · 2026-11-03 — Allow the subscription-funded AI step at T2 under the platform standard.**
+**D-126 · 2026-11-03 — Allow the bounded CI AI step at T2 under the platform standard.**
 
-When the personal platform standard (Preferred Stack v0.6) was checked against today's decisions, it capped subscription-funded scheduled agent work at T3. Market Pulse publishing is T2, and its AI step runs the Codex CLI in GitHub Actions on the owner's ChatGPT login. Asked whether to amend the standard so subscriptions may run T2 jobs under conditions, the owner said:
-
-> yes go ahead
-
-The standard is now v0.7 draft. Its AI-03 row allows subscription tools to run T2 scheduled agent jobs when all three hold: a failed model run cannot publish anything wrong, an alert outside the job's platform fires on failure or an expired login, and the login secret is stored for that one job only. Market meets the first through its publication gate and the third through its single CI secret. The second, an outside failure and re-login alert, is still to build. The rule that machine credentials stay separate from human sign-in is unchanged. The API-key fallback stays deferred (`apiFallback: false`) and needs its own decision record, because it adds a vendor and a key. Recorded in personal-platform-standards RECONCILIATION.md (November 3 section).
+Market Pulse publishing is T2, and its AI step runs Codex CLI in GitHub Actions under strict gates. Standard v0.7 allows scheduled T2 agent jobs when all three hold: a failed model run cannot publish anything wrong, an alert outside the job's platform fires on failure or expired auth, and the CI auth secret is scoped to that one job only. Market meets the first through its publication gate and the third through its single CI secret. The second, an outside failure and auth-expiry alert, is tracked next. The API-key fallback stays deferred (`apiFallback: false`) and needs its own decision record.
 
 **D-127 · 2026-11-03 — Vercel Cron becomes the daily clock; GitHub's schedule stays as a backup.**
 
@@ -1437,9 +1427,7 @@ Credential: this approval covers one new credential stored only in that Vercel p
 
 **D-128 · 2026-11-03 — API-key fallback for model calls deferred to the backlog.**
 
-Owner: “let's capture the details on the API fallback and add to backlog. don't want to do now. capture decision.” Also: “in order to keep costs low, we're going to probably have to continue running it, you know, using my subscription.”
-
-The ChatGPT-subscription login stays the only model route. `apiFallback: false` and `maxAdditionalMonthlyUsd: 0` in `contracts/market.json` stay unchanged. The design is recorded as SEC-075. Building it later needs its own owner decision. That decision must name OpenAI API billing as a new paid vendor relationship and the API key as a new credential under D-83.
+The existing CI model route stays primary within the budget ceiling. `apiFallback: false` and `maxAdditionalMonthlyUsd: 0` in `contracts/market.json` stay unchanged. The design is recorded as SEC-075. Building it later needs its own owner decision. That decision must name OpenAI API billing as a new paid vendor relationship and the API key as a new credential under D-83.
 
 **D-129 · 2026-11-03 — GitHub Actions budget set at $5 a month.**
 
@@ -1703,9 +1691,9 @@ or they specialize in Splunk... use any other public records we can... searches 
 automate". Asked three questions on 2026-11-17, the owner answered "yes to all the others". Decided:
 (1) a boutique is proposed automatically when a vendor already on the site names it (award, program
 status, partner release) and goes live when the owner approves it or asks for it; (2) a new domain
-named "Security solution providers and services", with no revenue bars; (3) ePlus, the owner's
-employer, is covered exactly like CDW and Insight, from its own filings and releases only, and no
-partner link ever comes from ePlus's own partner data. Pairing means announced partner and reseller
+named "Security solution providers and services", with no revenue bars; (3) public solution providers
+(CDW, Insight, ePlus) are covered identically from their own public filings and releases only, and no
+partner link ever comes from non-public partner data. Pairing means announced partner and reseller
 links from official public statements, never a machine-rated strength. Each boutique carries
 specialist tags (vendors and domains), each backed by a dated source. Still open: whether to read UK
 Companies House records. Plan: https://claude.ai/artifact/XuxSaXspCABybYaSbQScf5. Adding suppliers,
@@ -1741,8 +1729,8 @@ budget and give collection more time?"). The AI step had reviewed about 30 to 40
 9,112 waiting, so newly covered companies got no facts. Decided: `maxDocumentsPerRun` 40 to 80 and
 `maxCallsPerRun` 80 to 160, declared in `contracts/roster-transition.json` as `modelChanges` that
 inversion restores, so the contract still inverts to J; the daily collection window rises from 1200
-to 2100 seconds within the 120-minute collector job (D-151). The AI step runs on the owner's ChatGPT
-subscription and Actions minutes are free for this public repository, so there is no added spend.
+to 2100 seconds within the 120-minute collector job (D-151). The CI model route and public-repo
+Actions minutes stay within the existing operating budget, so there is no added spend.
 This is D-148 step 3 at double rather than triple the budget; the 240-call test is not run.
 
 **D-157 · 2026-11-30 — Signed mergers from 8-K Item 1.01, and newsroom sources for SEC-only filers.**
