@@ -11,14 +11,16 @@ name: auto-promote preview to main
 
 on:
   workflow_run:
-    workflows: ['web', 'gate rehearsal on preview']
+    # A check finishing on preview, or a release finishing (a promotion waits
+    # while one runs).
+    workflows: ['web', 'gate rehearsal on preview', 'daily exact-artifact publisher']
     types: [completed]
   push:
-    # An approval needs no CI run, so it starts a promotion itself.
+    # Every preview push. Commits no check covers (docs, approvals, this
+    # workflow) ship straight away; others wait for their checks' callback.
     branches: [preview]
-    paths: ['docs/release-approvals.md']
   schedule:
-    # Picks up a promotion that waited for a release to finish.
+    # Backup only: GitHub ran no scheduled run in this workflow's first hour.
     - cron: '5,35 * * * *'
   workflow_dispatch:
     inputs:

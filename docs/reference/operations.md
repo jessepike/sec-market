@@ -88,8 +88,8 @@ node scripts/shot.mjs <url> <prefix>   # full-page screenshots at 1440 and 390 (
    (AGENTS.md), end the commit message with `Owner-Review: required`.
 5. Stop. `auto-promote.yml` (D-165) fast-forwards `main` once `web.yml` and the gate rehearsal are
    green and finished on the exact commit, `app-release.mjs --verify` passes and no collector, gate
-   or publisher has run in the last 25 minutes. It runs after each check finishes and at :05 and
-   :35 every hour; its run summary says what it promoted or why it waited. A major change waits for
+   or publisher is running or just ran (a finished publish ends the wait). It runs on every preview
+   push, when a preview check or a publish finishes, and at :05 and :35 as a backup; its run summary says what it promoted or why it waited. A major change waits for
    the owner's approval (`Owner-Approved:` trailer or `docs/release-approvals.md`); the commits under
    it still ship. Emergency route, on the owner's typed go only:
    `git checkout main && git merge --ff-only preview && PROMOTE=1 git push origin main`
