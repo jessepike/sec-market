@@ -65,14 +65,14 @@ class FreshNewsReserveTests(unittest.TestCase):
         return p
 
     def test_older_work_stops_short_of_the_news_slice(self):
-        self.assertEqual(self.pipeline(False)._held_slice('documents', 80), 12)
-        self.assertEqual(self.pipeline(False)._held_slice('calls', 160), 24)
+        self.assertEqual(self.pipeline(False)._held_slice('documents', 80), 40)
+        self.assertEqual(self.pipeline(False)._held_slice('calls', 160), 80)
 
     def test_news_can_spend_the_whole_budget(self):
         self.assertEqual(self.pipeline(True)._held_slice('documents', 80), 0)
 
-    def test_slice_never_exceeds_a_quarter_of_a_small_budget(self):
-        self.assertEqual(self.pipeline(False)._held_slice('documents', 8), 2)
+    def test_slice_never_exceeds_half_of_a_small_budget(self):
+        self.assertEqual(self.pipeline(False)._held_slice('documents', 8), 4)
 
     def test_unwindowed_policy_keeps_no_slice(self):
         p = self.pipeline(False); p.windowed = False
