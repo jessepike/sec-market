@@ -189,7 +189,7 @@ class Pipeline:
             source = self.sources[task["sourceId"]]
             if audit_bounded(source, self.contract):
                 receipt.update(retainedAuditVersion=audit_version(self.contract), retainedAuditCompatibility=self.audit_compatibility,
-                               printedDateRevalidation=1)
+                               printedDateRevalidation=2)
             previous_head = self.store.read(f"heads/source-{digest(source['id'])}.json")
             previous = previous_head or {"observations": {}, "items": [], "validatedHashes": {}}
             observations = {}
@@ -664,7 +664,9 @@ class Pipeline:
     # Kept for the day's news: never-reviewed pages dated inside the current window.
     # Dec 9: F5's Dec 3 Zenity release and Zenity's own news waited while older pages
     # and revalidations spent the whole budget first.
-    FRESH_RESERVE = {"calls": 24, "documents": 12}
+    # Dec 10: about 400 never-reviewed pages dated in the last 30 days were waiting,
+    # so the slice is half the budget.
+    FRESH_RESERVE = {"calls": 80, "documents": 40}
 
     def _held_slice(self, kind, limit):
         """Budget kept back for never-reviewed new sources whose task has not run yet.
@@ -674,7 +676,7 @@ class Pipeline:
         context = self._spend_context()
         fresh = 0
         if self.__dict__.get("windowed") and not getattr(context, "fresh", False):
-            fresh = min(self.FRESH_RESERVE.get(kind, 0), limit // 4)
+            fresh = min(self.FRESH_RESERVE.get(kind, 0), limit // 2)
         held = self.__dict__.get("held_for", set()) - {getattr(context, "source", None)}
         per = self.HELD_PER_SOURCE.get(kind, 0)
         if not held or not per:

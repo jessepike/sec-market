@@ -220,7 +220,10 @@ def binding_changes(receipt, contract, source, at, store, found=None):
                   if same and signature_changed and not current_check else None)
         if cursor:
             cursors.append(cursor)
-        if not same or (signature_changed and not current_check and not cursor):
+        # Marker 2 (2026-12-10): a retained page the parser now dates is due for a new
+        # read. Marker 1 receipts only counted it in the partitions, so they replay as made.
+        newly_dated = receipt.get('printedDateRevalidation') == 2 and newly_printed_date(binding, original, store)
+        if not same or (signature_changed and not current_check and not cursor) or newly_dated:
             changed.add(binding['url'])
     retained_urls = {binding['url'] for binding in receipt.get('retainedAuditBindings', [])}
     for document in receipt.get('documentValidations', []):
@@ -270,7 +273,7 @@ def separated_details(receipt, contract, source, at, store):
             # A page reviewed before printed publication dates were read, that the parser
             # now dates, is read again: its held facts may now have a grounded date.
             # Receipts made before this rule carry no marker and replay exactly as made.
-            context_changed = context_changed or (receipt.get('printedDateRevalidation') == 1
+            context_changed = context_changed or (receipt.get('printedDateRevalidation') in (1, 2)
                                                   and newly_printed_date(prior, original, store))
             if context_changed or (url in manifest['items'] and
                     manifest.get('itemModified', {}).get(url, '') != semantic_signature(prior, contract, source, store, old_found)):
