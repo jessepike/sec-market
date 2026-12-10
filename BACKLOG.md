@@ -13,7 +13,7 @@ Look back on the first days of automatic operation and check costs before covera
 1. Automation health: run success rate, missed or late runs, watchdog alerts, repairs needed.
 2. Actual cost against expectations: GitHub Actions minutes and spend against the $5/month budget
    shared with securitythreatpulse.com (SEC-078), Vercel usage including the Cron timer, and
-   ChatGPT subscription limits for the AI step.
+   daily AI call budget limits.
 3. Extra resources for the 11 companies in the coverage expansion, per company and in total,
    including collector timeout headroom.
 
@@ -304,11 +304,11 @@ some type of third-party risk assessment kind of component" and sees value in sc
 judgment and is not authorized (D-76). **Authorization:** not authorized. Explore and report back
 before any design.
 
-### SEC-075 · Capped API-key fallback when the ChatGPT login fails
+### SEC-075 · Capped API-key fallback for CI model calls
 
-Deferred by the owner on 2026-11-03 (D-128). The subscription login stays primary because it is the low-cost route.
+Deferred by the owner on 2026-11-03 (D-128). The existing CI model route stays primary while operating within the $10/month budget ceiling.
 
-**Problem.** The AI step runs the Codex CLI on a GitHub runner, using the owner's ChatGPT login file stored as the secret `SMP_CODEX_AUTH_JSON`. Refreshed logins are written back by `ops/ci/auth_store.py`. If the login expires or is revoked, model work stops until the owner signs in again. That could take days. OpenAI's docs recommend API keys for CI ([Codex authentication](https://learn.chatgpt.com/docs/auth)).
+**Problem.** The AI step runs Codex CLI on a GitHub runner using a dedicated CI auth secret (`SMP_CODEX_AUTH_JSON`). Refreshed credentials are written back by `ops/ci/auth_store.py`. If the credential expires or is revoked, model work stops until refreshed. OpenAI's docs recommend API keys for CI ([Codex authentication](https://learn.chatgpt.com/docs/auth)).
 
 **Design.**
 1. Detection. `web/scripts/pipeline/agents.py` already recognises a dead login ("Please sign in again", refresh-token errors, 401). On that error, and only that error, switch the rest of the run to the fallback. Rate limits keep today's rule: hold and notify.

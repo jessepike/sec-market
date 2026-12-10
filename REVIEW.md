@@ -67,8 +67,8 @@ and the alert issues are in a private repository and are not needed for a design
    unknown red state as "retry once, then escalate"?
 6. **Alert trust.** After the Dec 1 rework, would you trust a red signal? The in-repo freshness
    probe is still red. Should it be retired?
-7. **AI step limits.** 80 pages and 160 calls a day on a ChatGPT subscription against a backlog of
-   over 9,000 pages. Is the subscription route sustainable, and is the queue order right?
+7. **AI step limits.** 80 pages and 160 calls a day under fixed daily budgets against a backlog of
+   over 9,000 pages. Is the current model route sustainable, and is the queue order right?
 8. **Size.** About 75,000 lines of code for a static site that publishes a few facts a day, most of
    it pipeline and proof. What could be removed?
 9. **Controls.** There is no GitHub branch protection on `main`; the push guard is a local hook.
@@ -76,8 +76,8 @@ and the alert issues are in a private repository and are not needed for a design
 
 ## Constraints a recommendation must respect
 
-Total spend at most $10 a month. No paid AI API (the ChatGPT subscription is the AI step). No hosted
-database or new service; one SQLite file in the private repo is allowed. Facts only, no machine
+Total spend at most $10 a month. Fixed daily limits bound the AI step. No hosted
+database or new service; one SQLite file in private working storage is allowed. Facts only, no machine
 judgment. The owner gives decisions, not routine labor. Details:
 [product.md](docs/reference/product.md#operating-constraints).
 
