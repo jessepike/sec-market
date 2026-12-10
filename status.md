@@ -36,6 +36,9 @@ the timer acts every 10 minutes; a Claude repair task runs three times a day. De
 [architecture.md](docs/reference/architecture.md), [operations.md](docs/reference/operations.md),
 [repair-loop.md](docs/reference/repair-loop.md).
 
+Code: push `preview`; `auto-promote.yml` moves `main` once preview's checks pass (D-165, built
+2026-12-10, switched on only after the owner's go). Major changes wait for the owner's approval.
+
 ## Reader-visible changes that reached `main` with fix promotions
 
 `preview` is one trunk, so promoting a fix also promotes every feature queued behind it. Three

@@ -47,8 +47,8 @@ Each run:
    (`gh run view <id> --log-failed`), the gate's failing test, the collector's `phase` timing lines,
    recent commits on `main`. Write the cause in one sentence before changing anything.
 3. Fix the cause, not the symptom. Add a doctor replay or a pipeline test that fails without the
-   fix. Run the checks AGENTS.md requires, push `preview`, then promote within what the owner allowed
-   (below). A failed gate on unchanged code gets a fix first; the doctor retries the release once
+   fix. Run the checks AGENTS.md requires and push `preview`. `auto-promote.yml` moves `main` once the
+   checks are green (D-165); confirm it did. A failed gate on unchanged code gets a fix first; the doctor retries the release once
    `main` changes.
 4. Confirm the outcome on the next run: the doctor reports `OK` or `WAITING`, and the live data is
    from today's collection. If the same case comes back the next day, the fix did not work: say so
@@ -68,7 +68,7 @@ Each run:
 
 The owner allowed this on 2026-11-14 (D-151: "Yes, including workflow limits").
 
-- Routine code and data fixes: yes, through preview and the approved main promotion (D-110).
+- Routine code and data fixes: yes, through preview; `auto-promote.yml` promotes them (D-165).
 - Job time limits in `.github/workflows/`: yes, up to 120 minutes for the collector, with
   `Owner-Review: required` in the commit.
 - Never alone: the gate's checks or its daily attempt budget, the certification chain, secrets,
@@ -78,11 +78,11 @@ The owner allowed this on 2026-11-14 (D-151: "Yes, including workflow limits").
 
 - Never dispatch workflows from the repair step: cloud tokens are refused (403), and the doctor
   owns every start so its limits hold.
-- Never promote while preview's web CI or gate rehearsal is red or still running on the commit.
+- Promotion is `auto-promote.yml`'s job (D-165). It waits for green, finished preview checks, for
+  no release to be running, and for the owner's approval of any major change.
 - A candidate that changes a discovery parser (`discovery.py` or a `*_press_list.py`) replays the archive's
   receipts differently, because main's parser made them. The rehearsal then tolerates those replay
   differences and lists the sources in `rehearsal-receipt.json` under `parserChanges` (and in the job log).
   The release gate keeps the strict replay. Before this (Nov 19-21) such a fix deadlocked preview.
-- One promotion per incident. Do not promote while the gate or publisher is running.
-- The repair step and the daily 08:43 loop both promote. Both use `--ff-only`; whichever runs second
-  promotes what is new or nothing.
+- If `auto-promote.yml` holds a fix (its run summary gives the reason), fix that reason. Use the
+  manual `PROMOTE=1` route only on the owner's typed go.

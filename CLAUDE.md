@@ -6,11 +6,12 @@ AGENTS.md is canonical for every runtime. This file adds only what is specific t
 
 ## Before touching `web/`
 
-`main` is the production code line. It moves only by an approved fast-forward from `preview`
-(AGENTS.md, D-110); the next gated publisher run then delivers it. The old `promote.yml` route is
-retired, so a push to `preview` does not reach the public site by itself.
+`main` is the production code line. `auto-promote.yml` fast-forwards it to `preview` once preview's
+checks pass (AGENTS.md, D-165); the next gated publisher run then delivers it. Push to `preview` and
+stop: do not ask the owner to promote a routine change. A change with `Owner-Review: required` waits
+until the owner's own words approve it (an `Owner-Approved:` trailer or `docs/release-approvals.md`).
 
-- Never commit or push to `main` yourself, except the owner-approved promotion command.
+- Never commit or push to `main` yourself, except the emergency promotion command.
 - Render the page and look at it before pushing (`node scripts/shot.mjs <url> <prefix>` from `web/`,
   1440px and 390px). Anything visible beyond data is major: add `Owner-Review: required`.
 - Cloud sessions cannot load securitymarketpulse.com or the preview host in a browser (the proxy
