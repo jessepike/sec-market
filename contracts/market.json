@@ -9626,6 +9626,26 @@
       "seedEvidenceUrls": [],
       "supplierId": "ping-identity",
       "url": "https://www.prnewswire.com/news/ping-identity/"
+    },
+    {
+      "allowedHosts": [
+        "www.tekstream.com"
+      ],
+      "family": "official_announcements",
+      "htmlCompleteness": "rel-next-exhaustion-v1",
+      "id": "tekstream:official:2",
+      "kind": "html_index",
+      "maxPages": 5,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/resources/newsroom/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.tekstream.com/resources/newsroom/new-technology-solutions-company-launches-in-atlanta/"
+      ],
+      "supplierId": "tekstream",
+      "url": "https://www.tekstream.com/resources/newsroom/"
     }
   ],
   "suppliers": [
@@ -13076,7 +13096,8 @@
       ],
       "sourceIds": [
         "tekstream:official:1",
-        "tekstream:citation:OB-tekstream-1"
+        "tekstream:citation:OB-tekstream-1",
+        "tekstream:official:2"
       ],
       "startupStatus": "unclassified"
     },
