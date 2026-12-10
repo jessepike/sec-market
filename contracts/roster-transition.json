@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "cdcd141a964307eae079919d8a073bbaccb92182266a408d90d7126df012d00f",
+  "activatedContractSha256": "842d7646c966f4357fad7d98afb4c87920d614a64b53c541ccad764bebda956e",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -175,7 +175,8 @@
     "black-duck:official:3",
     "trend-micro:official:3",
     "trend-micro:official:4",
-    "ping-identity:official:4"
+    "ping-identity:official:4",
+    "tekstream:official:2"
   ],
   "appendedSourceIds": {
     "checkpoint-sase": [

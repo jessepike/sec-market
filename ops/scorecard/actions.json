@@ -2,9 +2,9 @@
   "note": "What is being done about each company the scorecard flags. Kept by agents; state is fixing (an agent is on it), decision (waiting on the owner) or watching (fixed, confirming on the next runs).",
   "actions": {
     "ping-identity": {
-      "state": "watching",
-      "since": "2026-11-09",
-      "text": "Newsroom page parser fails; added the newsroom's RSS feed (ping-identity:official:3). The Nov 10 run ran out of time before reaching it; confirming on the Nov 11 run."
+      "state": "decision",
+      "since": "2026-12-09",
+      "text": "Own newsroom answers the feed but refuses every article (403). PR Newswire copy ping-identity:official:4 (D-163) is on preview, waiting for the owner to promote it."
     },
     "sonatype": {
       "state": "watching",
@@ -55,6 +55,26 @@
       "state": "watching",
       "since": "2026-11-16",
       "text": "delinea:official:3 collected on the Nov 16 run: 37 pages found and queued for AI review. Watching for the first facts."
+    },
+    "black-duck": {
+      "state": "decision",
+      "since": "2026-12-09",
+      "text": "Own Cision newsroom refuses every article (403). PR Newswire copy black-duck:official:3 (D-163) is on preview, waiting for the owner to promote it."
+    },
+    "trend-micro": {
+      "state": "decision",
+      "since": "2026-12-09",
+      "text": "Own Cision newsroom refuses every article (403). PR Newswire copies trend-micro:official:3 and :4 (D-163) are on preview, waiting for the owner to promote them."
+    },
+    "tekstream": {
+      "state": "decision",
+      "since": "2026-12-10",
+      "text": "Site redesign removed the /feed/ address (404). Added the newsroom page tekstream:official:2 (D-164) on preview, waiting for the owner to promote it."
+    },
+    "cohesity": {
+      "state": "fixing",
+      "since": "2026-12-10",
+      "text": "Company site refuses the collector (403) on every page; the seed record verifies through its fintech.global copy. Looking for a wire-service copy of its releases; needs a test from a machine that can reach the wire sites before it is added."
     }
   }
 }

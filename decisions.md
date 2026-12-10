@@ -33,7 +33,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Repository and evidence | D-149 | The code repository is public (free Actions minutes). The evidence archive and all issues live in the private `sec-market-private`, reached with one deploy key |
 | Self-repair | D-150, D-151, D-159 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
 | AI step efficiency | D-148, D-156 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 35 minutes |
-| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
+| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
 | Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
 | Data rules | D-157, D-158 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date from the next contract change |
 | Spending and current work | D-123, D-124, D-125 | The owner reviewed company search, requested a permanently visible field and directed continued runner reductions. Complete normal release checks. Paid trial stays stopped, normal metered usage stays limited to $0.05/day, and full-day cost/actual savings remain open |
@@ -1818,3 +1818,14 @@ pages accept PR Newswire's late-2026 layout (issuer-path pager links, `&pagesize
 col-sm-8 list column); the sealed Cato and Chainguard evidence keeps its exact old layout. Proved
 on the live pages in GitHub Actions on 2026-12-09: all four complete on page 1. Old sources stay.
 Correction policy restamped and generated data reset to the base-contract set, as in D-160.
+
+**D-164 · 2026-12-10 — TekStream newsroom page.**
+TekStream is the one solution provider that did not graduate on 2026-12-09: its site redesign
+removed the `/feed/` address (HTTP 404), so no company source answered. One source joins through
+the additive roster transition: `tekstream:official:2`, the newsroom page
+https://www.tekstream.com/resources/newsroom/ read with the generic press-page reader
+(`html_index`, `rel-next-exhaustion-v1`, scope `/resources/newsroom/`, at most 5 pages), seeded with
+the newsroom record the onboarding citation already uses. The old feed source stays. This session
+could not reach tekstream.com to test the page layout, so the first scheduled run is the test; if
+the generic reader cannot parse it, TekStream simply stays onboarding. Correction policy restamped.
+Promotion follows the owner's typed go, with D-163.
