@@ -14,7 +14,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | What may be called verified | D-85, D-89, D-100 | Publishing needs 100% of required claims. The certified tier is the SEC filers. The page says "re-derived from SEC filings", not "independently verified" |
 | Events | D-91 | Filed events are dated, uniform, rule-listed facts from SEC filings |
 | Automation | D-104 through D-110 | Owner-approved daily collection, independently gated fact publication and controlled rollback through private GitHub Actions and the existing Vercel project. The first actual scheduled collection, publication and rollback/restoration passed October 23; sustained operation remains open. Legacy publication paths stay disabled |
-| Deploy path | D-31, D-32, D-50, D-110 | Reviewed code advances from preview to main; Vercel Git production paths are closed. Main's independent gate produces the exact static artifact, which stages without domains before acknowledged promotion. Commits use `jesse@keatingpike.com` |
+| Deploy path | D-31, D-32, D-50, D-110, D-165 | Code advances from preview to main by itself once preview's checks pass; major changes wait for the owner's words (D-165); Vercel Git production paths are closed. Main's independent gate produces the exact static artifact, which stages without domains before acknowledged promotion. Commits use `jesse@keatingpike.com` |
 | Attribution | D-90, D-97 | Method-page byline in the owner's legal name, Jesse Pike, with an interests statement |
 | Records | D-68, D-93 | Published records change only through dated corrections. The weekly issue is retired; issue `2026-w36` stays as an archive |
 | Distribution | D-92 | Email capture and a digest of certified changes, built as one workstream |
@@ -1829,3 +1829,17 @@ the newsroom record the onboarding citation already uses. The old feed source st
 could not reach tekstream.com to test the page layout, so the first scheduled run is the test; if
 the generic reader cannot parse it, TekStream simply stays onboarding. Correction policy restamped.
 Promotion follows the owner's typed go, with D-163.
+
+**D-165 · 2026-12-10 — Preview reaches main by itself when its checks pass.**
+The owner asked to cut the latency and friction of approvals ("these excessive approvals are having
+a negative impact on project"). Every fix had waited for the owner to type "promote preview <sha> to
+main", only because the agents' own safety check refuses a push to main. The owner's words:
+"go: promote preview c00b778 to main and add the promote deploy key". `auto-promote.yml`
+(`ops/ci/auto_promote.py`) fast-forwards main to preview when preview's web CI and gate rehearsal
+are green on the exact code, the certified gate passes and no collector, gate or publisher has run
+in the last 25 minutes. It never force-pushes. A major change (`Owner-Review: required`, now only
+for the AGENTS.md major list) waits for the owner's own words, as an `Owner-Approved:` trailer or a
+line in `docs/release-approvals.md`; a plain yes or a card pick is enough. The publisher's gate,
+byte check and automatic rollback are unchanged. A write deploy key, stored only as the Actions
+secret `PROMOTE_DEPLOY_KEY`, lets it ship workflow changes too (credential approved by the same go,
+D-83). Off switch: repository variable `AUTO_PROMOTE=off`. Supersedes the typed-go step of D-110.
