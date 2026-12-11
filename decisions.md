@@ -33,7 +33,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Repository and evidence | D-149 | The code repository is public (free Actions minutes). The evidence archive and all issues live in the private `sec-market-private`, reached with one deploy key |
 | Self-repair | D-150, D-151, D-159 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
 | AI step efficiency | D-148, D-156 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 35 minutes |
-| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
+| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
 | Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
 | Data rules | D-157, D-158 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date from the next contract change |
 | Spending and current work | D-123, D-124, D-125 | The owner reviewed company search, requested a permanently visible field and directed continued runner reductions. Complete normal release checks. Paid trial stays stopped, normal metered usage stays limited to $0.05/day, and full-day cost/actual savings remain open |
@@ -1845,3 +1845,11 @@ line in `docs/release-approvals.md`; a plain yes or a card pick is enough. The p
 byte check and automatic rollback are unchanged. A write deploy key, stored only as the Actions
 secret `PROMOTE_DEPLOY_KEY`, lets it ship workflow changes too (credential approved by the same go,
 D-83). Off switch: repository variable `AUTO_PROMOTE=off`. Supersedes the typed-go step of D-110.
+
+**D-166 · 2026-12-11 — TekStream's founding record at its new address.**
+TekStream's site moved its old newsroom articles from `/resources/newsroom/<slug>/` to `/<slug>/`,
+so its onboarding seed record (OB-tekstream-1, the July 2011 launch release) now returns HTTP 404
+and TekStream cannot graduate. One source joins through the additive roster transition:
+`tekstream:citation:OB-tekstream-1-alt`, the same release at
+https://www.tekstream.com/new-technology-solutions-company-launches-in-atlanta/. The original
+citation stays. Correction policy restamped. Waits for the owner's yes (Owner-Review).

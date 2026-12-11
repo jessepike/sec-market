@@ -9646,6 +9646,24 @@
       ],
       "supplierId": "tekstream",
       "url": "https://www.tekstream.com/resources/newsroom/"
+    },
+    {
+      "allowedHosts": [
+        "www.tekstream.com"
+      ],
+      "evidenceId": "OB-tekstream-1",
+      "family": "citation_integrity",
+      "id": "tekstream:citation:OB-tekstream-1-alt",
+      "kind": "citation",
+      "maxPages": 1,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "tekstream",
+      "url": "https://www.tekstream.com/new-technology-solutions-company-launches-in-atlanta/"
     }
   ],
   "suppliers": [
@@ -13097,7 +13115,8 @@
       "sourceIds": [
         "tekstream:official:1",
         "tekstream:citation:OB-tekstream-1",
-        "tekstream:official:2"
+        "tekstream:official:2",
+        "tekstream:citation:OB-tekstream-1-alt"
       ],
       "startupStatus": "unclassified"
     },

@@ -2,9 +2,9 @@
   "note": "What is being done about each company the scorecard flags. Kept by agents; state is fixing (an agent is on it), decision (waiting on the owner) or watching (fixed, confirming on the next runs).",
   "actions": {
     "ping-identity": {
-      "state": "decision",
-      "since": "2026-12-09",
-      "text": "Own newsroom answers the feed but refuses every article (403). PR Newswire copy ping-identity:official:4 (D-163) is on preview, waiting for the owner to promote it."
+      "state": "watching",
+      "since": "2026-12-11",
+      "text": "PR Newswire copy (D-163) is live and answered on Dec 11; its pages are queued for reading. Confirming facts arrive."
     },
     "sonatype": {
       "state": "watching",
@@ -57,19 +57,19 @@
       "text": "delinea:official:3 collected on the Nov 16 run: 37 pages found and queued for AI review. Watching for the first facts."
     },
     "black-duck": {
-      "state": "decision",
-      "since": "2026-12-09",
-      "text": "Own Cision newsroom refuses every article (403). PR Newswire copy black-duck:official:3 (D-163) is on preview, waiting for the owner to promote it."
+      "state": "watching",
+      "since": "2026-12-11",
+      "text": "PR Newswire copy (D-163) is live and answered on Dec 11; its pages are queued for reading. Confirming facts arrive."
     },
     "trend-micro": {
-      "state": "decision",
-      "since": "2026-12-09",
-      "text": "Own Cision newsroom refuses every article (403). PR Newswire copies trend-micro:official:3 and :4 (D-163) are on preview, waiting for the owner to promote them."
+      "state": "watching",
+      "since": "2026-12-11",
+      "text": "PR Newswire copy (D-163) is live and answered on Dec 11; its pages are queued for reading. Confirming facts arrive."
     },
     "tekstream": {
       "state": "decision",
-      "since": "2026-12-10",
-      "text": "Site redesign removed the /feed/ address (404). Added the newsroom page tekstream:official:2 (D-164) on preview, waiting for the owner to promote it."
+      "since": "2026-12-11",
+      "text": "Newsroom page tekstream:official:2 (D-164) answers. The seed record moved from /resources/newsroom/ to the site root (404); added its new address as tekstream:citation:OB-tekstream-1-alt (D-166), waiting for the owner."
     },
     "cohesity": {
       "state": "fixing",

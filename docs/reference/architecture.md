@@ -119,7 +119,7 @@ No machine publishes a judgment: no stance, ranking, forecast or interpretation 
 | Part | Where | What it does |
 |---|---|---|
 | Site | `web/src` | React app, prerendered to static HTML by `web/scripts/prerender.ts`. Routes: `/`, `/market/`, `/coverage/`, `/funding/`, `/method/`, `/data/`, `/companies/<slug>/`, `/corrections/`, `/thesis/`, `/issues/2026-w36/`; data files `/tracker.json`, `/events.json`, `/filings.csv`, `/daily-coverage.json`, `/app-release.json`, `/llms.txt` and others |
-| Contract | `contracts/market.json` | The locked list of 98 suppliers and 450 sources, the AI budget (`model`), schedule and publication rules. Its digest is pinned; it changes only through an additive roster transition (`contracts/roster-transition.json`, D-141) |
+| Contract | `contracts/market.json` | The locked list of 98 suppliers and 451 sources, the AI budget (`model`), schedule and publication rules. Its digest is pinned; it changes only through an additive roster transition (`contracts/roster-transition.json`, D-141) |
 | Collector engine | `web/scripts/pipeline/` (Python, about 13,600 lines) and `ops/ci/collect.py` | Fetch, discover, extract, review, archive, release bookkeeping |
 | AI step | Codex CLI, `ops/ci/session_runtime.py` | Reads a page, proposes facts, a second call checks them. Runs on the owner's ChatGPT subscription (D-109, D-126). No paid API fallback (D-128). Daily limit: 80 pages and 160 calls (D-156) |
 | Evidence archive | `refs/archive/market-evidence` in `jessepike/sec-market-private` | Every page body and receipt, hashed. Over 113,000 files on Nov 9 and growing. Reached with the `SMP_EVIDENCE_DEPLOY_KEY` deploy key (D-149) |
