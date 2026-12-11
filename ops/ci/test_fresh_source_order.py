@@ -75,5 +75,16 @@ class FreshSourceOrderTests(unittest.TestCase):
         self.assertEqual(pipeline._held_slice('calls', 160), 0)
 
 
+    def test_a_held_source_is_not_skipped_by_the_shared_budget_latch(self):
+        pipeline = object.__new__(engine.Pipeline)
+        pipeline.held_for = {'claroty:official:1'}
+        pipeline._spend_context().source = 'claroty:official:1'
+        self.assertTrue(pipeline._holds_slice())
+        pipeline._spend_context().source = 'orca:official:2'
+        self.assertFalse(pipeline._holds_slice())
+        pipeline.held_for = set()
+        pipeline._spend_context().source = 'claroty:official:1'
+        self.assertFalse(pipeline._holds_slice())
+
 if __name__ == '__main__':
     unittest.main()

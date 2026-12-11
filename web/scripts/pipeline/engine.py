@@ -400,7 +400,11 @@ class Pipeline:
                         empty_review = None
                         try:
                             extracted = self.store.read(f"document-extractions/{cache_key}.json")
+                            # A never-reviewed new source still holds its own slice after the shared
+                            # budget runs out (Dec 11: Claroty, Veracode and TekStream were skipped
+                            # here before their own slice was ever tried).
                             if (extracted is None and self.model_budget_spent and not getattr(self._spend_context(), "fresh", False)
+                                    and not self._holds_slice()
                                     and not self.store.read(
                                     f"document-reservations/{plan['scheduledAt'][:10]}/{cache_key}.json")):
                                 # Budget spent: leave the document pending for a later run, not failed.
@@ -688,6 +692,10 @@ class Pipeline:
         if not held or not per:
             return fresh
         return min(per * len(held), limit // 2) + fresh
+
+    def _holds_slice(self):
+        """True while the current task is a held never-reviewed source (see _held_slice)."""
+        return getattr(self._spend_context(), "source", None) in self.__dict__.get("held_for", set())
 
     def _spend_context(self):
         if not hasattr(self, "_spend_local"):
