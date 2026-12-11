@@ -29,7 +29,7 @@ collection. Every limit is counted from GitHub's run list, so it keeps no state 
 | `PUBLISH_STORM` | 3+ publisher runs refused in 2 h, no gate | none; the doctor's own starts are capped | repair |
 | `PREVIEW_RED` | Preview's newest web CI run or gate rehearsal (`market-gate-rehearsal.yml`) failed or was cut off by its time limit | none | repair: fix the test or code before anything is promoted |
 | `STALE_UNEXPLAINED` | Live data over 30 h old, no case fits | none | repair |
-| `LOGIN_EXPIRED` | ChatGPT login expired | none (a collection cannot succeed) | owner |
+| `LOGIN_EXPIRED` | Codex sign-in expired | none (a collection cannot succeed) | owner |
 
 Replays of the real Nov 10-12 runs are the tests (`ops/timer/lib/doctor.test.js`). Add a replay for
 every new failure the loop meets.

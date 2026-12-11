@@ -11,7 +11,7 @@ system Chromium. **Publication remains disabled; full-site daily operation has n
 | Production build | Pass, 80/80 SEC checks, zero drift | Current exact committed SEC inputs, plus materialized daily snapshot; does not assert daily coverage complete |
 | Browser tests | 32 passed, zero failures/skips | Desktop/phone behavior, public receipt agreement and overdue status after clock advance |
 | Visual review | Full-page production/candidate captured and inspected at 1440 and 390 | Visible change: collection paragraph near headline and qualification beside SEC receipt; content below shifts 27px desktop / 61px phone |
-| Actual subscription | Pass | Official ChatGPT login, real bounded extraction/review pilot and 80 collection calls; no paid API. Not a capacity guarantee |
+| Actual subscription | Pass | Official Codex sign-in, real bounded extraction/review pilot and 80 collection calls; no paid API. Not a capacity guarantee |
 | Actual collection | Degraded: 252/557 complete | 296 not checked, six failed, three blocked; 14 claims held, 8,875 URLs pending. Missing work is not removed |
 | Remote evidence archive | Pass | Native Git push to private custom ref, about 1.5 GB raw state; no deployment branch change |
 | Fresh remote restore | 19,998 files hash-verified | Commit `7924a44781fea3d4b038686feefc50d4f30551a7`; manifest SHA-256 `875227e57ebfcc8bd1ed51fca131e5a6dd72dc7db59993e56bb30df44b0d5324` |

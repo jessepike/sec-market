@@ -1,6 +1,6 @@
 # Existing independent cloud monitor: November 2 read-back
 
-Observed through the owner's existing ChatGPT scheduled-task UI at November 2 18:17:59 UTC.
+Observed through the existing Codex scheduled-task UI at November 2 18:17:59 UTC.
 The existing automation is `6ae27b0dd6e48190ba03655d5a1e49a6`, attached to conversation
 `6ae2d36e-5d2c-83e8-a72c-47ed09a460cc`. No task, prompt, schedule, model, notification setting
 or title was edited, no manual run was started, and no replacement monitor was created.

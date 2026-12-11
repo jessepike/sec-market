@@ -11,8 +11,8 @@ A static website (Vite and React, prerendered to HTML) is rebuilt once a day fro
 archive. Every morning a timer on Vercel starts a collector in GitHub Actions. The collector reads
 about 440 registered public sources (SEC EDGAR, company newsrooms, RSS feeds, press-release
 pages), saves every page it reads into a private evidence repository, and sends a limited number
-of new pages to an AI step (the Codex command-line tool, signed in to the owner's ChatGPT
-subscription) that pulls out candidate facts and reviews them. A separate release gate then
+of new pages to an AI step (the Codex command-line tool, signed in to an OpenAI Codex
+plan) that pulls out candidate facts and reviews them. A separate release gate then
 rebuilds the whole site from the archived evidence alone, replays every SEC figure against the
 archived SEC responses, runs the full test suite, and produces one exact static artifact. The
 publisher puts that artifact on Vercel without a domain, checks it byte for byte, then points
@@ -49,7 +49,7 @@ flowchart TD
     I["Issues: #1 company requests,<br/>#2 site improvements, #3 site health"]
   end
 
-  AI["Codex CLI on the owner's ChatGPT login<br/>at most 80 pages and 160 calls a day"]
+  AI["Codex CLI on an OpenAI Codex plan<br/>at most 80 pages and 160 calls a day"]
   SRC["Public sources: SEC EDGAR,<br/>newsrooms, RSS, press pages"]
   VP["Vercel project security-market-pulse<br/>staged deployment, no domain"]
   SITE["securitymarketpulse.com"]
@@ -87,7 +87,7 @@ The same flow in words, for readers without a Mermaid viewer:
 05:17 UTC  Vercel /api/dispatch ──► subscription-collector.yml (GitHub Actions, public repo)
              restore evidence archive from sec-market-private (deploy key)
              read registered sources within the daily budget
-             AI step: Codex CLI on the ChatGPT login (80 pages, 160 calls a day)
+             AI step: Codex CLI on the Codex plan (80 pages, 160 calls a day)
              push new evidence + coverage receipt to sec-market-private
            ──► subscription-publisher.yml ──► dispatches market-release-gate.yml and exits
                  gate: verify every archived hash, rebuild data, replay 80 SEC claims,
@@ -121,7 +121,7 @@ No machine publishes a judgment: no stance, ranking, forecast or interpretation 
 | Site | `web/src` | React app, prerendered to static HTML by `web/scripts/prerender.ts`. Routes: `/`, `/market/`, `/coverage/`, `/funding/`, `/method/`, `/data/`, `/companies/<slug>/`, `/corrections/`, `/thesis/`, `/issues/2026-w36/`; data files `/tracker.json`, `/events.json`, `/filings.csv`, `/daily-coverage.json`, `/app-release.json`, `/llms.txt` and others |
 | Contract | `contracts/market.json` | The locked list of 98 suppliers and 451 sources, the AI budget (`model`), schedule and publication rules. Its digest is pinned; it changes only through an additive roster transition (`contracts/roster-transition.json`, D-141) |
 | Collector engine | `web/scripts/pipeline/` (Python, about 13,600 lines) and `ops/ci/collect.py` | Fetch, discover, extract, review, archive, release bookkeeping |
-| AI step | Codex CLI, `ops/ci/session_runtime.py` | Reads a page, proposes facts, a second call checks them. Runs on the owner's ChatGPT subscription (D-109, D-126). No paid API fallback (D-128). Daily limit: 80 pages and 160 calls (D-156) |
+| AI step | Codex CLI, `ops/ci/session_runtime.py` | Reads a page, proposes facts, a second call checks them. Runs on an OpenAI Codex plan (D-109, D-126). No paid API fallback (D-128). Daily limit: 80 pages and 160 calls (D-156) |
 | Evidence archive | `refs/archive/market-evidence` in `jessepike/sec-market-private` | Every page body and receipt, hashed. Over 113,000 files on Nov 9 and growing. Reached with the `SMP_EVIDENCE_DEPLOY_KEY` deploy key (D-149) |
 | Release gate | `market-release-gate.yml`, `ops/ci/stage_gate.py`, `web/scripts/pipeline/release.py` | Rebuilds from evidence only on `main` code. 2 attempts per code revision and 4 per UTC day (D-150) |
 | Publisher | `subscription-publisher.yml`, `ops/ci/publish.py`, `publisher_stage.py` | Stages the gate's artifact on Vercel without a domain, compares bytes, promotes, checks the live host, then copies the accepted data to `preview` (`ops/ci/preview_data.py`) |
@@ -139,7 +139,7 @@ No machine publishes a judgment: no stance, ranking, forecast or interpretation 
 | 05:17 and 09:47 | GitHub backup schedule; skips once the day has collected. In practice starts 6 to 10 hours late | `subscription-collector.yml` |
 | every 10 min | Doctor (:05, :15, ...) and finish-gate (:00, :10, ...) | `ops/timer/vercel.json` |
 | hourly :11 | Health check rewrites the "Site health" issue in the private repo, keeps the clean-day count | `ops/timer/api/health.js` |
-| hourly :41 | Outside watchdog: stale data, failed runs, expired ChatGPT login | `ops/timer/api/watchdog.js` |
+| hourly :41 | Outside watchdog: stale data, failed runs, expired Codex sign-in | `ops/timer/api/watchdog.js` |
 | 01:23, 07:23, 13:23, 19:23 | Alerter heartbeat: fails (so GitHub emails the owner) if live data passes 34 h or the timer is silent for 27 h | `alerter-heartbeat.yml` |
 | every 6 h at :41 | In-repo freshness probe | `freshness.yml` |
 | 16:23 | Publisher recovery schedule | `subscription-publisher.yml` |
@@ -192,7 +192,7 @@ installs (`./.githooks/install`). This is a known gap reviewers should weigh.
 | Repository | Visibility | Holds |
 |---|---|---|
 | `jessepike/sec-market` | Public since 2026-11-11 (D-149) | Code, contract, workflows, docs. Actions minutes are free because it is public. GitHub Issues are off |
-| `jessepike/sec-market-private` | Private | The evidence archive ref and the issues (requests, improvements, health). Also receives the one-time ChatGPT sign-in code (e19cb14) |
+| `jessepike/sec-market-private` | Private | The evidence archive ref and the issues (requests, improvements, health). Also receives the one-time Codex sign-in code (e19cb14) |
 
 ## Hosting and accounts
 
@@ -201,7 +201,7 @@ installs (`./.githooks/install`). This is a known gap reviewers should weigh.
 | Vercel `pikeholdings/security-market-pulse` | Site hosting. Production changes only through the publisher. Git builds of `main` and automatic domain assignment are off (D-110). Previews build from `preview` when `web/` or `contracts/` change |
 | Vercel `market-pipeline-timer` | The timer, doctor, health and watchdog. Holds the GitHub App key |
 | GitHub Actions | All pipeline jobs. Free on the public repo |
-| ChatGPT subscription | The AI step, one CI secret (the owner's login) |
+| OpenAI Codex plan | The AI step, one CI secret (a dedicated CI sign-in) |
 | Cloudflare | DNS only ([dns-and-accounts.md](dns-and-accounts.md)) |
 | SEC EDGAR | Public API, no key |
 

@@ -82,7 +82,7 @@ from the site (for now), confidential client or employer information, and a host
 | Constraint | Value | Source |
 |---|---|---|
 | Total spend for the site | at most $10 a month | owner, 2026-11-08 |
-| AI step | the owner's ChatGPT subscription only, no paid API | D-109, D-126, D-128 |
+| AI step | an OpenAI Codex plan only, no paid API | D-109, D-126, D-128 |
 | AI reading allowance | 80 pages and 160 calls a day | D-156 |
 | Human time | none for routine operation; the owner gives decisions only | owner, 2026-11-03 and 2026-12-01 |
 | New services or vendors | avoid; anything new needs the owner | owner, 2026-11-03 |

@@ -36,7 +36,7 @@ fast-forward of `main` and the next gated publisher run.
 | `production-rollback-drill.yml` | Manual only | Proves rollback when started by hand; no longer runs after every publish (SEC-091 item 8) | 25 min |
 | `source-scorecard.yml` | After the publisher | Private per-source scorecard artifact | 15 min |
 | `funding-weekly.yml` | Mondays 07:41 | Funding rounds feed to `preview` | 8 min |
-| `subscription-account-bootstrap.yml`, `-probe.yml`, `subscription-publisher-probe.yml` | Push of their request file to `preview` | ChatGPT sign-in and account checks | |
+| `subscription-account-bootstrap.yml`, `-probe.yml`, `subscription-publisher-probe.yml` | Push of their request file to `preview` | Codex sign-in and account checks | |
 
 ## Signals that need attention
 
@@ -47,7 +47,7 @@ assigned to the owner. Issues are off in the public repository.
 |---|---|---|
 | "Site health: N failing" comment | A check newly went bad, or is still bad after 12 h | The comment names the check. The doctor has usually acted already; read [repair-loop.md](repair-loop.md) |
 | Watchdog: today's data not live by 10:30 | Collection, gate or publish is late or failed | Run the doctor locally (`node ops/timer/doctor-cli.mjs --json`) and follow its case |
-| `LOGIN_EXPIRED` | ChatGPT login expired; no AI step until fixed | Push `ops/ci/bootstrap-request.json` to `preview` with `"operation": "sign_in_again"`, the owner's approval, a new nonce and `[bootstrap-account]` in the message. The device code goes to a short-lived branch of the private repo; the owner signs in within 15 minutes |
+| `LOGIN_EXPIRED` | Codex sign-in expired; no AI step until fixed | Push `ops/ci/bootstrap-request.json` to `preview` with `"operation": "sign_in_again"`, the owner's approval, a new nonce and `[bootstrap-account]` in the message. The device code goes to a short-lived branch of the private repo; the owner signs in within 15 minutes |
 | `alerter-heartbeat.yml` failed (GitHub email) | The alerter itself is silent, or the site or timer does not answer | Check the Vercel `market-pipeline-timer` project and its cron logs |
 | `PREVIEW_RED` from the doctor | Preview web CI or rehearsal failed or was cut off | Fix before anything is promoted. Promotion is refused anyway (`promotion_preflight.py`) |
 | Gate attempts used (`DAILY_GATE_BUDGET_EXHAUSTED`) | 2 attempts on this code or 4 today | Fix the cause and promote; new code gets its own attempts. Never reset the allowance |
@@ -78,7 +78,7 @@ node scripts/shot.mjs <url> <prefix>   # full-page screenshots at 1440 and 390 (
 
 ## Shipping a change
 
-1. Branch from `preview`. Commit as `jesse@keatingpike.com` with a conventional message
+1. Branch from `preview`. Commit as `35935144+jessepike@users.noreply.github.com` with a conventional message
    (`type(scope): description`).
 2. Run `npm test` from `web/`.
 3. Merge into `preview` and push. Vercel builds
