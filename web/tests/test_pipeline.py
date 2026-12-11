@@ -379,6 +379,49 @@ class PipelineTests(unittest.TestCase):
         for text in ("$1.2 billion", "1.2bn", "1,000", "about 5"):
             self.assert_bad_candidate(lambda c, t=text: c.update(amount=t))
 
+    def test_nonfinite_amounts_are_held_on_live_and_read_only_paths(self):
+        obs = self.source_observation()
+        policy = digest(self.c)
+        for amount in ("NaN", "sNaN", "Infinity", "-Infinity"):
+            c = {**candidate(), "amount": amount}
+            proof = review(c, obs, policy)
+            self.store.put(proof)
+            for read_only in (False, True):
+                with self.subTest(amount=amount, read_only=read_only):
+                    with self.assertRaisesRegex(ContractError, "^Source number does not match candidate$"):
+                        verify_statement(c, obs, self.store, proof, self.c["suppliers"][0], policy, read_only=read_only)
+
+    def test_valid_amounts_keep_exact_replay(self):
+        obs = self.source_observation()
+        policy = digest(self.c)
+        for amount in ("10000000", "10000000.00", "1e7", None):
+            with self.subTest(amount=amount):
+                c = {**candidate(), "amount": amount}
+                proof = review(c, obs, policy)
+                accepted = verify_statement(c, obs, self.store, proof, self.c["suppliers"][0], policy)
+                self.assertEqual(accepted["amount"], amount)
+                self.assertEqual(accepted, verify_statement(c, obs, self.store, proof, self.c["suppliers"][0], policy, read_only=True))
+
+    def test_malformed_and_nonfinite_amounts_do_not_lose_supported_claim(self):
+        class InvalidFirst(FakeAgent):
+            def extract(self, text, supplier):
+                return [{**candidate(), "amount": "$10 million"},
+                        {**candidate(), "amount": "sNaN"}, candidate()]
+        result = self.run_pipeline(agent=InvalidFirst())
+        self.assertTrue(result["complete"])
+        self.assertEqual(len(eligible_fact_references(result)), 1)
+        receipt = result["receipts"][0]
+        held = [json.loads(self.store.get(ref)) for ref in receipt["heldClaims"]]
+        self.assertEqual(len(held), 2)
+        self.assertEqual({h["candidate"]["amount"]: h["reason"] for h in held},
+                         {"$10 million": "Candidate amount is not a number",
+                          "sNaN": "Source number does not match candidate"})
+        self.assertTrue(reconcile(plan_run(self.c, T), result["receipts"], self.c, T, self.store)["complete"])
+        snapshot = build_snapshot(self.c, plan_run(self.c, T), result, self.store, T)
+        self.assertEqual(len(snapshot["events"]), 1)
+        for item in held:
+            self.assertTrue(any(q["reason"] == item["reason"] for q in snapshot["reviewQueue"]))
+
     def test_canonical_hash_has_no_key_order_dependency(self):
         self.assertEqual(digest({"b": 2, "a": 1}), digest({"a": 1, "b": 2}))
 
