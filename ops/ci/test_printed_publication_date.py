@@ -97,5 +97,23 @@ class OldRecordReplayTests(unittest.TestCase):
         self.assertEqual(view['page'].published, '2026-12-03')
 
 
+class FreshNewsSelectionTests(unittest.TestCase):
+    NOW = '2026-12-11T03:20:00Z'
+    MODIFIED = {'zenity': '2026-12-03T23:49:24Z', 'old': '2018-10-26T17:24:26Z', 'new': '2026-12-02T13:45:27Z'}
+
+    def fresh(self, history, revalidation):
+        return engine.fresh_news(['zenity', 'old', 'new'], history, revalidation, self.MODIFIED, self.NOW, 30)
+
+    def test_never_reviewed_pages_in_the_window_are_news(self):
+        self.assertEqual(self.fresh({}, set()), {'zenity', 'new'})
+
+    def test_page_due_for_a_new_read_in_the_window_is_news(self):
+        # Dec 11: the newly dated Zenity release waited behind older revalidation work.
+        self.assertEqual(self.fresh({'zenity': {}, 'old': {}, 'new': {}}, {'zenity', 'old'}), {'zenity'})
+
+    def test_settled_pages_are_not_news(self):
+        self.assertEqual(self.fresh({'zenity': {}, 'new': {}}, set()), set())
+
+
 if __name__ == '__main__':
     unittest.main()

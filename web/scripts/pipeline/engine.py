@@ -33,6 +33,15 @@ def added_sources(contract):
         return frozenset()
     return frozenset(transition['addedSources'])
 
+def fresh_news(ordered, audit_history, required_revalidation, item_modified, now, window_days):
+    """Pages the index dates inside the current window are the day's news. They may spend
+    the budget slice that older work leaves for them. That includes a page due for a new
+    read (Dec 11: F5's Dec 3 Zenity release, newly dated, waited behind 400 old Dragos pages)."""
+    window_start = (instant(now) - timedelta(days=window_days)).date().isoformat()
+    return {url for url in ordered if (url not in audit_history or url in required_revalidation)
+            and window_start <= item_modified.get(url, "")[:10] <= now[:10]}
+
+
 class Pipeline:
     def __init__(self, contract, store, fetcher, agent=None, clock=utcnow, structured=None, correction_work=None, history=None):
         self.contract, self.store, self.fetcher, self.agent, self.clock = contract, store, fetcher, agent, clock
@@ -521,11 +530,8 @@ class Pipeline:
                         selected_inventory['requiredRevalidation'] = sorted(required_revalidation)
                     ordered, deferred = select_documents(selected_inventory, selection_history, self.collection, self.clock(),
                         supplier=self.suppliers[source['supplierId']] if source['family'] in ('investor_acquirer', 'release_distribution') else None)
-                    # Never-reviewed pages the index dates inside the current window are the
-                    # day's news. They may spend the budget slice that older work leaves for them.
-                    window_start = (instant(self.clock()) - timedelta(days=self.collection["currentWindowDays"])).date().isoformat()
-                    fresh_urls = {url for url in ordered if url not in audit_history and url not in required_revalidation
-                                  and window_start <= found.get("itemModified", {}).get(url, "")[:10] <= self.clock()[:10]}
+                    fresh_urls = fresh_news(ordered, audit_history, required_revalidation,
+                                            found.get("itemModified", {}), self.clock(), self.collection["currentWindowDays"])
                     pending.extend(deferred)
                     if deferred:
                         # Archived URLs stay in the pending manifest as retained queue entries.
