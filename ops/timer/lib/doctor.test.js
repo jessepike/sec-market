@@ -272,6 +272,25 @@ test('Dec 2: a gate cut off at its time limit is a failed attempt; fixed code on
   assert.equal(plan(d.findings[0], obs).step, 'publish')
 })
 
+test('Dec 11: a passed gate superseded because main moved gets one gate start for main\'s code', () => {
+  const extra = { collect: [[50, 'workflow_dispatch', 'daily timer collection', '2026-11-13T05:17:38Z', '2026-11-13T05:18:30Z', '2026-11-13T06:00:00Z', 'success']],
+    pub: [[60, 'workflow_dispatch', '2026-11-13T07:10:00Z', '2026-11-13T07:20:00Z', 'success']] }
+  runs.gate.push([24, '2026-11-13T06:10:00Z', '2026-11-13T07:05:00Z', 'success', '1cca665'])
+  try {
+    let obs = at('2026-11-13T07:40:00Z', { extra })
+    assert.ok(!codes(diagnose(obs)).includes('GATE_BUDGET_USED'), 'main unchanged: no new gate')
+    obs = at('2026-11-13T08:30:00Z', { extra, mainSha: M })
+    const f = diagnose(obs).findings.find(x => x.code === 'GATE_BUDGET_USED')
+    assert.ok(f?.retryReady && f.superseded, 'main moved after the passed gate')
+    assert.equal(plan(f, obs).step, 'publish')
+    extra.pub.push([61, 'workflow_dispatch', '2026-11-13T08:35:00Z', '2026-11-13T08:45:00Z', 'success'])
+    obs = at('2026-11-13T10:00:00Z', { extra, mainSha: M })
+    obs.pubs.forEach(p => { if (p.id === 61) p.sha = M })
+    const g = diagnose(obs).findings.find(x => x.code === 'GATE_BUDGET_USED')
+    assert.equal(plan(g, obs).step, 'none', 'already started once for main\'s code')
+  } finally { runs.gate.pop() }
+})
+
 test('Dec 3: a publisher that failed before the gate (npm timeout) on main\'s new code gets one more start', () => {
   const obs = at('2026-11-12T21:40:00Z', { mainSha: '038472c' })
   obs.pubs = obs.pubs.filter(p => !/^4\d$/.test(String(p.id)))

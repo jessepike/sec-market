@@ -182,7 +182,14 @@ export function diagnose(obs, cfg = {}) {
       // artifact from the pending-gate head, so a retry spends no gate attempt.
       const after = obs.pubs.filter(p => p.status === 'completed' && at(p.created) >= at(gateAfter.updated))
       const failed = after.filter(p => p.conclusion === 'failure')
-      if (after[0]?.conclusion === 'failure' || (after.length && now - at(gateAfter.updated) >= 2 * HOUR)) {
+      if (fixedSince && after.length && after[0].conclusion !== 'failure') {
+        // Main moved after the gate passed (Dec 11: a history rewrite gave the same tree new
+        // commit ids; D-165 auto-promotion can do the same). The publisher then closes the
+        // passed gate as GATE_SUPERSEDED, so main's code needs one gate of its own.
+        facts.push(`Gate ${gateAfter.url} passed on ${String(gateAfter.sha).slice(0, 7)}, but main moved to ${String(obs.mainSha).slice(0, 7)} before it published`)
+        if (budgetUsed) find('GATE_BUDGET_USED', { gate: gateAfter.url, waitUntil: day(now + 24 * HOUR) + 'T00:05:00Z' })
+        else find('GATE_BUDGET_USED', { gate: gateAfter.url, gateDone: gateAfter.updated, retryReady: true, superseded: true })
+      } else if (after[0]?.conclusion === 'failure' || (after.length && now - at(gateAfter.updated) >= 2 * HOUR)) {
         facts.push(`Gate ${gateAfter.url} passed at ${gateAfter.updated}; ${failed.length} publisher runs failed since and the site does not show it`)
         find('PUBLISH_FAILED', { gate: gateAfter.url, failed: failed.length, retryable: failed.length === 1 && after[0].conclusion === 'failure' })
       }
