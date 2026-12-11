@@ -16,6 +16,11 @@
 set -euo pipefail
 
 while read -r _local_ref local_sha remote_ref _remote_sha; do
+  # Deleting a branch pushes the all-zero sha; there is nothing to scan.
+  case "$local_sha" in *[!0]*)
+    # No new mention of ePlus outside the company data (ops/ci/eplus_guard.py).
+    python3 "$(git rev-parse --show-toplevel)/ops/ci/eplus_guard.py" "$_remote_sha" "$local_sha" || exit 1 ;;
+  esac
   [ "$remote_ref" = "refs/heads/main" ] || continue
   # Deleting a branch pushes the all-zero sha. Let that through.
   case "$local_sha" in *[!0]*) ;; *) continue ;; esac
