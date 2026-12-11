@@ -115,7 +115,7 @@ def sync(repo, gate_run_id, api=gh, attempts=3):
             git(repo, 'checkout', '--', str(TARGET))
             return {'synced': False, 'reason': 'PREVIEW_CHECKS_REFUSE_THIS_DATA'}
         git(repo, 'add', '--', str(TARGET))
-        git(repo, '-c', 'user.name=Jesse Pike', '-c', 'user.email=jesse@keatingpike.com',
+        git(repo, '-c', 'user.name=Jesse Pike', '-c', 'user.email=35935144+jessepike@users.noreply.github.com',
             'commit', '--quiet', '-m', message)
         if git(repo, 'push', '--quiet', 'origin', 'HEAD:preview', check=False).returncode == 0:
             return {'synced': True, 'commit': git(repo, 'rev-parse', 'HEAD').stdout.strip(),

@@ -91,7 +91,7 @@ class PrivateChallenge:
             + "\n\nOne-time device code: **" + challenge["code"] + "**\n\nExpires at " + expires
             + ". This branch is deleted when the attempt ends.\n")
         self._git("add", "SIGN-IN.md")
-        self._git("-c", "user.name=Jesse Pike", "-c", "user.email=jesse@keatingpike.com",
+        self._git("-c", "user.name=Jesse Pike", "-c", "user.email=35935144+jessepike@users.noreply.github.com",
                   "commit", "-q", "-m", "sign-in challenge")
         self._git("push", "-q", "--force", self.remote, "HEAD:refs/heads/" + self.branch)
 

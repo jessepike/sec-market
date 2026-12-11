@@ -33,5 +33,5 @@ until the owner's own words approve it (an `Owner-Approved:` trailer or `docs/re
 
 - Do not use `pkill -f` with a pattern that also appears in your own command line; it kills the
   shell running it.
-- Commit as `jesse@keatingpike.com` and end commit messages with the attribution lines the session
+- Commit as `35935144+jessepike@users.noreply.github.com` and end commit messages with the attribution lines the session
   provides.

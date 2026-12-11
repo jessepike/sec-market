@@ -120,8 +120,9 @@ Do **not**:
 - deploy with `vercel --prod` or upload a working tree from the CLI
 - treat `origin/main` as live until that commit has deployed
 - force-push `preview` or `main`
-- commit as `jesse@pikeholdings.co`. Vercel refuses the deploy (`COMMIT_AUTHOR_REQUIRED`). The repo's
-  commit email is `jesse@keatingpike.com`
+- commit with a personal email address. GitHub blocks pushes that expose one, and Vercel refuses
+  authors it cannot match to a user (`COMMIT_AUTHOR_REQUIRED`). The repo's commit email is
+  `35935144+jessepike@users.noreply.github.com`
 
 ## Visual review before every push to `preview` (mandatory)
 

@@ -105,7 +105,7 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(second, {'synced': False, 'reason': 'PREVIEW_ALREADY_CURRENT'})
         author = subprocess.run(['git', '--git-dir', str(self.remote), 'log', '-1', '--format=%ae', 'preview'],
                                 capture_output=True, text=True, check=True).stdout.strip()
-        self.assertEqual(author, 'jesse@keatingpike.com')
+        self.assertEqual(author, '35935144+jessepike@users.noreply.github.com')
 
     def test_skips_when_preview_checks_refuse(self):
         api, _ = world()

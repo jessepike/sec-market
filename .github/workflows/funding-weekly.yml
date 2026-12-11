@@ -38,7 +38,7 @@ jobs:
             exit 0
           fi
           git config user.name "Jesse Pike"
-          git config user.email "jesse@keatingpike.com"
+          git config user.email "35935144+jessepike@users.noreply.github.com"
           git add web/src/data/funding/feed.json
           git commit -m "data(funding): weekly funding rounds $(date -u +%Y-%m-%d)"
           for attempt in 1 2 3 4; do
