@@ -3,7 +3,7 @@
   "verifiedClaims": [
     {
       "key": "cloudflare.identity",
-      "verifiedAt": "2026-12-12T06:01:49.413Z",
+      "verifiedAt": "2026-12-12T09:24:25.535Z",
       "valueSha256": "e346e6fc5029f660fc051899f24774e80979136bfab3c16a11addde6baa8b41d",
       "result": "verified-value",
       "discovery": {
@@ -26,7 +26,7 @@
     },
     {
       "key": "cloudflare.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:49.415Z",
+      "verifiedAt": "2026-12-12T09:24:25.536Z",
       "valueSha256": "d959ed276166ea47129700286bb8bf6e1df33952d9af89fe1c46f3c3996b6b49",
       "result": "verified-value",
       "discovery": {
@@ -57,7 +57,7 @@
     },
     {
       "key": "cloudflare.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:49.421Z",
+      "verifiedAt": "2026-12-12T09:24:25.540Z",
       "valueSha256": "cdebc55bd06b474ec4c43a0010990a68d330067e992d72cb3225b8043198ee15",
       "result": "verified-value",
       "discovery": {
@@ -88,7 +88,7 @@
     },
     {
       "key": "cloudflare.secEvents",
-      "verifiedAt": "2026-12-12T06:01:49.423Z",
+      "verifiedAt": "2026-12-12T09:24:25.541Z",
       "valueSha256": "10d82ff714aa2bb69cf729d7bcf2d9eb8612c221b7fc7577dd0dc0921e262197",
       "result": "verified-value",
       "discovery": {
@@ -111,7 +111,7 @@
     },
     {
       "key": "cloudflare.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:49.424Z",
+      "verifiedAt": "2026-12-12T09:24:25.543Z",
       "valueSha256": "3dde5ea673b07eda28115eb856fcb177a287eccf940ad016ad167d7e8cf9f66f",
       "result": "verified-value",
       "discovery": {
@@ -134,7 +134,7 @@
     },
     {
       "key": "commvault.identity",
-      "verifiedAt": "2026-12-12T06:01:49.953Z",
+      "verifiedAt": "2026-12-12T09:24:26.063Z",
       "valueSha256": "85f33ba55c32741ba7c683991ba96c0c000e560153f9f733439aa001638c034b",
       "result": "verified-value",
       "discovery": {
@@ -157,7 +157,7 @@
     },
     {
       "key": "commvault.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:49.954Z",
+      "verifiedAt": "2026-12-12T09:24:26.065Z",
       "valueSha256": "4bd30236b94f491bb40656e074105044486c9942f213d636326e94539ef6048c",
       "result": "verified-value",
       "discovery": {
@@ -188,7 +188,7 @@
     },
     {
       "key": "commvault.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:49.961Z",
+      "verifiedAt": "2026-12-12T09:24:26.070Z",
       "valueSha256": "7ea5f8977fdd3bcb1128171d7d6515d9079bf9144a295f4749a676657785a53e",
       "result": "verified-value",
       "discovery": {
@@ -219,7 +219,7 @@
     },
     {
       "key": "commvault.secEvents",
-      "verifiedAt": "2026-12-12T06:01:49.963Z",
+      "verifiedAt": "2026-12-12T09:24:26.070Z",
       "valueSha256": "75bc8cba927e48a5f9d94ebc8394b2a62a2592c6d6212cbb52f72232f15b66d0",
       "result": "verified-value",
       "discovery": {
@@ -242,7 +242,7 @@
     },
     {
       "key": "commvault.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:49.964Z",
+      "verifiedAt": "2026-12-12T09:24:26.072Z",
       "valueSha256": "b4238943500add04f15880bd71446adba8d923d5bfb594b71d6cc30858f3bf87",
       "result": "verified-value",
       "discovery": {
@@ -265,7 +265,7 @@
     },
     {
       "key": "crwd.identity",
-      "verifiedAt": "2026-12-12T06:01:50.480Z",
+      "verifiedAt": "2026-12-12T09:24:26.584Z",
       "valueSha256": "be8460a3ca7180111861e2da663b41498ebf2a110fd2a2b8be8db8a8148765c1",
       "result": "verified-value",
       "discovery": {
@@ -288,7 +288,7 @@
     },
     {
       "key": "crwd.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:50.481Z",
+      "verifiedAt": "2026-12-12T09:24:26.585Z",
       "valueSha256": "66390387b1448694fce50247fa9be6fd3b264596ca2be48f3970a69f45d99adf",
       "result": "verified-value",
       "discovery": {
@@ -319,7 +319,7 @@
     },
     {
       "key": "crwd.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:50.484Z",
+      "verifiedAt": "2026-12-12T09:24:26.588Z",
       "valueSha256": "1c8937f7fa4792c42d596cc812cba928c3d25b2cf5ab1bfe138fa861968157be",
       "result": "verified-value",
       "discovery": {
@@ -350,7 +350,7 @@
     },
     {
       "key": "crwd.secEvents",
-      "verifiedAt": "2026-12-12T06:01:50.485Z",
+      "verifiedAt": "2026-12-12T09:24:26.588Z",
       "valueSha256": "b7562e25e3b56ec5747573783df4134333028c36d8079e2b58ecc1adf9d3db70",
       "result": "verified-value",
       "discovery": {
@@ -373,7 +373,7 @@
     },
     {
       "key": "crwd.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:50.485Z",
+      "verifiedAt": "2026-12-12T09:24:26.589Z",
       "valueSha256": "500375e4ad2fe946cdf4269dea0cf38b8b0e1355e9a2c7ba265e095cb9722d22",
       "result": "verified-value",
       "discovery": {
@@ -396,7 +396,7 @@
     },
     {
       "key": "fortinet.identity",
-      "verifiedAt": "2026-12-12T06:01:51.012Z",
+      "verifiedAt": "2026-12-12T09:24:27.108Z",
       "valueSha256": "4d630c3d6aab5f60647482704fe395bf055e1cd3e0e5e8dbcbe9ddf0e9e893d2",
       "result": "verified-value",
       "discovery": {
@@ -419,7 +419,7 @@
     },
     {
       "key": "fortinet.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:51.013Z",
+      "verifiedAt": "2026-12-12T09:24:27.109Z",
       "valueSha256": "bcd2a76b1ad25a903143876488c7b4838f349b57ce92bf8da1608392d3e34580",
       "result": "verified-value",
       "discovery": {
@@ -450,7 +450,7 @@
     },
     {
       "key": "fortinet.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:51.018Z",
+      "verifiedAt": "2026-12-12T09:24:27.111Z",
       "valueSha256": "18c01d7e6c77f90d8782100fec64bb62066340ac0ec8ae835f0bfe98d1ea1474",
       "result": "verified-value",
       "discovery": {
@@ -481,7 +481,7 @@
     },
     {
       "key": "fortinet.secEvents",
-      "verifiedAt": "2026-12-12T06:01:51.019Z",
+      "verifiedAt": "2026-12-12T09:24:27.112Z",
       "valueSha256": "db97a33fcde01e6a6564023f769b98ff362e2445c6d7e44e7ffe58e8144e7fe8",
       "result": "verified-value",
       "discovery": {
@@ -504,7 +504,7 @@
     },
     {
       "key": "fortinet.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:51.019Z",
+      "verifiedAt": "2026-12-12T09:24:27.113Z",
       "valueSha256": "4550f9b5e38965321317db5fc1bcaf69df3afa5ba2a6d1ee3526df498525d301",
       "result": "verified-value",
       "discovery": {
@@ -527,7 +527,7 @@
     },
     {
       "key": "jfrog.identity",
-      "verifiedAt": "2026-12-12T06:01:51.532Z",
+      "verifiedAt": "2026-12-12T09:24:27.623Z",
       "valueSha256": "e741dd440b4f58ebe9c61acbc4df8d7fdf2d5f234fcb80f179d965956475ad49",
       "result": "verified-value",
       "discovery": {
@@ -550,7 +550,7 @@
     },
     {
       "key": "jfrog.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:51.532Z",
+      "verifiedAt": "2026-12-12T09:24:27.623Z",
       "valueSha256": "b6d8b83aa54565a05a74298c4d466e10cc1826d11ce6771e3cbfd491ab1ada35",
       "result": "verified-value",
       "discovery": {
@@ -581,7 +581,7 @@
     },
     {
       "key": "jfrog.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:51.535Z",
+      "verifiedAt": "2026-12-12T09:24:27.625Z",
       "valueSha256": "430e9e0fa9db52a81f3c510bb98ffd17c2411a89d63d57dc21b5e82b6596bbea",
       "result": "verified-value",
       "discovery": {
@@ -612,7 +612,7 @@
     },
     {
       "key": "jfrog.secEvents",
-      "verifiedAt": "2026-12-12T06:01:51.535Z",
+      "verifiedAt": "2026-12-12T09:24:27.625Z",
       "valueSha256": "db97a33fcde01e6a6564023f769b98ff362e2445c6d7e44e7ffe58e8144e7fe8",
       "result": "verified-value",
       "discovery": {
@@ -635,7 +635,7 @@
     },
     {
       "key": "jfrog.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:51.536Z",
+      "verifiedAt": "2026-12-12T09:24:27.626Z",
       "valueSha256": "2e0d22e03be05c8bc7027c37c87337cf6cce48230b7ea266e6bb5c539dc81073",
       "result": "verified-value",
       "discovery": {
@@ -658,7 +658,7 @@
     },
     {
       "key": "netskope.identity",
-      "verifiedAt": "2026-12-12T06:01:52.041Z",
+      "verifiedAt": "2026-12-12T09:24:28.132Z",
       "valueSha256": "06c744935b80b0f0c301f349624a5f7fff77d06bd7a852a44b8192c005c1eeb3",
       "result": "verified-value",
       "discovery": {
@@ -681,7 +681,7 @@
     },
     {
       "key": "netskope.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:52.042Z",
+      "verifiedAt": "2026-12-12T09:24:28.132Z",
       "valueSha256": "7482b654922a4ff36e8f971bb09f524561777e0d6f1fd5d9b71eb3838c05f775",
       "result": "verified-value",
       "discovery": {
@@ -712,7 +712,7 @@
     },
     {
       "key": "netskope.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:52.042Z",
+      "verifiedAt": "2026-12-12T09:24:28.132Z",
       "valueSha256": "46fd9d0f999e6df998d5a7f1299c388f89b20e44948b193961aaf101470db759",
       "result": "verified-value",
       "discovery": {
@@ -743,7 +743,7 @@
     },
     {
       "key": "netskope.secEvents",
-      "verifiedAt": "2026-12-12T06:01:52.042Z",
+      "verifiedAt": "2026-12-12T09:24:28.132Z",
       "valueSha256": "cf93311d574ad5771883d92a34a8947b8e0849afeb5e9670b85298d52bf5c3c9",
       "result": "verified-value",
       "discovery": {
@@ -766,7 +766,7 @@
     },
     {
       "key": "netskope.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:52.042Z",
+      "verifiedAt": "2026-12-12T09:24:28.132Z",
       "valueSha256": "e0d118e9a08938a02c17cb326aeb2bdd8825df7cd7c795f05973ad050b558834",
       "result": "verified-value",
       "discovery": {
@@ -789,7 +789,7 @@
     },
     {
       "key": "okta.identity",
-      "verifiedAt": "2026-12-12T06:01:52.560Z",
+      "verifiedAt": "2026-12-12T09:24:28.646Z",
       "valueSha256": "ef90aaa99be73079d57bf7c4c40612129b0ec7523f86b7813ce8be1758fc66b5",
       "result": "verified-value",
       "discovery": {
@@ -812,7 +812,7 @@
     },
     {
       "key": "okta.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:52.560Z",
+      "verifiedAt": "2026-12-12T09:24:28.646Z",
       "valueSha256": "0c2ee2298cd18f52e49905013506af5cca674556140317f83853973f11f1445a",
       "result": "verified-value",
       "discovery": {
@@ -843,7 +843,7 @@
     },
     {
       "key": "okta.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:52.564Z",
+      "verifiedAt": "2026-12-12T09:24:28.649Z",
       "valueSha256": "9f1f1f5cddafecebb1d309d825a844941e32d265ee8b6cb4abe9dfd2a17cfcf8",
       "result": "verified-value",
       "discovery": {
@@ -874,7 +874,7 @@
     },
     {
       "key": "okta.secEvents",
-      "verifiedAt": "2026-12-12T06:01:52.564Z",
+      "verifiedAt": "2026-12-12T09:24:28.649Z",
       "valueSha256": "3e44d3f59d6ae756083044eb2b11bf12374fbb1212d2d25fc8be8dafaf92eedc",
       "result": "verified-value",
       "discovery": {
@@ -897,7 +897,7 @@
     },
     {
       "key": "okta.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:52.565Z",
+      "verifiedAt": "2026-12-12T09:24:28.650Z",
       "valueSha256": "a8445f90c6777cb910c0fb80eb1ba3bc4c3968bf8b503ab98a8bdb31d112c0da",
       "result": "verified-value",
       "discovery": {
@@ -920,7 +920,7 @@
     },
     {
       "key": "panw.identity",
-      "verifiedAt": "2026-12-12T06:01:53.088Z",
+      "verifiedAt": "2026-12-12T09:24:29.167Z",
       "valueSha256": "3c4389ab3066430dde17099047a207b697d4b8baa0e262b7cb68f23ea932e935",
       "result": "verified-value",
       "discovery": {
@@ -943,7 +943,7 @@
     },
     {
       "key": "panw.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:53.089Z",
+      "verifiedAt": "2026-12-12T09:24:29.167Z",
       "valueSha256": "dc7e800956653c71d8212b1fe3d447edf28399f9f330703b9665c325d0c7499d",
       "result": "verified-value",
       "discovery": {
@@ -974,7 +974,7 @@
     },
     {
       "key": "panw.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:53.093Z",
+      "verifiedAt": "2026-12-12T09:24:29.171Z",
       "valueSha256": "8f7db44f9fc7ed1d359229c4747a151384684fc38c1fffe787bb55cb217e5081",
       "result": "verified-value",
       "discovery": {
@@ -1005,7 +1005,7 @@
     },
     {
       "key": "panw.secEvents",
-      "verifiedAt": "2026-12-12T06:01:53.093Z",
+      "verifiedAt": "2026-12-12T09:24:29.172Z",
       "valueSha256": "d66b98fa3b0a814270992dac423ac43d7959141eef5f529c6a94842ef05a7858",
       "result": "verified-value",
       "discovery": {
@@ -1028,7 +1028,7 @@
     },
     {
       "key": "panw.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:53.094Z",
+      "verifiedAt": "2026-12-12T09:24:29.172Z",
       "valueSha256": "93a2ad4ed4746012d714b2f1fe9d6a33b374829c4f7e4fb27bc8d7428a278772",
       "result": "verified-value",
       "discovery": {
@@ -1051,7 +1051,7 @@
     },
     {
       "key": "qualys.identity",
-      "verifiedAt": "2026-12-12T06:01:53.618Z",
+      "verifiedAt": "2026-12-12T09:24:29.695Z",
       "valueSha256": "66a5ffbe9da7125497658e7ad885fe4180ef5f789d985e5a0da7abc21e9ff7ef",
       "result": "verified-value",
       "discovery": {
@@ -1074,7 +1074,7 @@
     },
     {
       "key": "qualys.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:53.619Z",
+      "verifiedAt": "2026-12-12T09:24:29.696Z",
       "valueSha256": "a03037701e23de879cd9579fe8f4892ade6856f5127524778408f3287286dc36",
       "result": "verified-value",
       "discovery": {
@@ -1105,7 +1105,7 @@
     },
     {
       "key": "qualys.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:53.623Z",
+      "verifiedAt": "2026-12-12T09:24:29.699Z",
       "valueSha256": "358500198a6ecf0068db5e165dbb830e85f8ec27cf67f26ebac4e6274869ed3d",
       "result": "verified-value",
       "discovery": {
@@ -1136,7 +1136,7 @@
     },
     {
       "key": "qualys.secEvents",
-      "verifiedAt": "2026-12-12T06:01:53.623Z",
+      "verifiedAt": "2026-12-12T09:24:29.699Z",
       "valueSha256": "525d6fd96114f0a836623738c08856cc294ee46a04ced30fd4e0398ca5f6f975",
       "result": "verified-value",
       "discovery": {
@@ -1159,7 +1159,7 @@
     },
     {
       "key": "qualys.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:53.624Z",
+      "verifiedAt": "2026-12-12T09:24:29.700Z",
       "valueSha256": "9185065a89816ac6397634757672611c81bd6d0560dd1a5ca92d0d5dd7937b78",
       "result": "verified-value",
       "discovery": {
@@ -1182,7 +1182,7 @@
     },
     {
       "key": "rapid7.identity",
-      "verifiedAt": "2026-12-12T06:01:54.142Z",
+      "verifiedAt": "2026-12-12T09:24:30.213Z",
       "valueSha256": "86a2c0f8f8c0a3089840fbf8a86c3316802223a1a5a374a9ecccc8ced664c721",
       "result": "verified-value",
       "discovery": {
@@ -1205,7 +1205,7 @@
     },
     {
       "key": "rapid7.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:54.143Z",
+      "verifiedAt": "2026-12-12T09:24:30.214Z",
       "valueSha256": "8e0320cca0295f1518b7c8af1151c90c8d335f8b7329f8c7e23ff3ca9b4cc384",
       "result": "verified-value",
       "discovery": {
@@ -1236,7 +1236,7 @@
     },
     {
       "key": "rapid7.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:54.147Z",
+      "verifiedAt": "2026-12-12T09:24:30.217Z",
       "valueSha256": "14bc151c3ecd624d2290f00ef9944993f37e2c43e5c1bd40136fc046a8dd150d",
       "result": "verified-value",
       "discovery": {
@@ -1267,7 +1267,7 @@
     },
     {
       "key": "rapid7.secEvents",
-      "verifiedAt": "2026-12-12T06:01:54.147Z",
+      "verifiedAt": "2026-12-12T09:24:30.217Z",
       "valueSha256": "9f3788fbbb879da21145e800f0dd790cbc9896f65c0bd333ec642c993dcbf60e",
       "result": "verified-value",
       "discovery": {
@@ -1290,7 +1290,7 @@
     },
     {
       "key": "rapid7.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:54.148Z",
+      "verifiedAt": "2026-12-12T09:24:30.218Z",
       "valueSha256": "564e0649a7ceb7b91e7de89051152b86b1714f11b03db3586af8b38080d5bac0",
       "result": "verified-value",
       "discovery": {
@@ -1313,7 +1313,7 @@
     },
     {
       "key": "rubrik.identity",
-      "verifiedAt": "2026-12-12T06:01:54.654Z",
+      "verifiedAt": "2026-12-12T09:24:30.723Z",
       "valueSha256": "04582be70110e5f63be12b424b4c9643fd3a51e7bb91e7f1898bad64a9ed588f",
       "result": "verified-value",
       "discovery": {
@@ -1336,7 +1336,7 @@
     },
     {
       "key": "rubrik.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:54.655Z",
+      "verifiedAt": "2026-12-12T09:24:30.724Z",
       "valueSha256": "968377ef587ff17ca468ff87f27e72b34135977b5790808a2ca2853aac202a36",
       "result": "verified-value",
       "discovery": {
@@ -1367,7 +1367,7 @@
     },
     {
       "key": "rubrik.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:54.655Z",
+      "verifiedAt": "2026-12-12T09:24:30.724Z",
       "valueSha256": "5dd89dcc6484866edb1f97c0db902e4abc9e893f4023f275595a2251b3c730f9",
       "result": "verified-value",
       "discovery": {
@@ -1398,7 +1398,7 @@
     },
     {
       "key": "rubrik.secEvents",
-      "verifiedAt": "2026-12-12T06:01:54.655Z",
+      "verifiedAt": "2026-12-12T09:24:30.724Z",
       "valueSha256": "2ff3335cd5dfaecc0305dc48f21ef4d09633ef072675b49e47d96c49eedf222f",
       "result": "verified-value",
       "discovery": {
@@ -1421,7 +1421,7 @@
     },
     {
       "key": "rubrik.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:54.656Z",
+      "verifiedAt": "2026-12-12T09:24:30.724Z",
       "valueSha256": "e02d5c56a7f39082fc30c116ac3495f70fff70ea1d1f7f49b129def4db0580b0",
       "result": "verified-value",
       "discovery": {
@@ -1444,7 +1444,7 @@
     },
     {
       "key": "s1.identity",
-      "verifiedAt": "2026-12-12T06:01:55.165Z",
+      "verifiedAt": "2026-12-12T09:24:31.232Z",
       "valueSha256": "abda95317e3f990ead4dfcc1b8d8f89f9867a4afdf4bdfb7affe6e7ab132722c",
       "result": "verified-value",
       "discovery": {
@@ -1467,7 +1467,7 @@
     },
     {
       "key": "s1.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:55.166Z",
+      "verifiedAt": "2026-12-12T09:24:31.232Z",
       "valueSha256": "a754408848df8c42ff03cd036a0f65afe7279cb9b5403a4c90a4781d59cccdd6",
       "result": "verified-value",
       "discovery": {
@@ -1498,7 +1498,7 @@
     },
     {
       "key": "s1.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:55.168Z",
+      "verifiedAt": "2026-12-12T09:24:31.234Z",
       "valueSha256": "cfcc779cbf01cce3d38d89104ab9227b521f17904f87c298e06eaa3032e5dca1",
       "result": "verified-value",
       "discovery": {
@@ -1529,7 +1529,7 @@
     },
     {
       "key": "s1.secEvents",
-      "verifiedAt": "2026-12-12T06:01:55.169Z",
+      "verifiedAt": "2026-12-12T09:24:31.234Z",
       "valueSha256": "b2012c167f54797a3f1f09b3abd1b1ffcec0e13083d5f5653d316814ba9f3088",
       "result": "verified-value",
       "discovery": {
@@ -1552,7 +1552,7 @@
     },
     {
       "key": "s1.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:55.169Z",
+      "verifiedAt": "2026-12-12T09:24:31.235Z",
       "valueSha256": "15fa778ecd7b55526e8db05d32197bc2c0b292e861cf3c7f9f89542578412fd7",
       "result": "verified-value",
       "discovery": {
@@ -1575,7 +1575,7 @@
     },
     {
       "key": "sailpoint.identity",
-      "verifiedAt": "2026-12-12T06:01:55.674Z",
+      "verifiedAt": "2026-12-12T09:24:31.739Z",
       "valueSha256": "2d12c13ec2baf28eb58cd467eb5ce5fb8797e970c67e604920174513f4151e2d",
       "result": "verified-value",
       "discovery": {
@@ -1598,7 +1598,7 @@
     },
     {
       "key": "sailpoint.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:55.675Z",
+      "verifiedAt": "2026-12-12T09:24:31.739Z",
       "valueSha256": "775ee94b0035d5c9bab08a85c638910e860ab9f2d29184eab83ae31ea3dee1b3",
       "result": "verified-value",
       "discovery": {
@@ -1629,7 +1629,7 @@
     },
     {
       "key": "sailpoint.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:55.675Z",
+      "verifiedAt": "2026-12-12T09:24:31.739Z",
       "valueSha256": "520544717c4e8c7c9fa09a111298fc188eb8080b02f5f5ac247f696608babc15",
       "result": "verified-value",
       "discovery": {
@@ -1660,7 +1660,7 @@
     },
     {
       "key": "sailpoint.secEvents",
-      "verifiedAt": "2026-12-12T06:01:55.675Z",
+      "verifiedAt": "2026-12-12T09:24:31.739Z",
       "valueSha256": "0c8bb94573d2e9bd4480748fc36619ee8b6d26bb665012f5f0eec71eb3ea3fe2",
       "result": "verified-value",
       "discovery": {
@@ -1683,7 +1683,7 @@
     },
     {
       "key": "sailpoint.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:55.675Z",
+      "verifiedAt": "2026-12-12T09:24:31.740Z",
       "valueSha256": "4d0f64ffde5e85608072dd24b0ced6210633b53ac010aba0dc220ee84905a691",
       "result": "verified-value",
       "discovery": {
@@ -1706,7 +1706,7 @@
     },
     {
       "key": "tenable.identity",
-      "verifiedAt": "2026-12-12T06:01:56.189Z",
+      "verifiedAt": "2026-12-12T09:24:32.251Z",
       "valueSha256": "85ebb026a126f1225c6b6daf1a749d89f8cbd0c29ec776a25fcaae007f408e9c",
       "result": "verified-value",
       "discovery": {
@@ -1729,7 +1729,7 @@
     },
     {
       "key": "tenable.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:56.190Z",
+      "verifiedAt": "2026-12-12T09:24:32.251Z",
       "valueSha256": "8323ae23cc7842e24ed0dc6243d450ecea9fbf593b2020f72c2bec8c4ddce8d9",
       "result": "verified-value",
       "discovery": {
@@ -1760,7 +1760,7 @@
     },
     {
       "key": "tenable.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:56.195Z",
+      "verifiedAt": "2026-12-12T09:24:32.254Z",
       "valueSha256": "53e09749c2dc7cd28ac3a2d9cecf0eb9e1695eb30a01e633c4c24a84e710338b",
       "result": "verified-value",
       "discovery": {
@@ -1791,7 +1791,7 @@
     },
     {
       "key": "tenable.secEvents",
-      "verifiedAt": "2026-12-12T06:01:56.195Z",
+      "verifiedAt": "2026-12-12T09:24:32.255Z",
       "valueSha256": "03950d1d056cd069192c4d6e57ed7f895a4f39fbaf6bdda08f87323fec955f19",
       "result": "verified-value",
       "discovery": {
@@ -1814,7 +1814,7 @@
     },
     {
       "key": "tenable.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:56.196Z",
+      "verifiedAt": "2026-12-12T09:24:32.255Z",
       "valueSha256": "3b2db8dac0d7e0ba04ab4476120b69f616b3f9c2c4b0977ea7b455906e83cfc0",
       "result": "verified-value",
       "discovery": {
@@ -1837,7 +1837,7 @@
     },
     {
       "key": "varonis.identity",
-      "verifiedAt": "2026-12-12T06:01:56.712Z",
+      "verifiedAt": "2026-12-12T09:24:32.769Z",
       "valueSha256": "08269023b7e2a4bbd4ed162fe1f89634f969dfc6776dc95273b3e7a6b6164b66",
       "result": "verified-value",
       "discovery": {
@@ -1860,7 +1860,7 @@
     },
     {
       "key": "varonis.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:56.713Z",
+      "verifiedAt": "2026-12-12T09:24:32.769Z",
       "valueSha256": "f7724008d09ae349bdffc327168998766916dee3c2a2505ed5c59536ea83a991",
       "result": "verified-value",
       "discovery": {
@@ -1891,7 +1891,7 @@
     },
     {
       "key": "varonis.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:56.717Z",
+      "verifiedAt": "2026-12-12T09:24:32.772Z",
       "valueSha256": "8ed8412169fc7a8769cfffdb6d6eee37706978cd7357c3fb7f54707d220e2dae",
       "result": "verified-value",
       "discovery": {
@@ -1922,7 +1922,7 @@
     },
     {
       "key": "varonis.secEvents",
-      "verifiedAt": "2026-12-12T06:01:56.717Z",
+      "verifiedAt": "2026-12-12T09:24:32.772Z",
       "valueSha256": "da59c1ded556d7540c613fb4e7d12ecf4e962942416f63a9df34afbf8ec9c9c5",
       "result": "verified-value",
       "discovery": {
@@ -1945,7 +1945,7 @@
     },
     {
       "key": "varonis.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:56.718Z",
+      "verifiedAt": "2026-12-12T09:24:32.773Z",
       "valueSha256": "1994bd51c1840e79b5b104e67cafa4c0c5b4ac4638e9e48f7009d6069448580a",
       "result": "verified-value",
       "discovery": {
@@ -1968,7 +1968,7 @@
     },
     {
       "key": "zscaler.identity",
-      "verifiedAt": "2026-12-12T06:01:57.233Z",
+      "verifiedAt": "2026-12-12T09:24:33.284Z",
       "valueSha256": "9176167078610e816b941f9c3ea13c678beb9d0f84983d34c15df981eef3ae13",
       "result": "verified-value",
       "discovery": {
@@ -1991,7 +1991,7 @@
     },
     {
       "key": "zscaler.revenue.latest",
-      "verifiedAt": "2026-12-12T06:01:57.234Z",
+      "verifiedAt": "2026-12-12T09:24:33.285Z",
       "valueSha256": "88b9a5cb26c0b46df1cc06a59091fdae0cf58b6dd4916e40b9ae8503e68d876c",
       "result": "verified-value",
       "discovery": {
@@ -2022,7 +2022,7 @@
     },
     {
       "key": "zscaler.revenue.prior",
-      "verifiedAt": "2026-12-12T06:01:57.239Z",
+      "verifiedAt": "2026-12-12T09:24:33.288Z",
       "valueSha256": "cef90d3e675526322090bdaf7355488ea29ce20115423e3ea588d0d7dfd14658",
       "result": "verified-value",
       "discovery": {
@@ -2053,7 +2053,7 @@
     },
     {
       "key": "zscaler.secEvents",
-      "verifiedAt": "2026-12-12T06:01:57.239Z",
+      "verifiedAt": "2026-12-12T09:24:33.288Z",
       "valueSha256": "1304f52e3a39f5a9640c91e24729d0e652af8a5dd3a422e98c3f9a6f3e20b441",
       "result": "verified-value",
       "discovery": {
@@ -2076,7 +2076,7 @@
     },
     {
       "key": "zscaler.revenue.history",
-      "verifiedAt": "2026-12-12T06:01:57.240Z",
+      "verifiedAt": "2026-12-12T09:24:33.289Z",
       "valueSha256": "4d1420f7b5847ece27b7f177a330f7fdfd16cf34c88a6e638199fb81fb3e049e",
       "result": "verified-value",
       "discovery": {
