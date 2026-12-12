@@ -61,9 +61,20 @@ def verdict(supplier_id, market, rows):
     # 2. A primary source answered.
     if not any(cats.get(sid) in ('ok', 'waiting') for sid in sup['sourceIds'] if src[sid]['family'] in sc.PRIMARY):
         reasons.append('no company, wire, owner or SEC source answered')
-    # 3 and 4. Errors, including SEC validation.
+    # 3 and 4. Errors, including SEC validation. A failing source is explained, not
+    # blocking, when another source of the same family for this company answered: a
+    # backup citation copy whose original verified, or an old feed replaced by a
+    # working one (Dec 12: TekStream's retired /feed/ beside its working newsroom page).
+    def replaced(sid):
+        if (mine[sid].get('errorCode') or '') == SEC_FAILED:
+            return False
+        if src[sid]['kind'] == 'citation':
+            twins = [x for x in sup['sourceIds'] if x != sid and src[x].get('evidenceId') == src[sid].get('evidenceId')]
+            return any(cats.get(x) == 'ok' for x in twins)
+        same = [x for x in sup['sourceIds'] if x != sid and src[x]['kind'] != 'citation' and src[x]['family'] == src[sid]['family']]
+        return any(cats.get(x) in ('ok', 'waiting') for x in same)
     for sid, c in cats.items():
-        if c != 'error':
+        if c != 'error' or replaced(sid):
             continue
         err = mine[sid].get('errorCode') or ''
         reasons.append('SEC validation failed' if err == SEC_FAILED else f'{sid} failed: {err[:60]}')
@@ -112,6 +123,8 @@ def main():
     ap.add_argument('--only', nargs='*', help='graduate these ids regardless of the run check (testing)')
     a = ap.parse_args()
     report = evaluate(a.archive, a.runs)
+    if report and not report[0]['days']:
+        raise SystemExit('No runs in the evidence archive: pass --archive with the sec-market-private clone')
     for r in report:
         last = r['days'][-1]
         print(f"{r['id']:12} clean runs in a row: {r['streak']}/{a.runs}  {'GRADUATES' if r['graduates'] else '; '.join(last['reasons']) or 'needs more runs'}")
