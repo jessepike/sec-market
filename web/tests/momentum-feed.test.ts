@@ -112,3 +112,13 @@ test('signal age is in whole months or years, and a month-only date counts from 
   const s = { lastRound: { date: '2024-03', stage: 'Growth', amount: '$60M', evidenceIds: [] } } as unknown as (typeof trackerSuppliers)[number]
   assert.equal(signalDate(s), '2024-03-01'); assert.equal(signalDate(s, '2026-02-01'), '2026-02-01')
 })
+
+test('a result stated in words keeps its figures whole: the line is cut at a clause, never inside a figure', () => {
+  const guidance = 'F5 is raising its fiscal year 2027 revenue growth guidance to 9% to 10%, up from its prior guidance of 8% to 9%.'
+  assert.equal(eventFact({ type: 'results', text: guidance }).line, guidance.replace(/\.$/, ''))
+  const long = 'Rubrik reported Q2 FY2027 revenue of $427.3 million, up 38% year over year, and subscription ARR of $1.66 billion, up 33% year over year, for the quarter ended 2026-07-31.'
+  assert.equal(eventFact({ type: 'results', text: long }).line, 'Rubrik reported Q2 FY2027 revenue of $427.3 million, up 38% year over year, and subscription ARR of $1.66 billion…')
+  assert.equal(eventFact({ type: 'rating', text: "Moody's downgraded Sophos to B3 from B2, with outlook revised to stable." }).line, "Moody's downgraded Sophos to B3 from B2, with outlook revised to stable")
+  // Deal lines keep the word-boundary cut: a list comma must not shorten them.
+  assert.notEqual(eventFact({ type: 'divestiture', text: 'Optiv announced the sale of its advisory, consulting and managed services businesses to a buyer named in the release, effective next year.' }).line, 'Optiv announced the sale of its advisory…')
+})

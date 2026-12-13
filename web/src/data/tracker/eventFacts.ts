@@ -58,13 +58,23 @@ function amountWith(text: string, label: string): EventFact['amount'] {
   return value === null ? null : { value, text: shortUsd(value), label }
 }
 
-/** The opening words of the source text, cut at a word boundary. */
-function opening(text: string, max = 80): string {
+/**
+ * The opening words of the source text, cut at a word boundary. With `byClause`, a cut ends at
+ * the last comma or semicolon that keeps at least half the line, so a stated figure is not split
+ * from its unit ("up 26% year…", "9% to…").
+ */
+export function opening(text: string, max = 80, byClause = false): string {
   const sentence = text.split(/(?<=[a-z0-9)])\.\s/)[0].replace(/\.$/, '')
   const first = sentence.charAt(0).toUpperCase() + sentence.slice(1)
   if (first.length <= max) return first
+  const head = first.slice(0, max + 1)
+  const clause = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '))
+  if (byClause && clause >= max / 2) return first.slice(0, clause) + '…'
   return first.slice(0, max).replace(/\s+\S*$/, '') + '…'
 }
+
+/** A result or rating stated in words: room for the whole sentence it usually is. */
+const STATED_RESULT_MAX = 130
 
 function dealStatus(text: string): EventFact['status'] {
   if (/\b(completed|closed|complete|now complete|absorbed|ceased to exist|acquired all outstanding|announced it acquired|had acquired)\b/i.test(text)) return 'Closed'
@@ -177,6 +187,6 @@ export function eventFact(item: Pick<ChangeItem, 'type' | 'text'>): EventFact {
     case 'debt': return debt(item.text)
     case 'exec-change': return leadership(item.text)
     case 'restructuring': case 'layoff': case 'shutdown': return restructuring(item.text)
-    default: return { line: opening(item.text, 70), status: null, amount: null }
+    default: return { line: opening(item.text, STATED_RESULT_MAX, true), status: null, amount: null }
   }
 }
