@@ -1,7 +1,7 @@
 ---
 project: Security Market Pulse
 stage: Operate
-updated: 2026-12-02
+updated: 2026-12-13
 ---
 
 # Current state
@@ -87,7 +87,23 @@ issue shows it as "No missed news"; the Pipeline repair task acts on it (repair-
 First pass: 23 stories missing, 8 real facts held, 408 new pages unread, 15 newsrooms out of reading
 budget for 10 runs. Detail: [missed-news.md](docs/reference/missed-news.md).
 
+## Merger terms and Trend Micro Q3 (2026-12-13, IL-014, IL-012)
+
+- IL-014 (7c09e8e, `Owner-Review: required`): an 8-K merger agreement now states its consideration
+  from the filing's own clause. CrowdStrike/Zscaler will read "Stock: 1.135 CrowdStrike shares per
+  Zscaler share" from the next release that runs this code. Both 8-Ks were already in the evidence
+  archive (fetched 2026-11-23); fixtures in `web/tests/fixtures/8k-merger`.
+- IL-012 (96fda2d): D-158's RSS publish-date mode is built and tested but inert; turning it on is the
+  contract transition for the 18 RSS sources. Trend Micro's Q3 release is retained and verified
+  (`web/tests/fixtures/trend-micro-release`: quarter ended 2026-09-30, ¥75.3 billion, +9%), but not on
+  the site: no path updates revenue for a company that is not an SEC filer, and the release states no
+  US dollar net sales figure. The 403 is Cloudflare on the article pages for the runner; the Mac gets
+  200. The PR Newswire copies (`trend-micro:official:3`, `:4`) are already registered and reachable.
+
 ## Open owner decisions
+
+- Trend Micro Q3 on the site (IL-012): show the quarter in yen, "¥75.3 billion, +9%", from a retained
+  company-reported record (recommended), or wait for an automated non-SEC results path.
 
 - Email digest inputs (SEC-060).
 - Enable GitHub Secret Protection on the public repo (settings page only).

@@ -177,6 +177,11 @@ requires the same dates, so reading `pubDate` needs a versioned source mode (a c
 `htmlCompleteness`; changing the parser in place would fail the gate on receipts already archived.
 Reading the release would still not roll the quarter: this entry records no automated path for it.
 **RSS date mode: owner approved 2026-12-01 (D-158)** for the next accepted contract transition, all 18 RSS sources.
+**2026-12-13 (96fda2d):** the mode is built (`rssDates: "rss-pubdate-v1"`, `discovery.py`, `contracts.py`) and
+tested, legacy replay unchanged. Left: set it on the 18 RSS sources in a contract transition. The Q3 release is
+retained in `web/tests/fixtures/trend-micro-release` (¥75.3 billion, +9%, quarter ended 2026-09-30, yen only).
+Still missing: a results path for a non-SEC filer, read in the gate from archived pages (the PR Newswire copies,
+`trend-micro:official:3`/`:4`, are reachable from the runner; the newsroom articles return Cloudflare 403).
 **Authorization:** owner said yes 2026-11-04.
 
 
