@@ -1002,6 +1002,55 @@ class PipelineTests(unittest.TestCase):
         parsed=xml_links(b'<rss><channel><link rel="next" href="/page2.xml"/></channel></rss>',URL)
         self.assertEqual(parsed['indexes'],['https://example.invalid/page2.xml'])
 
+    # D-158: RSS publish dates, read only under the versioned source mode.
+    FEED=(b'<rss><channel>'
+          b'<item><title>Q3 results</title><link>https://example.invalid/releases/q3</link><pubDate>Thu, 12 Nov 2026 12:15:00 -0500</pubDate></item>'
+          b'<item><title>Late evening</title><link>https://example.invalid/releases/late</link><pubDate>Mon, 30 Nov 2026 23:30:00 -0500</pubDate></item>'
+          b'<item><title>No date</title><link>https://example.invalid/releases/undated</link></item>'
+          b'<item><title>Bad date</title><link>https://example.invalid/releases/bad</link><pubDate>sometime in November</pubDate></item>'
+          b'<item><title>No zone</title><link>https://example.invalid/releases/nozone</link><pubDate>Thu, 12 Nov 2026 12:15:00</pubDate></item>'
+          b'</channel></rss>')
+
+    def test_rss_publish_dates_are_read_in_the_versioned_mode(self):
+        parsed=xml_links(self.FEED,URL,rss_dates=True)
+        self.assertEqual(parsed['modified'],{'https://example.invalid/releases/q3':'2026-11-12',
+                                             'https://example.invalid/releases/late':'2026-12-01'})
+        self.assertEqual(len(parsed['links']),5,'undated and unreadable items are still discovered, as unknown')
+        atom=b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><link href="https://example.invalid/releases/a"/><published>2026-11-12T17:15:00Z</published></entry></feed>'
+        self.assertEqual(xml_links(atom,URL,rss_dates=True)['modified'],{'https://example.invalid/releases/a':'2026-11-12'})
+
+    def test_rss_without_the_mode_reads_as_before_for_replay(self):
+        self.assertEqual(xml_links(self.FEED,URL)['modified'],{})
+
+    def test_conflicting_rss_dates_for_one_link_are_not_a_signature(self):
+        twice=(b'<rss><channel><item><link>https://example.invalid/releases/x</link><pubDate>Thu, 12 Nov 2026 12:00:00 +0000</pubDate></item>'
+               b'<item><link>https://example.invalid/releases/x</link><pubDate>Fri, 13 Nov 2026 12:00:00 +0000</pubDate></item></channel></rss>')
+        self.assertEqual(xml_links(twice,URL,rss_dates=True)['modified'],{'https://example.invalid/releases/x':''})
+
+    def test_rss_dated_items_classify_as_current_and_undated_as_unknown(self):
+        from selection import date_partitions
+        parsed=xml_links(self.FEED,URL,rss_dates=True)
+        current,historical,unknown=date_partitions(parsed['links'],parsed['modified'],{'currentWindowDays':30},'2026-12-02T06:00:00Z')
+        self.assertEqual(current,{'https://example.invalid/releases/q3','https://example.invalid/releases/late'})
+        self.assertEqual(unknown,{'https://example.invalid/releases/undated','https://example.invalid/releases/bad','https://example.invalid/releases/nozone'})
+        self.assertEqual(historical,set())
+
+    def test_discovery_carries_rss_dates_only_for_sources_in_the_mode(self):
+        source={**self.c['sources'][0],'url':'https://example.invalid/feed.xml'}
+        request=lambda url:({'requestedUrl':url,'finalUrl':url,'status':'fetched','httpStatus':200},self.FEED)
+        dated=discover({**source,'rssDates':'rss-pubdate-v1'},request)
+        self.assertTrue(dated['complete'])
+        self.assertEqual(dated['itemModified']['https://example.invalid/releases/q3'],'2026-11-12')
+        self.assertEqual(discover(source,request)['itemModified'],{})
+
+    def test_rss_date_mode_is_validated_in_the_contract(self):
+        source=self.c['sources'][0]
+        for bad in ({'rssDates':'rss-pubdate-v2'},{'rssDates':'rss-pubdate-v1','kind':'sitemap'}):
+            c=copy.deepcopy(self.c);c['sources'][0].update(bad)
+            with self.assertRaises(ContractError):validate_contract(c)
+        if source['kind']=='rss':
+            c=copy.deepcopy(self.c);c['sources'][0]['rssDates']='rss-pubdate-v1';validate_contract(c)
+
     def test_private_and_unapproved_targets_are_rejected(self):
         def private(*a,**k):return [(socket.AF_INET,socket.SOCK_STREAM,6,'',('127.0.0.1',443))]
         with self.assertRaises(ContractError):safe_url(URL,['example.invalid'],private)

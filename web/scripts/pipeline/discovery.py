@@ -26,6 +26,10 @@ DELINEA_HTML_MODE_V4 = 'delinea-news-pagination-v4'
 DELINEA_HTML_MODE_V5 = 'delinea-news-pagination-v5'
 BARRACUDA_JSON_MODE = 'barracuda-newsroom-json-v1'
 PRNEWSWIRE_ISSUER_MODE = 'prnewswire-issuer-calendar-window-v1'
+# D-158: an RSS or Atom source registered with this mode records each item's own publish date as its
+# index signature (`itemModified`), as a sitemap's lastmod is. A source without it reads exactly as
+# before, so the retained-audit replay of feeds archived under older contracts is unchanged.
+RSS_DATE_MODE = 'rss-pubdate-v1'
 BARRACUDA_NEWSROOM_JSON = ('https://www.barracuda.com/content/barracuda-corp/us/en/company/news/'
                            'jcr:content/root/container/container/news_room.news_room.json')
 DELINEA_INDEX = 'https://delinea.com/news'
@@ -990,7 +994,24 @@ def scoped(url, source):
     return p.scheme == "https" and p.hostname in source["allowedHosts"] and any(p.path.startswith(prefix) for prefix in source["scopePrefixes"])
 
 
-def xml_links(body, base):
+def feed_item_date(fields):
+    """An RSS item's pubDate or an Atom entry's published/updated, as a UTC ISO date; None when absent or unreadable."""
+    from email.utils import parsedate_to_datetime
+    for name in ("pubDate", "published", "updated", "date"):
+        value = (fields.get(name) or "").strip()
+        if not value:
+            continue
+        try:
+            stamp = parsedate_to_datetime(value) if name == "pubDate" else datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except (TypeError, ValueError, IndexError):
+            return None
+        if stamp is None or stamp.tzinfo is None:
+            return None
+        return stamp.astimezone(timezone.utc).date().isoformat()
+    return None
+
+
+def xml_links(body, base, rss_dates=False):
     body = decoded_discovery_body(body)
     class NoDoctypeTreeBuilder(ET.TreeBuilder):
         def doctype(self, name, pubid, system):
@@ -1014,11 +1035,19 @@ def xml_links(body, base):
         for entry in root.iter():
             if entry.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
                 continue
+            entry_links = []
             for element in entry:
                 if element.tag.rsplit("}", 1)[-1] == "link":
                     value = element.attrib.get("href") or element.text
                     if value and element.attrib.get("rel", "alternate") == "alternate":
-                        links.append(urljoin(base, value.strip()))
+                        entry_links.append(urljoin(base, value.strip()))
+            links.extend(entry_links)
+            if rss_dates:
+                day = feed_item_date({e.tag.rsplit("}", 1)[-1]: e.text for e in entry})
+                for link in entry_links:
+                    if day:
+                        # One link listed twice with different dates is not a usable signature.
+                        modified[link] = day if modified.get(link, day) == day else ""
     else:
         raise ValueError("Unsupported XML discovery format")
     return {"kind": kind, "links": sorted(set(links)), "indexes": sorted(set(indexes)), "modified": modified}
@@ -1276,7 +1305,7 @@ def discover(source, request):
             raise
         content = body.lstrip()
         if content.startswith(b"<?xml") or re.match(br"<(rss|feed|urlset|sitemapindex)\b", content):
-            parsed = xml_links(body, url)
+            parsed = xml_links(body, url, rss_dates=source.get("rssDates") == RSS_DATE_MODE)
             item_modified.update(parsed["modified"])
             for index in parsed["indexes"]:
                 require(urlsplit(index).hostname in source["allowedHosts"], "Unapproved sitemap host")

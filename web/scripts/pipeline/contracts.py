@@ -97,6 +97,9 @@ def validate_contract(contract):
             validate_filing_source(source, suppliers)
         else:
             require("regulatoryIssuer" not in source, "Explicit regulatory issuer requires neutral SEC index or filing documents kind")
+        # D-158: the RSS publish-date mode is versioned and only means something on a feed source.
+        if "rssDates" in source:
+            require(source["rssDates"] == "rss-pubdate-v1" and source["kind"] == "rss", "RSS date mode requires an RSS source and a known version")
         if source.get("htmlCompleteness") == "orca-news-pagination-v1":
             require(source["kind"] == "html_index" and source["id"] == "orca:official:1" and
                     source["supplierId"] == "orca" and source["family"] == "official_announcements" and
