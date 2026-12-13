@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { edgarRegistry } from '../src/data/edgarRegistry.ts'
 import { effectiveHandCollectedEvents } from '../src/data/tracker/events.ts'
 import { heldOnboardingIds } from '../src/data/tracker/graduation.ts'
-import { debtAmountQuotes, debtExcerpt, mergerExcerpt, mergerParties } from './sec-verify/debt-excerpt.mjs'
-import { amountClause, amountQuoteProblems, quoteProblems } from './sec-verify/event-text.mjs'
+import { debtAmountQuotes, debtExcerpt, mergerConsiderationQuote, mergerExcerpt, mergerParties, mergerValueQuote } from './sec-verify/debt-excerpt.mjs'
+import { amountClause, amountQuoteProblems, considerationClause, considerationQuoteProblems, quoteProblems } from './sec-verify/event-text.mjs'
 import type { TrackerEvent, TrackerEventType } from '../src/data/tracker/events.ts'
 
 /**
@@ -196,7 +196,7 @@ async function main() {
       let matchedCode = form === '8-K' ? itemCodes.find((code) => code in ITEM_CODE_MAP) : form
       // A signed merger is filed under Item 1.01 (CrowdStrike and Zscaler, 2026-11-23, was missed
       // until this). Read the Item 1.01 text and keep it only when it reports a merger agreement.
-      let merger: { quote: string; parties: { acquirer: string; target: string } | null } | null = null
+      let merger: { quote: string; parties: { acquirer: string; target: string } | null; consideration: string | null; value: string | null } | null = null
       // A deal already hand-collected within a week (e.g. Proofpoint and Varonis) keeps its own entry.
       const handCollectedDeal = effectiveHandCollectedEvents.some((event) => event.supplierId === supplier.id
         && (event.type === 'acquisition' || event.type === 'divestiture')
@@ -204,8 +204,10 @@ async function main() {
       if (!matchedCode && form === '8-K' && itemCodes.includes('1.01') && !handCollectedDeal) {
         try {
           await sleep(REQUEST_INTERVAL_MS)
-          const quote = mergerExcerpt(await fetchText(docUrl))
-          if (quote) { merger = { quote, parties: mergerParties(quote) }; matchedCode = '1.01' }
+          const html = await fetchText(docUrl)
+          const quote = mergerExcerpt(html)
+          // IL-014: the consideration per share, and a value only when the filing states one.
+          if (quote) { merger = { quote, parties: mergerParties(quote), consideration: mergerConsiderationQuote(html), value: mergerValueQuote(html) }; matchedCode = '1.01' }
         } catch (error) { console.error(`WARN  ${supplier.id} ${accession}: could not read Item 1.01 to check for a merger agreement (${String(error)})`) }
       }
       if (!matchedCode) continue
@@ -245,6 +247,10 @@ async function main() {
         const problems = quoteProblems(body)
         if (!problems.length) text = merger.quote.endsWith('…') ? `${text} The filing describes it as: “${body}” …` : `${text} The filing describes it as: “${body}”`
         else console.error(`WARN  ${supplier.id} ${accession}: merger quote not used (${problems.join('; ')}); publishing the filing label only`)
+        const consideration = merger.consideration && !considerationQuoteProblems(merger.consideration).length ? merger.consideration : null
+        const value = merger.value && !considerationQuoteProblems(merger.value, 'value').length ? merger.value : null
+        if (!problems.length) text += considerationClause(consideration, value)
+        if (!consideration) console.log(`note  ${supplier.id} ${accession}: the merger agreement states no per-share consideration that can be quoted`)
       }
 
       const eventId = `EV-filing-${supplier.id}-${accession}`

@@ -5,7 +5,7 @@
 // fails, so a bad line is held instead of going live.
 
 const LABEL = /^(Form 8-K \(Item \d\.\d{2}\)|Form [A-Z0-9 -]+) reporting [^.]+, filed \d{4}-\d{2}-\d{2}\.$/
-const QUOTED = /^(.*?) The filing describes it as: “(.+?)”( …)?(?: It states the amount as: “(.+)”)?$/
+const QUOTED = /^(.*?) The filing describes it as: “(.+?)”( …)?(?: It states the amount as: “(.+?)”)?(?: It states the consideration as: “(.+?)”)?(?: It states the value as: “(.+?)”)?$/
 
 /** Problems with a quote of the filing's amount (IL-007); empty when it may be quoted. */
 export function amountQuoteProblems(quote) {
@@ -18,6 +18,23 @@ export function amountQuoteProblems(quote) {
   if (/\s{2,}/.test(quote) || [...quote].some(c => c.charCodeAt(0) < 32)) problems.push('amount quote contains stray whitespace or control characters')
   return problems
 }
+
+/** Problems with a quote of a merger's consideration or stated value (IL-014); empty when it may be quoted. */
+export function considerationQuoteProblems(quote, kind = 'consideration') {
+  const problems = []
+  if (kind === 'consideration' && !/^the right to receive /.test(quote)) problems.push('consideration quote does not start at “the right to receive”')
+  if (kind === 'consideration' && !/\d/.test(quote.slice(21))) problems.push('consideration quote states no figure')
+  if (kind === 'value' && !/(?:equity|enterprise|transaction) value .*\$\s?\d[\d,.]*\s(?:million|billion)$/i.test(quote)) problems.push('value quote states no equity, enterprise or transaction value')
+  if (quote.length > 300) problems.push(`${kind} quote is longer than 300 characters`)
+  if (/[“”]/.test(quote)) problems.push(`${kind} quote contains unconverted inner double quotes`)
+  if (/&[#a-z0-9]+;|<\/?[a-z]/i.test(quote)) problems.push(`${kind} quote contains HTML`)
+  if (/\s{2,}/.test(quote) || [...quote].some(c => c.charCodeAt(0) < 32)) problems.push(`${kind} quote contains stray whitespace or control characters`)
+  return problems
+}
+
+/** Published form of a merger's consideration and stated value (IL-014). */
+export const considerationClause = (consideration, value) =>
+  `${consideration ? ` It states the consideration as: “${consideration}”` : ''}${value ? ` It states the value as: “${value}”` : ''}`
 
 /** Published form of the amount quotes: “one” … “two”. */
 export const amountClause = quotes => ` It states the amount as: ${quotes.map(q => `“${q}”`).join(' … ')}`
@@ -44,5 +61,7 @@ export function eventTextProblems(text) {
   const problems = LABEL.test(label) ? [] : [`label is not in the standard form: "${label.slice(0, 80)}"`]
   if (m) problems.push(...quoteProblems(m[2]))
   if (m?.[4]) problems.push(...m[4].split('” … “').flatMap(amountQuoteProblems))
+  if (m?.[5]) problems.push(...considerationQuoteProblems(m[5]))
+  if (m?.[6]) problems.push(...considerationQuoteProblems(m[6], 'value'))
   return problems
 }

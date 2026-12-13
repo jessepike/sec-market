@@ -103,7 +103,41 @@ function nameAfter(text: string, index: number): string {
   return clean(run.join(' '))
 }
 
-function deal(text: string): EventFact {
+const SHARES = /(\d+(?:\.\d+)?) (?:[a-z][a-z,-]*\s+){0,6}shares? of\b/
+const CASH = /\$\s?(\d[\d,]*(?:\.\d+)?)(?! (?:million|billion))(?:,? (?:per share,? )?(?:in cash|net to the (?:holder|seller) in cash))|(?:amount|payment) in cash (?:equal to |of )?\$\s?(\d[\d,]*(?:\.\d+)?)(?! (?:million|billion))/
+
+/**
+ * The consideration per target share, from the merger agreement's own clause (IL-014): "Stock:
+ * 1.135 CrowdStrike shares per Zscaler share", "Cash: $25.00 per share", or both. Null when the
+ * clause states neither a cash price nor an exchange ratio. Nothing is computed from share prices.
+ */
+export function considerationDetail(quote: string, parties: { acquirer: string; target: string } | null): string | null {
+  const shares = SHARES.exec(quote)
+  const cash = CASH.exec(quote)
+  const per = parties ? `per ${parties.target} share` : 'per share'
+  const stock = shares && `${shares[1]} ${parties && /\b(?:Parent|Acquir[eo]r|Buyer)\b/.test(quote) ? `${parties.acquirer} ` : ''}share${shares[1] === '1' ? '' : 's'}`
+  const price = cash && `$${cash[1] ?? cash[2]}`
+  if (stock && price) return `Cash and stock: ${price} and ${stock} ${per}`
+  if (stock) return `Stock: ${stock} ${per}`
+  if (price) return `Cash: ${price} ${per}`
+  return null
+}
+
+function deal(full: string): EventFact {
+  const at = full.search(/ It states the (?:consideration|value) as: “/)
+  const text = at < 0 ? full : full.slice(0, at)
+  const rest = at < 0 ? '' : full.slice(at)
+  // IL-014: an 8-K merger agreement that states its consideration, and a value only when it states one.
+  const consideration = rest.match(/It states the consideration as: “(.+?)”/)?.[1]
+  const value = rest.match(/It states the value as: “(.+?)”/)?.[1]
+  const parties = text.match(/^Form 8-K \(Item 1\.01\) reporting a merger agreement for (.+?) to acquire (.+?), filed /)
+  const terms = consideration ? considerationDetail(consideration, parties ? { acquirer: parties[1], target: parties[2] } : null) : null
+  const stated = value ? amountWith(value, `${value.match(/(equity|enterprise|transaction) value/i)![1].toLowerCase()} value`) : null
+  const fact = mergerDeal(text)
+  return { ...fact, amount: stated ?? fact.amount, ...(terms ? { detail: terms } : {}) }
+}
+
+function mergerDeal(text: string): EventFact {
   // An 8-K Item 1.01 merger agreement whose parties could not be read from the filing.
   if (/^Form 8-K \(Item 1\.01\) reporting a merger agreement,/.test(text)) return { line: 'Merger agreement signed (8-K)', status: 'Announced', amount: null }
   const status = dealStatus(text)

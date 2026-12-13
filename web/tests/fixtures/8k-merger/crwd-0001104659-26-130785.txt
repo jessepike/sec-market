@@ -1,0 +1,222 @@
+Item 1.01.
+Entry into a Material Definitive Agreement.
+Merger Agreement
+On November 22, 2026, CrowdStrike Holdings, Inc.,
+a Delaware corporation (“ Parent ”), entered into an Agreement and Plan of Merger (the “ Merger Agreement ”)
+among Parent, Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (“ Merger Sub ”),
+and Zscaler, Inc., a Delaware corporation (the “ Company ”), pursuant to which, on the terms and subject to the conditions
+set forth therein, at the Effective Time, Merger Sub will merge with and into the Company (the “ Merger ”), whereupon
+the separate existence of Merger Sub will cease, with the Company surviving as a direct, wholly owned Subsidiary of Parent (the “ Surviving
+Corporation ”). Capitalized terms used but not defined herein shall have the meanings given to them in the Merger Agreement.
+The board of directors of Parent (the “ Parent
+Board ”) has unanimously: (i) determined that it is in the best interests of Parent and its stockholders, and declared it advisable,
+to enter into the Merger Agreement and (ii) approved the execution, delivery and performance of the Merger Agreement and the consummation
+of the transactions contemplated by the Merger Agreement, including the Merger and the issuance of Parent Shares (as defined below), pursuant
+to the Merger Agreement.
+Merger Consideration
+Subject to the terms and conditions set forth
+in the Merger Agreement, at the Effective Time, by virtue of the Merger, each share of common stock of the Company, $0.001 par value per
+share (“ Company Common Stock ”), outstanding immediately prior to the Effective Time (other than (i) shares of Company
+Common Stock held by the Company as treasury stock (other than shares subject to or issuable in connection with an Employee Plan of the
+Company) or owned by Parent or Merger Sub immediately prior to the Effective Time, which will be cancelled, and (ii) shares of Company
+Common Stock held by any Subsidiary of the Company or Parent (other than Merger Sub) immediately prior to the Effective Time, which will
+be converted into shares of the Surviving Corporation) will be converted into the right to receive 1.135 fully paid and non-assessable
+shares of Class A common stock of Parent, $0.0005 par value per share (the “ Parent Shares ,” and such ratio, the “ Exchange
+Ratio ”), together with, but without duplication, any cash in lieu of fractional Parent Shares (the “ Merger Consideration ”),
+without interest and subject to any applicable withholding of taxes. If the issuance of Parent Shares in connection with
+the transactions contemplated by the Merger Agreement would otherwise result in the issuance or potential issuance of Parent Shares in
+excess of an amount equal to one share less than 20.0% of the Parent Shares outstanding immediately prior to such issuance,
+as determined in accordance with Nasdaq rules, the Exchange Ratio will be automatically reduced by the smallest amount necessary so that
+the shares issuable do not exceed such limit.
+Pursuant to the Merger Agreement, at or immediately
+prior to the Effective Time:
+the portion of each restricted stock unit award of the Company (each a “ Company RSU ”) that is vested (or that will automatically vest by its terms solely as a result of the consummation of the transactions contemplated by the Merger Agreement) and outstanding as of immediately prior to the Effective Time, and each Company RSU held by a Non-Employee Holder that is outstanding (whether vested or unvested) as of immediately prior to the Effective Time, will be cancelled and converted automatically into the right to receive the Merger Consideration in respect of the total number of shares of Company Common Stock subject to such Company RSU, less applicable tax withholding;
+the portion of each Company RSU that is held by an Employee Holder and is unvested and outstanding as of immediately prior to the Effective Time (each a “ Rollover RSU Award ”) will be cancelled and converted into a restricted stock unit award with respect to a number of Parent Shares equal to the product of (x) the number of shares of Company Common Stock underlying such Rollover RSU Award as of immediately prior to the Effective Time, multiplied by (y) the Exchange Ratio, and the contractual obligations in respect of each such converted Rollover RSU Award will be expressly assumed by Parent and each Rollover RSU Award will otherwise be subject to substantially the same terms and conditions (including any vesting, forfeiture and vesting acceleration conditions) as were applicable to the corresponding Company RSU prior to the Effective Time;
+the portion of each performance stock unit of the Company (each a “ Company Performance Unit ”) that is vested (or that will automatically vest by its terms solely as a result of the consummation of the transactions contemplated by the Merger Agreement, with the number of shares of Company Common Stock subject thereto determined in accordance with the applicable equity plan and award agreement as in effect on the date of the Merger Agreement) and outstanding as of immediately prior to the Effective Time will be cancelled and converted into the right to receive the Merger Consideration in respect of the total number of shares of Company Common Stock subject to such vested portion, less applicable tax withholding;
+the remaining portion of each Company Performance Unit that is outstanding as of immediately prior to the Effective Time will be cancelled and converted into a time-based restricted stock unit award with respect to a number of Parent Shares equal to the product of (x) the number of shares of Company Common Stock underlying such remaining portion, as determined in accordance with the applicable equity plan and award agreement, multiplied by (y) the Exchange Ratio (each a “ Rollover PSU Award ”), and the contractual obligations in respect of each such Rollover PSU Award will be expressly assumed by Parent and each Rollover PSU Award will otherwise be subject to substantially the same terms and conditions (including any service-based vesting, forfeiture and vesting acceleration conditions) as were applicable to the corresponding Company Performance Unit prior to the Effective Time;
+each option to purchase shares of Company Common Stock (each a “ Company Option ”), whether vested or unvested, that is outstanding as of immediately prior to the Effective Time will be cancelled and converted into a stock option (each a “ Rollover Option ”) (x) with respect to a number of Parent Shares equal to the product of (A) the number of shares of Company Common Stock underlying such Company Option as of immediately prior to the Effective Time multiplied by (B) the Exchange Ratio (rounded down to the nearest whole share) and (y) with a per share exercise price determined by dividing (A) the per share exercise price applicable to such Company Option by (B) the Exchange Ratio (rounded up to the nearest penny), and each Rollover Option will otherwise be subject to substantially the same terms and conditions (including any vesting, forfeiture and vesting acceleration conditions) as were applicable to the corresponding Company Option prior to the Effective Time; and
+each share of Company Common Stock that is unvested or subject to forfeiture, a repurchase right or other restrictions that lapse based on continued service or the achievement of performance goals (each a “ Company Restricted Share ”) that is outstanding as of immediately prior to the Effective Time will, at the Effective Time, be converted into the right to receive the Merger Consideration, provided that the Parent Shares (and any cash in lieu of fractional Parent Shares) issuable in respect of each such Company Restricted Share (each a “ Rollover Restricted Share ”) will be subject to substantially the same terms and conditions (including vesting, vesting acceleration, forfeiture, repurchase and transfer restrictions) as were applicable to such Company Restricted Share immediately prior to the Effective Time, and the contractual obligations in respect thereof will be expressly assumed by Parent.
+Company Convertible Notes
+Subject to the terms and conditions set forth
+in the Merger Agreement, on the closing date of the Merger, Parent, Merger Sub and the Company will, as and to the extent required by
+the Company’s 2028 Notes Indenture, enter into a supplemental indenture to the Company’s Indenture, dated as of July 3, 2025,
+between the Company, as issuer, and U.S. Bank Trust Company, National Association, as trustee, governing the Company’s 0.00% Convertible
+Senior Notes due 2028 (the “ Company 2028 Notes Indenture ” and such notes, the “ Company 2028 Notes ”),
+pursuant to which, at and after the Effective Time, the right of the holders of the then outstanding Company 2028 Notes to convert each
+$1,000 principal amount of Company 2028 Notes into shares of Company Common Stock will be changed into a right to convert such principal
+amount of Company 2028 Notes into the number of Parent Shares (and any other consideration) that a holder of a number of shares of Company
+Common Stock equal to the conversion rate in effect immediately prior to the Effective Time would have been entitled to receive in the
+Merger, giving effect to the Exchange Ratio, with conversions settled in cash, Parent Shares or a combination of cash and Parent Shares,
+at Parent’s election, in each case as required by and in accordance with the terms of the Company 2028 Notes Indenture and the Merger
+Agreement.
+Capped Calls
+In connection with the issuance of the Company
+2028 Notes, the Company entered into privately negotiated capped call transactions with certain option counterparties (the “ Company
+2028 Capped Calls ”). Pursuant to the Merger Agreement, the Company may not amend, modify or terminate the Company 2028 Capped
+Calls without Parent’s consent (not to be unreasonably withheld, conditioned or delayed) (other than in connection with conversions
+of Company 2028 Notes or any modification, adjustment or termination made by the option counterparties pursuant to the terms of the Company
+2028 Capped Calls) and, if requested by Parent, will use commercially reasonable efforts to terminate or settle all or a portion of the
+Company 2028 Capped Calls at or as of (and contingent upon) the Effective Time and will engage, at Parent’s expense, a hedging advisor
+in connection therewith. As a result of the announcement and completion of the Merger, the terms of the Company 2028 Capped Calls may
+be adjusted, and all or a portion of the Company 2028 Capped Calls may be terminated or settled, in each case in accordance with their
+terms.
+Post-Closing Governance
+The Merger Agreement also provides that, prior
+to the Closing Date, the Company will designate Jay Chaudhry (the Company’s chief executive officer) to join the Parent Board as
+a Class I director (or, if he is unable or unwilling to serve, one individual mutually agreed between the Company and Parent from among
+the members of the Company’s board of directors as of the date of the Merger Agreement), and Parent will take all necessary actions
+to cause such designee to be appointed to the Parent Board effective as of immediately following the Effective Time.
+Closing Conditions
+The consummation of the Merger is subject to
+satisfaction or waiver of certain customary mutual closing conditions, including (1) the absence of any injunction, order or decree
+issued, or Applicable Law enacted, by a governmental authority of competent jurisdiction that is in effect as of immediately prior
+to the Effective Time and imposes a Burdensome Condition (as defined in the Merger Agreement) (other than a Burdensome Condition
+that Parent, in its sole discretion, has determined to accept) or restrains, enjoins or otherwise prohibits or makes illegal the
+consummation of the Merger, (2) the adoption of the Merger Agreement and the transactions contemplated thereby, including the
+Merger, by the vote of the holders of at least a majority of the outstanding Company Common Stock entitled to vote thereon (the
+“ Requisite Company Vote ”), (3) the expiration or termination of any waiting period (including any extensions
+thereof) under the Hart-Scott-Rodino Antitrust Improvements Act of 1976, as amended (the “ HSR Act ”) or any other
+Antitrust Law or FDI Law, in each case applicable to the Merger, and the expiration or termination of any commitment to, or
+agreement with, any governmental authority to delay the consummation of, or to not consummate before a certain date, the Merger, and
+the receipt and continued effectiveness of certain other required regulatory approvals, in each case without the imposition of any
+Burdensome Condition (other than a Burdensome Condition that Parent, in its sole discretion, has determined to accept), (4)
+effectiveness of the Registration Statement on Form S-4 to be filed by Parent pursuant to which the Parent Shares to be issued in
+connection with the Merger will be registered with the U.S. Securities and Exchange Commission (the “ SEC ”), and
+the absence of any stop order suspending such effectiveness or proceeding for the purpose of suspending such effectiveness being
+pending before or threatened by the SEC and (5) the approval for listing on the NASDAQ Global Select Market of the Parent Shares to
+be issued in connection with the Merger. The obligation of each party to consummate the Merger is also conditioned upon, among other
+things: (1) the other party having complied in all material respects with its pre-closing obligations and covenants under the Merger
+Agreement, (2) the accuracy of the representations and warranties of the other party in the Merger Agreement (subject to certain
+materiality qualifiers) and (3) the absence of a material adverse effect with respect to the other party since the date of the
+Merger Agreement.
+Representations and Warranties and Covenants
+The Merger Agreement contains customary representations
+and warranties from both the Company, on the one hand, and Parent and Merger Sub, on the other hand, and each party has agreed to customary
+covenants, including, among others, relating to the conduct of its business between the execution of the Merger Agreement and the Effective
+Time. In addition, subject to certain exceptions, the Company has agreed to covenants relating to the obligation to call a meeting of
+its stockholders to adopt the Merger Agreement and approve the Merger. The Company has also agreed not to solicit, initiate or knowingly
+facilitate or encourage alternative acquisition proposals and, subject to certain exceptions, not to engage in discussions or negotiations
+with third parties regarding alternative acquisition proposals. Subject to certain exceptions, the Company’s board of directors
+may not withdraw, modify or qualify its recommendation that the Company’s stockholders adopt the Merger Agreement
+Termination and Fees
+The Merger Agreement contains termination rights
+for each of Parent and the Company, including, among others: (1) if any injunction, order or decree has become final and non-appealable
+or there is an enactment of an Applicable Law, in each case prohibiting or making illegal the consummation of the Merger or permanently
+enjoining Parent or Merger Sub from consummating the Merger, (2) if the consummation of the Merger does not occur on or before November
+23, 2027 (subject to automatic extension to February 23, 2028 if only conditions relating to antitrust or foreign direct investment laws
+remain unsatisfied, and to further extension for any U.S. government shutdown that suspends or delays review of the Merger under the HSR
+Act (day for day, not to exceed 60 days in the aggregate)), (3) if the Requisite Company Vote is not obtained at the Company Meeting and
+(4) subject to certain conditions, if the Company wishes to terminate the Merger Agreement, prior to obtaining the Requisite Company Vote,
+to enter into a definitive agreement with respect to a superior proposal. Upon the termination of the Merger Agreement under specified
+circumstances, including, among others, the termination by Parent in the event of a change of recommendation by the Company’s board
+of directors or by the Company in order to enter into a definitive agreement with respect to a superior proposal, the Company would be
+required to pay Parent a termination fee of $1,400,000,000.
+The foregoing description of the Merger Agreement
+does not purport to be complete and is qualified in its entirety by reference to the Merger Agreement, a copy of which is attached hereto
+as Exhibit 2.1 and is incorporated herein by reference.
+Voting and Support Agreement
+In connection and concurrently with the execution
+and delivery of the Merger Agreement, certain stockholders of the Company (including Mr. Chaudhry and certain related trusts) entered into
+a voting and support agreement (the “ Voting and Support Agreement ”) with Parent. The Voting and Support Agreement provides
+that, among other things, the stockholders of the Company party thereto will vote their respective shares of Company Common Stock in favor
+of the adoption of the Merger Agreement and the approval of the transactions contemplated thereby, including the Merger. The Voting and
+Support Agreement covers approximately 34% of the outstanding Company Common Stock.
+A copy of the form of Voting and Support Agreement
+is filed with this Current Report on Form 8-K (“ Current Report ”) as Exhibit 10.1 and is incorporated herein
+by reference. The foregoing description of the Voting and Support Agreement is not complete and is subject to, and qualified in its entirety
+by, reference to the form thereof filed herewith.
+Post-Closing Voting Agreement
+In connection and concurrently with the execution
+and delivery of the Merger Agreement, Mr. Chaudhry and certain related trusts entered into a post-closing voting agreement (the “ Post-Closing
+Voting Agreement ”). The Post-Closing Voting Agreement provides that, among other things and subject to the applicable terms
+and conditions thereof, and effective upon the consummation of the Merger, such stockholders will, during the period commencing on the
+closing date of the Merger and ending on the later of (a) the third anniversary of such closing date and (b) the date on which Jay Chaudhry
+ceases to be a member of the Parent Board, vote (or cause to be voted) all Parent Shares beneficially owned by such stockholders
+in accordance with the recommendation of the Parent Board.
+A copy of the form of Post-Closing Voting Agreement
+is filed with this Current Report as Exhibit 10.2 and is incorporated herein by reference. The foregoing description of the Post-Closing
+Voting Agreement is not complete and is subject to, and qualified in its entirety by, reference to the form thereof filed herewith.
+Additional Information
+The Merger Agreement, the Voting and Support Agreement
+and the Post-Closing Voting Agreement have been included to provide investors and security holders with information regarding their terms.
+They are not intended to provide any other factual information about Parent, Merger Sub or the Company. The representations, warranties
+and covenants contained in the Merger Agreement, the Voting and Support Agreement and the Post-Closing Voting Agreement were made only
+for purposes of the Merger Agreement, the Voting and Support Agreement and the Post-Closing Voting Agreement, as applicable, and as of
+specific dates, were solely for the benefit of the parties to the Merger Agreement, the Voting and Support Agreement and the Post-Closing
+Voting Agreement, as applicable, may be subject to limitations agreed upon by the contracting parties, including being qualified by confidential
+disclosures made for the purposes of allocating contractual risk between the parties to the Merger Agreement, the Voting and Support Agreement
+and the Post-Closing Voting Agreement, as applicable, instead of establishing these matters as facts and may be subject to standards of
+materiality applicable to the contracting parties that differ from those applicable to investors. Investors should not rely on the representations,
+warranties and covenants or any descriptions thereof as characterizations of the actual state of facts or condition of Parent, Merger
+Sub or the Company or any of their respective subsidiaries or affiliates. Moreover, information concerning the subject matter of the representations
+and warranties may change after the date of the Merger Agreement, the Voting and Support Agreement and the Post-Closing Voting Agreement,
+as applicable, which subsequent information may or may not be fully reflected in Parent’s or the Company’s public disclosures.
+Item 7.01.
+Regulation FD Disclosure.
+Press Release
+On November 23, 2026, Parent issued a joint press
+release announcing the execution of the Merger Agreement, a copy of which is filed as Exhibit 99.1 to this Current Report and is incorporated
+herein by reference.
+The information in Item 7.01 of this Current Report,
+including the accompanying Exhibit 99.1, is being furnished and shall not be deemed “filed” for the purposes of Section 18
+of the Exchange Act of 1934, as amended, or otherwise subject to the liabilities of Section 18. The information in Item 7.01 of this Current
+Report shall not be incorporated by reference into any registration statement or other document filed pursuant to the U.S. Securities
+Act of 1933, as amended, or the Exchange Act of 1934, as amended, regardless of any general incorporation language contained in such filing.
+Important Information about the Transaction and Where to Find It
+In connection with the transaction, Parent and
+the Company will make filings with the SEC, including a registration statement on Form S-4 filed by Parent that will include a proxy statement
+of the Company that also constitutes a prospectus of Parent. A definitive proxy statement will be mailed to stockholders of the Company
+after the Form S-4 is declared effective by the SEC. This communication is not a substitute for the registration statement, proxy statement
+or prospectus or any other document that Parent or the Company (as applicable) may file with the SEC in connection with the proposed transaction.
+Before you make any voting or investment decision,
+Parent and the Company securityholders are urged to read these and other filings, as well as any amendments or supplements to these documents,
+when they become available. They have important information about the proposed transaction. You can obtain these filings for free
+at http://www.sec.gov. You may also obtain Parent’s filings for free at https://ir.crowdstrike.com/results-filings/sec-filings and
+the Company’s filings for free at https://ir.the zscaler.com/financial-information/sec-filings.
+Participants in the Solicitation
+Parent, the Company, their respective directors
+and certain of their respective executive officers may be deemed to be participants in the solicitation of proxies in respect of the proposed
+transaction. Information about the directors and executive officers of the Company is set forth in its proxy statement for its 2025 annual
+meeting of stockholders, which was filed with the SEC on November 21, 2025 (and which is available at https://www.sec.gov/Archives/edgar/data/1713683/000171368325000198/zs-20251121.htm),
+in its Form 10-K for the fiscal year ended July 31, 2026, which was filed with the SEC on September 3, 2026 (and which is available at
+https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm), in its Form 8-K, which was filed with the SEC on
+April 16, 2026 (and which is available at https://www.sec.gov/Archives/edgar/data/1713683/000171368326000082/zs-20260415.htm) and its
+Form 8-K, which was filed with the SEC on September 24, 2026 (and which is available at https://www.sec.gov/Archives/edgar/data/1713683/000171368326000193/zs-20260924.htm).
+. Information about Parent’s directors is set forth in its proxy statement for its 2026 annual meeting of stockholders, which was
+filed with the SEC on May 5, 2026 (and which is available at https://www.sec.gov/Archives/edgar/data/1535527/000110465926055599/tm2532333-4_def14a.htm)
+and its Form 10-K for the fiscal year ended January 31, 2026, which was filed with the SEC on March 5, 2026 (https://www.sec.gov/ix?doc=/Archives/edgar/data/0001535527/000153552726000010/crwd-20260131.htm).
+Additional information regarding the direct and indirect interests of those persons and other participants in the proxy solicitation will
+be contained in the joint proxy statement/prospectus when it becomes available. These documents can be obtained for free from the
+sources indicated above.
+No Offer or Solicitation
+This communication is for informational purposes
+only and shall not, constitute an offer to sell or the solicitation of an offer to buy any securities or a solicitation of any vote or
+approval in any jurisdiction in which such offer, solicitation or sale would be unlawful prior to registration or qualification under
+the securities laws of any such jurisdiction.
+Forward-Looking Statements
+This communication contains forward-looking statements
+within the meaning of the Securities Act of 1933, as amended, the Securities Exchange Act of 1934, as amended, and the Private Securities
+Litigation Reform Act of 1995. All statements contained in this communication other than statements of historical fact are forward-looking
+statements. Some forward-looking statements can be identified by words such as “believe,” “may,” “will,”
+“potentially,” “estimate,” “continue,” “anticipate,” “intend,” “could,”
+“would,” “project,” “plan,” “expect,” “accelerate,” “expand,”
+“mission,” “objective,” “outlook,” “predict,” “target,” or similar expressions.
+Forward-looking statements include statements about the timing and the consummation of the proposed transaction, its anticipated benefits,
+including the timing and amount of potential synergies, the incremental total addressable market for Parent, and the expected treatment
+of the Company’s 2028 convertible notes (“Company 2028 Notes”) and the Company’s related 2028 capped calls (“Company
+2028 Capped Calls”) in connection with the proposed transaction. All such forward-looking statements are subject to risks, uncertainties
+and assumptions that could cause actual results to differ materially. Factors that could cause such a difference include: the ability
+of Parent and the Company to satisfy closing conditions including regulatory approvals, the ability of Parent and the Company to integrate
+their businesses successfully; potential litigation relating to the proposed transaction; disruption from the proposed transaction; diversion
+of management’s time and attention as a result of the proposed transaction; potential adverse reactions or changes to business relationships
+resulting from the proposed transaction; restrictions during the pendency of the proposed transaction that could impact the Company’s
+ability to pursue certain business opportunities or strategic transactions or otherwise operate its business; the possibility that the
+transaction may be more expensive to complete than anticipated; and other risks described in the section titled “Risk Factors”
+in Item 1A of Parent’s Quarterly Report on Form 10-Q for the quarterly period ended July 31, 2026, filed with the SEC on August
+27, 2026, and in Item 1A of the Company’s Annual Report on Form 10-K for the fiscal year ended July 31, 2026, filed with the SEC
+on September 3, 2026; and risks described in future SEC filings made by Parent or the Company. Accordingly, you should not place undue
+reliance on any of these forward-looking statements.
+The forward looking statements included in this
+communication are made only as of the date hereof, and are based on the current beliefs of Parent and the Company as well as assumptions
+made by and information currently available to them, which are subject to inherent uncertainties. Neither Parent nor the Company assumes
+any obligation to update any forward-looking statements, except as required by applicable law.

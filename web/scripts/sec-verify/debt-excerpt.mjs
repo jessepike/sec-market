@@ -155,3 +155,38 @@ export function mergerParties(quote) {
   const target = definedParty(quote, 'Company|Target')
   return acquirer && target && acquirer !== target ? { acquirer, target } : null
 }
+
+// IL-014: what a merger agreement gives for each target share, in its own words. The clause runs
+// from "the right to receive" to the defined term that names it, the shares' par value, "together
+// with" or the end of the sentence. Nothing is computed or inferred: no clause, no consideration.
+const RECEIVE = /\b(?:will|shall) be (?:automatically )?(?:cancell?ed and )?converted (?:automatically )?into (the right to receive\s+)/i
+const CONSIDERATION_END = /\s*\((?:the\s+)?‘|,\s*\$\d[\d.]*\s+par value|,?\s+together with\b|,?\s+subject to\b|\.(?=\s+[A-Z‘(])/
+
+/** The merger agreement's Item 1.01 text as one line, inner double quotes made single as cut() does. */
+function mergerProse(html) {
+  const own = prose(section(filingText(html), '1.01'))
+  if (!MERGER.test(own.slice(0, 600))) return ''
+  return own.replace(/[“”]/g, m => (m === '“' ? '‘' : '’')).replace(/‘\s+/g, '‘').replace(/\s+’/g, '’')
+}
+
+/**
+ * "the right to receive 1.135 fully paid and non-assessable shares of Class A common stock of Parent":
+ * the consideration per target share, verbatim, or null when the filing does not state it in that form
+ * or the clause has no figure. Cash, stock and mixed consideration are all read from this one clause.
+ */
+export function mergerConsiderationQuote(html) {
+  const flat = mergerProse(html)
+  const m = RECEIVE.exec(flat)
+  if (!m) return null
+  const start = m.index + m[0].length - m[1].length
+  const rest = flat.slice(m.index + m[0].length)
+  const end = rest.search(CONSIDERATION_END)
+  const quote = flat.slice(start, m.index + m[0].length + (end < 0 ? rest.length : end)).replace(/[,;\s]+$/, '')
+  return /\d/.test(quote.slice(m[1].length)) && quote.length <= 300 ? quote : null
+}
+
+/** "an equity value of approximately $5.1 billion": a value the filing itself states, verbatim, or null. */
+export function mergerValueQuote(html) {
+  const m = /\b(?:an? |the )?(?:implied |aggregate |total )?(?:equity|enterprise|transaction) value (?:of )?(?:approximately |about |up to )?\$\s?\d[\d,]*(?:\.\d+)?\s(?:million|billion)/i.exec(mergerProse(html))
+  return m ? m[0] : null
+}
