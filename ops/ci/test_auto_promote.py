@@ -8,6 +8,14 @@ MAJOR_OK = {'Owner-Review': ['required'], 'Owner-Approved': ['"yes ship the stri
 
 
 class AutoPromoteTests(unittest.TestCase):
+    def test_owner_review_above_the_last_paragraph_still_holds(self):
+        body = 'feat: x\n\nwhy\n\nOwner-Review: required\n\nCo-Authored-By: a <b@c>\n'
+        trailers = a.with_body_review({'Co-Authored-By': ['a <b@c>']}, body)
+        self.assertEqual(trailers['Owner-Review'], ['required'])
+        self.assertEqual(a.choose_target([('a1', {}), ('b2', trailers)], set()), ('a1', ['b2']))
+        routine = a.with_body_review({}, 'fix: y\n\nno review here\n')
+        self.assertNotIn('Owner-Review', routine)
+
     def test_routine_commits_all_ship(self):
         self.assertEqual(a.choose_target([('a1', ROUTINE), ('b2', ROUTINE)], set()), ('b2', []))
 

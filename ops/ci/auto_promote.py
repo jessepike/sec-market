@@ -78,6 +78,9 @@ def choose_target(commits, approvals):
     return (commits[first - 1][0] if first > 0 else None), held
 
 
+REVIEW_LINE = re.compile(r'^Owner-Review:\s*(\S.*)$', re.M)
+
+
 def trailers_of(sha):
     raw = git('log', '-1', '--format=%(trailers:unfold,separator=%x1f)', sha)
     out = {}
@@ -85,7 +88,18 @@ def trailers_of(sha):
         if ':' in item:
             key, value = item.split(':', 1)
             out.setdefault(key.strip(), []).append(value.strip())
-    return out
+    return with_body_review(out, git('log', '-1', '--format=%B', sha))
+
+
+def with_body_review(trailers, body):
+    """Git reads trailers only from a message's last paragraph. An "Owner-Review:"
+    line anywhere else in the message still marks a major change (Dec 12: four
+    commits put it above the attribution paragraph and shipped without approval).
+    Only the hold is widened this way; approval still needs a real trailer or the file."""
+    for value in REVIEW_LINE.findall(body):
+        if value.strip() not in trailers.get('Owner-Review', []):
+            trailers.setdefault('Owner-Review', []).append(value.strip())
+    return trailers
 
 
 def busy_release_runs(now=None):
