@@ -7,3 +7,4 @@ approval given before the commit goes in the commit as `Owner-Approved: "<words>
 
 Format: `- <commit id, 7+ characters> | <date> | "<the owner's words>"`
 
+- 5063da0 | 2026-12-13 | "Yes, put it live" (decision card in the project thread: "Put the fix for cut-off front-page result lines live?")
