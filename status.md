@@ -112,10 +112,22 @@ budget for 10 runs. Detail: [missed-news.md](docs/reference/missed-news.md).
   now shows "¥75.3 billion (about $473 million at ¥159.25 per $1)", +9% in yen, from the retained
   record in `web/src/data/tracker/companyReported.json`. The rate is the Federal Reserve H.10 Q3
   average (FRED DEXJPUS, retained in `web/tests/fixtures/fx`); the dollar figure is the site's
-  conversion and stays out of every dollar total and median. The next quarter still needs a person
-  or the automated non-SEC path (SEC-080).
+  conversion and stays out of every dollar total and median. The ARR headline reads "$1.76 billion"
+  for Q3 2026 from the same release (4526dca).
+- 2026-12-14, D-167 (on preview, both `Owner-Review: required`; the RSS change carries the D-158 yes):
+  - SEC-080 path (ddbadea). Trend Micro's quarters are read from the archived PR Newswire copies by
+    a fixed parser, through the release gate's replay. Nothing changes on the page until Q4 2026. A
+    later quarter is converted at a Fed H.10 quarter average only when one is added to
+    `companyReported.json` `rates`; otherwise it shows the company's own conversion or yen alone.
+  - RSS dates on. All 19 RSS sources carry `rssDates`, with the correction policy restamped and the
+    generated data reset to the base set (preview data looks old until the first release after
+    promotion). The first live collection under it is the only remaining check, in particular how
+    much revalidation it queues under the AI budget.
 
 ## Open owner decisions
+
+- Approve the SEC-080 gate change (ddbadea). It is on preview and holds auto-promotion until approved.
+  The RSS date contract change after it carries the owner's D-158 yes of 2026-12-01.
 
 - Email digest inputs (SEC-060).
 - Enable GitHub Secret Protection on the public repo (settings page only).
