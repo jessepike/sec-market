@@ -114,7 +114,7 @@ class RssDateBridgeTests(unittest.TestCase):
 
     def test_actual_contracts_either_side_of_d158_bridge(self):
         try:
-            old = json.loads(subprocess.run(['git', '-C', str(REPO), 'show', 'ddbadeac:contracts/market.json'],
+            old = json.loads(subprocess.run(['git', '-C', str(REPO), 'show', '5c5c4618:contracts/market.json'],
                                             capture_output=True, check=True).stdout)
         except (subprocess.CalledProcessError, FileNotFoundError):
             self.skipTest('pre-D-158 commit not in this clone')
