@@ -9,6 +9,7 @@ import { describe, it } from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import { parseCompanyRelease, yenBillions } from '../src/data/companyReleaseLogic.ts'
 import { companyReleaseRegistry } from '../src/data/companyReleaseRegistry.ts'
+import { FED_H10_JPY_URL } from '../src/data/fxRateLogic.ts'
 import { buildCompanyRecord, refreshCompanyReleases, resultsLinks, type CompanyReleaseQuarter } from '../scripts/company-release-refresh.ts'
 
 // SEC-080: Trend Micro's results releases, read from the PR Newswire copies the daily collector
@@ -115,6 +116,7 @@ describe('PR Newswire refresh', () => {
       const url = String(input instanceof Request ? input.url : input)
       if (missing.has(url)) throw new Error('Unarchived SEC request held by release gate')
       if (url === reg.indexUrl) return new Response(page('index'))
+      if (url === FED_H10_JPY_URL) return new Response(gunzipSync(readFileSync(new URL('./fixtures/fx/fed-h10-ja-2026-12-07.htm.gz', import.meta.url))))
       const name = Object.entries(URLS).find(([, u]) => u === url)?.[0]
       if (name) return new Response(page(name))
       throw new Error('Unarchived SEC request held by release gate')

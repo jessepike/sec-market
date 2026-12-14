@@ -9683,6 +9683,24 @@
       "seedEvidenceUrls": [],
       "supplierId": "tekstream",
       "url": "https://www.tekstream.com/new-technology-solutions-company-launches-in-atlanta/"
+    },
+    {
+      "allowedHosts": [
+        "www.federalreserve.gov"
+      ],
+      "evidenceId": "TR-fx-jpy-usd-2026q3",
+      "family": "citation_integrity",
+      "id": "trend-micro:citation:fed-h10-jpy",
+      "kind": "citation",
+      "maxPages": 1,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/releases/h10/hist/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "trend-micro",
+      "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm"
     }
   ],
   "suppliers": [
@@ -12467,7 +12485,8 @@
         "trend-micro:citation:TR-trend-1",
         "trend-micro:official:2",
         "trend-micro:official:3",
-        "trend-micro:official:4"
+        "trend-micro:official:4",
+        "trend-micro:citation:fed-h10-jpy"
       ],
       "startupStatus": "unclassified"
     },

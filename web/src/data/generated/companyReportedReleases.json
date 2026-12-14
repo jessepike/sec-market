@@ -87,6 +87,7 @@
       }
     }
   ],
+  "rates": [],
   "failures": [],
   "checks": [
     {

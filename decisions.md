@@ -35,7 +35,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | AI step efficiency | D-148, D-156 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 35 minutes |
 | Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
 | Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
-| Data rules | D-157, D-158, D-167 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date (switched on by D-167). Trend Micro quarters are read from archived PR Newswire releases |
+| Data rules | D-157, D-158, D-167, D-168 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date (switched on by D-167). Trend Micro quarters are read from archived PR Newswire releases, converted at the archived Fed H.10 quarter average |
 | Spending and current work | D-123, D-124, D-125 | The owner reviewed company search, requested a permanently visible field and directed continued runner reductions. Complete normal release checks. Paid trial stays stopped, normal metered usage stays limited to $0.05/day, and full-day cost/actual savings remain open |
 
 Numbering note: D-34 was recorded before D-33 on 2026-08-16; both stand as written.
@@ -1872,3 +1872,17 @@ archived PR Newswire copies of its results releases (source `trend-micro:officia
 reads them, the release gate replays the archived bytes, and a dollar conversion uses a cited Fed
 H.10 quarter average when one is recorded, or else the company's own conversion. This is the gate
 change behind SEC-080; it waits for the owner (Owner-Review).
+
+**D-168 · 2026-12-14 — The Federal Reserve's yen table is a collected source.**
+Owner: "Yes, and fetch the Fed rate too" (decision card, 2026-12-14), which also approved 2b3830d and
+de671f0 (docs/release-approvals.md). One source joins through the additive roster transition:
+`trend-micro:citation:fed-h10-jpy`, the Federal Reserve's H.10 historical table for the yen
+(https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm). It is a citation source, so the
+collector only fetches and archives it: no model and no facts. The release gate adds the archived
+table to its replay manifest, and the results refresh computes each quarter's mean of the published
+daily rates from it (`web/src/data/fxRateLogic.ts`), only once the table runs past the quarter's
+end. That rate is this site's conversion, labeled as such and kept out of every dollar total and
+median. A computed rate is never changed afterwards, a failure keeps the rates already held, and a
+hand-entered rate wins for the same quarter. The Fed page was chosen over FRED because FRED did not
+answer the collector's request headers on 2026-12-14; the two give the same Q3 2026 average,
+159.247 yen per dollar. Correction policy restamped.

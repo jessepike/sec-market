@@ -8,7 +8,9 @@ import type { RevenuePeriod, SupplierRevenue, TrackerSupplier } from './supplier
 /**
  * Company-reported quarters for public suppliers that are not SEC filers (IL-012, SEC-080): the
  * figure as the company states it in its reporting currency, with a dollar conversion in
- * parentheses. The conversion is this site's, at a cited quarter-average public rate (`rates`);
+ * parentheses. The conversion is this site's, at a cited quarter-average public rate: entered by
+ * hand (`rates`), or computed from the archived Federal Reserve H.10 yen table (D-168, generated
+ * `rates`), the hand rate winning for the same quarter;
  * without one, it is the company's own stated equivalent; without either, there is none. The
  * conversion never feeds a dollar total or median: the value does not start with "$", so
  * `parseUsd` reads none, and the growth rate stays the company's own growth in its own currency.
@@ -38,8 +40,10 @@ interface GeneratedQuarter { periodEnd: string; period: string; releaseDate: str
   companyUsd: { usd: number; yenPerUsd: number } | null; arr: string | null; excerpt: string; sourceUrl: string; sha256: string; checkedAt: string }
 
 const hand = raw as unknown as { rates: FxRate[]; quarters: CompanyReportedQuarter[] }
-const generated = rawReleases as unknown as { suppliers: { id: string; supplierId: string; quarters: GeneratedQuarter[] }[] }
-export const fxRates = hand.rates
+const generated = rawReleases as unknown as { suppliers: { id: string; supplierId: string; quarters: GeneratedQuarter[] }[]; rates?: FxRate[] }
+const rateKey = (r: { currency: string; periodEnd: string }) => `${r.currency}|${r.periodEnd}`
+const handRateKeys = new Set(hand.rates.map(rateKey))
+export const fxRates = [...hand.rates, ...(generated.rates ?? []).filter(r => !handRateKeys.has(rateKey(r)))]
 
 const ORG: Record<string, string> = Object.fromEntries(companyReleaseRegistry.map(r => [r.supplierId, r.issuer]))
 
@@ -102,6 +106,7 @@ function arrHeadline(supplier: TrackerSupplier, q: CompanyReportedQuarter): Pick
   return { headlineMetric: { label: 'ARR', value: q.arr, period: `${q.period}, ended ${q.periodEnd}`, evidenceIds: [q.release.evidenceId] } }
 }
 
+const fred = (r: FxRate) => r.url.startsWith('https://fred.stlouisfed.org/')
 const usedRates = new Set(companyReportedQuarters.map(q => rateFor(q)?.id).filter(Boolean))
 
 export const companyReportedEvidence: EvidenceRecord[] = [
@@ -115,11 +120,12 @@ export const companyReportedEvidence: EvidenceRecord[] = [
     retrievedAt: q.release.fetchedAt.slice(0, 10),
     retrieval: { finalUrl: q.release.url, sha256: q.release.sha256, fetchedAt: q.release.fetchedAt, locator: `Consolidated net sales${q.arr ? ' and company-wide ARR' : ''}; quarter ended ${q.periodEnd}` } })),
   ...fxRates.filter(r => usedRates.has(r.id)).map(r => ({ id: r.id, title: r.title,
-    organization: 'Board of Governors of the Federal Reserve System (via FRED, Federal Reserve Bank of St. Louis)',
+    organization: fred(r) ? 'Board of Governors of the Federal Reserve System (via FRED, Federal Reserve Bank of St. Louis)' : 'Board of Governors of the Federal Reserve System',
     publicationDate: r.fetchedAt.slice(0, 10), economicPeriod: `Quarter ended ${r.periodEnd}`, canonicalUrl: r.url, excerpt: r.excerpt,
     sourceClass: 'OFFICIAL' as const, interpretation: '',
     limitations: `Used only for this site's dollar conversion of a ${r.currency} figure. The conversion is not a company-reported number.`,
     conflictingEvidenceIds: [], artifactLabel: 'SEC-MARKET / exchange rate for a conversion', tags: ['tracker', 'company-reported-revenue'],
     retrievedAt: r.fetchedAt.slice(0, 10),
-    retrieval: { finalUrl: r.url, sha256: r.sha256, fetchedAt: r.fetchedAt, locator: 'DEXJPUS daily values, mean' } })),
+    retrieval: { finalUrl: r.url, sha256: r.sha256, fetchedAt: r.fetchedAt,
+      locator: fred(r) ? 'DEXJPUS daily values, mean' : `H.10 historical yen table, daily rates for the quarter ended ${r.periodEnd}, mean` } })),
 ]

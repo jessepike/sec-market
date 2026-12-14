@@ -182,11 +182,10 @@ tested, legacy replay unchanged. Left: set it on the 18 RSS sources in a contrac
 retained in `web/tests/fixtures/trend-micro-release` (¥75.3 billion, +9%, quarter ended 2026-09-30, yen only).
 Still missing: a results path for a non-SEC filer, read in the gate from archived pages (the PR Newswire copies,
 `trend-micro:official:3`/`:4`, are reachable from the runner; the newsroom articles return Cloudflare 403).
-**2026-12-14 (D-167):** both built and on preview. The RSS mode is set on all 19 RSS sources (contract transition),
-and Trend Micro's quarters are read from the archived PR Newswire copies (2b3830d, waits for the owner). Left: watch
-the first live collection under the new contract for the revalidation load. Before Q4 2026 (release about Feb
-2027), add the Fed H.10 Q4 average to `companyReported.json` `rates`, or the page shows the company's own
-conversion or yen alone. Automating that rate would mean adding FRED as an archived source, which needs the owner.
+**2026-12-14 (D-167, D-168):** built, approved by the owner and on preview. The RSS mode is set on all 19 RSS
+sources, Trend Micro's quarters are read from the archived PR Newswire copies, and the Fed's H.10 yen table is a
+collected source the conversion is computed from. Left: watch the first live collection under the new contract for
+the revalidation load, and confirm the generated file gains its `rates` once the table is archived.
 **Authorization:** owner said yes 2026-11-04.
 
 

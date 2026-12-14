@@ -53,6 +53,32 @@ class ReleasePagesTests(unittest.TestCase):
         pages = gate.release_pages(verified, self.registrations, self.store)
         self.assertEqual(Path(pages[INDEX]['path']).read_bytes(), b'new index')
 
+    def test_fed_rate_table_of_its_citation_source_only(self):
+        # D-168: the archived Federal Reserve H.10 yen table, for this site's dollar conversion.
+        fed = gate.FED_H10_JPY_URL
+        self.registrations['trend-micro:citation:fed-h10-jpy'] = {
+            'id': 'trend-micro:citation:fed-h10-jpy', 'family': 'citation_integrity', 'kind': 'citation',
+            'allowedHosts': ['www.federalreserve.gov'], 'url': fed}
+        self.registrations['other:citation:1'] = {
+            'id': 'other:citation:1', 'family': 'citation_integrity', 'kind': 'citation',
+            'allowedHosts': ['www.federalreserve.gov'], 'url': 'https://www.federalreserve.gov/newsevents.htm'}
+        table = self.observe('g', 'trend-micro:citation:fed-h10-jpy', fed, b'table', '2026-12-08T05:20:00Z')
+        unchanged = self.observe('h', 'trend-micro:citation:fed-h10-jpy', fed, b'table', '2026-12-14T05:20:00Z', 304)
+        other = self.observe('i', 'other:citation:1', 'https://www.federalreserve.gov/newsevents.htm', b'news', '2026-12-14T05:20:00Z')
+        verified = {'receipts': [{'sourceId': 'trend-micro:citation:fed-h10-jpy', 'outcome': 'updated', 'observationIds': [table, unchanged]},
+                                 {'sourceId': 'other:citation:1', 'outcome': 'updated', 'observationIds': [other]}]}
+        pages = gate.release_pages(verified, self.registrations, self.store)
+        self.assertEqual(list(pages), [fed])
+        self.assertTrue(pages[fed]['rates'])
+        self.assertEqual(pages[fed]['checkedAt'], '2026-12-14T05:20:00Z')
+        self.assertEqual(Path(pages[fed]['path']).read_bytes(), b'table')
+
+    def test_contract_registers_the_fed_table_as_trend_micro_citation(self):
+        import json
+        contract = json.loads((Path(__file__).resolve().parents[2] / 'contracts/market.json').read_text())
+        source = next(s for s in contract['sources'] if s['id'] == 'trend-micro:citation:fed-h10-jpy')
+        self.assertEqual((source['url'], source['kind'], source['allowedHosts']), (gate.FED_H10_JPY_URL, 'citation', ['www.federalreserve.gov']))
+
 
 if __name__ == '__main__':
     unittest.main()

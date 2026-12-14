@@ -145,8 +145,12 @@ def restore_paired_files(repo, contract_sha, depth=300):
     require(False, "REHEARSAL_ARCHIVED_CONTRACT_COMMIT_MISSING")
 
 
+FED_H10_JPY_URL = "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm"
+
+
 def release_pages(verified, registrations, store):
-    """Archived PR Newswire release pages, for the non-SEC results refresh (SEC-080).
+    """Archived PR Newswire release pages, for the non-SEC results refresh (SEC-080), and the
+    archived Federal Reserve H.10 yen table its dollar conversion is computed from (D-168).
 
     Only registered `release_distribution` sources, and only bytes this collection archived
     (a 304 carries the earlier body). The index page is judged by age like an SEC response;
@@ -155,19 +159,23 @@ def release_pages(verified, registrations, store):
     pages = {}
     for receipt in verified["receipts"]:
         source = registrations.get(receipt["sourceId"], {})
-        if source.get("family") != "release_distribution" or source.get("allowedHosts") != ["www.prnewswire.com"]:
+        rates = source.get("url") == FED_H10_JPY_URL and source.get("kind") == "citation"
+        if not rates and (source.get("family") != "release_distribution" or source.get("allowedHosts") != ["www.prnewswire.com"]):
             continue
         for oid in receipt["observationIds"]:
             observed = store.read(f"observations/{oid}.json")
             if not observed or observed.get("httpStatus") not in (200, 304) or not observed.get("body"):
                 continue
             url = observed["requestedUrl"]
-            if not url.startswith("https://www.prnewswire.com/"):
+            if not (url == FED_H10_JPY_URL if rates else url.startswith("https://www.prnewswire.com/")):
                 continue
             store.get(observed["body"])
             entry = {"path": str(store._path(observed["body"]["key"])), "sha256": observed["body"]["sha256"],
                      "checkedAt": observed["fetchedAt"], "contentType": observed.get("contentType", "text/html"),
                      "document": url != source["url"]}
+            if rates:
+                # The reader proves a quarter is complete in the table itself, so its age does not matter.
+                entry["rates"] = True
             if url not in pages or instant(entry["checkedAt"]) > instant(pages[url]["checkedAt"]):
                 pages[url] = entry
     return pages
