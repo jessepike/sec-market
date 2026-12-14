@@ -18,6 +18,8 @@ export interface CompanyReportedQuarter {
   reportedValue: string
   reportedYoyGrowth: string
   usdConversion: { value: string; rate: string; rateBasis: string }
+  /** The company's own ARR in US dollars, when the release states it. Feeds the ARR headline. */
+  arr?: { value: string; basis: string }
   release: SourceRecord
   rate: SourceRecord
 }
@@ -41,7 +43,15 @@ export function withCompanyReportedRevenue(supplier: TrackerSupplier): TrackerSu
     ? (({ releaseDate: _released, ...rest }) => rest)(supplier.revenue.latest)
     : undefined
   const revenue: SupplierRevenue = { ...(supplier.revenue ?? { scope: 'company' }), latest, prior }
-  return { ...supplier, revenue }
+  return { ...supplier, revenue, ...arrHeadline(supplier, q) }
+}
+
+/** Moves an ARR headline forward to the quarter's own ARR; never backwards, never another metric. */
+function arrHeadline(supplier: TrackerSupplier, q: CompanyReportedQuarter): Pick<TrackerSupplier, 'headlineMetric'> | Record<string, never> {
+  const metric = supplier.headlineMetric
+  const shown = metric?.period.match(/\d{4}-\d{2}-\d{2}/)?.[0]
+  if (!q.arr || metric?.label !== 'ARR' || !shown || shown >= q.periodEnd) return {}
+  return { headlineMetric: { label: 'ARR', value: q.arr.value, period: `${q.period}, ended ${q.periodEnd}`, evidenceIds: [q.release.evidenceId] } }
 }
 
 export const companyReportedEvidence: EvidenceRecord[] = companyReportedQuarters.flatMap(q => {
@@ -53,7 +63,7 @@ export const companyReportedEvidence: EvidenceRecord[] = companyReportedQuarters
       limitations: `Company-reported figure in ${q.currency}, retained from the company's own release and checked by tests (IL-012). Not re-derived from SEC filings and not part of the certified figures. Added with the owner's approval on 2026-12-14.`,
       conflictingEvidenceIds: [], artifactLabel: 'SEC-MARKET / company-reported results release', tags: ['tracker', 'company-reported-revenue'],
       retrievedAt: q.release.fetchedAt.slice(0, 10),
-      retrieval: { finalUrl: q.release.url, sha256: q.release.sha256, fetchedAt: q.release.fetchedAt, locator: `Consolidated net sales; quarter ended ${q.periodEnd}` } },
+      retrieval: { finalUrl: q.release.url, sha256: q.release.sha256, fetchedAt: q.release.fetchedAt, locator: `Consolidated net sales${q.arr ? ' and company-wide ARR' : ''}; quarter ended ${q.periodEnd}` } },
     { id: q.rate.evidenceId, title: q.rate.title, organization: 'Board of Governors of the Federal Reserve System (via FRED, Federal Reserve Bank of St. Louis)',
       publicationDate: q.rate.fetchedAt.slice(0, 10), economicPeriod: `Quarter ended ${q.periodEnd}`, canonicalUrl: q.rate.url, excerpt: q.rate.excerpt,
       sourceClass: 'OFFICIAL' as const, interpretation: '',

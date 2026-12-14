@@ -9,6 +9,7 @@
       "currency": "JPY",
       "reportedValue": "¥75.3 billion",
       "reportedYoyGrowth": "+9%",
+      "arr": { "value": "$1.76 billion", "basis": "Company-wide annual recurring revenue, as the company reports it in US dollars at its own constant rate of ¥155.95 per $1." },
       "usdConversion": { "value": "$473 million", "rate": "¥159.25 per $1", "rateBasis": "Federal Reserve H.10 noon buying rate, average of the 64 business days from 2026-07-01 to 2026-09-30 (FRED series DEXJPUS)" },
       "release": {
         "evidenceId": "TR-trend-q3-2026",
@@ -16,7 +17,7 @@
         "url": "https://newsroom.trendmicro.com/2026-11-12-Trend-Micro-Reports-Q3-2026-Results-with-9-Net-Sales-Growth-and-an-18-Operating-Margin",
         "sha256": "94a6ae8c788e452c300bcf293ef20e3fe46e8a1ff1082690a594d61e528cd554",
         "fetchedAt": "2026-12-13T20:19:22Z",
-        "excerpt": "Trend Micro Incorporated (TSE: 4704) today reported a 9% year-over-year increase in consolidated net sales for the third quarter ended September 30, 2026. ... Consolidated net sales were ¥75.3 billion."
+        "excerpt": "Trend Micro Incorporated (TSE: 4704) today reported a 9% year-over-year increase in consolidated net sales for the third quarter ended September 30, 2026. ... Company-wide annual recurring revenue (ARR) reached US$1.76 billion. ... Consolidated net sales were ¥75.3 billion."
       },
       "rate": {
         "evidenceId": "TR-fx-jpy-usd-2026q3",

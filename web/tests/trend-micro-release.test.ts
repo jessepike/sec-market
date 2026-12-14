@@ -64,3 +64,13 @@ test('Trend Micro shows Q3 in yen, converted in parentheses, and stays out of do
   assert.equal(row.reportedText, '¥75.3B (about $473M)')
   for (const id of tm.revenue!.latest.evidenceIds) assert.ok(evidenceById[id], id)
 })
+
+test('the ARR headline moves to Q3 from the same release', async () => {
+  const flat = body.replace(/\s+/g, ' ')
+  assert.match(flat, /Company-wide annual recurring revenue \(ARR\) reached US\$1\.76 billion\./)
+  const { trackerSuppliers } = await import('../src/data/tracker/suppliers')
+  const { evidenceById } = await import('../src/data/evidence')
+  const tm = trackerSuppliers.find(s => s.id === 'trend-micro')!
+  assert.deepEqual(tm.headlineMetric, { label: 'ARR', value: '$1.76 billion', period: 'Q3 2026, ended 2026-09-30', evidenceIds: ['TR-trend-q3-2026'] })
+  assert.match(evidenceById['TR-trend-q3-2026'].excerpt, /ARR\) reached US\$1\.76 billion/)
+})
