@@ -234,3 +234,5 @@ promoting, read the web workflow result for the exact commit; update pinned coun
 commit that changes them. Preview tests run on committed data while the gate regenerates it, so a
 registry or roster change also needs a gate rehearsal. Review: docs/active/retro-2026-11-13.md.
 
+
+2026-12-14: A non-dollar company figure goes in companyReported.json with a retained rate source. The dollar amount is the site's conversion and stays out of parseUsd sums. Check that origin/preview has not moved since your last fetch before you push; rebase your branch onto it if it has.
