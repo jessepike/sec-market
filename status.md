@@ -66,6 +66,15 @@ On `preview` (ee62b86, `Owner-Review: required`), waiting for the owner's go: a 
 that shows, per kind of source, how many registered sources the last daily check read and why the
 rest were not. Built from `/daily-coverage.json` only. Idea from the Doomsday Desk review.
 
+## GitHub Actions cleanup (2026-12-14)
+
+Since Dec 11 the only red runs were the freshness probe, alerting on the Check Point blog feed
+(`checkpoint-email:official:3`), which is rate limited and collects only some days. It was pruned
+from `ops/watchdog/known-gaps.json` on Dec 6 after one good day; it is listed again and entries now
+stay until three good daily runs in a row. The source scorecard queues instead of cancelling.
+440 old failed or cancelled runs of checks and retired workflows were deleted; failures of the
+collector, gate and publisher were kept as the release record.
+
 ## Missing news and acquisitions (2026-12-09)
 
 F5's Dec 3 deal to buy Zenity was read by the AI step but held: the date check needs the date
