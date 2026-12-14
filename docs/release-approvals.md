@@ -11,3 +11,5 @@ Format: `- <commit id, 7+ characters> | <date> | "<the owner's words>"`
 - 66f4890 | 2026-12-13 | "yes"
 - 34dfd7a | 2026-12-13 | "yes"
 - 7c09e8e | 2026-12-14 | "Yes to both" (decision card in the project thread: "Put the merger terms live and show Trend Micro Q3 in yen?")
+- 2b3830d | 2026-12-14 | "Yes, and fetch the Fed rate too" (decision card in the project thread: "Let the release gate read saved Trend Micro press releases so quarters update automatically?")
+- de671f0 | 2026-12-14 | "Yes, and fetch the Fed rate too" (same card; it said "Both changes go live")
