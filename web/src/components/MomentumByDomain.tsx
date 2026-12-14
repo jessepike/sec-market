@@ -116,7 +116,7 @@ function Reported({ row, openSupplier, highlight }: { row: ReportedRow; openSupp
   const dash = (kind: string, label: string) => <span className={`momentum__metric momentum__metric--${kind}`} title={note}><span className="momentum__metric-label">{label}</span><span className="momentum__na">–</span></span>
   return <li className={`momentum__row is-reported${highlight === supplier.id ? ' is-highlight' : ''}`} aria-current={highlight === supplier.id ? 'true' : undefined}>
     <span className="momentum__who"><Name supplier={supplier} open={openSupplier} className="momentum__name" />
-      <span className="momentum__rev" title={note}>{row.revenue !== null && <><span className="momentum__metric-label">Quarterly revenue </span>{shortUsd(row.revenue)} · </>}company-reported</span>
+      <span className="momentum__rev" title={note}>{(row.revenue !== null || row.reportedText) && <><span className="momentum__metric-label">Quarterly revenue </span>{row.revenue !== null ? shortUsd(row.revenue) : row.reportedText} · </>}company-reported</span>
       <BoughtNote bought={row.bought} periodEnd={row.periodEnd} /></span>
     <div className="momentum__bar" role="img" aria-label={`${supplier.name}: ${formatPercent(latest)} year-over-year revenue growth, company-reported, quarter ended ${row.periodEnd}`}>
       <i className="momentum__zero" style={{ left: pos(0) }} />

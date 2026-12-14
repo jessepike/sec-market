@@ -1,0 +1,31 @@
+{
+  "note": "Company-reported quarters for public suppliers that are not SEC filers (IL-012, SEC-080). Each figure is read from the company's own release, retained under web/tests/fixtures and checked by tests. Added with the owner's approval on 2026-12-14. A dollar conversion is the site's, at a cited public rate; growth is the company's own, in its reporting currency.",
+  "quarters": [
+    {
+      "supplierId": "trend-micro",
+      "period": "Q3 2026",
+      "periodEnd": "2026-09-30",
+      "releaseDate": "2026-11-12",
+      "currency": "JPY",
+      "reportedValue": "¥75.3 billion",
+      "reportedYoyGrowth": "+9%",
+      "usdConversion": { "value": "$473 million", "rate": "¥159.25 per $1", "rateBasis": "Federal Reserve H.10 noon buying rate, average of the 64 business days from 2026-07-01 to 2026-09-30 (FRED series DEXJPUS)" },
+      "release": {
+        "evidenceId": "TR-trend-q3-2026",
+        "title": "Trend Micro Reports Q3 2026 Results with 9% Net Sales Growth and an 18% Operating Margin",
+        "url": "https://newsroom.trendmicro.com/2026-11-12-Trend-Micro-Reports-Q3-2026-Results-with-9-Net-Sales-Growth-and-an-18-Operating-Margin",
+        "sha256": "94a6ae8c788e452c300bcf293ef20e3fe46e8a1ff1082690a594d61e528cd554",
+        "fetchedAt": "2026-12-13T20:19:22Z",
+        "excerpt": "Trend Micro Incorporated (TSE: 4704) today reported a 9% year-over-year increase in consolidated net sales for the third quarter ended September 30, 2026. ... Consolidated net sales were ¥75.3 billion."
+      },
+      "rate": {
+        "evidenceId": "TR-fx-jpy-usd-2026q3",
+        "title": "Japanese yen to one US dollar, daily noon buying rates, 2026-07-01 to 2026-09-30 (H.10)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS&cosd=2026-07-01&coed=2026-09-30",
+        "sha256": "a18683c22c52087602b2e9517f88ed2b4136261833174d7dfd4a7c806a96d23f",
+        "fetchedAt": "2026-12-14T15:18:33Z",
+        "excerpt": "64 daily rates from 2026-07-01 (162.41) to 2026-09-30 (157.25); two holidays have no rate. Average 159.247 yen per US dollar."
+      }
+    }
+  ]
+}

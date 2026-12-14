@@ -24,3 +24,43 @@ test('period, currency, revenue and growth as the release states them', () => {
   assert.doesNotMatch(flat, /net sales (?:were|of) US\$/i, 'net sales are stated in yen only')
   assert.match(flat, /ARR is reported at a constant exchange rate of ¥155\.95 per US\$1/)
 })
+
+// Owner's go, 2026-12-14: show Q3 in yen with this site's dollar conversion in parentheses.
+test('the Q3 record matches the retained release and the retained exchange rates', async () => {
+  const { companyReportedQuarters } = await import('../src/data/tracker/companyReported')
+  const q = companyReportedQuarters.find(x => x.supplierId === 'trend-micro' && x.periodEnd === '2026-09-30')!
+  assert.equal(q.release.sha256, createHash('sha256').update(raw).digest('hex'))
+  assert.equal(q.reportedValue, '¥75.3 billion')
+  assert.equal(q.reportedYoyGrowth, '+9%')
+  const csv = readFileSync(new URL('./fixtures/fx/fred-dexjpus-2026q3.csv', import.meta.url))
+  assert.equal(q.rate.sha256, createHash('sha256').update(csv).digest('hex'))
+  const rows = csv.toString().trim().split('\n').slice(1).map(l => l.split(','))
+  assert.equal(rows[0][0], '2026-07-01'); assert.equal(rows.at(-1)![0], '2026-09-30')
+  const rates = rows.map(r => Number(r[1])).filter(n => Number.isFinite(n) && n > 0)
+  assert.equal(rates.length, 64)
+  const mean = rates.reduce((a, b) => a + b, 0) / rates.length
+  assert.equal(`¥${mean.toFixed(2)} per $1`, q.usdConversion.rate)
+  assert.equal(`$${Math.round(75.3e9 / mean / 1e6)} million`, q.usdConversion.value)
+})
+
+test('Trend Micro shows Q3 in yen, converted in parentheses, and stays out of dollar sums', async () => {
+  const { trackerSuppliers } = await import('../src/data/tracker/suppliers')
+  const { parseUsd } = await import('../src/data/tracker/momentum')
+  const { revenueGrowthRows } = await import('../src/data/tracker/presentation')
+  const { evidenceById } = await import('../src/data/evidence')
+  const tm = trackerSuppliers.find(s => s.id === 'trend-micro')!
+  assert.equal(tm.revenue!.latest.value, '¥75.3 billion (about $473 million at ¥159.25 per $1)')
+  assert.equal(tm.revenue!.latest.yoyGrowth, '+9%')
+  assert.equal(tm.revenue!.latest.periodEnd, '2026-09-30')
+  assert.match(tm.revenue!.latest.growthBasis!, /^JPY .*not a company figure/)
+  assert.equal(tm.revenue!.prior!.periodEnd, '2026-06-30', 'Q2 becomes the prior quarter')
+  assert.equal(parseUsd(tm.revenue!.latest.value), null, 'the conversion is never read as a dollar revenue')
+  assert.equal(revenueGrowthRows().find(r => r.supplier.id === 'trend-micro')!.currency, 'JPY')
+  const { reportedGrowth, shortReported } = await import('../src/data/tracker/momentum')
+  assert.equal(shortReported(tm.revenue!.latest.value), '¥75.3B (about $473M)')
+  assert.equal(shortReported('$468 million'), null)
+  const row = reportedGrowth('endpoint-xdr').find(r => r.supplier.id === 'trend-micro')!
+  assert.equal(row.revenue, null, 'kept out of any dollar total')
+  assert.equal(row.reportedText, '¥75.3B (about $473M)')
+  for (const id of tm.revenue!.latest.evidenceIds) assert.ok(evidenceById[id], id)
+})

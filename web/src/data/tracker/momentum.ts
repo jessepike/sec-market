@@ -62,6 +62,8 @@ export interface ReportedRow {
   latest: number
   /** Quarterly revenue in US dollars as the company reports it; null when the text does not parse. */
   revenue: number | null
+  /** A figure reported in another currency, shortened with this site's dollar conversion: "¥75.3B (about $473M)". Display only. */
+  reportedText: string | null
   periodEnd: string
   /** The basis the company reports on, where it differs from US dollars. */
   basis: string | null
@@ -126,6 +128,12 @@ export function parseUsd(text: string): number | null {
   return m ? Number(m[1].replace(/,/g, '')) * (m[2].toLowerCase() === 'billion' ? 1e9 : 1e6) : null
 }
 
+/** "¥75.3 billion (about $473 million at ¥159.25 per $1)" -> "¥75.3B (about $473M)"; null for a dollar figure or anything else. */
+export function shortReported(text: string): string | null {
+  const m = /^([¥€£])([\d,]+(?:\.\d+)?) (million|billion) \(about \$([\d,]+(?:\.\d+)?) (million|billion)\b/.exec(text.trim())
+  return m ? `${m[1]}${m[2]}${m[3] === 'billion' ? 'B' : 'M'} (about $${m[4]}${m[5] === 'billion' ? 'B' : 'M'})` : null
+}
+
 /** Public companies with whole-company revenue growth from their own release and no certified figures. */
 export function reportedGrowth(domainId: string): ReportedRow[] {
   return suppliersForDomain(domainId).flatMap(supplier => {
@@ -133,7 +141,7 @@ export function reportedGrowth(domainId: string): ReportedRow[] {
     if (supplier.kind !== 'public' || !rev || rev.scope === 'segment' || isCertifiedSupplier(supplier.id)) return []
     const latest = parseGrowth(rev.latest.yoyGrowth)
     if (latest === null) return []
-    return [{ supplier, latest, revenue: parseUsd(rev.latest.value), periodEnd: rev.latest.periodEnd, basis: rev.latest.growthBasis ?? null, bought: boughtWithin(supplier, rev.latest.periodEnd) }]
+    return [{ supplier, latest, revenue: parseUsd(rev.latest.value), reportedText: shortReported(rev.latest.value), periodEnd: rev.latest.periodEnd, basis: rev.latest.growthBasis ?? null, bought: boughtWithin(supplier, rev.latest.periodEnd) }]
   }).sort((a, b) => b.latest - a.latest || a.supplier.name.localeCompare(b.supplier.name))
 }
 

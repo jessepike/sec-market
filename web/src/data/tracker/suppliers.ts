@@ -1,6 +1,7 @@
 import { effectiveManualTrackerSuppliers } from './correctionData'
 import { withEdgarRevenue } from './edgarRevenue'
 import { withReleaseRevenue } from './releaseRevenue'
+import { withCompanyReportedRevenue } from './companyReported'
 import { withDailyData } from './daily'
 import { graduatedSuppliers } from './graduation'
 /**
@@ -96,4 +97,4 @@ export { originalManualTrackerSuppliers as manualTrackerSuppliers } from './corr
 
 // Displayed SEC revenue follows checked structured facts; collector-owned claims stay manual.
 // Graduated onboarding suppliers (D-138) follow the reviewed originals.
-export const trackerSuppliers = [...effectiveManualTrackerSuppliers, ...graduatedSuppliers].map(withDailyData).map(withEdgarRevenue).map(withReleaseRevenue)
+export const trackerSuppliers = [...effectiveManualTrackerSuppliers, ...graduatedSuppliers].map(withDailyData).map(withEdgarRevenue).map(withReleaseRevenue).map(withCompanyReportedRevenue)

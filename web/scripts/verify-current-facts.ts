@@ -9,6 +9,7 @@ import { handCollectedEvents, retainedTrackerEvents, trackerEvents } from '../sr
 import { manualTrackerSuppliers, trackerSuppliers } from '../src/data/tracker/suppliers.ts'
 import { edgarRevenueEvidence, withEdgarRevenue } from '../src/data/tracker/edgarRevenue.ts'
 import { releaseRevenueEvidence, withReleaseRevenue } from '../src/data/tracker/releaseRevenue.ts'
+import { companyReportedEvidence, withCompanyReportedRevenue } from '../src/data/tracker/companyReported.ts'
 import { projectEvents, projectSuppliers, projectEvidence } from '../src/data/tracker/factualCorrections.ts'
 import type { FactualCorrectionInventories, FactualCorrectionReviewPolicyMap } from '../src/data/tracker/factualCorrections.ts'
 import type { TrackerEvent } from '../src/data/tracker/events.ts'
@@ -127,7 +128,9 @@ export function loadCurrentFactInputs(web = resolve(dirname(fileURLToPath(import
     filingEvents: read<TrackerEvent[]>('src/data/generated/filingEvents.json'),
     filingEvidence: read<EvidenceRecord[]>('src/data/generated/filingEvidence.json'),
     // 6-K results-release revenue (SEC-080) is company-reported and follows the SEC overlay.
-    edgarEvidence: copy([...edgarRevenueEvidence, ...releaseRevenueEvidence]), applySecRevenue: (s) => withReleaseRevenue(withEdgarRevenue(s)),
+    // Company-reported quarters of non-SEC filers (IL-012) follow, in their reporting currency.
+    edgarEvidence: copy([...edgarRevenueEvidence, ...releaseRevenueEvidence, ...companyReportedEvidence]),
+    applySecRevenue: (s) => withCompanyReportedRevenue(withReleaseRevenue(withEdgarRevenue(s))),
     lastChecked: runStatus.lastChecked,
     ...onboardingInputs(read<{ suppliers: TrackerSupplier[]; evidence: EvidenceRecord[]; events: TrackerEvent[]; graduated?: Record<string, unknown> }>('src/data/tracker/onboarding.json')),
   }

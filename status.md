@@ -99,11 +99,14 @@ budget for 10 runs. Detail: [missed-news.md](docs/reference/missed-news.md).
   the site: no path updates revenue for a company that is not an SEC filer, and the release states no
   US dollar net sales figure. The 403 is Cloudflare on the article pages for the runner; the Mac gets
   200. The PR Newswire copies (`trend-micro:official:3`, `:4`) are already registered and reachable.
+- 2026-12-14, owner's "Yes to both": 7c09e8e is approved (docs/release-approvals.md). Trend Micro Q3
+  now shows "¥75.3 billion (about $473 million at ¥159.25 per $1)", +9% in yen, from the retained
+  record in `web/src/data/tracker/companyReported.json`. The rate is the Federal Reserve H.10 Q3
+  average (FRED DEXJPUS, retained in `web/tests/fixtures/fx`); the dollar figure is the site's
+  conversion and stays out of every dollar total and median. The next quarter still needs a person
+  or the automated non-SEC path (SEC-080).
 
 ## Open owner decisions
-
-- Trend Micro Q3 on the site (IL-012): show the quarter in yen, "¥75.3 billion, +9%", from a retained
-  company-reported record (recommended), or wait for an automated non-SEC results path.
 
 - Email digest inputs (SEC-060).
 - Enable GitHub Secret Protection on the public repo (settings page only).
