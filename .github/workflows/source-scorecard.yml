@@ -14,9 +14,11 @@ on:
 
 permissions: {}
 
+# Queue rather than cancel: two publisher runs finishing close together used
+# to cancel the first scorecard mid-checkout, which shows as a failed-looking run.
 concurrency:
   group: source-scorecard
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
