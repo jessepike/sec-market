@@ -4,6 +4,7 @@ import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { edgarRegistry, unsupported } from '../src/data/edgarRegistry.ts'
 import { refreshReleases } from './release-refresh.ts'
+import { refreshCompanyReleases } from './company-release-refresh.ts'
 import { buildSupplierRecord, type CompanyFacts, type SupplierFailure, type SupplierRecord } from '../src/data/edgarLogic.ts'
 import { computeHealth, healthMethod, type HealthFile } from '../src/data/healthLogic.ts'
 
@@ -132,6 +133,8 @@ async function main() {
   try { await refreshHealth(result) } catch (error) { console.error('health refresh kept the last good record:', error) }
   // 6-K results releases (SEC-080). A failure here keeps the last good record and never fails the run.
   try { await refreshReleases() } catch (error) { console.error('6-K release refresh kept the last good record:', error) }
+  // Results releases of suppliers that are not SEC filers, from archived PR Newswire copies (SEC-080).
+  try { await refreshCompanyReleases() } catch (error) { console.error('PR Newswire release refresh kept the last good record:', error) }
 
   const totalAttempted = edgarRegistry.length
   const failureRatio = result.failures.length / totalAttempted

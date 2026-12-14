@@ -145,6 +145,34 @@ def restore_paired_files(repo, contract_sha, depth=300):
     require(False, "REHEARSAL_ARCHIVED_CONTRACT_COMMIT_MISSING")
 
 
+def release_pages(verified, registrations, store):
+    """Archived PR Newswire release pages, for the non-SEC results refresh (SEC-080).
+
+    Only registered `release_distribution` sources, and only bytes this collection archived
+    (a 304 carries the earlier body). The index page is judged by age like an SEC response;
+    an article is a fixed document, checked by its hash alone (sec-cache-fetch.mjs).
+    """
+    pages = {}
+    for receipt in verified["receipts"]:
+        source = registrations.get(receipt["sourceId"], {})
+        if source.get("family") != "release_distribution" or source.get("allowedHosts") != ["www.prnewswire.com"]:
+            continue
+        for oid in receipt["observationIds"]:
+            observed = store.read(f"observations/{oid}.json")
+            if not observed or observed.get("httpStatus") not in (200, 304) or not observed.get("body"):
+                continue
+            url = observed["requestedUrl"]
+            if not url.startswith("https://www.prnewswire.com/"):
+                continue
+            store.get(observed["body"])
+            entry = {"path": str(store._path(observed["body"]["key"])), "sha256": observed["body"]["sha256"],
+                     "checkedAt": observed["fetchedAt"], "contentType": observed.get("contentType", "text/html"),
+                     "document": url != source["url"]}
+            if url not in pages or instant(entry["checkedAt"]) > instant(pages[url]["checkedAt"]):
+                pages[url] = entry
+    return pages
+
+
 def prepare_data(repo, store, destination, now=None):
     contract = validate_contract(json.loads((repo / "contracts/market.json").read_text()))
     latest = store.read("heads/latest-run.json")
@@ -211,7 +239,8 @@ def prepare_data(repo, store, destination, now=None):
             store.get(observed["body"])
             sources[observed["requestedUrl"]] = {"path": str(store._path(observed["body"]["key"])), "sha256": observed["body"]["sha256"], "checkedAt": observed.get("verifiedAt", observed["fetchedAt"]), "contentType": observed.get("contentType", "application/json")}
     cache = destination / "sec-cache.json"
-    sec_manifest = {"overdueHours": contract["schedule"]["overdueHours"], "sources": sources}
+    sec_manifest = {"overdueHours": contract["schedule"]["overdueHours"], "sources": sources,
+                    "releasePages": release_pages(verified, registrations, store)}
     if now:
         # Rehearsal only: judge archived SEC ages at the replay time, as the
         # release gate did, not at the wall clock (sec-cache-fetch.mjs).

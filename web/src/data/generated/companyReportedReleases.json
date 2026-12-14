@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-12-14T15:34:30.730Z",
+  "suppliers": [
+    {
+      "id": "trend-micro",
+      "supplierId": "trend-micro",
+      "quarters": [
+        {
+          "periodEnd": "2026-09-30",
+          "period": "Q3 2026",
+          "releaseDate": "2026-11-12",
+          "currency": "JPY",
+          "netSales": 75300000000,
+          "yoyGrowthPct": 9,
+          "companyUsd": null,
+          "arr": "$1.76 billion",
+          "excerpt": "third quarter ended September 30, 2026 ... Consolidated net sales were ¥75.3 billion. ... reported a 9% year-over-year increase in consolidated net sales ... Company-wide annual recurring revenue (ARR) reached US$1.76 billion",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html",
+          "sha256": "2504c2862c63f35cc16ca26f41d36fd18757dea9b091a3e0552ccd1078f86276",
+          "checkedAt": "2026-12-11T03:14:59.555125Z"
+        },
+        {
+          "periodEnd": "2026-06-30",
+          "period": "Q2 2026",
+          "releaseDate": "2026-08-13",
+          "currency": "JPY",
+          "netSales": 74739000000,
+          "yoyGrowthPct": 13,
+          "companyUsd": {
+            "usd": 468000000,
+            "yenPerUsd": 159.47
+          },
+          "arr": ">$1.7 billion",
+          "excerpt": "second-quarter 2026 financial earnings, ending June 30, 2026 ... For this quarter, Trend Micro posted consolidated net sales of 74,739 million Yen (or US $468 million, 159.47 JPY = 1USD) ... Increase of 13% YoY in total company net sales ... annual recurring revenue (ARR) exceeding U.S. $1.7 Billion",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q2-2026-302850324.html",
+          "sha256": "73a33128481ac3782f2a57b87759dfffd62d7f588d9ad6b57b0ca3fbc747ba8a",
+          "checkedAt": "2026-12-14T01:54:29.470966Z"
+        },
+        {
+          "periodEnd": "2026-03-31",
+          "period": "Q1 2026",
+          "releaseDate": "2026-05-14",
+          "currency": "JPY",
+          "netSales": 73856000000,
+          "yoyGrowthPct": 9,
+          "companyUsd": {
+            "usd": 470000000,
+            "yenPerUsd": 156.92
+          },
+          "arr": ">$1.7 billion",
+          "excerpt": "first-quarter 2026 financial earnings, ending March 31, 2026 ... For this quarter, Trend Micro posted consolidated net sales of 73,856 million Yen (or US $470 million, 156.92 JPY = 1USD) ... Increase of 9% YoY in total company net sales ... annual recurring revenue (ARR) exceeding U.S. $1.7 Billion",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q1-2026-302772200.html",
+          "sha256": "db0f1933cb89fd87b7f1bc3e106261b8ed0c768f707bd7348a1bdd7ca91b060a",
+          "checkedAt": "2026-12-14T01:54:28.822596Z"
+        },
+        {
+          "periodEnd": "2025-12-31",
+          "period": "Q4 2025",
+          "releaseDate": "2026-02-18",
+          "currency": "JPY",
+          "netSales": 73230000000,
+          "yoyGrowthPct": 5,
+          "companyUsd": {
+            "usd": 474000000,
+            "yenPerUsd": 154.22
+          },
+          "arr": null,
+          "excerpt": "fourth quarter and fiscal year 2025, ending December 31, 2025 ... For this quarter, Trend Micro posted consolidated net sales of 73,230 million Yen (or US $474 million, 154.22 JPY = 1USD) ... reporting 5% and 1% year-over-year net sales growth**, respectively",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q4-2025-and-fy-2025-302691252.html",
+          "sha256": "7dc5fed082a069328a9a5a39775bed00fd6daa021a7cd36934413cac20354105",
+          "checkedAt": "2026-12-14T01:54:29.681900Z"
+        }
+      ],
+      "latest": {
+        "periodEnd": "2026-09-30",
+        "period": "Q3 2026",
+        "releaseDate": "2026-11-12",
+        "currency": "JPY",
+        "netSales": 75300000000,
+        "yoyGrowthPct": 9,
+        "companyUsd": null,
+        "arr": "$1.76 billion",
+        "excerpt": "third quarter ended September 30, 2026 ... Consolidated net sales were ¥75.3 billion. ... reported a 9% year-over-year increase in consolidated net sales ... Company-wide annual recurring revenue (ARR) reached US$1.76 billion",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html",
+        "sha256": "2504c2862c63f35cc16ca26f41d36fd18757dea9b091a3e0552ccd1078f86276",
+        "checkedAt": "2026-12-11T03:14:59.555125Z"
+      }
+    }
+  ],
+  "failures": [],
+  "checks": [
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news/trend-micro-incorporated/",
+      "status": "checked"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html",
+      "status": "parsed"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q2-2026-302850324.html",
+      "status": "parsed"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q1-2026-302772200.html",
+      "status": "parsed"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q4-2025-and-fy-2025-302691252.html",
+      "status": "parsed"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q3-2025-302612597.html",
+      "status": "unavailable",
+      "reason": "Unarchived SEC request held by release gate"
+    }
+  ]
+}

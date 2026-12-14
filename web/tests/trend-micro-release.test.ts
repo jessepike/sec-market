@@ -27,20 +27,22 @@ test('period, currency, revenue and growth as the release states them', () => {
 
 // Owner's go, 2026-12-14: show Q3 in yen with this site's dollar conversion in parentheses.
 test('the Q3 record matches the retained release and the retained exchange rates', async () => {
-  const { companyReportedQuarters } = await import('../src/data/tracker/companyReported')
+  const { companyReportedQuarters, rateFor, displayValue } = await import('../src/data/tracker/companyReported')
   const q = companyReportedQuarters.find(x => x.supplierId === 'trend-micro' && x.periodEnd === '2026-09-30')!
   assert.equal(q.release.sha256, createHash('sha256').update(raw).digest('hex'))
-  assert.equal(q.reportedValue, '¥75.3 billion')
-  assert.equal(q.reportedYoyGrowth, '+9%')
+  assert.equal(q.netSales, 75.3e9)
+  assert.equal(q.yoyGrowthPct, 9)
+  const fx = rateFor(q)!
   const csv = readFileSync(new URL('./fixtures/fx/fred-dexjpus-2026q3.csv', import.meta.url))
-  assert.equal(q.rate.sha256, createHash('sha256').update(csv).digest('hex'))
+  assert.equal(fx.sha256, createHash('sha256').update(csv).digest('hex'))
   const rows = csv.toString().trim().split('\n').slice(1).map(l => l.split(','))
   assert.equal(rows[0][0], '2026-07-01'); assert.equal(rows.at(-1)![0], '2026-09-30')
   const rates = rows.map(r => Number(r[1])).filter(n => Number.isFinite(n) && n > 0)
   assert.equal(rates.length, 64)
   const mean = rates.reduce((a, b) => a + b, 0) / rates.length
-  assert.equal(`¥${mean.toFixed(2)} per $1`, q.usdConversion.rate)
-  assert.equal(`$${Math.round(75.3e9 / mean / 1e6)} million`, q.usdConversion.value)
+  assert.equal(fx.perUsd, Number(mean.toFixed(3)))
+  assert.equal(`¥${mean.toFixed(2)} per $1`, fx.rate)
+  assert.equal(displayValue(q), `¥75.3 billion (about $${Math.round(75.3e9 / mean / 1e6)} million at ¥159.25 per $1)`)
 })
 
 test('Trend Micro shows Q3 in yen, converted in parentheses, and stays out of dollar sums', async () => {
