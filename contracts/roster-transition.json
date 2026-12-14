@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "9c7cbfae62d33ca8af490c83861fb4fa4a0ab15c568ed2a6f9ae5078d4f0d41c",
+  "activatedContractSha256": "d1391775bfa6819d0c1f2d8bfec1ae4bc0963d07f2325bd9387aa4ae3f7aaee9",
   "addedSuppliers": [
     "f5",
     "akamai",

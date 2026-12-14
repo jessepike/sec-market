@@ -8227,6 +8227,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/news-events/press-releases/"
       ],
@@ -8246,6 +8247,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -8263,6 +8265,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/news-insights/company-news/"
       ],
@@ -8282,6 +8285,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/blog/"
       ],
@@ -8301,6 +8305,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -8338,6 +8343,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/news/"
       ],
@@ -8357,6 +8363,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/news/"
       ],
@@ -8448,6 +8455,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/email-security/"
       ],
@@ -8467,6 +8475,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -8486,6 +8495,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/press-releases/"
       ],
@@ -8505,6 +8515,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/press/"
       ],
@@ -8524,6 +8535,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/blog/"
       ],
@@ -8697,6 +8709,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/news/news-details/"
       ],
@@ -8788,6 +8801,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/news-releases/news-release-details/"
       ],
@@ -9061,6 +9075,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/newsroom/"
       ],
@@ -9155,6 +9170,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/"
       ],
@@ -9191,6 +9207,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/blog/",
         "/resources/newsroom/"
@@ -9453,6 +9470,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/press-releases/"
       ],
@@ -9491,6 +9509,7 @@
       "maxPages": 60,
       "registration": "verified",
       "required": true,
+      "rssDates": "rss-pubdate-v1",
       "scopePrefixes": [
         "/news-insights/company-news/"
       ],

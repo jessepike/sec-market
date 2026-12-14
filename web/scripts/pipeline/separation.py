@@ -81,6 +81,7 @@ _BRIDGES = {}
 # The recorded digest stays the full current context, so bridges between
 # contracts that differ in neither keep their earlier digests.
 MODEL_BUDGET_KEYS = ('maxCallsPerRun', 'maxDocumentsPerRun')
+RSS_DATE_KEY = 'rssDates'
 # Receipts already archived were judged with the exact comparison. Replaying them
 # with the looser one changed which retained reviews count, and the rehearsal
 # stopped on "Separated processing partition proof differs" (Dec 1, run
@@ -112,6 +113,10 @@ def _judged(context, current):
     ids, now = context['supplier'].get('sourceIds'), current['supplier'].get('sourceIds')
     if isinstance(ids, list) and isinstance(now, list) and len(ids) < len(now) and now[:len(ids)] == ids:
         judged['supplier'] = dict(context['supplier'], sourceIds=now)
+    # D-158: an RSS source's date mode decides which feed items count as current, not how a
+    # document is judged, so adding it to a source keeps that source's retained reviews.
+    if RSS_DATE_KEY in context['source']:
+        judged['source'] = {k: v for k, v in context['source'].items() if k != RSS_DATE_KEY}
     return judged
 
 

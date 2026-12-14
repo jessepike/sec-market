@@ -92,3 +92,38 @@ class BudgetBridgeTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RssDateBridgeTests(unittest.TestCase):
+    """D-158: adding the RSS date mode keeps a source's retained reviews; nothing else on it does."""
+    def setUp(self):
+        self.current = json.loads((REPO / 'contracts/market.json').read_text())
+        self.rss = [s['id'] for s in self.current['sources'] if s['kind'] == 'rss']
+        self.undated = copy.deepcopy(self.current)
+        for source in self.undated['sources']:
+            source.pop('rssDates', None)
+
+    def test_every_rss_source_carries_the_mode(self):
+        self.assertEqual(len(self.rss), 19)
+        for source in self.current['sources']:
+            self.assertEqual(source.get('rssDates'), 'rss-pubdate-v1' if source['kind'] == 'rss' else None, source['id'])
+
+    def test_retained_reviews_bridge_across_the_mode(self):
+        for source_id in self.rss:
+            self.assertTrue(compatible(self.undated, self.current, source_id), source_id)
+
+    def test_actual_contracts_either_side_of_d158_bridge(self):
+        try:
+            old = json.loads(subprocess.run(['git', '-C', str(REPO), 'show', 'ddbadeac:contracts/market.json'],
+                                            capture_output=True, check=True).stdout)
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            self.skipTest('pre-D-158 commit not in this clone')
+        self.assertEqual(digest(old), '9c7cbfae62d33ca8af490c83861fb4fa4a0ab15c568ed2a6f9ae5078d4f0d41c')
+        for source in old['sources']:
+            self.assertTrue(compatible(old, self.current, source['id']), source['id'])
+
+    def test_any_other_change_to_an_rss_source_still_refuses(self):
+        changed = copy.deepcopy(self.current)
+        next(s for s in changed['sources'] if s['id'] == self.rss[0])['maxPages'] += 1
+        with self.assertRaisesRegex(ValueError, 'context differs'):
+            bridge(self.undated, changed, self.rss[0])
