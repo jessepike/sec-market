@@ -240,13 +240,16 @@ def review_resolution(store, contract, held_sha, fact_ref, policy, resolved_at):
 
 
 def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous=None, continuity=None,
-                   reconciled_here=False, memo=None):
+                   reconciled_here=False, memo=None, mark=None):
     # Recompute from raw receipts and evidence, not a worker's completion flag.
     # reconciled_here: the caller passes the reconcile() result it computed in
     # this same process moments ago (the collector). Repeating it cost about 8
     # minutes of the collector's closing work on November 8. The independent
     # release gate still recomputes everything from the archive.
     memo = {} if memo is None else memo
+    # mark(name): the collector prints how long each part took (Dec 15: the snapshot grew
+    # from 1304 s to 1812 s in four days). The release gate passes none.
+    mark = mark or (lambda _name: None)
     verified = coverage if reconciled_here else reconcile(plan, coverage["receipts"], contract, now, store)
     require(verified["runId"] == coverage["runId"], "Snapshot run differs")
     age = (instant(now) - instant(coverage["checkedAt"])).total_seconds() / 3600
@@ -267,6 +270,7 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
                                        record['policySha256'], record['resolvedAt'])
         require(reproduced == record, 'RESOLUTION_RECORD_DIFFERS')
         resolutions[record['heldReceiptSha256']] = record
+    mark('snapshot:resolvedReviews')
     pending={p['factId']:p for p in previous.get('pendingFacts',[])}
     if continuity:
         queue.extend(continuity['reviewQueue'])
@@ -277,9 +281,11 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
     for record in [*previous.get('documentReviewResolutions', []), *(continuity or {}).get('documentReviewResolutions', [])]:
         verify_document_resolution(record, store, memo)
         document_resolutions[digest(record['marker'])] = record
+    mark('snapshot:documentResolutions')
     for item in queue:
         if item.get('kind') == 'source_document_revalidation':
             verify_document_marker(item, store, memo)
+    mark('snapshot:queueMarkers')
     for receipt in verified["receipts"]:
         for ref in receipt.get("heldClaims", []):
             held = json.loads(store.get(ref))
@@ -291,6 +297,7 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
                 if not any(item.get('kind') == 'source_document_revalidation' and
                            item['sourceId'] == receipt['sourceId'] and item['url'] == url for item in queue):
                     queue.append(document_marker(receipt, url))
+    mark('snapshot:receiptQueue')
     current_receipts = {r.get('sourceId'): r for r in verified['receipts'] if r.get('retainedAuditVersion') == 2}
     for item in queue:
         if item.get('kind') != 'source_document_revalidation' or digest(item) in document_resolutions:
@@ -303,6 +310,7 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
                 pass
     queue = [item for item in queue if item.get('kind') != 'source_document_revalidation' or
              digest(item) not in document_resolutions]
+    mark('snapshot:revalidation')
     references = [*eligible_fact_references(verified), *verified_partial_document_facts(plan, verified, contract, now, store)]
     for reference in references:
         fact = json.loads(store.get(reference))
@@ -324,6 +332,7 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
         old = facts_by_id.get(fact["factId"])
         if old is None or rank < old[0]:
             facts_by_id[fact["factId"]] = (rank, fact, observation, source)
+    mark('snapshot:facts')
     for rank, fact, observation, source in sorted(facts_by_id.values(), key=lambda x: (x[1]["effectiveDate"], x[1]["factId"])):
         fid, sid, date = fact["factId"], fact["supplierId"], fact["effectiveDate"]
         if contract.get('collection', {}).get('mode') == 'daily_intake_with_separate_history':
@@ -374,6 +383,7 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
                 # Two same-date assertions must not silently overwrite each other.
                 updates[sid].pop(field, None)
                 queue.append({"factId": fid, "supplierId": sid, "reason": "CONFLICTING_SAME_DATE_FIELD"})
+    mark('snapshot:events')
     tasks_by_supplier = {}
     for task in plan["tasks"]:
         if task["required"]:
@@ -397,6 +407,7 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
             observed = store.read(f"observations/{oid}.json")
             if observed and observed["status"] in ("fetched", "not_modified", "retained_immutable"):
                 observed_at.append(instant(observed.get("verifiedAt", observed["fetchedAt"])))
+    mark('snapshot:observations')
     public_coverage["validUntil"] = (min(observed_at) + timedelta(hours=contract["schedule"]["overdueHours"])).isoformat() if observed_at else None
     public_coverage["suppliers"] = [{"id": sid, "name": supplier["name"], "required": len(tasks_by_supplier[sid]),
                                       "checked": sum(t not in gaps for t in tasks_by_supplier[sid]),

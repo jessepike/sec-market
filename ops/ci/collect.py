@@ -59,8 +59,15 @@ spec.loader.exec_module(session_runtime)
 # stays. The job limit rose to 120 minutes (D-151 allows up to 120) and the step
 # to 6900 seconds, which restores the full 20-minute collection with about 25
 # minutes of spare time. restore now prints each part, so its growth is measured.
-STEP_SECONDS = 6900
-POST_COLLECTION_RESERVE_SECONDS = 3600
+# December 15: the 05:17 collection was cancelled at the 120-minute job limit in its
+# snapshot, so it recorded nothing. Closing work had grown past the reserve: in-flight
+# overrun after the deadline up to 1459 s (Dec 12) plus archive push, reconcile and
+# snapshot of 2702 s (Dec 14) to about 3070 s (Dec 15), growing 100 to 150 s a day,
+# mostly in the snapshot (1304 s Dec 11 to 1812 s Dec 14). The job also spends about
+# 390 s before this step starts, which 6900 did not leave room for. A shorter
+# collection records fewer sources; a cancelled job records nothing.
+STEP_SECONDS = 6600
+POST_COLLECTION_RESERVE_SECONDS = 5100
 MINIMUM_COLLECTION_SECONDS = 300
 # D-156 (2026-11-30, Jess): the collection window is 35 minutes, not 20.
 MAXIMUM_COLLECTION_SECONDS = 2100
@@ -493,7 +500,8 @@ def execute(root, maximum_seconds=1200, publisher_config=None, *, source_probe=F
         mark("reconcile")
         state.write_once(f"verifications/{collected['runId']}/{checked['checkedAt'].replace(':', '-')}.json", checked)
         previous = state.read("heads/dailySnapshot.json") or state.read("heads/cloud-snapshot.json")
-        snapshot = build_snapshot(contract, plan, checked, state, utcnow(), previous=previous, reconciled_here=True)
+        snapshot = build_snapshot(contract, plan, checked, state, utcnow(), previous=previous, reconciled_here=True,
+                                  mark=mark)
         state.compare_and_swap("dailySnapshot", state.read("heads/dailySnapshot.json"), snapshot)
         state.compare_and_swap("cloud-snapshot", state.read("heads/cloud-snapshot.json"), snapshot)
         rows = inventory(contract, utcnow(), checked)
