@@ -69,7 +69,7 @@
     "straiker:official:1": "SOURCE_BINDING_UNVERIFIED",
     "sysdig:citation:TR-sysdig-1": "Unapproved source/redirect host",
     "sysdig:official:1": "SOURCE_BINDING_UNVERIFIED",
-    "tekstream:citation:OB-tekstream-1": "HTTP_404 since Dec 14: TekStream removed its 2005 launch article at both newsroom URLs (the -alt was already 404). The founding fact it cites is already recorded",
+    "tekstream:citation:OB-tekstream-1": "HTTP_404 since Dec 14: TekStream removed its company launch article at both URLs (the -alt was already 404)",
     "tekstream:citation:OB-tekstream-1-alt": "HTTP_404: TekStream launch article removed",
     "tekstream:official:1": "HTTP_404 (feed https://www.tekstream.com/feed/ gone since Dec 5; blog pages still 200)",
     "tines:citation:TR-tines-1": "HTTP_403",
