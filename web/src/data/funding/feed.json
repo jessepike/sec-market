@@ -1,6 +1,44 @@
 {
   "held": [
     {
+      "amountUsd": 3750000,
+      "checkedAt": "2026-12-15",
+      "company": "authID",
+      "companyUrl": "http://www.authid.ai",
+      "confirmation": "Form D total amount sold not found",
+      "country": "US",
+      "foundVia": {
+        "issue": 274,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-274"
+      },
+      "id": "authid:2026-12-07:in-post-ipo-equity",
+      "lead": null,
+      "sourceKind": "sec-form-d",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026128440/ea0315135-8k_authid.htm",
+      "stage": "In post-IPO equity",
+      "weekOf": "2026-12-07"
+    },
+    {
+      "amountUsd": 3690000,
+      "checkedAt": "2026-12-15",
+      "company": "LiveDrop",
+      "companyUrl": "https://www.livedrop.eu/",
+      "confirmation": "source does not state the amount",
+      "country": "NL",
+      "foundVia": {
+        "issue": 274,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-274"
+      },
+      "id": "livedrop:2026-12-07:series-a-led-by-waves-capital-partners",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://techfundingnews.com/livedrop-raises-e3-4m-to-expand-its-secure-data-transfer-technology-across-nato/",
+      "stage": "Series A led by Waves Capital Partners",
+      "weekOf": "2026-12-07"
+    },
+    {
       "amountUsd": 500000,
       "checkedAt": "2026-12-07",
       "company": "OpenHack",
@@ -115,6 +153,25 @@
       "weekOf": "2026-11-23"
     },
     {
+      "amountUsd": 919100,
+      "checkedAt": "2026-12-15",
+      "company": "Stav.ai",
+      "companyUrl": "https://stav.ai",
+      "confirmation": "source unreadable on 3 weekly tries",
+      "country": "NO",
+      "foundVia": {
+        "issue": 272,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-272"
+      },
+      "id": "stav-ai:2026-11-23:venture-round",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.finansavisen.no/teknologi/2026/11/24/8398109/ai-selskap-startet-opp-i-oktober-prises-til-40-millioner",
+      "stage": "Venture round",
+      "weekOf": "2026-11-23"
+    },
+    {
       "amountUsd": 262600,
       "checkedAt": "2026-11-30",
       "company": "Scafell",
@@ -131,6 +188,44 @@
       "sourceKind": "announcement",
       "sourceUrl": "https://businesscloud.co.uk/news/welsh-cyber-startup-scafell-secures-200k-investment/",
       "stage": "Pre-Seed led by Deeptech Labs",
+      "weekOf": "2026-11-23"
+    },
+    {
+      "amountUsd": 11500000,
+      "checkedAt": "2026-12-15",
+      "company": "Q.security",
+      "companyUrl": "https://www.q.security/",
+      "confirmation": "source unreadable on 3 weekly tries",
+      "country": "US",
+      "foundVia": {
+        "issue": 272,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-272"
+      },
+      "id": "q-security:2026-11-23:seed-led-by-castle-island-ventures",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/11/23/3408334/0/en/q-security-launches-with-11-5m-to-make-enterprise-cryptography-quantum-safe.html",
+      "stage": "Seed led by Castle Island Ventures",
+      "weekOf": "2026-11-23"
+    },
+    {
+      "amountUsd": 1100000,
+      "checkedAt": "2026-12-15",
+      "company": "Inqase",
+      "companyUrl": "https://inqase.com/en",
+      "confirmation": "source unreadable on 3 weekly tries",
+      "country": "BE",
+      "foundVia": {
+        "issue": 272,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-272"
+      },
+      "id": "inqase:2026-11-23:venture-round-led-by-scalefund",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://tech.eu/2026/11/27/belgian-cyber-insurance-startup-inqase-raises-eur1m/",
+      "stage": "Venture Round led by ScaleFund",
       "weekOf": "2026-11-23"
     },
     {
@@ -1072,6 +1167,7 @@
   "postsProcessed": [
     267,
     268,
+    272,
     273
   ],
   "retries": {
@@ -1079,11 +1175,106 @@
     "dreeze:2026-11-09:seed": 1,
     "enginsight:2026-11-02:venture-round": 1,
     "extrordinas:2026-11-16:angel": 2,
-    "inqase:2026-11-23:venture-round-led-by-scalefund": 2,
-    "q-security:2026-11-23:seed-led-by-castle-island-ventures": 2,
-    "stav-ai:2026-11-23:venture-round": 2
+    "fraxis:2026-12-07:pre-seed-led-by-preseed-ventures": 1,
+    "white-circle:2026-12-07:series-a-led-by-dst-global": 1,
+    "xage-security:2026-12-07:series-c-led-by-gi-partners": 1
   },
   "rounds": [
+    {
+      "amountUsd": 100000000,
+      "checkedAt": "2026-12-15",
+      "company": "A10 Networks",
+      "companyUrl": "http://www.a10networks.com",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 274,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-274"
+      },
+      "id": "a10-networks:2026-12-07:in-post-ipo-equity",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.lw.com/en/news/2026/12/latham-watkins-advises-on-a10-networks-offering-of-common-stock",
+      "stage": "In post-IPO equity",
+      "weekOf": "2026-12-07"
+    },
+    {
+      "amountUsd": 90000000,
+      "checkedAt": "2026-12-15",
+      "company": "Runlayer",
+      "companyUrl": "https://www.runlayer.com/",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 274,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-274"
+      },
+      "id": "runlayer:2026-12-07:series-b-led-by-iconiq-growth",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/",
+      "stage": "Series B led by ICONIQ Growth",
+      "weekOf": "2026-12-07"
+    },
+    {
+      "amountUsd": 35000000,
+      "checkedAt": "2026-12-15",
+      "company": "Formal",
+      "companyUrl": "https://formal.ai/",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 274,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-274"
+      },
+      "id": "formal:2026-12-07:series-a-led-by-andreessen-horowitz",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://thenextweb.com/news/formal-35m-series-a-a16z-ai-agent-access-controls",
+      "stage": "Series A led by Andreessen Horowitz",
+      "weekOf": "2026-12-07"
+    },
+    {
+      "amountUsd": 20000000,
+      "checkedAt": "2026-12-15",
+      "company": "Kora Security",
+      "companyUrl": "https://kora.security/",
+      "confirmation": "company and amount stated on the source",
+      "country": "IL",
+      "foundVia": {
+        "issue": 274,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-274"
+      },
+      "id": "kora-security:2026-12-07:seed-led-by-team8-and-striker-venture-partners",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://securityweek.com/kora-security-emerges-from-stealth-mode-with-20-million-in-funding",
+      "stage": "Seed led by Team8 and Striker Venture Partners",
+      "weekOf": "2026-12-07"
+    },
+    {
+      "amountUsd": 19000000,
+      "checkedAt": "2026-12-15",
+      "company": "QIZ Security",
+      "companyUrl": "https://qizsecurity.com",
+      "confirmation": "company and amount stated on the source",
+      "country": "US",
+      "foundVia": {
+        "issue": 274,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-274"
+      },
+      "id": "qiz-security:2026-12-07:series-a-led-by-team8",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://thequantuminsider.com/2026/12/07/qiz-security-raises-19-million-in-team8-led-series-a/",
+      "stage": "Series A led by Team8",
+      "weekOf": "2026-12-07"
+    },
     {
       "amountUsd": 370000000,
       "checkedAt": "2026-12-07",
@@ -1808,5 +1999,5 @@
     }
   ],
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07"
+  "updatedAt": "2026-12-15"
 }
