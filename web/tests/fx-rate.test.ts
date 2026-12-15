@@ -60,8 +60,13 @@ describe('Federal Reserve H.10 yen table', () => {
     assert.equal(rate.excerpt, '64 daily rates from 2026-07-01 (162.41) to 2026-09-30 (157.25); 2 days have no rate. Average 159.247 yen per US dollar.')
   })
 
-  it('is a registered citation source of Trend Micro, collected daily', () => {
-    const source = market.sources.find(s => s.id === FED_H10_JPY_SOURCE_ID)!
+  it('is a registered citation source of Trend Micro, collected daily', t => {
+    const source = market.sources.find(s => s.id === FED_H10_JPY_SOURCE_ID)
+    // A gate rehearsal swaps in the archived contract, which predates this source until main
+    // collects with it (Dec 14: the rehearsal of 0f4ab6a went red here, so preview could not
+    // reach main to collect it). The release gate never sets the flag and keeps this check.
+    if (!source && process.env.SMP_REHEARSAL_CONTRACT_SUBSTITUTED === '1') return t.skip('archived contract predates D-168')
+    assert.ok(source, `${FED_H10_JPY_SOURCE_ID} is not in the contract`)
     assert.equal(source.url, FED_H10_JPY_URL)
     assert.deepEqual([source.kind, source.family, source.registration, source.supplierId], ['citation', 'citation_integrity', 'verified', 'trend-micro'])
   })
