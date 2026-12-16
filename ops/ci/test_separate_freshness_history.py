@@ -446,6 +446,42 @@ class SeparateFreshnessHistoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             collector_continuity(bad, self.f.contract, pending, self.f.store)
 
+    def test_collector_skips_records_its_previous_snapshot_carried_but_gate_does_not(self):
+        # Dec 16: re-verifying every past resolution and queued marker each day made the
+        # collector's snapshot grow with history. trust_previous skips only records the
+        # previous snapshot carried byte for byte, and only if that snapshot's hash holds.
+        from unittest.mock import patch
+        import snapshot as snapshot_module
+        self.f.run_pipeline(fixtures.FakeAgent()); self.migrate()
+        self.f.fetcher.pages[fixtures.URL] = 403
+        failure = {'sourceId': 'official', 'requestedUrl': fixtures.URL, 'fetchedAt': '2026-10-20T16:00:00Z',
+                   'observationId': 'known-failure-marker', 'status': 'blocked', 'httpStatus': 403}
+        self.f.store.write_once('observations/known-failure-marker.json', failure)
+        index_for(self.f.store).register_observation(failure)
+        pending = self.f.run_pipeline()
+        old = self.snapshot(pending)
+        continuity = collector_continuity(old, self.f.contract, pending, self.f.store)
+        self.f.time = '2026-10-22T16:00:00Z'
+        self.f.fetcher.pages[fixtures.URL] = ('<html><body>' + fixtures.QUOTE + '</body></html>').encode()
+        reviewed = self.f.run_pipeline(fixtures.FakeAgent())
+        final = self.snapshot(reviewed, old, continuity)
+        self.assertEqual(len(final['documentReviewResolutions']), 1)
+        plan = self.f.store.read('runs/' + reviewed['runId'] + '/plan.json')
+        build = lambda previous, trust: build_snapshot(self.f.contract, plan, reviewed, self.f.store, self.f.time,
+                                                       previous=previous, trust_previous=trust)
+        real = snapshot_module.verify_document_resolution
+        calls = []
+        with patch.object(snapshot_module, 'verify_document_resolution', side_effect=lambda *a, **k: calls.append(1) or real(*a, **k)):
+            gate = build(final, False)
+            self.assertEqual(len(calls), 1)
+            collector = build(final, True)
+            self.assertEqual(len(calls), 1)  # carried record not verified again
+            self.assertEqual(collector, gate)
+            broken = copy.deepcopy(final)
+            broken['documentReviewResolutions'][0]['resolvedAt'] = '2026-10-21T00:00:00Z'
+            with self.assertRaises(ValueError):  # hash no longer holds: nothing is trusted
+                build(broken, True)
+
     def test_same_primary_bytes_after_failure_resolve_marker_without_model_or_new_facts(self):
         self.f.run_pipeline(fixtures.FakeAgent()); self.migrate()
         self.f.fetcher.pages[fixtures.URL] = 403

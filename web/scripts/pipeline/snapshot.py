@@ -240,7 +240,7 @@ def review_resolution(store, contract, held_sha, fact_ref, policy, resolved_at):
 
 
 def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous=None, continuity=None,
-                   reconciled_here=False, memo=None, mark=None):
+                   reconciled_here=False, memo=None, mark=None, trust_previous=False):
     # Recompute from raw receipts and evidence, not a worker's completion flag.
     # reconciled_here: the caller passes the reconcile() result it computed in
     # this same process moments ago (the collector). Repeating it cost about 8
@@ -258,6 +258,16 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
     baseline = {s["id"]: s for s in (baseline or [])}
     sources = {s["id"]: s for s in contract["sources"]}
     previous = previous if (previous or {}).get("enabled") else {}
+    # trust_previous: the collector skips re-verifying revalidation markers and document
+    # resolutions that its own previous archived snapshot already carried byte for byte.
+    # Re-verifying every one of them each day made the snapshot grow with history
+    # (Dec 16: 405 s resolutions plus 584 s markers of a 1333 s snapshot). Only new
+    # records are verified here; the independent release gate passes no flag and still
+    # re-verifies every record from the archive.
+    trusted = set()
+    if trust_previous and previous and previous.get('snapshotSha256') == digest(
+            {k: v for k, v in previous.items() if k != 'snapshotSha256'}):
+        trusted = {digest(r) for r in [*previous.get('documentReviewResolutions', []), *previous.get('reviewQueue', [])]}
     events = {e["id"]: e for e in previous.get("events", [])}
     fact_provenance = dict(previous.get('factProvenance', {}))
     evidence = {e["id"]: e for e in previous.get("evidence", [])}
@@ -279,11 +289,12 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
                 pending[item['factId']]=item
     document_resolutions = {}
     for record in [*previous.get('documentReviewResolutions', []), *(continuity or {}).get('documentReviewResolutions', [])]:
-        verify_document_resolution(record, store, memo)
+        if digest(record) not in trusted:
+            verify_document_resolution(record, store, memo)
         document_resolutions[digest(record['marker'])] = record
     mark('snapshot:documentResolutions')
     for item in queue:
-        if item.get('kind') == 'source_document_revalidation':
+        if item.get('kind') == 'source_document_revalidation' and digest(item) not in trusted:
             verify_document_marker(item, store, memo)
     mark('snapshot:queueMarkers')
     for receipt in verified["receipts"]:
