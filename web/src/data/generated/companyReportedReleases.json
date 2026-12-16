@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T03:51:33.588Z",
+  "generatedAt": "2026-12-16T08:50:26.686Z",
   "suppliers": [
     {
       "id": "trend-micro",
@@ -153,11 +153,6 @@
       "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q3-2025-302612597.html",
       "status": "unavailable",
       "reason": "Unarchived SEC request held by release gate"
-    },
-    {
-      "id": "fed-h10-jpy",
-      "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm",
-      "status": "checked"
     }
   ]
 }
