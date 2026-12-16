@@ -98,8 +98,8 @@ class StepBudgetTests(unittest.TestCase):
 
     def test_slow_restore_shortens_collection(self):
         from collect import collection_seconds, STEP_SECONDS, POST_COLLECTION_RESERVE_SECONDS
-        left = collection_seconds(1200, 0, 1200)
-        self.assertEqual(left, STEP_SECONDS - 1200 - POST_COLLECTION_RESERVE_SECONDS)
+        left = collection_seconds(1200, 0, 2800)
+        self.assertEqual(left, STEP_SECONDS - 2800 - POST_COLLECTION_RESERVE_SECONDS)
         self.assertLess(left, 1200)
 
     def test_dec_15_timings_finish_inside_the_step(self):
@@ -118,7 +118,7 @@ class StepBudgetTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/subscription-collector.yml').read_text()
         job = workflow.split('collect-and-reconcile:', 1)[1]
         minutes = int(re.search(r'timeout-minutes: (\d+)', job).group(1))
-        self.assertLessEqual(minutes, 120)  # D-151 cap on collector job limits
+        self.assertLessEqual(minutes, 150)  # D-151 cap on collector job limits, raised by D-169
         self.assertLessEqual(STEP_SECONDS + 390 + 180, minutes * 60)  # setup and cleanup outside the step
         self.assertGreaterEqual(POST_COLLECTION_RESERVE_SECONDS, 1459 + 3070)
 
@@ -179,11 +179,12 @@ class CollectionWindowTests(unittest.TestCase):
 
     def test_the_closing_reserve_comes_before_the_window(self):
         from collect import collection_seconds, MAXIMUM_COLLECTION_SECONDS, STEP_SECONDS, POST_COLLECTION_RESERVE_SECONDS
-        # Dec 15: with the measured closing work, the 35-minute window no longer fits a
-        # 120-minute job (the 05:17 run was cancelled and recorded nothing). Collection
-        # takes what is left after the reserve until the job limit allows the full window.
-        left = collection_seconds(MAXIMUM_COLLECTION_SECONDS, 0, 725)
-        self.assertEqual(left, min(MAXIMUM_COLLECTION_SECONDS, STEP_SECONDS - 725 - POST_COLLECTION_RESERVE_SECONDS))
+        # Dec 15: with the measured closing work, the 35-minute window no longer fit a
+        # 120-minute job (the 05:17 run was cancelled and recorded nothing). Under the
+        # 150-minute limit (D-169) the full window fits again at Dec 16's 772 s restore.
+        self.assertEqual(collection_seconds(MAXIMUM_COLLECTION_SECONDS, 0, 772), MAXIMUM_COLLECTION_SECONDS)
+        left = collection_seconds(MAXIMUM_COLLECTION_SECONDS, 0, 2000)
+        self.assertEqual(left, min(MAXIMUM_COLLECTION_SECONDS, STEP_SECONDS - 2000 - POST_COLLECTION_RESERVE_SECONDS))
 
     def test_source_probes_keep_the_twenty_minute_cap(self):
         import collect

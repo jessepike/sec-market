@@ -31,7 +31,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Freshness and history | D-112 | Separate fresh daily source intake, fact-processing progress and historical review. Preserve all 557 source obligations, every historical URL and original evidence dates. A fresh intake check cannot stand for reviewed history or complete current-event coverage |
 | Roadmap | D-94, D-104 | A quarterly owner-written note is on the backlog. Private-company extraction is now authorized within the daily pipeline workstream |
 | Repository and evidence | D-149 | The code repository is public (free Actions minutes). The evidence archive and all issues live in the private `sec-market-private`, reached with one deploy key |
-| Self-repair | D-150, D-151, D-159 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
+| Self-repair | D-150, D-151, D-159, D-169 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
 | AI step efficiency | D-148, D-156 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 35 minutes |
 | Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
 | Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
@@ -1886,3 +1886,13 @@ median. A computed rate is never changed afterwards, a failure keeps the rates a
 hand-entered rate wins for the same quarter. The Fed page was chosen over FRED because FRED did not
 answer the collector's request headers on 2026-12-14; the two give the same Q3 2026 average,
 159.247 yen per dollar. Correction policy restamped.
+
+**D-169 · 2026-12-16 — The daily collector's job limit is 150 minutes.**
+The Dec 15 05:17 collection hit the 120-minute limit in its snapshot and recorded nothing, because
+closing work had outgrown its reserve as the archive grew. The repair step reserved the measured
+closing work first (01c897a), which cut the 35-minute collection to about 10 to 13 minutes. Asked
+"Raise the daily collector's time limit from 120 to 150 minutes?", the owner picked "Yes, 150
+minutes". The collector job limit is now 150 minutes and its step 8400 s, so the full D-156 window
+fits again. GitHub minutes cost nothing on this public repo. Raises the D-151 collector cap from 120
+to 150. The snapshot's daily re-verification of past records was also removed (fb632cf), so the
+time actually used should fall.

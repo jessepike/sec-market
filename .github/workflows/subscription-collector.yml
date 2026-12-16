@@ -58,7 +58,7 @@ jobs:
     needs: schedule-guard
     if: needs.schedule-guard.outputs.allowed == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150 # D-169: the owner raised the cap from 120 (2026-12-16)
     permissions:
       contents: read # Evidence goes to the private evidence repository over its deploy key.
       actions: read # Prove an abandoned lease's owning run actually terminated.

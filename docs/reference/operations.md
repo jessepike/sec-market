@@ -10,7 +10,7 @@ Nothing needs a person. Checked against the code on 2026-12-02.
 
 | Time (UTC) | What happens |
 |---|---|
-| 05:17 | Vercel `/api/dispatch` starts `subscription-collector.yml`. It runs up to 120 minutes (Dec 2: 107) |
+| 05:17 | Vercel `/api/dispatch` starts `subscription-collector.yml`. It runs up to 150 minutes (D-169; Dec 16: 77) |
 | after collection | The publisher starts, dispatches the release gate on `main` code, and exits |
 | gate done | `/api/finish-gate` (every 10 min) starts the publisher again; it stages, checks bytes, promotes and verifies securitymarketpulse.com, then copies accepted data to `preview` |
 | by 10:30 | Data should be live. If not, the watchdog warns at 10:41 |
@@ -25,7 +25,7 @@ fast-forward of `main` and the next gated publisher run.
 
 | Workflow | Starts on | Does | Limit |
 |---|---|---|---|
-| `subscription-collector.yml` | Vercel dispatch 05:17; backup schedule 05:17 and 09:47; doctor retry | Daily collection and AI step | 120 min |
+| `subscription-collector.yml` | Vercel dispatch 05:17; backup schedule 05:17 and 09:47; doctor retry | Daily collection and AI step | 150 min |
 | `subscription-publisher.yml` | Collector finished; finish-gate; doctor; 16:23 schedule | Dispatches the gate, then publishes its artifact | 55 min |
 | `market-release-gate.yml` | Publisher dispatch | Independent rebuild, 80 SEC claims, tests, exact artifact | 90 min |
 | `market-gate-rehearsal.yml` | Code push to `preview` | The gate's rebuild on candidate code, receipt only | 90 min |

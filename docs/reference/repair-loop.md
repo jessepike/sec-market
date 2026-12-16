@@ -69,7 +69,7 @@ Each run:
 The owner allowed this on 2026-11-14 (D-151: "Yes, including workflow limits").
 
 - Routine code and data fixes: yes, through preview; `auto-promote.yml` promotes them (D-165).
-- Job time limits in `.github/workflows/`: yes, up to 120 minutes for the collector, with
+- Job time limits in `.github/workflows/`: yes, up to 150 minutes for the collector (D-169), with
   `Owner-Review: required` in the commit.
 - Never alone: the gate's checks or its daily attempt budget, the certification chain, secrets,
   content rules, anything a reader would notice. Those wait for the owner with a recommendation.

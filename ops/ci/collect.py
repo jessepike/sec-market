@@ -66,7 +66,9 @@ spec.loader.exec_module(session_runtime)
 # mostly in the snapshot (1304 s Dec 11 to 1812 s Dec 14). The job also spends about
 # 390 s before this step starts, which 6900 did not leave room for. A shorter
 # collection records fewer sources; a cancelled job records nothing.
-STEP_SECONDS = 6600
+# D-169 (2026-12-16, owner): the job limit rose to 150 minutes, so the step rose by the
+# same 1800 s and the full 35-minute collection fits again with the measured reserve.
+STEP_SECONDS = 8400
 POST_COLLECTION_RESERVE_SECONDS = 5100
 MINIMUM_COLLECTION_SECONDS = 300
 # D-156 (2026-11-30, Jess): the collection window is 35 minutes, not 20.
