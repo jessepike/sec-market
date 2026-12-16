@@ -15,7 +15,7 @@ jobs:
   initialize:
     if: github.repository == 'jessepike/sec-market' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bootstrap-account]'))
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35 # the guard tests take about 8 minutes; the device code lasts 15
     permissions:
       contents: read
       checks: write
