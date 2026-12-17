@@ -247,7 +247,10 @@ export function plan(finding, obs, cfg = {}) {
       if (finding.retryReady) {
         // A run that failed before it reached the gate (e.g. npm install timed out) gets one more start.
         const tries = obs.pubs.filter(p => p.sha === obs.mainSha && at(p.created) >= at(finding.gateDone))
-        const reachedGate = tries.some(p => p.conclusion !== 'failure' || obs.gates.some(g => at(g.created) >= at(p.created)))
+        // Reaching the gate means a gate run started after it. A publisher that only closed the
+        // old failed gate as GATE_SUPERSEDED succeeds without one (Dec 17: run 50032992493 did,
+        // and the doctor then waited a day with main's fix untested).
+        const reachedGate = tries.some(p => obs.gates.some(g => at(g.created) >= at(p.created)))
         if (reachedGate || tries.length >= 2)
           return { step: 'none', why: 'The publisher already ran for main\'s new code', escalate: 'repair' }
         if (tries.length) return { step: 'publish', why: 'The publisher failed before the gate on main\'s new code; start it once more' }

@@ -287,8 +287,23 @@ test('Dec 11: a passed gate superseded because main moved gets one gate start fo
     obs = at('2026-11-13T10:00:00Z', { extra, mainSha: M })
     obs.pubs.forEach(p => { if (p.id === 61) p.sha = M })
     const g = diagnose(obs).findings.find(x => x.code === 'GATE_BUDGET_USED')
-    assert.equal(plan(g, obs).step, 'none', 'already started once for main\'s code')
+    assert.equal(plan(g, obs).step, 'publish', 'one start that reached no gate gets one more (Dec 17)')
+    obs.pubs = [{ ...obs.pubs.find(p => p.id === 61), id: 63, created: '2026-11-13T09:35:00Z' }, ...obs.pubs]
+    assert.equal(plan(g, obs).step, 'none', 'two starts for main\'s code: stop')
   } finally { runs.gate.pop() }
+})
+
+const ms = s => Date.parse(s)
+
+test('Dec 17: a publisher that only closed the old failed gate as superseded gets one more start', () => {
+  const f = { code: 'GATE_BUDGET_USED', retryReady: true, gateDone: '2026-11-12T21:00:00Z' }
+  const obs = at('2026-11-12T23:00:00Z', { mainSha: M })
+  const pub = (id, created) => ({ id, event: 'workflow_dispatch', created, updated: created, status: 'completed', conclusion: 'success', sha: M })
+  obs.gates = obs.gates.filter(g => ms(g.created) < ms('2026-11-12T21:00:00Z'))
+  obs.pubs = [pub(80, '2026-11-12T21:30:00Z')]
+  assert.equal(plan(f, obs).step, 'publish', 'it succeeded but no gate started: start once more')
+  obs.pubs = [pub(81, '2026-11-12T21:45:00Z'), ...obs.pubs]
+  assert.deepEqual([plan(f, obs).step, plan(f, obs).escalate], ['none', 'repair'], 'two starts without a gate: hand to repair')
 })
 
 test('Dec 3: a publisher that failed before the gate (npm timeout) on main\'s new code gets one more start', () => {
