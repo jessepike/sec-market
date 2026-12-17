@@ -481,6 +481,21 @@ class SeparateFreshnessHistoryTests(unittest.TestCase):
             broken['documentReviewResolutions'][0]['resolvedAt'] = '2026-10-21T00:00:00Z'
             with self.assertRaises(ValueError):  # hash no longer holds: nothing is trusted
                 build(broken, True)
+        # The carried marker is resolved without re-verifying its original receipt.
+        build_from_old = lambda trust: build_snapshot(self.f.contract, plan, reviewed, self.f.store, self.f.time,
+                                                      previous=old, continuity=continuity, trust_previous=trust)
+        real_marker = snapshot_module.verify_document_marker
+        marker_calls = []
+        with patch.object(snapshot_module, 'verify_document_marker',
+                          side_effect=lambda *a, **k: marker_calls.append(1) or real_marker(*a, **k)):
+            full = build_from_old(False)
+            full_calls = len(marker_calls)
+            marker_calls.clear()
+            trusted_build = build_from_old(True)
+        self.assertEqual(trusted_build, full)
+        self.assertEqual(len(trusted_build['documentReviewResolutions']), 1)
+        self.assertGreater(full_calls, 0)
+        self.assertEqual(marker_calls, [])
 
     def test_same_primary_bytes_after_failure_resolve_marker_without_model_or_new_facts(self):
         self.f.run_pipeline(fixtures.FakeAgent()); self.migrate()

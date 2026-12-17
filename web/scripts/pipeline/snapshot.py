@@ -69,9 +69,12 @@ def verify_document_marker(item, store, memo=None):
     return receipt
 
 
-def document_resolution(item, receipt, resolved_at, store, memo=None):
+def document_resolution(item, receipt, resolved_at, store, memo=None, original=None):
+    """original: the marker's own receipt, when the caller already holds it verified
+    (the collector, for markers its previous snapshot carried); otherwise verified here."""
     from retained_audit import reference, current_transport, index_for
-    original = verify_document_marker(item, store, memo)
+    if original is None:
+        original = verify_document_marker(item, store, memo)
     origin = {'runId': receipt['runId'], 'taskId': receipt['taskId'], 'attemptId': receipt['attemptId'], 'receipt': reference(receipt)}
     resolved, policy, source, view, partitions = _verified_receipt(store, origin, receipt['sourceId'], resolved_at, memo)
     require(resolved == receipt and receipt['sourceId'] == item['sourceId'] and receipt['supplierId'] == item['supplierId'],
@@ -316,7 +319,14 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
         receipt = current_receipts.get(item['sourceId'])
         if receipt is not None:
             try:
-                document_resolutions[digest(item)] = document_resolution(item, receipt, now, store, memo)
+                original = None
+                if digest(item) in trusted:
+                    # Dec 17: skipping the queue check alone moved its cost here (revalidation
+                    # 280 s to 1145 s), since each attempt re-verified the marker's receipt.
+                    from retained_audit import resolve_origin
+                    from separation import original_contract
+                    original = resolve_origin(store, item['origin'], original_contract(store, item['origin']), item['sourceId'])
+                document_resolutions[digest(item)] = document_resolution(item, receipt, now, store, memo, original=original)
             except (ValueError, KeyError, TypeError):
                 pass
     queue = [item for item in queue if item.get('kind') != 'source_document_revalidation' or
