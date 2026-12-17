@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 const primaryRelease = 'https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquire-varonis-creating-global-leader-data-and-ai-security'
 
@@ -8,6 +8,22 @@ for (const width of [1440, 390]) {
     await page.goto('/')
     await page.locator('.desk-counts').getByRole('button', { name: /Acquisitions & divestitures/ }).click()
     const agreement = page.locator('#tracker-changed .desk-line').filter({ hasText: 'Proofpoint acquiring Varonis' })
+    // The front page keeps the last 30 days. The deal's newest dated entry is the 2026-11-16
+    // proxy filing, so from 2026-12-17 the line is rightly gone (gate 49932501909 failed on
+    // that alone). Then only the supplier record, which keeps every dated event, is checked.
+    const note = await page.locator('.desk-counts-note').innerText()
+    const lastChecked = note.match(/Last 30 days to (\d{4}-\d\d-\d\d)/)?.[1]
+    expect(lastChecked).toBeTruthy()
+    const inWindow = Date.parse(lastChecked!) - Date.parse('2026-11-16') <= 30 * 86400000
+    if (!inWindow) {
+      await expect(agreement).toHaveCount(0)
+      await page.goto('/market/')
+      await page.locator('#event-timeline summary').filter({ hasText: /Read all \d+ entries/ }).click()
+      await page.locator('#event-timeline details li').filter({ hasText: 'DEFM14A' })
+        .getByRole('button', { name: 'Varonis Systems', exact: true }).first().click()
+      await expectRecord(page)
+      return
+    }
     await expect(agreement).toHaveCount(1)
     await expect(agreement).toBeVisible()
     await expect(agreement.locator('time').first()).toHaveAttribute('datetime', /^2026-1\d-\d\d$/)
@@ -25,6 +41,11 @@ for (const width of [1440, 390]) {
     await page.keyboard.press('Escape')
     await expect(event).toBeHidden()
     await agreement.getByRole('link', { name: 'Varonis Systems', exact: true }).click()
+    await expectRecord(page)
+  })
+}
+
+async function expectRecord(page: Page) {
     const record = page.getByRole('dialog', { name: 'Varonis Systems, Inc.' })
     await expect(record).toBeVisible()
     const ownership = record.locator('.desk-fact').filter({ hasText: 'Ownership' })
@@ -36,5 +57,4 @@ for (const width of [1440, 390]) {
     await expect(datedEvent).toContainText('definitive agreement')
     await expect(datedEvent).toContainText('separate companies until closing')
     await expect(datedEvent.locator('.desk-sources a')).toHaveAttribute('href', primaryRelease)
-  })
 }
