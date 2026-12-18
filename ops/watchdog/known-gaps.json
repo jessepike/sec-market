@@ -79,6 +79,9 @@
     "trustwave:official:1": "SOURCE_BINDING_UNVERIFIED",
     "varonis:sec_documents": "SEC_INDEX_REMOVED_WITHIN_RETENTION: a filing index SEC listed was later removed",
     "veracode:official:1": "SOURCE_BINDING_UNVERIFIED",
-    "zenity:official:1": "SOURCE_BINDING_UNVERIFIED"
+    "zenity:official:1": "SOURCE_BINDING_UNVERIFIED",
+    "checkpoint-sase:official:2": "'Unexpected source response status' on the press-release sitemap on two daily runs to Dec 17; Check Point news still arrives through checkpoint-sase:official:1 and SEC filings",
+    "snyk:official:1": "HTTP_404 on snyk.io/sitemap-index.xml on two daily runs to Dec 17; the sitemap appears to have moved. A replacement URL is a contract change",
+    "upwind:official:1": "HTTP_429 (rate limited) on the upwind.io sitemap on two daily runs to Dec 17"
   }
 }
