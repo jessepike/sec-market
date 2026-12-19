@@ -15,7 +15,7 @@ jobs:
   initialize:
     if: github.repository == 'jessepike/sec-market' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bootstrap-account]'))
     runs-on: ubuntu-latest
-    timeout-minutes: 35 # the guard tests take about 8 minutes; the device code lasts 15
+    timeout-minutes: 25 # the guard tests take seconds; the device code lasts 15
     permissions:
       contents: read
       checks: write
@@ -30,8 +30,13 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/smp-cli" --no-save --package-lock=false @openai/codex@0.163.0
           echo "$RUNNER_TEMP/smp-cli/node_modules/.bin" >> "$GITHUB_PATH"
+      # Only the guards for this job, so the one-time code appears in about a minute.
+      # The full suite already ran on this exact code in web CI (Dec 19: the owner
+      # waited on an 8-minute run of every test before the code showed).
       - name: Verify bootstrap and persistence guards
-        run: python3 -m unittest discover -s ops/ci -p 'test_*.py' -v
+        run: |
+          python3 -m unittest discover -s ops/ci -p 'test_bootstrap.py' -v
+          python3 -m unittest discover -s ops/ci -p 'test_auth_store.py' -v
       - name: Official dedicated sign-in and protected auth persistence
         env:
           GH_TOKEN: ${{ github.token }}

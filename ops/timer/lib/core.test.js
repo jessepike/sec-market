@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, createVerify } from 'node:crypto'
-import { appJwt, authorized, config, dataAgeHours, dispatch, githubToken, readWatchState, watch, ISSUE_TITLE, TIMER_TITLE, LOGIN_ANNOTATION } from './core.js'
+import { appJwt, authorized, config, dataAgeHours, dispatch, githubToken, readWatchState, watch, ISSUE_TITLE, TIMER_TITLE, LOGIN_ANNOTATION, LOGIN_RENEW_DAYS } from './core.js'
 
 const env = { CRON_SECRET: 's', GITHUB_TOKEN: 't', GITHUB_REPO: 'jessepike/sec-market',
               WORKFLOW_FILE: 'subscription-collector.yml', DATA_URL: 'https://securitymarketpulse.com/daily-coverage.json' }
@@ -139,6 +139,14 @@ test('ChatGPT login expiry is read from the collection job annotation', async ()
   assert.match(gh.writes()[0].body.body, /dedicated subscription account setup/)
   const other = fakeGitHub({ annotations: { 10: [{ title: LOGIN_ANNOTATION, message: 'SUBSCRIPTION_LIMIT_REACHED' }] } })
   assert.deepEqual((await watch(config(env), other.fetcher, NOW)).problems, [])
+})
+
+test('a sign-in older than the renewal age warns before it expires', async () => {
+  const day = 86400000
+  const old = fakeGitHub({ runs: [run(1, { updated_at: new Date(NOW - (LOGIN_RENEW_DAYS + 1) * day).toISOString() })] })
+  assert.deepEqual((await watch(config(env), old.fetcher, NOW)).problems, ['CHATGPT_LOGIN_AGING'])
+  const recent = fakeGitHub({ runs: [run(1, { updated_at: new Date(NOW - (LOGIN_RENEW_DAYS - 1) * day).toISOString() })] })
+  assert.deepEqual((await watch(config(env), recent.fetcher, NOW)).problems, [])
 })
 
 test('an open alert is updated while unhealthy and closed on recovery', async () => {

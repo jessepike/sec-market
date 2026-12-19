@@ -23,12 +23,24 @@ export async function loginRenewedSince(gh, repo, since) {
   }
   return false
 }
+// Sign-ins have lasted 22 days (Oct 22 to Nov 13) and 31 days (Nov 13 to Dec 14).
+// Warn the owner at 20 days so the renewal happens before the AI step stops,
+// not days after (Dec 14-19: five days with no news read).
+export const LOGIN_RENEW_DAYS = 20
+export async function lastSignIn(gh, repo) {
+  try {
+    const { workflow_runs: runs = [] } = await gh(`/repos/${repo}/actions/workflows/${LOGIN_RENEWALS[0]}/runs?status=success&per_page=1`)
+    const t = Date.parse(runs[0]?.updated_at)
+    return Number.isFinite(t) ? t : null
+  } catch { return null }
+}
 const LOGIN_REASONS = new Set(['CHATGPT_SUBSCRIPTION_LOGIN_REQUIRED', 'CHATGPT_SIGN_IN_AGAIN'])
 export const PROBLEMS = {
   DATA_STALE: 'The published data is older than the limit, or could not be read.',
   DELIVERY_LATE: 'Today\'s collection is not on the site and it should be by now.',
   RUN_FAILED: 'The latest daily collector run failed.',
   NO_RECENT_RUN: 'No daily collector run has started within the limit.',
+  CHATGPT_LOGIN_AGING: `The ChatGPT login used for AI extraction is over ${LOGIN_RENEW_DAYS} days old and may expire soon. Ask a Claude thread to renew it: it pushes ops/ci/bootstrap-request.json and posts the one-time code.`,
   CHATGPT_LOGIN_EXPIRED: 'The ChatGPT login used for AI extraction has expired. Sign in again with the "dedicated subscription account setup" workflow (ops/ci/bootstrap.py).',
 }
 
@@ -149,6 +161,10 @@ export async function inspect(cfg, gh, fetcher = fetch, now = Date.now()) {
     const notes = await gh(`/repos/${cfg.GITHUB_REPO}/check-runs/${latest.job.id}/annotations?per_page=50`)
     if (notes.some(n => n.title === LOGIN_ANNOTATION && LOGIN_REASONS.has(String(n.message).trim()))
         && !(await loginRenewedSince(gh, cfg.GITHUB_REPO, latest.job.completed_at))) problems.push('CHATGPT_LOGIN_EXPIRED')
+  }
+  if (!problems.includes('CHATGPT_LOGIN_EXPIRED')) {
+    const signedIn = await lastSignIn(gh, cfg.GITHUB_REPO)
+    if (signedIn !== null && now - signedIn > LOGIN_RENEW_DAYS * 86400000) problems.push('CHATGPT_LOGIN_AGING')
   }
   return { problems, age, runUrl: latest?.run.html_url ?? null }
 }
