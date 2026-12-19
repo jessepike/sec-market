@@ -458,3 +458,26 @@ class CollectedContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             probe.collected_contract(self.new, self.read, "2026-11-30T20:00:00Z", self.NOW, 30)
 
+
+
+class PromotionInFlightTests(unittest.TestCase):
+    def test_release_in_flight_is_read_again_and_a_lasting_difference_still_fails(self):
+        from unittest.mock import patch
+        waits = []
+        calls = iter([ValueError(probe.IN_FLIGHT), {"reasons": []}])
+        def fake(*args):
+            item = next(calls)
+            if isinstance(item, Exception): raise item
+            return item
+        with patch.object(probe, "inspect", side_effect=fake):
+            self.assertEqual(probe.inspect_settled({}, None, None, None, sleep=waits.append), {"reasons": []})
+        self.assertEqual(waits, [90])
+        waits.clear()
+        with patch.object(probe, "inspect", side_effect=ValueError(probe.IN_FLIGHT)):
+            with self.assertRaisesRegex(ValueError, "differs from accepted artifact bytes"):
+                probe.inspect_settled({}, None, None, None, sleep=waits.append)
+        self.assertEqual(waits, [90, 90])
+        with patch.object(probe, "inspect", side_effect=ValueError("ACCEPTED_GATE_AUTHORITY_REQUIRED")):
+            with self.assertRaises(ValueError):
+                probe.inspect_settled({}, None, None, None, sleep=waits.append)
+        self.assertEqual(waits, [90, 90], "other failures are not retried")

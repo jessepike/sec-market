@@ -321,6 +321,26 @@ def get_json(url, *, expected=None):
         return json.loads(body)
 
 
+# A release in flight moves the accepted head a few minutes before the live
+# bytes change (Dec 18: probe at 22:26:28, release 58 live at 22:28:56). Look
+# again after a pause before calling it a failure; a lasting difference still fails.
+PROMOTION_SETTLE_WAITS = (90, 90)  # the job limit is 5 min
+IN_FLIGHT = "Production coverage differs from accepted artifact bytes"
+
+
+def inspect_settled(contract, read_archive, now, authority, sleep=None):
+    import time
+    sleep = sleep or time.sleep
+    for wait in PROMOTION_SETTLE_WAITS + (None,):
+        try:
+            return inspect(contract, read_archive, get_json, now, authority)
+        except ValueError as error:
+            if str(error) != IN_FLIGHT or wait is None:
+                raise
+            print(f"::notice title=probe::live coverage not yet the accepted release; looking again in {wait} s", file=sys.stderr)
+            sleep(wait)
+
+
 def inspect_collection(contract, read_archive, now, authority):
     """Check the installed Actions clock separately from source completeness.
 
@@ -610,7 +630,7 @@ def main():
             result["reasons"] += inspect_corrections(context, read_archive, result["runId"])
             result["healthy"] = not result["reasons"]
         if contract["publication"]["enabled"]:
-            publication = inspect(contract, read_archive, get_json, now, authority)
+            publication = inspect_settled(contract, read_archive, now, authority)
             result["reasons"] = list(dict.fromkeys(result["reasons"] + publication["reasons"]))
         if pending:
             result["reasons"].append(pending)
