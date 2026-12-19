@@ -121,6 +121,17 @@
     "rung": 1
   },
   {
+    "id": "EV-filing-okta-0001660134-26-000089",
+    "supplierId": "okta",
+    "date": "2026-12-18",
+    "type": "exec-change",
+    "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-18.",
+    "evidenceIds": [
+      "TR-filing-okta-0001660134-26-000089"
+    ],
+    "rung": 1
+  },
+  {
     "id": "EV-filing-okta-0001660134-26-000072",
     "supplierId": "okta",
     "date": "2026-09-18",
@@ -194,6 +205,17 @@
     "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-12.",
     "evidenceIds": [
       "TR-filing-sailpoint-0002030781-26-000015"
+    ],
+    "rung": 1
+  },
+  {
+    "id": "EV-filing-s1-0001104659-26-139128",
+    "supplierId": "s1",
+    "date": "2026-12-18",
+    "type": "exec-change",
+    "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-18.",
+    "evidenceIds": [
+      "TR-filing-s1-0001104659-26-139128"
     ],
     "rung": 1
   },
