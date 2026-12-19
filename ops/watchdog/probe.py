@@ -324,6 +324,7 @@ def get_json(url, *, expected=None):
 # A release in flight moves the accepted head a few minutes before the live
 # bytes change (Dec 18: probe at 22:26:28, release 58 live at 22:28:56). Look
 # again after a pause before calling it a failure; a lasting difference still fails.
+COLLECTION_IN_FLIGHT_SECONDS = 165 * 60  # the collector job limit (D-169) plus queueing
 PROMOTION_SETTLE_WAITS = (90, 90)  # the job limit is 5 min
 IN_FLIGHT = "Production coverage differs from accepted artifact bytes"
 
@@ -348,10 +349,21 @@ def inspect_collection(contract, read_archive, now, authority):
     The archive's trigger is compared with GitHub's own run metadata.
     """
     problems = []
+    runs = authority._api("actions/workflows/subscription-collector.yml/runs?branch=main&per_page=20")["workflow_runs"]
+    # A timer collection still inside its job limit is not a failure (Dec 18 and
+    # 19: the 05:4x watchdog ran during the 05:17 collection and alerted). Judge
+    # the previous timer run and leave the collector head, which is mid-run, alone.
+    in_flight = next((run for run in runs if run.get("head_branch") == "main" and timer.trusted_run(run)
+                      and run.get("status") in ("queued", "in_progress")
+                      and 0 <= (instant(now) - instant(run["created_at"])).total_seconds() <= COLLECTION_IN_FLIGHT_SECONDS), None)
+    if in_flight:
+        runs = [run for run in runs if run is not in_flight]
     collector = read_archive("heads/cloud-collector.json")
     result = collector.get("result", {})
     run_id = result.get("githubRunId")
-    if not str(run_id).isdigit():
+    if in_flight:
+        pass
+    elif not str(run_id).isdigit():
         problems.append("COLLECTOR_RUN_ID_MISSING")
     else:
         run = authority._api(f"actions/runs/{run_id}")
@@ -361,7 +373,6 @@ def inspect_collection(contract, read_archive, now, authority):
             problems.append("COLLECTOR_GITHUB_IDENTITY_DIFFERS")
         if collector.get("phase") != "finish" or run.get("status") != "completed":
             problems.append("COLLECTOR_DID_NOT_FINISH")
-    runs = authority._api("actions/workflows/subscription-collector.yml/runs?branch=main&per_page=20")["workflow_runs"]
     scheduled = latest_timer_collection(authority, runs)
     if not scheduled:
         problems.append("NO_ACTUAL_SCHEDULED_COLLECTION")

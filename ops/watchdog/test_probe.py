@@ -70,6 +70,16 @@ class ScheduledCollectionTests(unittest.TestCase):
         self.assertTrue(result["healthy"])
         self.assertEqual(result["scheduledRunUrl"], self.scheduled["html_url"])
 
+    def test_timer_collection_still_running_is_not_a_failure(self):
+        running = dict(self.scheduled, id=131, status="in_progress", conclusion=None, created_at="2026-10-23T03:50:00Z")
+        self.runs = [running, self.scheduled]
+        self.entries["heads/cloud-collector.json"]["result"].pop("githubRunId", None)
+        result = self.inspect()
+        self.assertTrue(result["healthy"], result["reasons"])
+        self.assertEqual(result["scheduledRunUrl"], self.scheduled["html_url"])
+        running["created_at"] = "2026-10-23T01:00:00Z"  # past the job limit: judged as before
+        self.assertIn("SCHEDULED_COLLECTION_FAILED_OR_UNFINISHED", self.inspect()["reasons"])
+
     def test_dispatch_success_cannot_substitute_for_a_timer(self):
         self.runs = []
         self.assertIn("NO_ACTUAL_SCHEDULED_COLLECTION", self.inspect()["reasons"])
