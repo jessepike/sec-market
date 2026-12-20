@@ -112,5 +112,42 @@ class PushRetryTests(unittest.TestCase):
         self.assertEqual(waits, [20, 60])
 
 
+
+class ManifestPartsTests(unittest.TestCase):
+    def test_large_manifest_is_split_and_reads_back_as_the_same_logical_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            files = [{'key': f'state/objects/{i:064x}', 'sha256': f'{i:064x}', 'bytes': i} for i in range(500)]
+            manifest = {'schemaVersion': 1, 'files': files}
+            archive.write_manifest(root, manifest, part_bytes=10_000)
+            self.assertGreater(len(list((root / archive.MANIFEST_PARTS_DIR).iterdir())), 2)
+            self.assertLess((root / 'archive-manifest.json').stat().st_size, 10_000)
+            self.assertEqual(digest(archive.read_manifest(root)), digest(manifest))
+            # Shrinking back to one file removes the parts.
+            small = {'schemaVersion': 1, 'files': files[:3]}
+            archive.write_manifest(root, small, part_bytes=10_000)
+            self.assertFalse((root / archive.MANIFEST_PARTS_DIR).exists())
+            self.assertEqual(archive.read_manifest(root), small)
+            # A changed part is refused.
+            archive.write_manifest(root, manifest, part_bytes=10_000)
+            part = root / archive.MANIFEST_PARTS_DIR / '0001.json'
+            part.write_bytes(part.read_bytes().replace(b'"bytes":1', b'"bytes":9', 1))
+            with self.assertRaises(Exception):
+                archive.read_manifest(root)
+
+    def test_push_and_restore_round_trip_with_parts(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(archive, 'MANIFEST_PART_BYTES', 2_000):
+            base = Path(tmp)
+            remote = base / 'remote.git'
+            subprocess.run(['git', 'init', '-q', '--bare', str(remote)], check=True)
+            state = LocalStore(base / 'state')
+            for i in range(40):
+                state.put(f'evidence {i}'.encode())
+            pushed = GitArchive(base / 'mirror', str(remote)).push(state)
+            self.assertTrue((base / 'mirror' / archive.MANIFEST_PARTS_DIR).exists())
+            restored = GitArchive(base / 'mirror2', str(remote)).restore(base / 'restored')
+            self.assertEqual(restored['manifestSha256'], pushed['manifestSha256'])
+            self.assertEqual(restored['files'], pushed['files'])
+
 if __name__ == '__main__':
     unittest.main()

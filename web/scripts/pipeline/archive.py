@@ -51,6 +51,61 @@ def _digest_file(path):
     return result
 
 
+# GitHub refuses any file over 100 MiB. The file list passed that on Dec 20
+# (104.3 MB with about 580,000 entries), and every archive push was declined.
+# A large list is stored in parts; the logical manifest, and so every recorded
+# manifestSha256, is the same as before. Small archives keep the single file.
+MANIFEST_PART_BYTES = 40_000_000
+MANIFEST_PARTS_DIR = "archive-manifest-parts"
+
+
+def write_manifest(root, manifest, part_bytes=None):
+    root = Path(root)
+    part_bytes = part_bytes or MANIFEST_PART_BYTES
+    parts_dir = root / MANIFEST_PARTS_DIR
+    if parts_dir.exists():
+        shutil.rmtree(parts_dir)
+    raw = canonical(manifest)
+    if len(raw) <= part_bytes:
+        (root / "archive-manifest.json").write_bytes(raw)
+        return
+    parts, chunk, size = [], [], 2
+    def flush():
+        body = canonical(chunk)
+        key = f"{MANIFEST_PARTS_DIR}/{len(parts):04d}.json"
+        parts_dir.mkdir(parents=True, exist_ok=True)
+        (root / key).write_bytes(body)
+        parts.append({"key": key, "sha256": digest(body), "bytes": len(body)})
+    for item in manifest["files"]:
+        entry = len(canonical(item)) + 1
+        if chunk and size + entry > part_bytes:
+            flush()
+            chunk, size = [], 2
+        chunk.append(item)
+        size += entry
+    if chunk:
+        flush()
+    index = {"schemaVersion": 2, "logicalSchemaVersion": manifest["schemaVersion"], "parts": parts}
+    (root / "archive-manifest.json").write_bytes(canonical(index))
+
+
+def read_manifest(root):
+    root = Path(root)
+    manifest = json.loads((root / "archive-manifest.json").read_text())
+    if manifest.get("schemaVersion") != 2:
+        return manifest
+    files = []
+    for part in manifest["parts"]:
+        key = part["key"]
+        require(type(key) is str and re.fullmatch(MANIFEST_PARTS_DIR + r"/[0-9]{4}\.json", key), "Archive manifest part path invalid")
+        path = root / key
+        require(not path.is_symlink(), "Archive symlink prohibited")
+        body = path.read_bytes()
+        require(digest(body) == part["sha256"] and len(body) == part["bytes"], "Archive manifest part differs")
+        files.extend(json.loads(body))
+    return {"schemaVersion": manifest["logicalSchemaVersion"], "files": files}
+
+
 class GitArchive:
     def __init__(self, mirror, remote, branch="data/archive"):
         require(branch == "data/archive", "Evidence must use the dedicated archive ref")
@@ -187,7 +242,7 @@ class GitArchive:
                         destination.write_bytes(body)
                     _SEEN[_stat_key(destination)] = (digest(body), len(body))
                 files.append({"key": "state/" + key, "sha256": digest(body), "bytes": len(body)})
-            old_files = json.loads(previous.read_text())["files"] if previous.exists() else []
+            old_files = read_manifest(self.root)["files"] if previous.exists() else []
             # An incomplete local restore must never delete remote evidence.
             keys = {f["key"] for f in files}
             for item in old_files:
@@ -196,7 +251,7 @@ class GitArchive:
                     files.append(item)
             files.sort(key=lambda f: f["key"])
             manifest = {"schemaVersion": 1, "files": files}
-            previous.write_bytes(canonical(manifest))
+            write_manifest(self.root, manifest)
             # Archive commits contain no app and explicitly disable Git deployments.
             (self.root / "vercel.json").write_bytes(canonical({"git": {"deploymentEnabled": False}}))
             (self.root / "web").mkdir(exist_ok=True)
@@ -215,7 +270,7 @@ class GitArchive:
     @staticmethod
     def verify(root, expected_manifest=None):
         root = Path(root).resolve()
-        manifest = json.loads((root / "archive-manifest.json").read_text())
+        manifest = read_manifest(root)
         if expected_manifest:
             require(digest(manifest) == expected_manifest, "Remote archive root differs")
         for item in manifest["files"]:
