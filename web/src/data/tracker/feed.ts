@@ -57,7 +57,8 @@ export interface FeedEntry {
 
 const yearItems = yearChanges()
 const ownership = (item: ChangeItem) => item.type === 'acquisition' || item.type === 'divestiture'
-const score = (item: ChangeItem) => { const f = eventFact(item); return (ownership(item) ? 4 : 0) + (f.amount ? 2 : 0) + (f.line.endsWith('…') ? 0 : 1) }
+// A running total ("Total funding") never leads over the round announced with it (IL-020).
+const score = (item: ChangeItem) => { const f = eventFact(item); return (ownership(item) ? 4 : 0) + (f.amount ? 2 : 0) + (f.line.endsWith('…') ? 0 : 1) - (f.line === 'Total funding' ? 1 : 0) }
 
 function entryFor(unit: { key: string; groupId: string; items: ChangeItem[] }): FeedEntry | null {
   const newest = unit.items.slice().sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))

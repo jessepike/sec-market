@@ -158,6 +158,8 @@ function funding(text: string): EventFact {
   const stage = text.match(/\b(Series [A-Z](?:\s(?:extension|\d))?|growth[- ]equity(?: investment)?|growth financing|seed|strategic funding round|equity round)\b/i)?.[1]
   const lead = text.match(/led by (?:funds managed by )?([A-Z][^,.;]*?)(?=,| with| at | achieving| bringing| in [A-Z]|\.|$)/)?.[1]
   const valuation = text.match(/(?:valuation of (?:over |approximately )?|at a |its valuation to )\$(\d[\d.,]*)\s*(billion|million)/i)
+  // "brings total funding to $155 million" states money raised over the years, not a new round (IL-020).
+  if (!stage && /\btotal (?:funding|of)\b|\bto date\b/i.test(text)) return { line: 'Total funding', status: null, amount: amountWith(text, 'to date') }
   const amount = amountWith(text, 'raised')
   // "Ontario Teachers' Pension Plan has also agreed to make an investment into Proofpoint": name the investor.
   const investor = text.match(/^(?:The )?([A-Z][^,.;]*?) (?:has |have )?(?:also )?agreed to (?:make an investment|invest) in(?:to)?\b/)?.[1]

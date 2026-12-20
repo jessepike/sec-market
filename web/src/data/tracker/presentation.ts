@@ -143,8 +143,10 @@ export function countedUnits(items: ChangeItem[], pool: ChangeItem[] = items): C
   for (const a of deals) for (const b of deals) {
     if (a.id >= b.id) continue
     const linked = dealIds[a.id] !== undefined && dealIds[a.id] === dealIds[b.id]
-    const sameDay = a.date === b.date && (a.type !== 'funding' || b.type !== 'funding')
-      && (a.supplierId === b.supplierId || mentions(a, b.supplierId) || mentions(b, a.supplierId))
+    // Two funding rows join only when they are about the same company: one announcement (IL-020).
+    const sameDay = a.date === b.date && (a.type !== 'funding' || b.type !== 'funding'
+      ? a.supplierId === b.supplierId || mentions(a, b.supplierId) || mentions(b, a.supplierId)
+      : a.supplierId === b.supplierId)
     if (linked || sameDay) join(a.id, b.id)
   }
   for (const item of deals) { const earlier = dealParent(item, deals); if (earlier) join(item.id, earlier.id) }

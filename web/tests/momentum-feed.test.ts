@@ -122,3 +122,12 @@ test('a result stated in words keeps its figures whole: the line is cut at a cla
   // Deal lines keep the word-boundary cut: a list comma must not shorten them.
   assert.notEqual(eventFact({ type: 'divestiture', text: 'Optiv announced the sale of its advisory, consulting and managed services businesses to a buyer named in the release, effective next year.' }).line, 'Optiv announced the sale of its advisory…')
 })
+
+test('a running funding total is not shown as money raised in a round (IL-020)', () => {
+  const t = eventFact({ type: 'funding', text: 'brings Xage’s total funding to $155 million' })
+  assert.equal(t.line, 'Total funding'); assert.deepEqual(t.amount && [t.amount.text, t.amount.label], ['$155M', 'to date'])
+  assert.equal(eventFact({ type: 'funding', text: 'the company has secured a total of $460 million to date' }).line, 'Total funding')
+  assert.equal(eventFact({ type: 'funding', text: 'raised $300 million in Series C funding' }).amount?.label, 'raised')
+  const xage = feedEntries.filter(e => e.primary.supplierId === 'xage' && e.date === '2026-12-09')
+  if (xage.length) { assert.equal(xage.length, 1); assert.equal(xage[0].fact.amount?.text, '$65M') }
+})

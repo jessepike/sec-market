@@ -1,7 +1,7 @@
 ---
 project: Security Market Pulse
 stage: Operate
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Current state
@@ -21,9 +21,10 @@ history.
   Dec 1 late-evening collection.
 - Clean-day count toward the 30-day target is on the "Site health" issue in the private repo.
 
-- Improvement loop 2026-12-13: IL-017 (feed lines stated in words keep their figures whole) is on
-  `preview` with `Owner-Review: required` and waits for the owner's go on the private "Site
-  improvements" issue. Report: [2026-12-13.md](docs/active/improvement-loop/2026-12-13.md).
+- Improvement loop 2026-12-20: IL-020 (one company's funding rows on one day count as one round; a
+  running total reads "Total funding ... to date") is on `preview` with `Owner-Review: required` and
+  waits for the owner's go on the private "Site improvements" issue. Report:
+  [2026-12-20.md](docs/active/improvement-loop/2026-12-20.md).
 
 ## Biggest risk
 

@@ -97,3 +97,12 @@ test('growth measured in another currency is marked', () => {
   assert.equal(rows.find(r => r.supplier.id === 'trend-micro')!.currency, 'JPY')
   assert.ok(rows.filter(r => r.supplier.id !== 'trend-micro').every(r => r.currency === null))
 })
+
+test('two funding rows from one company on one day are one round; other companies stay apart (IL-020)', () => {
+  const units = countedUnits([
+    row('a', 'xage', '2026-12-09', 'funding', 'raised $65 million in a new equity financing led by GI Partners'),
+    row('b', 'xage', '2026-12-09', 'funding', 'brings Xage’s total funding to $155 million'),
+    row('c', 'cyera', '2026-12-09', 'funding', 'Cyera raised a round'),
+  ])
+  assert.deepEqual(units.map(u => [u.groupId, u.items.length]).sort(), [['funding', 1], ['funding', 2]])
+})
