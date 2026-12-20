@@ -82,5 +82,35 @@ class IncrementalArchiveTests(unittest.TestCase):
             GitArchive.verify(self.base / 'run' / 'archive')
 
 
+
+
+class PushRetryTests(unittest.TestCase):
+    def archive(self, results):
+        arch = GitArchive.__new__(GitArchive)
+        arch.remote_ref = 'refs/archive/market-evidence'
+        calls = iter(results)
+        def git(*args, check=True):
+            item = next(calls)
+            if isinstance(item, Exception):
+                raise item
+            return subprocess.CompletedProcess(args, item[0], b'', item[1])
+        arch._git = git
+        return arch
+
+    def test_transport_failure_is_retried_and_rejection_is_not(self):
+        waits = []
+        arch = self.archive([(128, b'fatal: the remote end hung up unexpectedly'),
+                             subprocess.TimeoutExpired('git', 1200), (0, b'')])
+        self.assertEqual(arch._push_with_retry(sleep=waits.append).returncode, 0)
+        self.assertEqual(waits, [20, 60])
+        waits.clear()
+        arch = self.archive([(1, b' ! [rejected] HEAD -> refs/archive/market-evidence (fetch first)')])
+        self.assertEqual(arch._push_with_retry(sleep=waits.append).returncode, 1)
+        self.assertEqual(waits, [])
+        arch = self.archive([(128, b'error')] * 3)
+        self.assertEqual(arch._push_with_retry(sleep=waits.append).returncode, 128)
+        self.assertEqual(waits, [20, 60])
+
+
 if __name__ == '__main__':
     unittest.main()

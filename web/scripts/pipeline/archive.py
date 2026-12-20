@@ -72,6 +72,30 @@ class GitArchive:
             require(result.returncode == 0, "GIT_ARCHIVE_OPERATION_FAILED")
         return result
 
+    # Dec 20: the 05:17 collection lost 74 minutes of work when one push failed
+    # with no other writer on the archive. A transport failure is retried; a
+    # real rejection (the remote moved) is not, since only a restore fixes it.
+    PUSH_RETRY_WAITS = (20, 60)
+    _REJECTED = re.compile(rb"non-fast-forward|fetch first|\[rejected\]|stale info")
+
+    def _push_with_retry(self, sleep=None):
+        import sys
+        import time
+        sleep = sleep or time.sleep
+        for wait in self.PUSH_RETRY_WAITS + (None,):
+            try:
+                pushed = self._git("push", "origin", "HEAD:" + self.remote_ref, check=False)
+            except subprocess.TimeoutExpired:
+                pushed = subprocess.CompletedProcess([], 124, b"", b"push timed out")
+            if not pushed.returncode:
+                return pushed
+            # Git's own message names the cause; it never holds archive content.
+            reason = re.sub(rb"https?://\S+", b"<remote>", pushed.stderr or b"")[-300:].decode("utf-8", "replace")
+            print(json.dumps({"archivePush": "failed", "returncode": pushed.returncode, "git": reason}), file=sys.stderr, flush=True)
+            if wait is None or self._REJECTED.search(pushed.stderr or b""):
+                return pushed
+            sleep(wait)
+
     def _open(self):
         self.root.mkdir(parents=True, exist_ok=True)
         if not (self.root / ".git").exists():
@@ -182,7 +206,7 @@ class GitArchive:
             changed = self._git("diff", "--cached", "--quiet", check=False).returncode
             if changed:
                 self._git("commit", "-m", "data(archive): retain evidence " + digest(manifest))
-                pushed = self._git("push", "origin", "HEAD:" + self.remote_ref, check=False)
+                pushed = self._push_with_retry()
                 if pushed.returncode:
                     raise ConflictError("ARCHIVE_PUSH_REJECTED_RETRY_AFTER_RESTORE")
             commit = self._git("rev-parse", "HEAD").stdout.decode().strip()
