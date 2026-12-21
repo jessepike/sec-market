@@ -267,6 +267,25 @@
       "weekOf": "2026-11-16"
     },
     {
+      "amountUsd": 1500000,
+      "checkedAt": "2026-12-21",
+      "company": "Extrordinas",
+      "companyUrl": "https://extrordinas.com/",
+      "confirmation": "source unreadable on 3 weekly tries",
+      "country": "US",
+      "foundVia": {
+        "issue": 271,
+        "name": "Return on Security",
+        "url": "https://www.returnonsecurity.com/p/security-funded-271"
+      },
+      "id": "extrordinas:2026-11-16:angel",
+      "lead": null,
+      "sourceKind": "announcement",
+      "sourceUrl": "https://www.businesswire.com/news/home/20261119946348/en/Extrordinas-Raises-%241.5-Million-to-Accelerate-End-to-End-Incident-Response",
+      "stage": "Angel",
+      "weekOf": "2026-11-16"
+    },
+    {
       "amountUsd": 15600000,
       "checkedAt": "2026-11-23",
       "company": "Cyabra",
@@ -1167,6 +1186,7 @@
   "postsProcessed": [
     267,
     268,
+    271,
     272,
     273
   ],
@@ -1174,10 +1194,9 @@
     "akamai-technologies:2026-11-09:convertible-notes": 1,
     "dreeze:2026-11-09:seed": 1,
     "enginsight:2026-11-02:venture-round": 1,
-    "extrordinas:2026-11-16:angel": 2,
-    "fraxis:2026-12-07:pre-seed-led-by-preseed-ventures": 1,
-    "white-circle:2026-12-07:series-a-led-by-dst-global": 1,
-    "xage-security:2026-12-07:series-c-led-by-gi-partners": 1
+    "fraxis:2026-12-07:pre-seed-led-by-preseed-ventures": 2,
+    "white-circle:2026-12-07:series-a-led-by-dst-global": 2,
+    "xage-security:2026-12-07:series-c-led-by-gi-partners": 2
   },
   "rounds": [
     {
@@ -1999,5 +2018,5 @@
     }
   ],
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-21"
 }
