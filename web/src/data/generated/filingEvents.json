@@ -187,17 +187,6 @@
     "rung": 1
   },
   {
-    "id": "EV-filing-okta-0001660134-25-000173",
-    "supplierId": "okta",
-    "date": "2025-12-19",
-    "type": "exec-change",
-    "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2025-12-19.",
-    "evidenceIds": [
-      "TR-filing-okta-0001660134-25-000173"
-    ],
-    "rung": 1
-  },
-  {
     "id": "EV-filing-sailpoint-0002030781-26-000015",
     "supplierId": "sailpoint",
     "date": "2026-06-12",
@@ -579,17 +568,6 @@
     "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-19. The filing describes it as: “On November 19, 2026, Insight Enterprises, Inc. (‘Insight’ or the ‘Company’) issued $750.0 million aggregate principal amount of 0.875% Convertible Senior Notes due 2031 (the ‘Notes’), which includes the full exercise by the initial purchasers of the Notes of their option to purchase an additional $100.0 million aggregate principal amount of Notes.”",
     "evidenceIds": [
       "TR-filing-insight-0000932696-26-000089"
-    ],
-    "rung": 1
-  },
-  {
-    "id": "EV-filing-insight-0000932696-25-000035",
-    "supplierId": "insight",
-    "date": "2025-12-19",
-    "type": "debt",
-    "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2025-12-19. The filing describes it as: “On December 19, 2025, Insight Enterprises, Inc. (‘Insight’) entered into a sixth amendment to credit agreement (the ‘Sixth Amendment’) with JPMorgan Chase Bank, N.A., as Administrative Agent (the ‘Agent’), the lenders party thereto, certain of Insight’s subsidiaries organized in the United States, the United Kingdom, the Netherlands and Australia, as additional borrowers (collectively with Insight, the ‘Borrowers’), and certain of Insight’s” …",
-    "evidenceIds": [
-      "TR-filing-insight-0000932696-25-000035"
     ],
     "rung": 1
   },
