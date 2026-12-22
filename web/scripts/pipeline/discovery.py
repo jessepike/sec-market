@@ -475,7 +475,10 @@ def delinea_index(source, url, body, highest_page, as_of):
         require(all(isinstance(child, IndexNode) or not child.strip() for child in icon.children)
                 and len(groups) == 1, 'Unknown Delinea disabled next icon contents')
         group = groups[0]
-        require(group.tag == 'g' and group.closed and group.attrs == {'id': 'chevron-right3_layer'},
+        # The group id is a page-builder counter: chevron-right3_layer until
+        # Dec 2026, chevron-right2_layer from Dec 20 (the icon is unchanged).
+        require(group.tag == 'g' and group.closed and set(group.attrs) == {'id'}
+                and re.fullmatch(r'chevron-right[0-9]{1,2}_layer', group.attrs['id']) is not None,
                 'Unknown Delinea disabled next icon group')
         paths = [child for child in group.children if isinstance(child, IndexNode)]
         require(all(isinstance(child, IndexNode) or not child.strip() for child in group.children)

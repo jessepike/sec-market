@@ -85,6 +85,15 @@ class HtmlV5DiscoveryTests(unittest.TestCase):
         self.assertFalse(v4['terminalProved'])
         self.assertNotIn('publisherLeadWarnings', v4)
 
+    def test_delinea_terminal_accepts_the_renumbered_icon_group_only(self):
+        body = delinea_terminal_page()
+        renumbered = body.replace(b'chevron-right3_layer', b'chevron-right2_layer', 1)
+        self.assertTrue(parse_source_html_index(delinea_source(), delinea_url(25), renumbered, 25, NOW)['terminalProved'])
+        for value in (b'chevron-left2_layer', b'chevron-right_layer', b'chevron-right2_layer" class="x'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                parse_source_html_index(delinea_source(), delinea_url(25),
+                                        body.replace(b'chevron-right3_layer', value, 1), 25, NOW)
+
     def test_delinea_terminal_rejects_missing_conflicting_or_hidden_control_state(self):
         body = delinea_terminal_page()
         no_next = delinea_terminal_page(include_next=False)
