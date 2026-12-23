@@ -34,15 +34,24 @@ const fonts = families.map(([name, weights]) => {
 
 // Use the same export functions offline and in the human-facing view.
 const context = { D, window:{} }
+vm.runInNewContext(read('market-agent.js'), context)
 vm.runInNewContext(read('agent.js'), context)
+const index = context.window.marketFiles.index()
+write('market-index.json',JSON.stringify(index,null,2))
+fs.mkdirSync('months',{recursive:true})
+for (const month of index.months) {
+  const rows = D.year.filter(e=>e.date.startsWith(month.id+'-'))
+  write(month.dataUrl, JSON.stringify(context.window.marketFiles.packet(rows,month.id),null,2))
+}
+write('market.json',JSON.stringify(context.window.marketFiles.packet(D.year,'All market events'),null,2))
 const { brief, markdown, guide } = context.window.pulseFiles
 const whole = brief(D.feed, 'All changes')
 write('snapshot.json', JSON.stringify({...D, about:whole.about, limits:whole.limits, window:whole.window},null,2))
 write('index.md', markdown(whole))
 write('llms.txt', guide())
 
-const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css','watch.css'].map(read)].join('\n')
-const script = ['const D = ' + json, ...[base+'explore.js','pulse.js','agent.js','watch-store.js','watch.js','human.js'].map(read)].join('\n;\n')
+const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css','watch.css','market.css'].map(read)].join('\n')
+const script = ['const D = ' + json, ...[base+'explore.js','pulse.js','market-agent.js','agent.js','watch-store.js','watch.js','market.js','human.js'].map(read)].join('\n;\n')
 if (/<\/script/i.test(script) || /<\/style/i.test(styles)) throw Error('Unexpected closing tag')
 new vm.Script(script)
 const document = `<!doctype html>
@@ -55,6 +64,8 @@ const document = `<!doctype html>
 <title>Security Market Pulse</title>
 <link rel="help" type="text/plain" title="Guide for agents" href="./llms.txt">
 <link rel="alternate" type="application/json" title="Snapshot through ${D.date}" href="./snapshot.json">
+<link rel="alternate" type="application/json" title="Market index" href="./market-index.json">
+<link rel="alternate" type="application/json" title="12 months of market events" href="./market.json">
 <link rel="alternate" type="text/markdown" title="30 days of supplier changes" href="./index.md">
 <link rel="license" href="${whole.about.licenseUrl}">
 <style>
@@ -70,5 +81,5 @@ ${script}
 </body>
 </html>`
 write('index.html', document)
-console.log('Packaged index.html, llms.txt, snapshot.json and index.md for ' + D.date)
+console.log('Packaged index.html, llms.txt, snapshot.json, index.md, market-index.json and market.json for ' + D.date)
 JS

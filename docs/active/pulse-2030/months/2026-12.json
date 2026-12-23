@@ -1,0 +1,511 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-12",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-12-18-1696f442",
+      "date": "2026-12-18",
+      "month": "2026-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-12-18",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-18.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000089/okta-20261217.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-18-db2e2543",
+      "date": "2026-12-18",
+      "month": "2026-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-12-18",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-18.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926139128/tm2632161d1_8k.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-17-7a9ac70e",
+      "date": "2026-12-17",
+      "month": "2026-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-12-17",
+          "text": "appointment of Padmanabhan Srinivasan to the company’s board of directors, effective as of December 17, 2026",
+          "url": "https://www.okta.com/newsroom/press-releases/okta-names-paddy-srinivasan-to-board-of-directors/",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-16-2f37b265",
+      "date": "2026-12-16",
+      "month": "2026-12",
+      "groupId": "funding",
+      "companyIds": [
+        "cyera"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "cyera",
+          "date": "2026-12-16",
+          "text": "$1 billion in new funding",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-11-b6950a5b",
+      "date": "2026-12-11",
+      "month": "2026-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "cdw"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "cdw",
+          "date": "2026-12-11",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-11.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000116/cdw-20261208.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-10-605250f7",
+      "date": "2026-12-10",
+      "month": "2026-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-12-10",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-09-256bcebf",
+      "date": "2026-12-09",
+      "month": "2026-12",
+      "groupId": "funding",
+      "companyIds": [
+        "xage"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "xage",
+          "date": "2026-12-09",
+          "text": "raised $65 million in a new equity financing led by GI Partners",
+          "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/",
+          "source": "Xage Security, Inc."
+        },
+        {
+          "company": "xage",
+          "date": "2026-12-09",
+          "text": "brings Xage’s total funding to $155 million",
+          "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/",
+          "source": "Xage Security, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-09-133f6b16",
+      "date": "2026-12-09",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "sailpoint"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "sailpoint",
+          "date": "2026-12-09",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000023/0002030781-26-000023-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-08-1db8651c",
+      "date": "2026-12-08",
+      "month": "2026-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-12-08",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-08.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000067/s-20261203.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-04-7c92fa16",
+      "date": "2026-12-04",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-12-04",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/0001583708-26-000064-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-03-61182839",
+      "date": "2026-12-03",
+      "month": "2026-12",
+      "groupId": "debt",
+      "companyIds": [
+        "f5"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 expects to fund the transaction with cash on its balance sheet and proceeds from a new senior unsecured term loan facility of up to $500 million.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-03-2cc1b39c",
+      "date": "2026-12-03",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "f5"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 is raising its fiscal year 2027 revenue growth guidance to 9% to 10%, up from its prior guidance of 8% to 9%.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-03-16b64232",
+      "date": "2026-12-03",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "f5"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 expects Zenity to contribute at least one percentage point of incremental revenue growth in each of fiscal years 2028 and 2029.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-03-0b0acc60",
+      "date": "2026-12-03",
+      "month": "2026-12",
+      "groupId": "ownership",
+      "companyIds": [
+        "f5",
+        "zenity"
+      ],
+      "domainIds": [
+        "ai-security",
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "The acquisition is subject to regulatory approvals and other customary closing conditions and is expected to close in F5’s second quarter of fiscal year 2027.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        },
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 will acquire Zenity for approximately $700 million in purchase consideration subject to customary adjustments on a cash-free debt-free basis, plus additional equity for the retention of employees.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-02-b749a9ce",
+      "date": "2026-12-02",
+      "month": "2026-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "netskope"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "netskope",
+          "date": "2026-12-02",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-02.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-20261202.htm",
+          "source": "Netskope"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-02-6456111c",
+      "date": "2026-12-02",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "netskope"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "netskope",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-02-66704500",
+      "date": "2026-12-02",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-02-33596c03",
+      "date": "2026-12-02",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "rubrik"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "rubrik",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-12-02-c67ca569",
+      "date": "2026-12-02",
+      "month": "2026-12",
+      "groupId": "results",
+      "companyIds": [
+        "zscaler"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "zscaler",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    }
+  ]
+}

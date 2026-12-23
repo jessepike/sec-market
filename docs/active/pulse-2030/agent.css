@@ -22,6 +22,12 @@
 .ag-address a{font-size:15px;font-weight:500;word-break:break-word}
 .agent-view .ag-address button{background:#105dd6;color:white;padding-inline:16px}
 .agent-view .ag-address button:hover{background:#09469f}
+.ag-local{margin-top:22px;padding-bottom:16px;border-bottom:1px solid var(--ag-rule)}
+.ag-local h2{font-size:17px}
+.ag-local nav{display:flex;gap:0 22px;flex-wrap:wrap;margin:6px 0}
+.ag-local a{padding:6px 0;white-space:nowrap}
+.ag-local details p{margin:8px 0}
+.ag-local details code{display:block;background:#f1f6ff;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
 .ag-work{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr);align-items:start;gap:clamp(25px,5vw,65px);margin-top:36px}
 .agent-view .ag-context{margin-top:8px;font-size:14px}
 .ag-sheet{margin-top:15px;border:1px solid var(--ag-rule);border-radius:14px;overflow:hidden;background:#f7faff}

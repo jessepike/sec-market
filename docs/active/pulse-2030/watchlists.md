@@ -5,9 +5,9 @@ A security leader can follow suppliers involved in a renewal. An advisor can kee
 ## What to try
 
 1. Choose **Track suppliers** on the homepage or **Track supplier** on a company page. Name the list and select suppliers. Avoid customer names and sensitive information. The browser stores lists on this device when local storage is available.
-2. Choose event types or set a threshold for quarterly revenue growth compared with the same quarter last year. A change matches if any selected type applies or the reported growth rate falls strictly below the threshold. A rate equal to the threshold does not qualify. Guidance, funding and missing figures cannot trigger a growth alert.
+2. New lists start with alerts off. Choose event types or set a threshold for quarterly revenue growth compared with the same quarter last year. A change matches if any selected type applies or the reported growth rate falls strictly below the threshold. For growth alone leave event types unchecked. A rate equal to the threshold does not qualify. Guidance, funding and missing figures cannot trigger a growth alert.
 3. Preview the matches, save and open a source. Mark alerts as read or pause them without losing the list. Leave all rules off to follow changes without alerts. A zero count means that no matching change was found in the sources checked.
-4. Use a second named list to try different rules. Return to the active list from the homepage. A saved list is independent of the meeting brief. Only facts the reader chooses to save to that brief can travel with it to the agent view.
+4. Use a second named list to try different rules. Return to the active list from the homepage. Choose **Open in agent view** to inspect or export only the changes in view. Alerts include a match category and, for growth matches, the reported figure, period and source. The meeting brief stays separate.
 
 ## Boundaries
 

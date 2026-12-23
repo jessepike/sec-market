@@ -5,8 +5,23 @@
 ## Start here
 
 - [Recent changes](./index.md) covers 16 grouped changes from 2026-11-23 to 2026-12-22, including dates, source links and coverage.
+- [Market index](./market-index.json) lists supplier, domain, month and event type IDs with counts. Read this small file first for a market question.
+- [Market events](./market.json) contains 217 grouped events with source evidence and dates.
 - [Complete snapshot](./snapshot.json) includes 98 company, segment and product records, 14 domains and 217 grouped events in the trailing year.
 - [Published guide](https://securitymarketpulse.com/llms.txt) describes the public site. Its data, grouping and schema can differ from the local prototype.
+
+## Filter the local market file
+
+Use dataUrl from market-index.json relative to that file. For one month, follow months[].dataUrl, for example [December 2026](./months/2026-12.json). These files are static. There is no query API. The first and last months cover only part of the month.
+
+Match exact IDs in events[].companyIds or domainIds. Match month and groupId by equality. A shared event can have several suppliers and domains. Deduplicate by event id and cite the date, source and url in each evidence entry.
+
+For example, to find events involving Okta in a saved copy, run this command locally.
+
+    jq '.events[] | select(.companyIds | index("okta"))' market.json
+
+The public files contain no personal list names, rules or read history. Browser exports of market selections use the same format as market.json.
+The optional 30-day alert export includes matchCategories and, for a quarterlyGrowth match, reportedGrowth with the observed yearOverYear rate, period and url. It omits personal thresholds.
 
 ## Fields in snapshot.json
 
@@ -16,7 +31,7 @@
 - companies lists names, aliases, tickers, kinds and domain IDs. Match domains to domains.id. Preserve revenue.period, the year-over-year growth basis and revenue.url. Check funding.date and funding.url separately. Missing fields mean unknown, never zero.
 - year groups the trailing year's events by transaction. Use the dates in items when citing individual reports. Do not add year to feed.
 - coverage reports read and registered sources by category. checks and passed describe SEC revenue checks. companies.certified applies to covered SEC figures only.
-- A browser export is a selection from feed. It uses changes with companyId, groupId and dated evidence. Meeting briefs keep purpose and openQuestions separate from findings. The local snapshot is independent of that selection.
+- A 30-day browser export is a selection from feed. It uses changes with companyId, groupId and dated evidence. Meeting briefs keep purpose and openQuestions separate from findings. The local snapshot is independent of that selection.
 
 ## Limits and attribution
 

@@ -36,8 +36,11 @@
   const matches = value => {
     const list = clean(value); if (!list) return [];
     return events(list).flatMap(event => {
-      const reasons = [];
-      if (list.groups.includes(event.group)) reasons.push((D.groups.find(g => g.id === event.group)?.label || event.group) + ' alert');
+      const reasons = [], facts = {matchCategories:[]};
+      if (list.groups.includes(event.group)) {
+        reasons.push((D.groups.find(g => g.id === event.group)?.label || event.group) + ' alert');
+        facts.matchCategories.push('eventType');
+      }
       // Bind structured growth to this exact reported quarter and source URL.
       if (list.below !== null && event.group === 'results') {
         const revenue = D.companies.find(c => c.id === event.company)?.revenue;
@@ -45,10 +48,14 @@
         const numeric = typeof revenue?.growth === 'string' && /^[+-]?(?:\d+(?:\.\d+)?)%$/.test(revenue.growth);
         if (period && numeric && revenue.url === event.url && event.id === 'filing-' + event.company + '-' + period[1]) {
           const growth = Number(revenue.growth.slice(0,-1));
-          if (growth < list.below) reasons.push('Reported quarterly revenue growth of ' + growth + '% year over year is below your ' + list.below + '% threshold');
+          if (growth < list.below) {
+            reasons.push('Reported quarterly revenue growth of ' + growth + '% year over year is below your ' + list.below + '% threshold (' + revenue.period + ')');
+            facts.matchCategories.push('quarterlyGrowth');
+            facts.reportedGrowth={yearOverYear:revenue.growth,period:revenue.period,url:revenue.url};
+          }
         }
       }
-      return reasons.length ? [{event,reason:reasons.join(' and ') + '.'}] : [];
+      return reasons.length ? [{event,reason:reasons.join(' and ') + '.',facts}] : [];
     });
   };
   window.pulseWatch = {

@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-01",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-01-29-db9d4ae9",
+      "date": "2026-01-29",
+      "month": "2026-01",
+      "groupId": "ownership",
+      "companyIds": [
+        "nozomi"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "nozomi",
+          "date": "2026-01-29",
+          "text": "Mitsubishi Electric Corporation completed its acquisition of Nozomi Networks, which now operates as a wholly owned subsidiary while maintaining independent, vendor-neutral operations.",
+          "url": "https://www.prnewswire.com/news-releases/nozomi-networks-enters-next-phase-of-growth-as-mitsubishi-electric-completes-acquisition-302673652.html",
+          "source": "Mitsubishi Electric Corporation / Nozomi Networks, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-29-bf1868a6",
+      "date": "2026-01-29",
+      "month": "2026-01",
+      "groupId": "ownership",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-01-29",
+          "text": "Palo Alto Networks completed its acquisition of Chronosphere; Chronosphere continues as a wholly owned subsidiary of the company.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526029489/d884183dex991.htm",
+          "source": "Palo Alto Networks, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-28-5bd98c61",
+      "date": "2026-01-28",
+      "month": "2026-01",
+      "groupId": "ownership",
+      "companyIds": [
+        "armis"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "armis",
+          "date": "2026-01-28",
+          "text": "ServiceNow's fourth-quarter 2025 results release states that ServiceNow announced its intent to acquire Armis, and that the transaction was expected to close in the second half of 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000005/erq4fy25.htm",
+          "source": "ServiceNow, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-28-d8ea2ab2",
+      "date": "2026-01-28",
+      "month": "2026-01",
+      "groupId": "results",
+      "companyIds": [
+        "commvault"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "commvault",
+          "date": "2026-01-28",
+          "text": "Filed 10-Q for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000006/0001169561-26-000006-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-26-7e5c9c52",
+      "date": "2026-01-26",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "upwind"
+      ],
+      "domainIds": [
+        "cloud"
+      ],
+      "evidence": [
+        {
+          "company": "upwind",
+          "date": "2026-01-26",
+          "text": "Upwind raised a $250 million Series B round led by Bessemer Venture Partners, achieving unicorn status.",
+          "url": "https://www.upwind.io/feed/building-next-wave-cloud-security-upwind",
+          "source": "Upwind Security"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-22-1d61e200",
+      "date": "2026-01-22",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "claroty"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "claroty",
+          "date": "2026-01-22",
+          "text": "Claroty raised $150 million in growth equity led by Golub Growth at a $3 billion valuation.",
+          "url": "https://siliconangle.com/2026/01/22/industrial-cybersecurity-startup-claroty-nabs-150m-funding-round/",
+          "source": "SiliconANGLE"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-16-36319c6e",
+      "date": "2026-01-16",
+      "month": "2026-01",
+      "groupId": "ownership",
+      "companyIds": [
+        "cloudflare"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cloudflare",
+          "date": "2026-01-16",
+          "text": "Cloudflare Acquires Astro to Accelerate the Future of High-Performance Web Development",
+          "url": "https://www.cloudflare.com/press/press-releases/2026/page/4/",
+          "source": "Cloudflare"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-15-767b27e3",
+      "date": "2026-01-15",
+      "month": "2026-01",
+      "groupId": "ownership",
+      "companyIds": [
+        "delinea"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "delinea",
+          "date": "2026-01-15",
+          "text": "Delinea announced it signed a definitive agreement to acquire StrongDM.",
+          "url": "https://delinea.com/news/delinea-strongdm-to-unite-redefine-identity-security-for-the-ai-era",
+          "source": "Delinea"
+        },
+        {
+          "company": "delinea",
+          "date": "2026-03-05",
+          "text": "Delinea announced it completed its acquisition of StrongDM.",
+          "url": "https://www.globenewswire.com/news-release/2026/03/05/3250113/0/en/delinea-completes-strongdm-acquisition-to-secure-ai-agents-with-continuous-identity-authorization.html",
+          "source": "Delinea"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-15-9941e8fe",
+      "date": "2026-01-15",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "torq"
+      ],
+      "domainIds": [
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "torq",
+          "date": "2026-01-15",
+          "text": "$140M in Series D Capital",
+          "url": "https://torq.io/news/torq-captures-140m-in-series-d-capital/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-14-feb4c094",
+      "date": "2026-01-14",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "aikido"
+      ],
+      "domainIds": [
+        "appsec"
+      ],
+      "evidence": [
+        {
+          "company": "aikido",
+          "date": "2026-01-14",
+          "text": "Aikido Security raised $60 million in a Series B led by DST Global at a $1 billion valuation.",
+          "url": "https://siliconangle.com/2026/01/14/aikido-security-raises-60m-series-b-1b-valuation-unify-application-security/",
+          "source": "SiliconANGLE"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-13-ebf6c04f",
+      "date": "2026-01-13",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "witnessai"
+      ],
+      "domainIds": [
+        "ai-security"
+      ],
+      "evidence": [
+        {
+          "company": "witnessai",
+          "date": "2026-01-13",
+          "text": "WitnessAI raised a $58 million strategic funding round led by Sound Ventures, with participation from Fin Capital, Samsung Ventures, Qualcomm Ventures, Forgepoint Capital Partners, Silver Buckshot Ventures, and existing investors Google Ventures and Ballistic Ventures.",
+          "url": "https://witness.ai/blog/witnessai-raises-58m-to-help-enterprises-move-faster-with-ai-safely/",
+          "source": "WitnessAI"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-12-3ae10296",
+      "date": "2026-01-12",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "torq"
+      ],
+      "domainIds": [
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "torq",
+          "date": "2026-01-12",
+          "text": "$1.2B Valuation",
+          "url": "https://torq.io/news/torq-raises-140m-series-d-at-1-2b-valuation/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-11-d7e1d726",
+      "date": "2026-01-11",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "torq"
+      ],
+      "domainIds": [
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "torq",
+          "date": "2026-01-11",
+          "text": "$1.2B Valuation",
+          "url": "https://torq.io/news/torq-hits-1-2b-valuation-in-new-funding/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-09-f3ec2e36",
+      "date": "2026-01-09",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "torq"
+      ],
+      "domainIds": [
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "torq",
+          "date": "2026-01-09",
+          "text": "Torq raised a $140 million Series D round led by Merlin Ventures at a $1.2 billion valuation.",
+          "url": "https://torq.io/news/torq-seriesd/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-08-f5227691",
+      "date": "2026-01-08",
+      "month": "2026-01",
+      "groupId": "funding",
+      "companyIds": [
+        "cyera"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "cyera",
+          "date": "2026-01-08",
+          "text": "Cyera announced a $400 million Series F funding round led by funds managed by Blackstone, bringing its total funding to over $1.7 billion and its valuation to $9 billion.",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-400m-to-meet-rapidly-growing-demand-for-ai-security-among-enterprises",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-08-eb991ee8",
+      "date": "2026-01-08",
+      "month": "2026-01",
+      "groupId": "leadership",
+      "companyIds": [
+        "eplus"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "eplus",
+          "date": "2026-01-08",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-01-08.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1022408/000102240826000009/form8-k.htm",
+          "source": "ePlus"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-01-07-859d7ca5",
+      "date": "2026-01-07",
+      "month": "2026-01",
+      "groupId": "ownership",
+      "companyIds": [
+        "ping-identity"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "ping-identity",
+          "date": "2026-01-07",
+          "text": "With the acquisition of Keyless now complete, Ping adds Zero-Knowledge Biometrics to its portfolio. Financial terms of the transaction were not disclosed.",
+          "url": "https://www.prnewswire.com/news-releases/ping-identity-marks-digital-trust-milestone-with-zero-knowledge-biometrics-in-the-age-of-ai-302654492.html",
+          "source": "Ping Identity"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-04",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-04-29-b57a42f0",
+      "date": "2026-04-29",
+      "month": "2026-04",
+      "groupId": "leadership",
+      "companyIds": [
+        "veeam"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "veeam",
+          "date": "2026-04-29",
+          "text": "the appointment of Rashmi Garde as Chief Legal Officer (CLO)",
+          "url": "https://www.veeam.com/company/press-release/veeamrashmigardeaschieflegalofficer.html",
+          "source": "Veeam Software"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-29-d2e4d492",
+      "date": "2026-04-29",
+      "month": "2026-04",
+      "groupId": "results",
+      "companyIds": [
+        "varonis"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "varonis",
+          "date": "2026-04-29",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026028411/0001628280-26-028411-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-28-2c9611f2",
+      "date": "2026-04-28",
+      "month": "2026-04",
+      "groupId": "restructuring",
+      "companyIds": [
+        "commvault"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "commvault",
+          "date": "2026-04-28",
+          "text": "Commvault disclosed two restructuring plans initiated during fiscal 2026 covering workforce reductions, technology transitions, and office lease closures, with total fiscal 2026 charges of $32.2 million, plus an additional $2.4 million recorded in the first quarter of fiscal 2027.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000013/q4fy26pressrelease.htm",
+          "source": "Commvault Systems, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-28-996509f7",
+      "date": "2026-04-28",
+      "month": "2026-04",
+      "groupId": "debt",
+      "companyIds": [
+        "commvault"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "commvault",
+          "date": "2026-04-28",
+          "text": "Commvault disclosed that it issued $900 million in convertible notes during fiscal 2026, along with $99.6 million spent on related capped-call purchases.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000013/q4fy26pressrelease.htm",
+          "source": "Commvault Systems, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-28-6fb83eb8",
+      "date": "2026-04-28",
+      "month": "2026-04",
+      "groupId": "leadership",
+      "companyIds": [
+        "f5"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "f5",
+          "date": "2026-04-28",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-28.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000044/ffiv-20260424.htm",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-23-7a2c814b",
+      "date": "2026-04-23",
+      "month": "2026-04",
+      "groupId": "ownership",
+      "companyIds": [
+        "cyera"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "cyera",
+          "date": "2026-04-23",
+          "text": "Cyera completed its acquisition of Ryft.",
+          "url": "https://www.cyera.com/press-releases/cyera-acquires-ryft-to-extend-its-agentic-ai-security-platform",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-22-1e53f754",
+      "date": "2026-04-22",
+      "month": "2026-04",
+      "groupId": "leadership",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-04-22",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-22.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000119312526170498/d118360d8k.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-21-efee82ff",
+      "date": "2026-04-21",
+      "month": "2026-04",
+      "groupId": "leadership",
+      "companyIds": [
+        "crwd"
+      ],
+      "domainIds": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "crwd",
+          "date": "2026-04-21",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-21.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000018/crwd-20260416.htm",
+          "source": "CrowdStrike"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-20-de6ee3ac",
+      "date": "2026-04-20",
+      "month": "2026-04",
+      "groupId": "ownership",
+      "companyIds": [
+        "armis"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "armis",
+          "date": "2026-04-20",
+          "text": "ServiceNow closed its acquisition of Armis on April 20, 2026, and disclosed that Armis was expected to contribute approximately 125 basis points to ServiceNow's second-quarter and full-year 2026 subscription revenue growth, with integration-related headwinds of approximately 25 basis points to subscription gross margin, 75 basis points to operating margin, and 200 basis points to free cash flow margin.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000054/erq1fy26.htm",
+          "source": "ServiceNow, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-16-bbe4aab9",
+      "date": "2026-04-16",
+      "month": "2026-04",
+      "groupId": "leadership",
+      "companyIds": [
+        "zscaler"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "zscaler",
+          "date": "2026-04-16",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-16.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000082/zs-20260415.htm",
+          "source": "Zscaler"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-15-7bd468ec",
+      "date": "2026-04-15",
+      "month": "2026-04",
+      "groupId": "leadership",
+      "companyIds": [
+        "zscaler"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "zscaler",
+          "date": "2026-04-15",
+          "text": "Raj Judge, EVP of Corporate Strategy, informed Zscaler of his resignation on April 15, 2026, with departure effective July 31, 2026. He resigned as an officer and as a member of the Board of Directors effective April 15, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000082/zs-20260415.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-13-13d38da9",
+      "date": "2026-04-13",
+      "month": "2026-04",
+      "groupId": "leadership",
+      "companyIds": [
+        "commvault"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "commvault",
+          "date": "2026-04-13",
+          "text": "Commvault announced the appointment of Gary Merrill as Chief Financial Officer and principal financial officer, effective April 13, 2026; he ceased to serve as Chief Commercial Officer as of that date.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000008/cvlt-20260408.htm",
+          "source": "Commvault Systems, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-04-13-f7e7749d",
+      "date": "2026-04-13",
+      "month": "2026-04",
+      "groupId": "debt",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-04-13",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-04-13. The filing describes it as: “On April 8, 2026, Palo Alto Networks, Inc. (the ‘Company’) entered into three lease amendments (collectively, the ‘Amendments’) extending the term of the Company’s leases (collectively, the ‘Leases’) of the following properties: (i) Building E comprised of approximately 290,082 rentable square feet and located at 3000 Tannery Way, Santa Clara, California, (ii) Building G comprised of approximately 309,559 square feet and located at 3200 Tannery” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526151637/d49517d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    }
+  ]
+}

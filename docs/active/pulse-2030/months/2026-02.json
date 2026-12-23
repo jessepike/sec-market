@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-02",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-02-27-e69d22e7",
+      "date": "2026-02-27",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "tenable"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "tenable",
+          "date": "2026-02-27",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000005/0001660280-26-000005-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-26-0bbcc20e",
+      "date": "2026-02-26",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "cloudflare"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cloudflare",
+          "date": "2026-02-26",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/0001477333-26-000016-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-26-3b63988d",
+      "date": "2026-02-26",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "zscaler"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "zscaler",
+          "date": "2026-02-26",
+          "text": "Filed 10-Q for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000048/0001713683-26-000048-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-25-f8583db9",
+      "date": "2026-02-25",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "fortinet"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "fortinet",
+          "date": "2026-02-25",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/0001262039-26-000007-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-24-9d7b6eda",
+      "date": "2026-02-24",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "cato"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cato",
+          "date": "2026-02-24",
+          "text": "ARR surpassed $350 million, +43% YoY, for full year 2025.",
+          "url": "https://www.prnewswire.com/il/news-releases/cato-networks-surpasses-350-million-arr-with-43-yoy-growth-in-2025-302694952.html",
+          "source": "Cato Networks"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-23-03228421",
+      "date": "2026-02-23",
+      "month": "2026-02",
+      "groupId": "ownership",
+      "companyIds": [
+        "arctic-wolf"
+      ],
+      "domainIds": [
+        "managed-security"
+      ],
+      "evidence": [
+        {
+          "company": "arctic-wolf",
+          "date": "2026-02-23",
+          "text": "Arctic Wolf announced it acquired Sevco Security, an exposure assessment platform provider. Sevco's technology will operate on the Arctic Wolf Aurora Platform.",
+          "url": "https://arcticwolf.com/resources/press-releases/arctic-wolf-acquires-exposure-assessment-platform-visionary-sevco-security/",
+          "source": "Arctic Wolf Networks, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-20-168173a2",
+      "date": "2026-02-20",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "qualys"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "qualys",
+          "date": "2026-02-20",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/0001107843-26-000008-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-19-95386234",
+      "date": "2026-02-19",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-02-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/0001560327-26-000008-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-18-fc1a789b",
+      "date": "2026-02-18",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-02-18",
+          "text": "Filed 10-Q for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000005/0001327567-26-000005-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-17-0746b7c1",
+      "date": "2026-02-17",
+      "month": "2026-02",
+      "groupId": "leadership",
+      "companyIds": [
+        "akamai"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "akamai",
+          "date": "2026-02-17",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-17.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000004/akam-20260211.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-13-bd493a77",
+      "date": "2026-02-13",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "jfrog"
+      ],
+      "domainIds": [
+        "appsec"
+      ],
+      "evidence": [
+        {
+          "company": "jfrog",
+          "date": "2026-02-13",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526051382/0001193125-26-051382-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-12-71eb8989",
+      "date": "2026-02-12",
+      "month": "2026-02",
+      "groupId": "restructuring",
+      "companyIds": [
+        "aqua"
+      ],
+      "domainIds": [
+        "cloud"
+      ],
+      "evidence": [
+        {
+          "company": "aqua",
+          "date": "2026-02-12",
+          "text": "announced the next phase of its company transformation",
+          "url": "https://www.aquasec.com/news/aqua-security-doubles-down-on-runtime-to-deliver-measurable-cloud-risk-reduction/",
+          "source": "Aqua Security"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-12-9a40f798",
+      "date": "2026-02-12",
+      "month": "2026-02",
+      "groupId": "ownership",
+      "companyIds": [
+        "proofpoint"
+      ],
+      "domainIds": [
+        "email"
+      ],
+      "evidence": [
+        {
+          "company": "proofpoint",
+          "date": "2026-02-12",
+          "text": "Proofpoint announced it had acquired Acuvity, an AI enterprise security and governance company.",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquires-acuvity-deliver-ai-security-and-governance-across",
+          "source": "Proofpoint, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-11-e92ddc94",
+      "date": "2026-02-11",
+      "month": "2026-02",
+      "groupId": "ownership",
+      "companyIds": [
+        "cyberark",
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "identity",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "cyberark",
+          "date": "2026-02-11",
+          "text": "CyberArk ceased to exist as an independent SEC filer and public entity, absorbed into Palo Alto Networks.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1598110/000110465926018360/tm266096d1_1512g.htm",
+          "source": "CyberArk Software Ltd."
+        },
+        {
+          "company": "panw",
+          "date": "2026-02-11",
+          "text": "Palo Alto Networks closed its acquisition of CyberArk Software Ltd. for approximately $25 billion in equity value.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526045600/d40626d8k.htm",
+          "source": "Palo Alto Networks, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-11-904e380c",
+      "date": "2026-02-11",
+      "month": "2026-02",
+      "groupId": "leadership",
+      "companyIds": [
+        "forescout"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "forescout",
+          "date": "2026-02-11",
+          "text": "the appointment of Dirk Decker as Regional Director for Central Europe",
+          "url": "https://www.forescout.com/press-releases/forescout-appoints-dirk-decker-as-regional-director-for-central-europe/",
+          "source": "Forescout Technologies, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-11-9d4a3d36",
+      "date": "2026-02-11",
+      "month": "2026-02",
+      "groupId": "debt",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-02-11",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-02-11. The filing describes it as: “In connection with the consummation of the Merger (as defined below), on February 11, 2026 (the ‘Closing Date’), Palo Alto Networks, Inc., a Delaware corporation (‘PANW’), and CyberArk Software Ltd., a company organized under the laws of the State of Israel (‘CyberArk’), entered into that certain First Supplemental Indenture (the ‘Supplemental Indenture’) to that certain Indenture, dated as of June 10, 2025 (the ‘Indenture’), between CyberArk,” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526045600/d40626d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-10-1edd130e",
+      "date": "2026-02-10",
+      "month": "2026-02",
+      "groupId": "leadership",
+      "companyIds": [
+        "cloudflare"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cloudflare",
+          "date": "2026-02-10",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000009/cloud-20260206.htm",
+          "source": "Cloudflare"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-10-16e88039",
+      "date": "2026-02-10",
+      "month": "2026-02",
+      "groupId": "leadership",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-02-10",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000004/rp-20260210.htm",
+          "source": "Rapid7"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-06-1fae43e4",
+      "date": "2026-02-06",
+      "month": "2026-02",
+      "groupId": "leadership",
+      "companyIds": [
+        "rubrik"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "rubrik",
+          "date": "2026-02-06",
+          "text": "Rubrik announced that Brian McCarthy, President of Global Sales and Field Operations, resigned effective February 6, 2026, and promoted Jesse Green, previously President of Rubrik Americas, to Chief Revenue Officer.",
+          "url": "https://ir.rubrik.com/news-events/press-releases/news-details/2026/Rubrik-Promotes-Jesse-Green-to-Chief-Revenue-Officer/default.aspx",
+          "source": "Rubrik, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-05-723ebbbb",
+      "date": "2026-02-05",
+      "month": "2026-02",
+      "groupId": "ownership",
+      "companyIds": [
+        "zscaler"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "zscaler",
+          "date": "2026-02-05",
+          "text": "Zscaler acquired all outstanding equity of SquareX Holdings, Inc., a browser security company, for cash consideration of $112.8 million, and issued $37.4 million in restricted stock subject to post-combination service vesting conditions.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-04-e04ec7b0",
+      "date": "2026-02-04",
+      "month": "2026-02",
+      "groupId": "leadership",
+      "companyIds": [
+        "rubrik"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "rubrik",
+          "date": "2026-02-04",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-04.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000119312526037791/d52441d8k.htm",
+          "source": "Rubrik"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-02-04-0c84f861",
+      "date": "2026-02-04",
+      "month": "2026-02",
+      "groupId": "results",
+      "companyIds": [
+        "varonis"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "varonis",
+          "date": "2026-02-04",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026005450/0001628280-26-005450-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    }
+  ]
+}

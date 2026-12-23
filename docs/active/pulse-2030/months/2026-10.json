@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-10",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-10-30-f87cedef",
+      "date": "2026-10-30",
+      "month": "2026-10",
+      "groupId": "results",
+      "companyIds": [
+        "fortinet"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "fortinet",
+          "date": "2026-10-30",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/0001262039-26-000027-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-28-fa2f3838",
+      "date": "2026-10-28",
+      "month": "2026-10",
+      "groupId": "results",
+      "companyIds": [
+        "commvault"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "commvault",
+          "date": "2026-10-28",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000035/0001169561-26-000035-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-20-060a5e16",
+      "date": "2026-10-20",
+      "month": "2026-10",
+      "groupId": "leadership",
+      "companyIds": [
+        "ivanti"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "ivanti",
+          "date": "2026-10-20",
+          "text": "promoted Sterling Parker to Chief Customer Officer (CCO)",
+          "url": "https://www.ivanti.com/company/press-releases/2026/ivanti-appoints-robert-ruelas-as-chief-revenue-officer-and-promotes-sterling-parker-to-chief-customer-officer",
+          "source": "Ivanti, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-20-2ffc10f0",
+      "date": "2026-10-20",
+      "month": "2026-10",
+      "groupId": "leadership",
+      "companyIds": [
+        "ivanti"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "ivanti",
+          "date": "2026-10-20",
+          "text": "appointed industry veteran Robert Ruelas as Chief Revenue Officer (CRO)",
+          "url": "https://www.ivanti.com/company/press-releases/2026/ivanti-appoints-robert-ruelas-as-chief-revenue-officer-and-promotes-sterling-parker-to-chief-customer-officer",
+          "source": "Ivanti, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-19-c552f14a",
+      "date": "2026-10-19",
+      "month": "2026-10",
+      "groupId": "leadership",
+      "companyIds": [
+        "cdw"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "cdw",
+          "date": "2026-10-19",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-10-19.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000106/cdw-20261015.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-16-8e579fb5",
+      "date": "2026-10-16",
+      "month": "2026-10",
+      "groupId": "debt",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-10-16",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-10-16. The filing describes it as: “On October 16, 2026, SentinelOne, Inc. (the ‘Company’) completed its previously announced private offering (the ‘Offering’) of $1,250,000,000 aggregate principal amount of 0.00% Convertible Senior Notes due 2031 (the ‘Notes’), including the exercise in full of the initial purchasers’ option to purchase up to an additional $187,500,000 aggregate principal amount of the Notes (the ‘Option’).”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926116654/tm2627397d1_8k.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-15-4b65d8da",
+      "date": "2026-10-15",
+      "month": "2026-10",
+      "groupId": "ownership",
+      "companyIds": [
+        "proofpoint",
+        "varonis"
+      ],
+      "domainIds": [
+        "data",
+        "email"
+      ],
+      "evidence": [
+        {
+          "company": "proofpoint",
+          "date": "2026-10-15",
+          "text": "Ontario Teachers’ Pension Plan has also agreed to make an investment into Proofpoint in connection with the transaction.",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquire-varonis-creating-global-leader-data-and-ai-security",
+          "source": "Proofpoint"
+        },
+        {
+          "company": "proofpoint",
+          "date": "2026-10-15",
+          "text": "Varonis will be acquired by Proofpoint, a portfolio company of Thoma Bravo, in an all-cash transaction valued at approximately $6.3 billion",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquire-varonis-creating-global-leader-data-and-ai-security",
+          "source": "Proofpoint"
+        },
+        {
+          "company": "varonis",
+          "date": "2026-10-15",
+          "text": "Varonis and Proofpoint announced a definitive agreement for Proofpoint to acquire Varonis in an all-cash transaction valued at approximately $6.3 billion, or $49.75 per share. The companies expect closing in the first half of 2027, subject to shareholder and regulatory approvals; they remain separate companies until closing.",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquire-varonis-creating-global-leader-data-and-ai-security",
+          "source": "Varonis Systems, Inc. and Proofpoint, Inc."
+        },
+        {
+          "company": "varonis",
+          "date": "2026-11-06",
+          "text": "Form PREM14A reporting a preliminary proxy statement for a proposed merger, filed 2026-11-06.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026116540/ea031065201ex-fee.htm",
+          "source": "Varonis"
+        },
+        {
+          "company": "varonis",
+          "date": "2026-11-16",
+          "text": "Form DEFM14A reporting a definitive proxy statement for a proposed merger, filed 2026-11-16.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm",
+          "source": "Varonis"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-15-9e46552b",
+      "date": "2026-10-15",
+      "month": "2026-10",
+      "groupId": "leadership",
+      "companyIds": [
+        "cdw"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "cdw",
+          "date": "2026-10-15",
+          "text": "appointment of Sam Balaji to its Board of Directors, effective October 15, 2026",
+          "url": "https://investor.cdw.com/news/news-details/2026/CDW-Appoints-Sam-Balaji-to-Board-of-Directors/default.aspx",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-15-adb69834",
+      "date": "2026-10-15",
+      "month": "2026-10",
+      "groupId": "leadership",
+      "companyIds": [
+        "varonis"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "varonis",
+          "date": "2026-10-15",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-10-15.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026109901/ea0308610-8k_varonis.htm",
+          "source": "Varonis"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-13-31631a0b",
+      "date": "2026-10-13",
+      "month": "2026-10",
+      "groupId": "debt",
+      "companyIds": [
+        "tenable"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "tenable",
+          "date": "2026-10-13",
+          "text": "Tenable entered into a credit agreement with JPMorgan Chase Bank, N.A. as administrative agent for a senior secured revolving credit facility of $400.0 million, including a $40.0 million sublimit for letters of credit; as of the effective date the company had no outstanding revolving loans and approximately $200,000 of outstanding letters of credit under the facility.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000046/tenb-20261013.htm",
+          "source": "Tenable Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-06-424b9951",
+      "date": "2026-10-06",
+      "month": "2026-10",
+      "groupId": "leadership",
+      "companyIds": [
+        "tenable"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "tenable",
+          "date": "2026-10-06",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-10-06.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000042/tenb-20261005.htm",
+          "source": "Tenable"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-01-b1959490",
+      "date": "2026-10-01",
+      "month": "2026-10",
+      "groupId": "ownership",
+      "companyIds": [
+        "trace3"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "trace3",
+          "date": "2026-10-01",
+          "text": "Trace3 completed its purchase of Calian Group's U.S. Commercial IT assets.",
+          "url": "https://4142176.fs1.hubspotusercontent-na1.net/hubfs/4142176/_MARKETING/_ARCHIVE/Webflow%20PDFs/Announcements/Trace3%20Acquisition%20of%20Calian%20US%20Final.pdf",
+          "source": "Trace3"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-10-01-e75e93e8",
+      "date": "2026-10-01",
+      "month": "2026-10",
+      "groupId": "leadership",
+      "companyIds": [
+        "reliaquest"
+      ],
+      "domainIds": [
+        "managed-security"
+      ],
+      "evidence": [
+        {
+          "company": "reliaquest",
+          "date": "2026-10-01",
+          "text": "ReliaQuest announced that Krish Venkataraman will join the company as Chief Financial Officer on October 5, 2026. The company's release states he most recently served as Chief Financial Officer of Solink, and previously was President of Dataiku and Chief Financial Officer of Socure.",
+          "url": "https://reliaquest.com/news-and-press/reliaquest-names-krish-venkataraman-chief-financial-officer/",
+          "source": "ReliaQuest, LLC"
+        }
+      ]
+    }
+  ]
+}

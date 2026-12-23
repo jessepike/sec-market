@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const D=JSON.parse(fs.readFileSync(new URL('../reader-prototype/data.json',import.meta.url)));
+const script=fs.readFileSync(new URL('./market-agent.js',import.meta.url),'utf8');
+const load=D=>{const c={D,window:{}};vm.runInNewContext(script,c);return c.window.marketFiles;};
+const api=load(D), packet=api.packet(D.year,'All events'), index=api.index();
+assert.equal(packet.events.length,D.year.length);
+assert.equal(new Set(packet.events.map(e=>e.id)).size,D.year.length);
+assert.deepEqual(load({...D,year:[...D.year].reverse()}).packet([...D.year].reverse()).events.map(e=>e.id).reverse(),packet.events.map(e=>e.id));
+packet.events.forEach((e,i)=>{assert.equal(JSON.stringify(e.evidence),JSON.stringify(D.year[i].items));assert.equal(JSON.stringify(e.companyIds),JSON.stringify(api.companyIds(D.year[i])));assert.equal(JSON.stringify(e.domainIds),JSON.stringify(api.domainIds(D.year[i])));assert(e.date>=packet.window.from && e.date<=packet.window.through);e.evidence.forEach(item=>assert(api.markdown(api.packet([D.year[i]])).includes(item.url)));});
+for(const [field,list] of [['companyIds',index.suppliers],['domainIds',index.domains],['month',index.months],['groupId',index.eventTypes]]) for(const item of list) assert.equal(item.eventCount,packet.events.filter(e=>Array.isArray(e[field])?e[field].includes(item.id):e[field]===item.id).length);
+assert(index.suppliers.some(x=>x.eventCount===0));
+const deal=packet.events.find(e=>e.date==='2026-12-03' && e.groupId==='ownership' && e.companyIds.includes('f5'));assert(deal.companyIds.includes('zenity'));
+assert.equal(index.dataUrl,'./market.json');assert.equal(JSON.parse(JSON.stringify(packet)).schemaVersion,'1.0');
+console.log('Market machine parity and invariants passed: '+packet.events.length+' events');

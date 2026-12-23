@@ -1,0 +1,651 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-06",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-06-30-50f9a101",
+      "date": "2026-06-30",
+      "month": "2026-06",
+      "groupId": "ownership",
+      "companyIds": [
+        "aikido"
+      ],
+      "domainIds": [
+        "appsec"
+      ],
+      "evidence": [
+        {
+          "company": "aikido",
+          "date": "2026-06-30",
+          "text": "Today, Aikido acquires Root.",
+          "url": "https://www.aikido.dev/blog/aikido-acquires-root",
+          "source": "Aikido Security"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-30-4b747a46",
+      "date": "2026-06-30",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "cloudflare"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cloudflare",
+          "date": "2026-06-30",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000042/cloud-20260630.htm",
+          "source": "Cloudflare"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-30-e9bd9872",
+      "date": "2026-06-30",
+      "month": "2026-06",
+      "groupId": "funding",
+      "companyIds": [
+        "straiker"
+      ],
+      "domainIds": [
+        "ai-security"
+      ],
+      "evidence": [
+        {
+          "company": "straiker",
+          "date": "2026-06-30",
+          "text": "Straiker closed a $64 million Series A.",
+          "url": "https://fintech.global/2026/06/30/straiker-raises-64m-to-lock-down-the-ai-agent-era/",
+          "source": "FinTech Global"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-29-ad24d2d8",
+      "date": "2026-06-29",
+      "month": "2026-06",
+      "groupId": "results",
+      "companyIds": [
+        "straiker"
+      ],
+      "domainIds": [
+        "ai-security"
+      ],
+      "evidence": [
+        {
+          "company": "straiker",
+          "date": "2026-06-29",
+          "text": "In less than a year, Straiker has grown run-rate revenue by more than 15x",
+          "url": "https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce",
+          "source": "Straiker"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-29-890b2e2a",
+      "date": "2026-06-29",
+      "month": "2026-06",
+      "groupId": "funding",
+      "companyIds": [
+        "straiker"
+      ],
+      "domainIds": [
+        "ai-security"
+      ],
+      "evidence": [
+        {
+          "company": "straiker",
+          "date": "2026-06-29",
+          "text": "total funding to $85 million",
+          "url": "https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce",
+          "source": "Straiker"
+        },
+        {
+          "company": "straiker",
+          "date": "2026-06-29",
+          "text": "$64 million Series A",
+          "url": "https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce",
+          "source": "Straiker"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-29-47170096",
+      "date": "2026-06-29",
+      "month": "2026-06",
+      "groupId": "ownership",
+      "companyIds": [
+        "sailpoint"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "sailpoint",
+          "date": "2026-06-29",
+          "text": "SailPoint completed its acquisition of Entro Security Ltd. and Entro Security Inc. on June 29, 2026 for total cash consideration of approximately $122.6 million, per its 10-Q for the quarter ended July 31, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000021/sail-20260731.htm",
+          "source": "SailPoint, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-25-1a95ea19",
+      "date": "2026-06-25",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "mimecast"
+      ],
+      "domainIds": [
+        "email"
+      ],
+      "evidence": [
+        {
+          "company": "mimecast",
+          "date": "2026-06-25",
+          "text": "Ranjan Singh appointed CEO effective June 25, 2026, succeeding Marc van Zadelhoff.",
+          "url": "https://www.mimecast.com/resources/press-releases/",
+          "source": "Mimecast"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-23-65aa9b61",
+      "date": "2026-06-23",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "f5"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "f5",
+          "date": "2026-06-23",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-23.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000059/ffiv-20260617.htm",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-23-9dc16f99",
+      "date": "2026-06-23",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-06-23",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-23.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000054/okta-20260618.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-18-c639f0f7",
+      "date": "2026-06-18",
+      "month": "2026-06",
+      "groupId": "ownership",
+      "companyIds": [
+        "dragos"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "dragos",
+          "date": "2026-06-18",
+          "text": "Accenture disclosed an agreement to acquire a majority stake in Dragos, along with all of runZero and NetRise, in a filing accompanying its Q3 FY2026 earnings, dated June 18, 2026.",
+          "url": "https://www.helpnetsecurity.com/2026/06/19/accenture-dragos-runzero-netrise-acquisition/",
+          "source": "Help Net Security"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-15-9b42cbd0",
+      "date": "2026-06-15",
+      "month": "2026-06",
+      "groupId": "ownership",
+      "companyIds": [
+        "surepath"
+      ],
+      "domainIds": [
+        "ai-security"
+      ],
+      "evidence": [
+        {
+          "company": "surepath",
+          "date": "2026-06-15",
+          "text": "F5 completed its acquisition of SurePath AI for $50.1 million, recording $39.1 million of goodwill; F5 stated the transaction's impact on its operating results was immaterial.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000067/ffiv-20260630.htm",
+          "source": "F5, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-12-389ac04f",
+      "date": "2026-06-12",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "sailpoint"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "sailpoint",
+          "date": "2026-06-12",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-12.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000015/sail-20260608.htm",
+          "source": "SailPoint"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-11-a0b8fb31",
+      "date": "2026-06-11",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "qualys"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "qualys",
+          "date": "2026-06-11",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-11.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000024/qlys-20260610.htm",
+          "source": "Qualys"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-10-7b37d977",
+      "date": "2026-06-10",
+      "month": "2026-06",
+      "groupId": "funding",
+      "companyIds": [
+        "cyera"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "Cyera raised $600 million led by Evolution Equity Partners at a $12 billion valuation.",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        },
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "backed by over $2.3 billion",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        },
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "latest funding round of $600 million",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        },
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "total funding over $2 billion",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-10-3092ea2a",
+      "date": "2026-06-10",
+      "month": "2026-06",
+      "groupId": "results",
+      "companyIds": [
+        "cyera"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "tripling ARR three years in a row",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-10-9fa4c0ee",
+      "date": "2026-06-10",
+      "month": "2026-06",
+      "groupId": "results",
+      "companyIds": [
+        "sailpoint"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "sailpoint",
+          "date": "2026-06-10",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000011/0002030781-26-000011-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-09-d71aa0ae",
+      "date": "2026-06-09",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "sonatype"
+      ],
+      "domainIds": [
+        "appsec"
+      ],
+      "evidence": [
+        {
+          "company": "sonatype",
+          "date": "2026-06-09",
+          "text": "Sonatype named three new C-suite executives: Casey Watson as Chief Revenue Officer, Jason McClelland as Chief Marketing Officer, and Sherri Manning as Chief Human Resources Officer.",
+          "url": "https://www.sonatype.com/press-releases/sonatype-strengthens-leadership-team-for-ai-driven-growth",
+          "source": "Sonatype Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-05-fd0316bd",
+      "date": "2026-06-05",
+      "month": "2026-06",
+      "groupId": "results",
+      "companyIds": [
+        "rubrik"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "rubrik",
+          "date": "2026-06-05",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000047/0001943896-26-000047-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-04-0ab04034",
+      "date": "2026-06-04",
+      "month": "2026-06",
+      "groupId": "results",
+      "companyIds": [
+        "crwd"
+      ],
+      "domainIds": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "crwd",
+          "date": "2026-06-04",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000025/0001535527-26-000025-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-03-f8114d68",
+      "date": "2026-06-03",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "netskope"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "netskope",
+          "date": "2026-06-03",
+          "text": "CFO Drew Del Matto disclosed intention to retire; remains CFO while successor is sought, then transitions to advisory.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526255439/ck0002063196-20260603.htm",
+          "source": "Netskope, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-03-3aabe044",
+      "date": "2026-06-03",
+      "month": "2026-06",
+      "groupId": "results",
+      "companyIds": [
+        "netskope"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "netskope",
+          "date": "2026-06-03",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526255732/0001193125-26-255732-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-03-9f8cd473",
+      "date": "2026-06-03",
+      "month": "2026-06",
+      "groupId": "results",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-06-03",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000015/0001327567-26-000015-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-02-1b4575f5",
+      "date": "2026-06-02",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "varonis"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "varonis",
+          "date": "2026-06-02",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-02.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000117184326003887/f8k_060226.htm",
+          "source": "Varonis"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-02-7ac8f929",
+      "date": "2026-06-02",
+      "month": "2026-06",
+      "groupId": "ownership",
+      "companyIds": [
+        "optiv"
+      ],
+      "domainIds": [
+        "managed-security"
+      ],
+      "evidence": [
+        {
+          "company": "optiv",
+          "date": "2026-06-02",
+          "text": "Optiv announced the sale of its advisory, consulting and transformation (ACT) project-based services business to Vobis Ventures; the deal closed June 1, 2026. Optiv said its managed services and staff augmentation remain in-house.",
+          "url": "https://www.optiv.com/company/press-releases/optiv-sells-advisory-consulting-and-transformation-act-business-vobis",
+          "source": "Optiv Security Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-06-01-8035c871",
+      "date": "2026-06-01",
+      "month": "2026-06",
+      "groupId": "leadership",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-06-01",
+          "text": "Rapid7 appointed Wael Mohamed as Chief Executive Officer. Corey Thomas, CEO for 13+ years, became executive chairman.",
+          "url": "https://investors.rapid7.com/news/news-details/2026/Rapid7-Appoints-Wael-Mohamed-Chief-Executive-Officer-Corey-Thomas-to-Become-Executive-Chairman/default.aspx",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    }
+  ]
+}

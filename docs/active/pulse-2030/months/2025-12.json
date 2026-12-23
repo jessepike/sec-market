@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2025-12",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2025-12-31-8edc409f",
+      "date": "2025-12-31",
+      "month": "2025-12",
+      "groupId": "ownership",
+      "companyIds": [
+        "lakera"
+      ],
+      "domainIds": [
+        "ai-security"
+      ],
+      "evidence": [
+        {
+          "company": "lakera",
+          "date": "2025-12-31",
+          "text": "Check Point Software Technologies completed its acquisition of Lakera AI during the fourth quarter of 2025, for approximately $190 million in net cash consideration.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1015922/000117891326000437/zk2634351.htm",
+          "source": "Check Point Software Technologies Ltd"
+        }
+      ]
+    },
+    {
+      "id": "market-2025-12-29-719fff34",
+      "date": "2025-12-29",
+      "month": "2025-12",
+      "groupId": "leadership",
+      "companyIds": [
+        "crwd"
+      ],
+      "domainIds": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "crwd",
+          "date": "2025-12-29",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2025-12-29.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465925124912/tm2534248d1_8k.htm",
+          "source": "CrowdStrike"
+        }
+      ]
+    },
+    {
+      "id": "market-2025-12-23-beac6902",
+      "date": "2025-12-23",
+      "month": "2025-12",
+      "groupId": "debt",
+      "companyIds": [
+        "cdw"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "cdw",
+          "date": "2025-12-23",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2025-12-23. The filing describes it as: “On December 17, 2025 (the ‘Effective Date’), CDW LLC, an Illinois limited liability company (‘CDW’), entered into a new five-year $2,884.5 million senior unsecured credit facility (the ‘Senior Credit Facility’), consisting of (a) a term loan facility in the amount of $634.5 million, fully funded on the Effective Date, and (b) a revolving loan facility in the amount of $2,250.0 million, with a letter of credit subfacility of $175,000,000 and a” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000119312525329779/d43199d8k.htm",
+          "source": "CDW"
+        }
+      ]
+    }
+  ]
+}

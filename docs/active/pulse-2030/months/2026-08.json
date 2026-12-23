@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-08",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-08-31-aa34b242",
+      "date": "2026-08-31",
+      "month": "2026-08",
+      "groupId": "leadership",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-31",
+          "text": "Four board members — Michael Burns, Benjamin Holzman, Thomas Schodorf, and Reeny Sondhi — resigned from the board, effective August 27, 2026, disclosed in an 8-K (Item 5.02). The filing states the resignations were not due to any disagreement with the company.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000046/rp-20260827.htm",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-27-f6053b5f",
+      "date": "2026-08-27",
+      "month": "2026-08",
+      "groupId": "leadership",
+      "companyIds": [
+        "rubrik"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "rubrik",
+          "date": "2026-08-27",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-08-27.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000055/rbrk-20260826.htm",
+          "source": "Rubrik"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-27-6ef52812",
+      "date": "2026-08-27",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "rubrik"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "rubrik",
+          "date": "2026-08-27",
+          "text": "Rubrik reported Q2 FY2027 revenue of $427.3 million, up 38% year over year, and subscription ARR of $1.66 billion, up 33% year over year, for the quarter ended July 31, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001943896/000194389626000055/rubrikinc-991pressrelease7.htm",
+          "source": "Rubrik, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-27-c635bdf8",
+      "date": "2026-08-27",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-08-27",
+          "text": "SentinelOne reported Q2 FY2027 revenue of $292 million, up 21% year over year, for the quarter ended 2026-07-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001583708/000158370826000052/sentineloneq227exhibit991.htm",
+          "source": "SentinelOne, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-26-1f1a8268",
+      "date": "2026-08-26",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "crwd"
+      ],
+      "domainIds": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "crwd",
+          "date": "2026-08-26",
+          "text": "CrowdStrike reported Q2 FY2027 revenue of $1.47 billion, up 26% year over year, for the quarter ended 2026-07-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000029/crwd-20260826xex991.htm",
+          "source": "CrowdStrike Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-26-f241c6b0",
+      "date": "2026-08-26",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-08-26",
+          "text": "Q2 FY2027 revenue $805 million, +11% YoY.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000069/okta-20260731.htm",
+          "source": "Okta, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-26-b9259b07",
+      "date": "2026-08-26",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-08-26",
+          "text": "Okta reported cRPO (current remaining performance obligations) of $2.585 billion at July 31, 2026, up 14% compared to the second quarter of fiscal 2026; RPO was $4.858 billion, up 17%.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000068/okta-7312026_ex991.htm",
+          "source": "Okta, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-21-52c1c784",
+      "date": "2026-08-21",
+      "month": "2026-08",
+      "groupId": "leadership",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-08-21",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-08-21.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/d180372d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-13-f0240b39",
+      "date": "2026-08-13",
+      "month": "2026-08",
+      "groupId": "debt",
+      "companyIds": [
+        "cloudflare"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cloudflare",
+          "date": "2026-08-13",
+          "text": "$2.5 billion aggregate principal of 0% Convertible Senior Notes due 2031 issued, ~$2,462.3 million net proceeds.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000095010326012340/dp251721_8k.htm",
+          "source": "Cloudflare, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-13-629daaa2",
+      "date": "2026-08-13",
+      "month": "2026-08",
+      "groupId": "restructuring",
+      "companyIds": [
+        "trend-micro"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "trend-micro",
+          "date": "2026-08-13",
+          "text": "Trend Micro cut FY2026 operating-income guidance from ¥56.4 billion to ¥44.4 billion, citing rising artificial-intelligence and cloud-computing costs.",
+          "url": "https://newsroom.trendmicro.com/2026-08-13-Trend-Micro-Reports-Earnings-Results-for-Q2-2026",
+          "source": "Trend Micro Incorporated"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-10-6818a7d7",
+      "date": "2026-08-10",
+      "month": "2026-08",
+      "groupId": "restructuring",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-10",
+          "text": "Form 8-K (Item 2.05) reporting costs associated with an exit or disposal activity, filed 2026-08-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000043/rp-20260807.htm",
+          "source": "Rapid7"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-10-6da748ba",
+      "date": "2026-08-10",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-10",
+          "text": "Rapid7 reported Q2 2026 revenue of $210.9 million, down 1.5% year over year, for the quarter ended 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001560327/000156032726000043/q22026rapid78-kex991.htm",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-07-21404964",
+      "date": "2026-08-07",
+      "month": "2026-08",
+      "groupId": "restructuring",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-07",
+          "text": "Rapid7 approved a workforce reduction of approximately 12% with estimated charges of $10 million to $11 million, primarily for severance and benefits.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001560327/000156032726000043/rp-20260807.htm",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-06-1cdbfd43",
+      "date": "2026-08-06",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "cloudflare"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cloudflare",
+          "date": "2026-08-06",
+          "text": "Q2 2026 revenue $696.1 million, +36% YoY.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000053/q226exhibit991.htm",
+          "source": "Cloudflare, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-06-8524d387",
+      "date": "2026-08-06",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "jfrog"
+      ],
+      "domainIds": [
+        "appsec"
+      ],
+      "evidence": [
+        {
+          "company": "jfrog",
+          "date": "2026-08-06",
+          "text": "JFrog reported Q2 2026 revenue of $163.8 million, up 29% year over year, including cloud revenue of $87.5 million, up 53% year over year and equal to 53% of total revenue.",
+          "url": "https://investors.jfrog.com/news/news-details/2026/JFrog-Announces-Second-Quarter-2026-Results/default.aspx",
+          "source": "JFrog Ltd."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-05-3a07887b",
+      "date": "2026-08-05",
+      "month": "2026-08",
+      "groupId": "leadership",
+      "companyIds": [
+        "cdw"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "cdw",
+          "date": "2026-08-05",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-08-05.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000064/cdw-20260803.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-04-9c604ac4",
+      "date": "2026-08-04",
+      "month": "2026-08",
+      "groupId": "results",
+      "companyIds": [
+        "qualys"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "qualys",
+          "date": "2026-08-04",
+          "text": "Qualys reported Q2 2026 revenue of $182.2 million, up 11% year over year, for the quarter ended 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001107843/000110784326000034/qlys-20260804xex991.htm",
+          "source": "Qualys, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-08-03-b589ede0",
+      "date": "2026-08-03",
+      "month": "2026-08",
+      "groupId": "funding",
+      "companyIds": [
+        "zenity"
+      ],
+      "domainIds": [
+        "ai-security"
+      ],
+      "evidence": [
+        {
+          "company": "zenity",
+          "date": "2026-08-03",
+          "text": "Zenity raised a $125 million Series C round led by Norwest, with participation from Qumra Capital, SoftBank Vision Fund 2, Hitachi Ventures, LG Technology Ventures, Vertex Ventures, Third Point Ventures, DTCP, and Intel Capital.",
+          "url": "https://zenity.io/company-overview/newsroom/company-news/zenity-raises-125-million-to-secure-the-era-of-1-billion-ai-agents",
+          "source": "Zenity"
+        }
+      ]
+    }
+  ]
+}

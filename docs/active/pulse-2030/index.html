@@ -8,6 +8,8 @@
 <title>Security Market Pulse</title>
 <link rel="help" type="text/plain" title="Guide for agents" href="./llms.txt">
 <link rel="alternate" type="application/json" title="Snapshot through 2026-12-22" href="./snapshot.json">
+<link rel="alternate" type="application/json" title="Market index" href="./market-index.json">
+<link rel="alternate" type="application/json" title="12 months of market events" href="./market.json">
 <link rel="alternate" type="text/markdown" title="30 days of supplier changes" href="./index.md">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <style>
@@ -793,6 +795,12 @@ button { cursor: pointer; }
 .ag-address a{font-size:15px;font-weight:500;word-break:break-word}
 .agent-view .ag-address button{background:#105dd6;color:white;padding-inline:16px}
 .agent-view .ag-address button:hover{background:#09469f}
+.ag-local{margin-top:22px;padding-bottom:16px;border-bottom:1px solid var(--ag-rule)}
+.ag-local h2{font-size:17px}
+.ag-local nav{display:flex;gap:0 22px;flex-wrap:wrap;margin:6px 0}
+.ag-local a{padding:6px 0;white-space:nowrap}
+.ag-local details p{margin:8px 0}
+.ag-local details code{display:block;background:#f1f6ff;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
 .ag-work{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr);align-items:start;gap:clamp(25px,5vw,65px);margin-top:36px}
 .agent-view .ag-context{margin-top:8px;font-size:14px}
 .ag-sheet{margin-top:15px;border:1px solid var(--ag-rule);border-radius:14px;overflow:hidden;background:#f7faff}
@@ -1124,6 +1132,7 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 .wl-rule-sep{margin:0 8px;
   color:#8797ad}
 .wl-chart-head{display:flex;
+  margin-top:12px;
   justify-content:space-between;
   gap:12px;
   font-size:12px;
@@ -1155,7 +1164,10 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 .wl-more>div button{white-space:nowrap;
   text-align:left;
   border:0}
-.wl-results{margin-top:30px}
+.wl-export{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:11px 0 15px;color:var(--hp-sub);font-size:13px}
+.wl-export button{color:var(--hp-violet);background:#f5f3ff;border-color:#dbd7fa}
+.wl-results{margin-top:16px}
 .wl-results-head{display:flex;
   align-items:center;
   justify-content:space-between;
@@ -1403,7 +1415,7 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   gap:5px}
 .wl-chips{margin-top:16px}
 .wl-rule{font-size:12px;
-  margin-bottom:19px}
+  margin-bottom:12px}
 .wl-results-head{align-items:flex-start;
   flex-wrap:wrap}
 .wl-tabs button{font-size:13px;
@@ -1430,6 +1442,82 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 .wl-heading > div:first-child { min-width:0 }
 .wl-entry .hp-tools button { border:0; padding:0; background:transparent; min-height:36px; font-size:12px }
 .wl-sample { border-radius:17px 17px 0 0 }
+
+/* Attention-first light surfaces; a blue, turquoise and lilac market atlas. */
+.mk { --accent:#225cdb;--accent-soft:#eff5ff;--accent-border:#c7d7ef;--hero-bg:linear-gradient(120deg,#f7faff,#f3f2ff);color:var(--ink);padding-bottom:30px }
+.mk :where(button,a,input) { font:inherit }
+.mk :where(button,a) { -webkit-tap-highlight-color:transparent }
+.mk :where(button) { cursor:pointer }
+.mk a { text-decoration:none;color:#225cba }
+.mk :where(button,a,input):focus-visible { outline:3px solid #1269de;outline-offset:4px }
+.mk-head { padding:43px 0 0 }
+.mk-eyebrow { color:#607391;font-size:11px;font-weight:600;letter-spacing:.15em;margin-bottom:13px }
+.mk-title { display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap }
+.mk-title h1 { margin:0;font:700 clamp(30px,4vw,46px)/1.08 var(--display);letter-spacing:-.05em }
+.mk-head p { margin:13px 0 25px;color:var(--hp-sub);font-size:17px }
+.mk-nav { display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:30px }
+.mk-nav a { padding:11px 19px 15px;border-bottom:3px solid transparent;color:#526784;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;white-space:nowrap }
+.mk-nav a>span { color:#7a8ca6;font-size:11px;letter-spacing:.04em }
+.mk-nav a[aria-current] { border-color:#2e60c7;color:#164ca6;background:linear-gradient(transparent,#edf4ff) }
+.mk-nav a:hover { background:#f2f6fd }
+.mk-context { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#536783;padding:20px 0 30px }
+.mk-context strong { font-weight:600;color:#203654 }.mk-divider { color:#bfccdd;margin:0 8px }
+.mk-watch { display:flex;align-items:center;gap:6px }.mk-watch>span { display:inline-block;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#647595 }
+.mk input[type=checkbox] { accent-color:#225cdb;width:16px;height:16px;flex:none }
+.mk-section-title { display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 20px }
+.mk h2 { font:600 23px/1.25 var(--display);letter-spacing:-.025em;margin:0 0 8px }
+.mk-section-title p,.mk-record-head p { color:#596d87;font-size:14px;margin:0;line-height:1.5 }
+.mk-unit { font-size:12px;color:#6c7d96;white-space:nowrap }
+.mk-map { position:relative;height:470px;margin:-4px;isolation:isolate }
+.mk-tile { position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:4px solid #fff;border-radius:15px;background:var(--tile);color:#fff;text-align:left;padding:clamp(14px,2vw,24px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:filter .18s,opacity .18s }
+.mk-tile::before { content:"";position:absolute;width:270px;height:270px;right:-125px;bottom:-130px;background:repeating-radial-gradient(ellipse at center,transparent 0 15px,#ffffff16 16px 17px);transform:rotate(-30deg);pointer-events:none }
+.mk-tile::after { content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff12,transparent);pointer-events:none }
+.mk-tile-name { position:relative;z-index:1;font:600 clamp(14px,1.5vw,20px)/1.25 var(--display);max-width:85%;text-wrap:balance }
+.mk-tile-value { font:500 clamp(28px,3.8vw,48px)/1 var(--display);letter-spacing:-.04em;margin-top:10px }
+.mk-tile-value small { font:400 12px var(--font);letter-spacing:0;margin-left:7px;opacity:.85 }
+.mk-tile-arrow { position:absolute;right:18px;bottom:16px;font-size:22px;color:#fff9 }
+.mk-tile:hover { filter:brightness(1.07) }.mk-map.mk-selected .mk-tile:not([aria-pressed=true]) { opacity:.48 }.mk-tile[aria-pressed=true] { box-shadow:inset 0 0 0 3px #fff9 }
+.mk-small-domains { display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:17px 0 0 }
+.mk-domain-bar { min-height:48px;display:grid;grid-template-columns:minmax(140px,1fr) 70px 28px;gap:14px;align-items:center;background:none;border:0;border-bottom:1px solid #e9eef5;text-align:left;font-size:13px;color:#425a7e;padding:8px 2px }
+.mk-domain-bar:hover,.mk-domain-bar[aria-pressed=true] { background:#edf4ff;color:#174cb5 }.mk-domain-bar strong { text-align:right;font-variant-numeric:tabular-nums }
+.mk-mini-track { height:5px;background:#edf2f8;border-radius:5px }.mk-mini-track i { height:100%;display:block;background:#7198d2;border-radius:5px }
+.mk-detail { margin-top:34px }.mk-invitation { border-top:1px solid var(--line);display:flex;align-items:center;gap:15px;color:#6b7d95;font-size:14px;padding:22px 0 }.mk-invitation>span { font-size:25px;color:#94a9c6 }
+.mk-note { font-size:12px;color:#6c7d93;line-height:1.7;border-top:1px solid var(--line);margin-top:32px;padding-top:18px;max-width:900px }
+.mk-record-head { display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-bottom:15px }.mk-record-head>span { font-size:13px;white-space:nowrap;color:#617590 }
+.mk-records { border-top:1px solid var(--line) }.mk-record { width:100%;display:grid;grid-template-columns:55px 8px minmax(0,1fr) auto 14px;align-items:center;gap:14px;text-align:left;border:0;border-bottom:1px solid #e6edf5;padding:17px 0;color:var(--ink);background:none }
+.mk-record:hover { background:#f5f8fd }.mk-record time { font-size:12px;color:#607795 }.mk-event-dot { width:7px;height:7px;border-radius:50%;background:var(--event) }.mk-record strong { display:block;font-size:14px;font-weight:500 }.mk-record small { display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;font-size:13px;color:#65758d;margin-top:5px }.mk-type { font-size:11px;color:#5a6d89 }.mk-record>span:last-child { color:#718bb2 }
+.mk-more { border:1px solid #d5e0ef;background:white;color:#225cba;padding:10px 17px;border-radius:8px;margin-top:18px;font-size:13px }
+.mk-handoff { border:0;background:transparent;color:#225cba;font:500 12px var(--font);padding:10px 0;min-height:36px;cursor:pointer }.mk-handoff:hover { text-decoration:underline;text-underline-offset:3px }.mk-detail>.mk-handoff,.mk-evidence>.mk-handoff { margin-top:10px }
+.mk .hp-coverage { display:flex;align-items:center;gap:5px;border:0;background:transparent;padding:5px 0;color:#925507;font-size:13px;font-weight:400 }
+.mk-tile-arrow { display:none }.mk-tile { padding:16px }.mk-tile-name { max-width:100%;font-size:16px }.mk-tile-value { font-size:34px }
+.mk .mk-detail { scroll-margin-top:24px }.mk .mk-detail h2:focus { outline:none }
+.mk-evidence { padding:0 22px 20px }.mk-evidence article { border-bottom:1px solid var(--line);padding:10px 0 20px }.mk-evidence article p { line-height:1.65;font-size:15px }.mk-company-links { display:flex;flex-wrap:wrap;gap:15px;margin-top:25px }.mk-company-links a { color:#225cba;font-size:14px }
+.mk-legend { display:flex;flex-wrap:wrap;gap:12px 22px;margin:24px 0 30px;color:#526985;font-size:12px }.mk-legend span { display:flex;align-items:center;gap:7px }.mk-legend i { width:8px;height:8px;border-radius:2px }
+.mk-chart-scroll { overflow-x:auto;padding:16px 0 0 }.mk-chart { min-width:650px;height:300px;display:flex;gap:17px;padding-bottom:35px }
+.mk-axis { display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#7c8da4;width:24px;text-align:right }
+.mk-columns { display:flex;align-items:stretch;gap:12px;flex:1;background:repeating-linear-gradient(to top,#dce6f0 0 1px,transparent 1px 50%);border-bottom:1px solid #b9cce4 }
+.mk-column { flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;padding:0 5px;border:0;background:none;color:#586e8e;transition:background .15s }
+.mk-column:hover,.mk-column[aria-pressed=true] { background:#eaf2ff99 }.mk-stack { width:100%;max-width:48px;position:relative;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;transition:opacity .18s }.mk-stack i { display:block;width:100%;flex-shrink:0;border-top:1px solid #ffffff25 }.mk-stack i:last-child { border-radius:5px 5px 0 0 }.mk-stack b { position:absolute;bottom:calc(100% + 9px);font-size:12px;font-weight:500;color:#425f88 }
+.mk-month { position:absolute;top:calc(100% + 11px);font-size:12px;white-space:nowrap }.mk-month sup { color:#7c8ba3;margin-left:2px }.mk-chart-caption { color:#73859b;font-size:12px;margin-top:8px }
+.mk-table-tools { display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:24px 0 15px;font-size:13px;color:#586c88 }.mk-table-tools>label:last-child { display:flex;gap:7px;align-items:center;min-height:40px }
+.mk-search { display:grid;gap:7px }.mk-search input { border:1px solid #cfdaea;border-radius:8px;padding:10px 13px;background:white;color:var(--ink);width:260px;font-size:14px }.mk-table-count { font-size:12px;color:#6e819c;margin:18px 0 }
+.mk-table-scroll { overflow-x:auto }.mk-table { width:100%;border-collapse:collapse;font-size:13px;text-align:left }.mk-table th,.mk-table td { padding:15px 12px;border-bottom:1px solid #e5ecf5 }.mk-table thead th { font-weight:400;font-size:11px;color:#5d7492;vertical-align:top;border-top:1px solid #dce6f0;background:#f7f9fd }.mk-table th:first-child { padding-left:0;min-width:150px }.mk-table tbody th { font-weight:500 }.mk-table tr:hover td,.mk-table tr:hover th { background:#f7faff }.mk-table td:last-child { text-align:right }.mk-table td:last-child button { border:0;background:none;color:#225cba;min-height:36px;white-space:nowrap }.mk-table td:last-child button:disabled { color:#a2afc1;cursor:default }
+.mk-monthly { width:210px;min-width:210px }.mk-monthly>span { display:flex;gap:6px }.mk-monthly>span:not(.mk-spark) { margin-top:8px }.mk-monthly>span i { flex:1;font-size:9px;font-style:normal;text-align:center;font-weight:400 }.mk-spark { height:16px;align-items:center }.mk-spark i { height:8px;width:8px;max-width:8px;min-width:8px;border-radius:50%;background:color-mix(in srgb,#225cdb calc(var(--dot)*100%),#e6edf7) }.mk-numeric { font-variant-numeric:tabular-nums;font-weight:600 }.mk-company-types { display:flex;flex-wrap:wrap;gap:5px }.mk-company-types span { color:#647b98;font-size:11px }.mk-company-types span+span::before { content:'·';margin-right:5px;color:#a5b6cd }.mk-empty { padding:28px;color:#6b7d95;font-size:14px }
+.mk-calendar .mk-head { padding-bottom:15px }.mk-calendar+.xp :is(.xp-crumb,.xp-band) { display:none }
+@media(max-width:750px) { .mk-nav { gap:0;overflow-x:auto }.mk-nav a { padding:12px 14px;font-size:12px;flex:none }.mk-nav a>span { display:none }.mk-title h1 { font-size:34px }.mk-context { line-height:1.8 }.mk-map { height:520px }.mk-tile { padding:14px }.mk-tile-name { font-size:14px;max-width:100% }.mk-tile-value { font-size:32px }.mk-tile-arrow { display:none }.mk-small-domains { gap:0 20px }.mk-domain-bar { grid-template-columns:1fr 24px;gap:10px }.mk-mini-track { display:none }.mk-record { gap:10px;grid-template-columns:47px 6px minmax(0,1fr) 12px }.mk-type { display:none }.mk-monthly { display:none }.mk-company-types span { font-size:10px }.mk-table th,.mk-table td { padding:12px 7px }.mk-table th:first-child { min-width:110px }.mk-evidence .mk-record { grid-template-columns:40px 5px minmax(0,1fr) 10px;gap:8px } }
+@media(max-width:480px) { .mk-head { padding-top:29px }.mk-eyebrow { font-size:10px }.mk-title h1 { font-size:31px }.mk-title { gap:10px }.mk-head p { font-size:15px;line-height:1.5;margin-top:12px }.mk-nav { margin-top:20px }.mk-nav a { font-size:11px;padding:12px 10px }.mk-section-title h2 { font-size:21px }.mk-section-title p { font-size:13px }.mk-unit { display:none }.mk-map { height:auto;margin:0;display:grid;gap:7px }.mk-tile { position:relative;left:auto;top:auto;width:100%;height:auto;min-height:59px;border:0;border-radius:9px;flex-direction:row;align-items:center;padding:13px 16px;gap:16px;background:linear-gradient(90deg,var(--tile),var(--tile)) }.mk-tile-name { font-size:14px;max-width:75%;text-wrap:initial }.mk-tile-value { font-size:24px;margin:0;display:flex;align-items:center;gap:4px;flex:none }.mk-tile-value small { font-size:10px;margin:0 }.mk-tile::before { width:180px;height:150px;bottom:-80px }.mk-small-domains { grid-template-columns:1fr;margin-top:11px }.mk-domain-bar { min-height:43px;font-size:13px }.mk-watch { max-width:100%;flex-wrap:wrap }.mk-context { padding-bottom:23px;font-size:12px }.mk-divider { margin:0 4px }.mk-legend { gap:12px 15px;margin-bottom:18px }.mk-record-head { gap:10px }.mk-record-head h2 { font-size:20px }.mk-table-tools { gap:8px }.mk-search,.mk-search input { width:100% }.mk-table td:nth-child(4),.mk-table th:nth-child(4) { display:none }.mk-table th:first-child { min-width:115px }.mk-record small { font-size:12px }.mk-record strong { font-size:13px }.mk-note { font-size:11px }.mk-evidence { padding:0 10px 18px } }
+@media(prefers-reduced-motion:reduce) { .mk * { transition:none!important } }
+@media(max-width:480px) {
+  .mk-nav { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible }
+  .mk-nav a { text-align:center;padding:13px 3px;font-size:12px;justify-content:center }
+  .mk-desktop-copy { display:none }
+  .mk .mk-tile { background:#edf3fa;color:#294568;padding:13px 16px }
+  .mk .mk-tile::before { display:none }
+  .mk .mk-tile::after { inset:auto 0 0;height:4px;background:var(--tile);width:var(--bar-share,100%) }
+  .mk .mk-tile-name { font-size:14px }
+  .mk .mk-tile-value { font-size:24px }
+  .mk-month sup { color:#485f81;font-size:11px }
+}
 
 </style>
 </head>
@@ -1928,6 +2016,37 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
 
 ;
 ;(() => {
+  'use strict';
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const windowRange = {from:new Date(Date.parse(D.date) - 365 * 86400000).toISOString().slice(0,10),through:D.date};
+  const limits = ['Coverage is partial. No matches means none found in checked sources.', 'This local dated snapshot does not refresh. Missing information is unknown, never zero.', 'Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.', 'Grouped events may include several reports of one transaction. Do not add year events to recent feed events.'];
+  const attribution = {name:'Security Market Pulse',url:'https://securitymarketpulse.com/',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'};
+  const companyIds = event => [...new Set((event.items || []).map(i=>i.company).concat(event.date === '2026-12-03' && event.group === 'ownership' && event.items.some(i=>i.company === 'f5' && /Zenity/i.test(i.text)) ? ['zenity'] : []))].sort();
+  const domainIds = event => [...new Set(companyIds(event).flatMap(id=>D.companies.find(c=>c.id===id)?.domains || []))].sort();
+  const key = e => JSON.stringify([e.date,e.group,e.items.map(i=>[i.company,i.date,i.source,i.url,i.text]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]);
+  const hash = text => { let h=2166136261; for(let i=0;i<text.length;i++) h=Math.imul(h ^ text.charCodeAt(i),16777619); return (h>>>0).toString(16).padStart(8,'0'); };
+  const keys = new Map();
+  const records = new Map();
+  for(const event of D.year) {
+    const canonical=key(event), id='market-'+event.date+'-'+hash(canonical);
+    if(keys.has(id) && keys.get(id)!==canonical) throw Error('Market event ID collision');
+    if(records.has(canonical)) throw Error('Duplicate market event');
+    keys.set(id,canonical);
+    records.set(canonical,{id,date:event.date,month:event.date.slice(0,7),groupId:event.group,companyIds:companyIds(event),domainIds:domainIds(event),evidence:clone(event.items)});
+  }
+  const packet = (events,label='All market events') => ({schemaVersion:'1.0',scope:label,snapshot:D.date,window:clone(windowRange),coverage:clone(D.coverage),partialCoverage:true,limits:clone(limits),attribution:clone(attribution),events:events.map(event=>{ const record=records.get(key(event)); if(!record) throw Error('Event is outside the market snapshot'); return clone(record); })});
+  const index = () => {
+    const rows=[...records.values()];
+    const counts=(items,field)=>items.map(({id,name,label})=>({id,name:name || label || id,eventCount:rows.filter(e=>Array.isArray(e[field])?e[field].includes(id):e[field]===id).length}));
+    const months=[]; for(let date=windowRange.from.slice(0,7);date<=D.date.slice(0,7);){months.push({id:date}); const [y,m]=date.split('-').map(Number);date=m===12?(y+1)+'-01':y+'-'+String(m+1).padStart(2,'0');}
+    return {schemaVersion:'1.0',snapshot:D.date,window:clone(windowRange),dataUrl:'./market.json',eventCount:rows.length,noJavaScriptRequired:true,partialCoverage:true,limits:clone(limits),attribution:clone(attribution),schema:{events:'id, date, month, groupId, companyIds[], domainIds[], evidence[] (original company, date, source, url, text)',matching:'Use exact IDs. A shared deal can match several suppliers or domains; deduplicate by event id.'},domains:counts(D.domains,'domainIds'),months:counts(months,'month').map(m=>({...m,dataUrl:'./months/'+m.id+'.json'})),suppliers:counts(D.companies,'companyIds'),eventTypes:counts(D.groups,'groupId'),lookupExamples:[{field:'domainIds',includes:D.domains[0].id},{field:'month',equals:D.date.slice(0,7)},{field:'companyIds',includes:'okta'},{field:'groupId',equals:'ownership'}]};
+  };
+  const markdown = p => ['# Security Market Pulse market events','',p.scope,'',p.window.from+' to '+p.window.through+'. Snapshot '+p.snapshot+'.','',...p.limits.map(x=>'- '+x),'',...p.events.flatMap(e=>['## '+e.date+' · '+e.groupId,'', 'Event '+e.id+'. Suppliers: '+e.companyIds.join(', ')+'. Domains: '+e.domainIds.join(', ')+'.','',...e.evidence.map(i=>'- '+i.date+' · '+i.company+' · ['+i.source+']('+i.url+') · '+i.text),'']),'## Coverage','',...p.coverage.map(c=>'- '+c.label+': '+c.read+' of '+c.registered+' sources read.'),'','['+p.attribution.name+']('+p.attribution.url+') · ['+p.attribution.license+']('+p.attribution.licenseUrl+')',''].join('\n');
+  window.marketFiles={packet,markdown,index,companyIds,domainIds};
+})();
+
+;
+;(() => {
   const publicSite = 'https://securitymarketpulse.com/'
   const guideUrl = publicSite + 'llms.txt'
   const about = {
@@ -1945,11 +2064,12 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
   ]
   const company = id => D.companies.find(c => c.id === id)?.name || id
   const sourceCounts = D.coverage.map(({label,read,registered})=>({label,read,registered}))
-  const brief = (events,scope,meeting={}) => ({
+  const brief = (events,scope,meeting={},facts) => ({
     scope, window:dateWindow, partialCoverage:sourceCounts.some(g=>g.read < g.registered),
     ...meeting,
-    changes:events.map(({date,company:id,group,title,items})=>({
+    changes:events.map(({id:eventId,date,company:id,group,title,items})=>({
       date, company:company(id), companyId:id, groupId:group, summary:title,
+      ...facts?.get(eventId),
       type:D.groups.find(g=>g.id === group).label,
       evidence:items.map(i=>({date:i.date,source:i.source,url:i.url,text:i.text}))
     })),
@@ -1965,11 +2085,14 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
       ...packet.openQuestions.map(q=>'- '+q), '', '## Public records', ''] : []),
     ...packet.changes.flatMap(c=>[
       `## ${c.date} · ${c.company}`, '', c.summary, '',
+      ...(c.matchCategories ? ['Matched by '+c.matchCategories.map(k=>k==='eventType'?'event type':'quarterly revenue growth').join(' and ')+'.',''] : []),
+      ...(c.reportedGrowth ? [`[${c.reportedGrowth.yearOverYear} year over year](${c.reportedGrowth.url}) · ${c.reportedGrowth.period}`,''] : []),
       ...c.evidence.flatMap(e=>[`- [${e.source}](${e.url}) · ${e.date} · ${e.text}`]), ''
     ]),
     '## Coverage', '',
     ...sourceCounts.map(c=>`- ${c.label} · ${c.read} of ${c.registered} read`), '', attribution,''
   ].join('\n')
+  const filterExample = `jq '.events[] | select(.companyIds | index("okta"))' market.json`
   const guide = () => `# Security Market Pulse
 
 > Local prototype. Public evidence about security suppliers through ${D.date}. No live refresh or account. Read the files directly, without running JavaScript.
@@ -1977,8 +2100,23 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
 ## Start here
 
 - [Recent changes](./index.md) covers ${D.feed.length} grouped changes from ${dateWindow.from} to ${D.date}, including dates, source links and coverage.
+- [Market index](./market-index.json) lists supplier, domain, month and event type IDs with counts. Read this small file first for a market question.
+- [Market events](./market.json) contains ${D.year.length} grouped events with source evidence and dates.
 - [Complete snapshot](./snapshot.json) includes ${D.companies.length} company, segment and product records, ${D.domains.length} domains and ${D.year.length} grouped events in the trailing year.
 - [Published guide](${guideUrl}) describes the public site. Its data, grouping and schema can differ from the local prototype.
+
+## Filter the local market file
+
+Use dataUrl from market-index.json relative to that file. For one month, follow months[].dataUrl, for example [December 2026](./months/2026-12.json). These files are static. There is no query API. The first and last months cover only part of the month.
+
+Match exact IDs in events[].companyIds or domainIds. Match month and groupId by equality. A shared event can have several suppliers and domains. Deduplicate by event id and cite the date, source and url in each evidence entry.
+
+For example, to find events involving Okta in a saved copy, run this command locally.
+
+    ${filterExample}
+
+The public files contain no personal list names, rules or read history. Browser exports of market selections use the same format as market.json.
+The optional 30-day alert export includes matchCategories and, for a quarterlyGrowth match, reportedGrowth with the observed yearOverYear rate, period and url. It omits personal thresholds.
 
 ## Fields in snapshot.json
 
@@ -1988,7 +2126,7 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
 - companies lists names, aliases, tickers, kinds and domain IDs. Match domains to domains.id. Preserve revenue.period, the year-over-year growth basis and revenue.url. Check funding.date and funding.url separately. Missing fields mean unknown, never zero.
 - year groups the trailing year's events by transaction. Use the dates in items when citing individual reports. Do not add year to feed.
 - coverage reports read and registered sources by category. checks and passed describe SEC revenue checks. companies.certified applies to covered SEC figures only.
-- A browser export is a selection from feed. It uses changes with companyId, groupId and dated evidence. Meeting briefs keep purpose and openQuestions separate from findings. The local snapshot is independent of that selection.
+- A 30-day browser export is a selection from feed. It uses changes with companyId, groupId and dated evidence. Meeting briefs keep purpose and openQuestions separate from findings. The local snapshot is independent of that selection.
 
 ## Limits and attribution
 
@@ -2014,11 +2152,13 @@ Credit ${attribution}.
       return `<span class="ag-${type}">${escape(token)}</span>`
     })
   }
-  window.agentEntry = (host, {events=D.feed,label='All changes',saved=[],purpose='Meeting',questions=[]}={}) => {
+  window.agentEntry = (host, {events=D.feed,label='All changes',saved=[],purpose='Meeting',questions=[],handoff=null}={}) => {
     const scopes = [
+      ...(handoff ? [handoff] : []),
       ...(saved.length ? [{name:'Meeting brief',rows:saved,meeting:{purpose,openQuestions:questions}}] : []),
       {name:'Current view',rows:events,detail:label || 'Current view'},
-      {name:'All changes',rows:D.feed}
+      {name:'All changes',rows:D.feed},
+      {name:'Market',rows:D.year,market:true,detail:'All market events'}
     ]
     let format='json', payload=''
     host.innerHTML = `<section class="agent-view">
@@ -2028,10 +2168,18 @@ Credit ${attribution}.
         <div><h2>Public guide</h2><p>Read-only access. No account or API key required.</p></div>
         <div class="ag-address">${link(guideUrl,guideUrl)}<button type="button" data-copy="guide">Copy link</button></div>
       </div>
+      <section class="ag-local">
+        <h2>Local files · ${pretty(D.date)}</h2>
+        <nav aria-label="Local snapshot files">${['llms.txt','market-index.json','market.json','index.md','snapshot.json'].map(path=>link('./'+path,`<code>./${path}</code>`)).join('')}</nav>
+        <details><summary>Filter market events without JavaScript</summary>
+          <p>Find the supplier ID in market-index.json. This example selects every event involving Okta from a saved copy of market.json.</p>
+          <code>${escape(filterExample)}</code>
+        </details>
+      </section>
       <div class="ag-work">
         <section class="ag-panel">
           <div class="ag-line"><h2>Export evidence</h2>
-            <select aria-label="Export scope" id="ag-scope">${scopes.map((s,i)=>`<option value="${i}">${s.name} (${s.rows.length})</option>`).join('')}</select>
+            <select aria-label="Export scope" id="ag-scope">${scopes.map((s,i)=>`<option value="${i}">${escape(s.name)} · ${s.market?'12 months':'30 days'} (${s.rows.length})</option>`).join('')}</select>
           </div>
           <p class="ag-context"></p>
           <div class="ag-sheet">
@@ -2071,10 +2219,10 @@ Credit ${attribution}.
     }
     function render() {
       const scope = scopes[Number(select.value)]
-      const packet = brief(scope.rows,scope.detail || scope.name,scope.meeting)
+      const packet = scope.market ? window.marketFiles.packet(scope.rows,scope.detail) : brief(scope.rows,scope.detail || scope.name,scope.meeting,scope.facts)
       at('.ag-context').textContent = (packet.purpose || packet.scope)+' · Snapshot through '+pretty(D.date)+' · Partial coverage'
       for (const el of host.querySelectorAll('[data-format]')) el.setAttribute('aria-pressed',String(el.dataset.format===format))
-      payload = format==='json' ? JSON.stringify(packet,null,2) : markdown(packet)
+      payload = format==='json' ? JSON.stringify(packet,null,2) : (scope.market ? window.marketFiles.markdown(packet) : markdown(packet))
       if (format==='json') pre.innerHTML=highlight(payload)
       else pre.textContent=payload
       pre.scrollTop = 0
@@ -2156,8 +2304,11 @@ Credit ${attribution}.
   const matches = value => {
     const list = clean(value); if (!list) return [];
     return events(list).flatMap(event => {
-      const reasons = [];
-      if (list.groups.includes(event.group)) reasons.push((D.groups.find(g => g.id === event.group)?.label || event.group) + ' alert');
+      const reasons = [], facts = {matchCategories:[]};
+      if (list.groups.includes(event.group)) {
+        reasons.push((D.groups.find(g => g.id === event.group)?.label || event.group) + ' alert');
+        facts.matchCategories.push('eventType');
+      }
       // Bind structured growth to this exact reported quarter and source URL.
       if (list.below !== null && event.group === 'results') {
         const revenue = D.companies.find(c => c.id === event.company)?.revenue;
@@ -2165,10 +2316,14 @@ Credit ${attribution}.
         const numeric = typeof revenue?.growth === 'string' && /^[+-]?(?:\d+(?:\.\d+)?)%$/.test(revenue.growth);
         if (period && numeric && revenue.url === event.url && event.id === 'filing-' + event.company + '-' + period[1]) {
           const growth = Number(revenue.growth.slice(0,-1));
-          if (growth < list.below) reasons.push('Reported quarterly revenue growth of ' + growth + '% year over year is below your ' + list.below + '% threshold');
+          if (growth < list.below) {
+            reasons.push('Reported quarterly revenue growth of ' + growth + '% year over year is below your ' + list.below + '% threshold (' + revenue.period + ')');
+            facts.matchCategories.push('quarterlyGrowth');
+            facts.reportedGrowth={yearOverYear:revenue.growth,period:revenue.period,url:revenue.url};
+          }
         }
       }
-      return reasons.length ? [{event,reason:reasons.join(' and ') + '.'}] : [];
+      return reasons.length ? [{event,reason:reasons.join(' and ') + '.',facts}] : [];
     });
   };
   window.pulseWatch = {
@@ -2204,32 +2359,35 @@ Credit ${attribution}.
     function draw(focus) {
       const events=store.events(current), matches=store.matches(current)
       const unread=matches.filter(m=>!current.read?.includes(m.event.id))
-      const shown=(mode==='alerts'?matches.map(m=>m.event):events).filter(e=>!day||e.date===day)
+      const chartRows=mode==='alerts'?matches.map(m=>m.event):events
+      const shown=chartRows.filter(e=>!day||e.date===day)
       const reasons=new Map(matches.map(m=>[m.event.id,m.reason]))
       const lists=store.all()
       root.classList.add('wl-page')
       root.innerHTML=`<section class="wl-intro"><div><h1>Watchlists</h1><p>Alerts use the ${date(D.date,false)} snapshot. No notifications are sent.</p></div>${button('new','＋ New watchlist','wl-primary')}</section>
       <section class="wl-workspace" aria-label="Personal watchlist">
       ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Not saved yet.</span>${button('save','Save this watchlist')}</div>`:''}
-      <div class="wl-heading"><div><p class="wl-eyebrow">${sample?'Sample watchlist':current.paused?'Alerts paused':'Your watchlist'}</p><h2>${esc(current.name)}</h2></div><div class="wl-actions">${lists.length?`<label class="wl-switch"><span class="wl-sr">Switch watchlist</span><select data-switch><option value="" ${sample?'selected':''} ${sample?'':'disabled'}>${sample?'Sample: '+esc(current.name):'Choose watchlist'}</option>${lists.map(l=>`<option value="${esc(l.id)}" ${l.id===current.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>`:''}${button('edit','Edit watchlist')}${!sample?`<details class="wl-more"><summary aria-label="Watchlist options">•••</summary><div>${button('pause',current.paused?'Resume alerts':'Pause alerts')}${button('remove','Remove watchlist')}</div></details>`:''}</div></div>
+      <div class="wl-heading"><div>${sample?'':`<p class="wl-eyebrow">${current.paused?'Alerts paused':'Your watchlist'}</p>`}<h2>${esc(current.name)}</h2></div><div class="wl-actions">${lists.length?`<label class="wl-switch"><span class="wl-sr">Switch watchlist</span><select data-switch><option value="" ${sample?'selected':''} ${sample?'':'disabled'}>${sample?'Sample: '+esc(current.name):'Choose watchlist'}</option>${lists.map(l=>`<option value="${esc(l.id)}" ${l.id===current.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>`:''}${button('edit','Edit watchlist')}${!sample?`<details class="wl-more"><summary aria-label="Watchlist options">•••</summary><div>${button('pause',current.paused?'Resume alerts':'Pause alerts')}${button('remove','Remove watchlist')}</div></details>`:''}</div></div>
       <div class="wl-chips" aria-label="Suppliers in this watchlist">${names(current).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
       <p class="wl-rule">${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
-      <div class="wl-chart-head"><span><strong>${events.length} ${events.length===1?'change':'changes'}</strong> across ${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}</span><span>30-day snapshot through ${date(D.date)}</span></div><div class="wl-chart" id="wl-chart"></div>
+      <div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-label="All changes, ${events.length}" aria-pressed="${mode==='all'}">All changes <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-label="Alerts, ${matches.length} ${matches.length===1?'match':'matches'}, ${unread.length} unread" aria-pressed="${mode==='alerts'}">Alerts <b>${matches.length}</b>${unread.length?`<span class="wl-unread">${unread.length} unread</span>`:''}</button></div>${mode==='alerts'&&!sample&&unread.length?button('read','Mark all read'):''}</div>
+      <div class="wl-chart-head"><span><strong>${chartRows.length} ${mode==='alerts'?'alert':'change'}${chartRows.length===1?'':'s'}</strong> across ${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}</span><span>30-day snapshot through ${date(D.date)}</span></div><div class="wl-chart" id="wl-chart"></div>
+      <div class="wl-export"><span>${shown.length} ${shown.length===1?'change':'changes'} with sources${mode==='alerts'?' and match categories':''}. Your settings stay private.</span>${button('agents','Open in agent view')}</div>
       </section>
-      <section class="wl-results" aria-label="Watchlist activity"><div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-pressed="${mode==='all'}">All changes <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-pressed="${mode==='alerts'}">Alerts <b>${matches.length}</b>${unread.length?`<span class="wl-unread">${unread.length} unread</span>`:''}</button></div>${mode==='alerts'&&!sample&&unread.length?button('read','Mark all read'):''}</div>
+      <section class="wl-results" aria-label="Watchlist activity">
       ${current.paused?'<p class="wl-notice">Alerts are paused. Existing matches stay visible for review. Resume alerts whenever you are ready.</p>':''}
       <div class="wl-filter">${day?`<span>Showing ${date(day)} ${button('clear','Clear day filter')}</span>`:`<span>${mode==='alerts'?'Changes matching your alert rules':'Every recorded change for your suppliers'}</span>`}<span>${shown.length} ${shown.length===1?'change':'changes'}</span></div>
       <div class="wl-feed">${shown.length?shown.map(e=>`<div class="wl-entry">${mode==='alerts'?`<div class="wl-match"><span>${!current.read?.includes(e.id)?'<i aria-label="Unread"></i>':''}${esc(reasons.get(e.id)||'Matches your rules')}</span>${sample?'<small>Preview</small>':!current.read?.includes(e.id)?`<button type="button" data-read="${esc(e.id)}">Mark read</button>`:'<small>Read</small>'}</div>`:''}${row(e)}</div>`).join(''):`<div class="wl-empty"><h3>${day?'No changes on this day':mode==='alerts'?'No alerts match these rules':'No recorded changes for these suppliers'}</h3><p>${day?'Choose another day or clear the filter.':'You can edit your watchlist to preview other suppliers and rules. Missing records do not mean nothing happened.'}</p>${button(day?'clear':'edit',day?'Show all days':'Edit watchlist')}</div>`}</div></section>
       <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>Saved in this browser${store.persistent()?'':' for this session only. Browser storage is unavailable'}. No email, push notifications or background monitoring.</p><p>This fixed snapshot ends ${date(D.date)}. Growth rules use reported quarterly year-over-year revenue growth only. Missing growth never triggers a match. Coverage is partial. ${coverage||''}</p></div>`
       root.querySelector('[data-switch]')?.addEventListener('change',e=>{if(!e.target.value)return;store.select(e.target.value);current=store.active();sample=false;day='';mode='all';draw('[data-switch]')})
-      root.querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.watch)))
+      root.querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>b.dataset.watch==='agents'?api.watchHandoff(shown,mode==='alerts'?matches:null):act(b.dataset.watch)))
       root.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{current=store.save({...current,read:[...new Set([...(current.read||[]),b.dataset.read])]});note='Marked as read.';draw()}))
-      if(window.drawPulse)window.drawPulse(root.querySelector('#wl-chart'),events,day,d=>{day=day===d?'':d;draw('[data-watch="clear"]')})
+      if(window.drawPulse)window.drawPulse(root.querySelector('#wl-chart'),chartRows,day,d=>{day=day===d?'':d;draw('[data-watch="clear"]')})
       if(focus)root.querySelector(focus)?.focus({preventScroll:true})
     }
     function act(action) {
       note=''
-      if(action==='new')return edit({name:'',ids:[],groups:D.groups.map(g=>g.id),below:null,paused:false,read:[]})
+      if(action==='new')return edit({name:'',ids:[],groups:[],below:null,paused:false,read:[]})
       if(action==='edit')return edit(copy(current))
       if(action==='remove') {
         panel('Remove watchlist',`<div class="wl-editor"><h2>Remove ${esc(current.name)}?</h2><p>This removes the watchlist and its read history from this browser. You can create a new list later.</p><div class="wl-actions">${button('confirm-remove','Remove watchlist','wl-danger')}${button('cancel-remove','Keep watchlist')}</div></div>`)
@@ -2245,7 +2403,7 @@ Credit ${attribution}.
       draw(`[data-watch="${action}"]`)
     }
     function edit(draft) {
-      panel(draft.id?'Edit watchlist':'Make it yours',`<form class="wl-editor"><h2>${draft.id?'Fine-tune your watchlist':'Follow your corner of the market'}</h2><p>Choose suppliers, then decide what should appear in Alerts. Leave the rules empty to follow all changes with alerts off.</p><label class="wl-label" for="wl-name">Watchlist name</label><input id="wl-name" name="name" maxlength="70" required placeholder="For example, Renewal shortlist" value="${esc(draft.name)}"><fieldset><legend>1. Choose suppliers <span id="wl-selected-count"></span></legend><label class="wl-sr" for="wl-search">Search suppliers</label><input id="wl-search" type="search" placeholder="Search suppliers or ticker"><div class="wl-selection" id="wl-selection"></div><div class="wl-suppliers">${D.companies.map(c=>`<label data-supplier="${esc((c.name+' '+(c.ticker||'')).toLowerCase())}"><input type="checkbox" name="supplier" value="${esc(c.id)}" ${draft.ids.includes(c.id)?'checked':''}><span>${esc(c.name)}<small>${esc(c.ticker||c.kind||'Supplier')}</small></span></label>`).join('')}</div><p id="wl-search-empty" hidden>No suppliers found. Try another name.</p></fieldset><fieldset><legend>2. Set your alert rules</legend><p class="wl-help">A change triggers an alert if it matches an event type or the growth threshold.</p><div class="wl-event-types">${D.groups.map(g=>`<label><input type="checkbox" name="group" value="${esc(g.id)}" ${draft.groups.includes(g.id)?'checked':''}>${esc(g.label)}</label>`).join('')}</div><label class="wl-threshold"><span><input type="checkbox" id="wl-growth" ${draft.below!==null?'checked':''}> Quarterly revenue growth below</span><span><input aria-label="Quarterly year-over-year growth threshold in percent" id="wl-number" type="number" step="any" placeholder="10" value="${draft.below===null?'10':esc(draft.below)}"> % year over year</span></label><p class="wl-help">Only reported quarterly revenue growth is evaluated. Missing values and guidance are excluded.</p></fieldset><section class="wl-preview" aria-labelledby="wl-preview-title"><p class="wl-eyebrow">Preview before saving</p><h3 id="wl-preview-title" aria-live="polite"></h3><div id="wl-preview-items"></div><p class="wl-help">In this 30-day snapshot through ${date(D.date)}. Partial coverage.</p></section><p class="wl-error" role="alert" id="wl-error"></p><div class="wl-editor-footer"><button type="submit" class="wl-primary">${draft.id?'Save changes':'Save watchlist'}</button><button type="button" id="wl-cancel">Cancel</button><span>Only in this browser</span></div></form>`)
+      panel(draft.id?'Edit watchlist':'Make it yours',`<form class="wl-editor"><h2>${draft.id?'Fine-tune your watchlist':'Follow your corner of the market'}</h2><p>Choose suppliers, then decide what should appear in Alerts. Leave the rules empty to follow all changes with alerts off.</p><label class="wl-label" for="wl-name">Watchlist name</label><input id="wl-name" name="name" maxlength="70" required placeholder="For example, Renewal shortlist" value="${esc(draft.name)}"><fieldset><legend>1. Choose suppliers <span id="wl-selected-count"></span></legend><label class="wl-sr" for="wl-search">Search suppliers</label><input id="wl-search" type="search" placeholder="Search suppliers or ticker"><div class="wl-selection" id="wl-selection"></div><div class="wl-suppliers">${D.companies.map(c=>`<label data-supplier="${esc((c.name+' '+(c.ticker||'')).toLowerCase())}"><input type="checkbox" name="supplier" value="${esc(c.id)}" ${draft.ids.includes(c.id)?'checked':''}><span>${esc(c.name)}<small>${esc(c.ticker||c.kind||'Supplier')}</small></span></label>`).join('')}</div><p id="wl-search-empty" hidden>No suppliers found. Try another name.</p></fieldset><fieldset><legend>2. Set your alert rules</legend><p class="wl-help">An alert can match an event type or the growth threshold. Choose Results and you will also see results above your threshold. For growth alerts alone, leave all event types unchecked.</p><div class="wl-event-types">${D.groups.map(g=>`<label><input type="checkbox" name="group" value="${esc(g.id)}" ${draft.groups.includes(g.id)?'checked':''}>${esc(g.label)}</label>`).join('')}</div><label class="wl-threshold"><span><input type="checkbox" id="wl-growth" ${draft.below!==null?'checked':''}> Quarterly revenue growth below</span><span><input aria-label="Quarterly year-over-year growth threshold in percent" id="wl-number" type="number" step="any" placeholder="10" value="${draft.below===null?'10':esc(draft.below)}"> % year over year</span></label><p class="wl-help">Only reported quarterly revenue growth is evaluated. Missing values and guidance are excluded.</p></fieldset><section class="wl-preview" aria-labelledby="wl-preview-title"><p class="wl-eyebrow">Preview before saving</p><h3 id="wl-preview-title" aria-live="polite"></h3><div id="wl-preview-items"></div><p class="wl-help">In this 30-day snapshot through ${date(D.date)}. Partial coverage.</p></section><p class="wl-error" role="alert" id="wl-error"></p><div class="wl-editor-footer"><button type="submit" class="wl-primary">${draft.id?'Save changes':'Save watchlist'}</button><button type="button" id="wl-cancel">Cancel</button><span>Only in this browser</span></div></form>`)
       const form=drawer.querySelector('form')
       function update() {
         draft.name=form.elements.name.value.trim()
@@ -2271,9 +2429,141 @@ Credit ${attribution}.
     draw()
     if(addId && companies.has(addId)) {
       const base=store.active() || store.all()[0]
-      const draft=base?copy(base):{name:"My suppliers",ids:[],groups:D.groups.map(g=>g.id),below:null,paused:false,read:[]}
+      const draft=base?copy(base):{name:"My suppliers",ids:[],groups:[],below:null,paused:false,read:[]}
       if(!draft.ids.includes(addId))draft.ids.push(addId)
       edit(draft)
+    }
+  }
+})()
+
+;
+// Three views of the same grouped annual records. No totals use excerpt counts.
+;(() => {
+  'use strict'
+  const companies = new Map(D.companies.map(c => [c.id,c]))
+  const colors = ['#225cdb','#8965d3','#12a4b7','#d99124','#b35b88','#647fa2']
+  const short = {ownership:'M&A',funding:'Funding',results:'Results & guidance',restructuring:'Restructuring',debt:'Debt & credit',leadership:'Leadership'}
+  const names = {secops:'Security operations',exposure:'Vulnerability & exposure', 'solution-providers':'Solution providers'}
+  let savedOnly = false
+  const parties = event => window.marketFiles.companyIds(event)
+  const monthLabel = (m,long=false) => new Date(m+'-01T00:00:00Z').toLocaleDateString('en-US',{month:long?'long':'short',year:long?'numeric':undefined,timeZone:'UTC'})
+  const months = []
+  let cursor = D.year.map(e=>e.date.slice(0,7)).sort()[0]
+  while(cursor<=D.date.slice(0,7)) {
+    months.push(cursor)
+    const next = new Date(cursor+'-01T00:00:00Z'); next.setUTCMonth(next.getUTCMonth()+1);cursor=next.toISOString().slice(0,7)
+  }
+  // Balanced binary area partition. The event count determines every tile's area.
+  function mosaic(items,x=0,y=0,w=100,h=100) {
+    if(items.length===1)return [{...items[0],x,y,w,h}]
+    const total=items.reduce((sum,d)=>sum+d.n,0)
+    let split=1, sum=items[0].n
+    while(split<items.length-1 && Math.abs(sum+items[split].n-total/2)<Math.abs(sum-total/2)){sum+=items[split].n;split++}
+    const ratio=sum/total
+    return w*2.5>h ? [...mosaic(items.slice(0,split),x,y,w*ratio,h),...mosaic(items.slice(split),x+w*ratio,y,w*(1-ratio),h)] : [...mosaic(items.slice(0,split),x,y,w,h*ratio),...mosaic(items.slice(split),x,y+h*ratio,w,h*(1-ratio))]
+  }
+  window.marketPage = (root,route,helpers) => {
+    const {esc,date,coverage,link,panel}=helpers
+    const view=route.split('/')[1]||'domains'
+    const watch=window.pulseWatch?.active()
+    if(!watch)savedOnly=false
+    const events=D.year.filter(e=>!savedOnly||parties(e).some(id=>watch.ids.includes(id)))
+    const nav=`<nav class="mk-nav" aria-label="Market views">${[['domains','Domains'],['timeline','Timeline'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
+    const header=`<header class="mk-head"><div class="mk-title"><h1>Security market activity</h1>${coverage}</div>${nav}</header>`
+    if(view==='calendar') {
+      window.explore('market')
+      root.insertAdjacentHTML('afterbegin',`<div class="mk mk-calendar">${header}</div>`)
+      return
+    }
+    const companyIds = new Set(events.flatMap(parties))
+    root.innerHTML=`<div class="mk">${header}<div class="mk-context"><span><strong>${events.length}</strong> grouped events <span class="mk-divider">/</span> <strong>${companyIds.size}</strong> suppliers with events <span class="mk-divider">/</span> ${esc(monthLabel(months[0],true))} to ${esc(date(D.date))}</span>${watch?`<label class="mk-watch"><input type="checkbox" id="mk-watch" ${savedOnly?'checked':''}> My watchlist <span>${esc(watch.name)}</span></label>`:''}</div><section id="mk-view"></section><p class="mk-note">Snapshot through ${esc(date(D.date))}. Coverage is partial. Counts describe the sources checked, not all market activity. First and last months are partial. Each grouped event counts once per month and supplier. An event can appear in multiple domains.</p></div>`
+    root.querySelector('#mk-watch')?.addEventListener('change',e=>{savedOnly=e.target.checked;window.marketPage(root,route,helpers)})
+    const host=root.querySelector('#mk-view')
+    let currentEvents=events,currentLabel=savedOnly?'Selected suppliers':'All market events'
+    const handoff=document.createElement('button')
+    handoff.className='mk-handoff'
+    const updateHandoff=()=>{handoff.textContent=`Open ${currentEvents.length} events in agent view ↗`;handoff.setAttribute('aria-label',`${currentLabel}: open ${currentEvents.length} events in agent view`)}
+    updateHandoff()
+    handoff.onclick=()=>window.marketHandoff(currentEvents,currentLabel)
+    root.querySelector('.mk-context').append(handoff)
+    const eventTitle=e=>parties(e).map(id=>companies.get(id)?.name||id).join(' + ')
+    const showEvent=e=>panel(short[e.group]+' · '+date(e.date),`<div class="mk-evidence"><h2>${esc(eventTitle(e))}</h2><p class="mk-note">${esc(date(e.date))} · ${esc(D.groups.find(g=>g.id===e.group)?.label||e.group)}</p>${e.items.map(i=>`<article><p>${esc(i.text)}</p>${link(i.url,i.source||'View source')}</article>`).join('')}<div class="mk-company-links">${parties(e).map(id=>`<a href="#company/${encodeURIComponent(id)}">${esc(companies.get(id)?.name||id)} →</a>`).join('')}</div></div>`)
+    function records(target,list,title,description='') {
+      let limit=8
+      function draw() {
+        target.innerHTML=`<div class="mk-record-head"><div><h2>${esc(title)}</h2>${description?`<p>${esc(description)}</p>`:''}</div><span>${list.length} events</span></div><div class="mk-records">${list.slice(0,limit).map((e,i)=>`<button class="mk-record" data-market-event="${i}"><time>${esc(date(e.date,false))}</time><span class="mk-event-dot" style="--event:${colors[D.groups.findIndex(g=>g.id===e.group)]}"></span><span><strong>${esc(eventTitle(e))}</strong><small>${esc(e.items[0]?.text||'View event')}</small></span><span class="mk-type">${esc(short[e.group])}</span><span aria-hidden="true">↗</span></button>`).join('')||'<p class="mk-empty">No matching events in this snapshot.</p>'}</div>${limit<list.length?`<button class="mk-more">Show more events (${list.length-limit} remaining)</button>`:''}`
+        const agentButton=document.createElement('button')
+        agentButton.className='mk-handoff'
+        agentButton.textContent=`Open ${list.length} events in agent view ↗`
+        agentButton.onclick=()=>window.marketHandoff(list,title)
+        target.append(agentButton)
+        target.querySelectorAll('[data-market-event]').forEach(b=>b.onclick=()=>showEvent(list[Number(b.dataset.marketEvent)]))
+        target.querySelector('.mk-more')?.addEventListener('click',()=>{limit+=12;draw()})
+      }
+      draw()
+    }
+    const ordered = list=>list.slice().sort((a,b)=>b.date.localeCompare(a.date))
+    if(view==='domains') {
+      const data=D.domains.map((d,i)=>({...d,i,events:events.filter(e=>window.marketFiles.domainIds(e).includes(d.id))})).map(d=>({...d,n:d.events.length}))
+      const large=data.filter(d=>d.n>=12).sort((a,b)=>b.n-a.n)
+      const small=data.filter(d=>d.n<12)
+      const palette=['#1569d5','#5750be','#1b94ab','#4a78d3','#7462c6','#287eb9','#478b9e','#5272b1','#7055a3']
+      host.innerHTML=`<div class="mk-section-title"><div><h2>Events by security domain</h2><p><span class="mk-desktop-copy">Tile area shows event count. </span>Select a domain to read the evidence.</p></div><span class="mk-unit">${D.domains.length} domains</span></div><div class="mk-map" aria-label="Recorded events by security domain">${large.length?mosaic(large).map((d,i)=>`<button class="mk-tile " data-domain="${esc(d.id)}" style="--x:${d.x}%;--y:${d.y}%;--w:${d.w}%;--h:${d.h}%;--tile:${palette[i%palette.length]}" aria-pressed="false"><span class="mk-tile-name">${esc(names[d.id]||d.name)}</span><span class="mk-tile-value">${d.n}<small>events</small></span><span class="mk-tile-arrow" aria-hidden="true">↗</span></button>`).join(''):'<p class="mk-empty">No domains with 12 or more events in this selection.</p>'}</div><div class="mk-small-domains">${small.map(d=>`<button class="mk-domain-bar" data-domain="${esc(d.id)}" aria-pressed="false"><span>${esc(names[d.id]||d.name)}</span><span class="mk-mini-track"><i style="width:${d.n/12*100}%"></i></span><strong>${d.n}</strong></button>`).join('')}</div><div id="mk-domain-detail" class="mk-detail"><div class="mk-invitation"><span aria-hidden="true">↖</span><p>Choose a domain to see its dated events and sources.</p></div></div>`
+      if(!large.length)host.querySelector('.mk-map').remove()
+      host.querySelectorAll('.mk-tile').forEach(tile=>{tile.style.setProperty('--bar-share',data.find(d=>d.id===tile.dataset.domain).n/Math.max(1,...data.map(d=>d.n))*100+'%')})
+      host.querySelectorAll('[data-domain]').forEach(button=>button.onclick=()=>{
+        if(button.getAttribute('aria-pressed')==='true') {
+          button.setAttribute('aria-pressed','false')
+          host.querySelector('.mk-map')?.classList.remove('mk-selected')
+          currentEvents=events;currentLabel=savedOnly?'Selected suppliers':'All market events';updateHandoff()
+          host.querySelector('#mk-domain-detail').innerHTML='<div class="mk-invitation"><p>Choose a domain to see its dated events and sources.</p></div>'
+          return
+        }
+        const selected=data.find(d=>d.id===button.dataset.domain)
+        currentEvents=selected.events;currentLabel=selected.name;updateHandoff()
+        host.querySelectorAll('[data-domain]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+        host.querySelector('.mk-map')?.classList.add('mk-selected')
+        records(host.querySelector('#mk-domain-detail'),ordered(selected.events),selected.name,selected.scope)
+        const detail=host.querySelector('#mk-domain-detail')
+        const heading=detail.querySelector('h2');heading.tabIndex=-1
+        if(detail.getBoundingClientRect().top>innerHeight-220)detail.scrollIntoView({block:'start',behavior:'instant'})
+        heading.focus({preventScroll:true})
+      })
+    } else if(view==='timeline') {
+      const counts=months.map(m=>({m,list:events.filter(e=>e.date.startsWith(m))}))
+      const peak=Math.max(1,...counts.map(c=>c.list.length))
+      const ceil=Math.ceil(peak/10)*10
+      host.innerHTML=`<div class="mk-section-title"><div><h2>When events were recorded</h2><p>A monthly view of the same ${events.length} events. Select a column to explore.</p></div><span class="mk-unit">${months[0].slice(0,4)}–${months.at(-1).slice(0,4)}</span></div><div class="mk-legend">${D.groups.map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(short[g.id])}</span>`).join('')}</div><div class="mk-chart-scroll"><div class="mk-chart"><div class="mk-axis" aria-hidden="true">${[ceil,ceil/2,0].map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-columns">${counts.map(({m,list})=>`<button class="mk-column" data-month="${m}" aria-pressed="false" aria-label="${esc(monthLabel(m,true))}, ${list.length} events"><span class="mk-stack" style="height:${list.length/ceil*100}%"><b>${list.length}</b>${D.groups.map((g,i)=>{const n=list.filter(e=>e.group===g.id).length;return n?`<i style="height:${n/list.length*100}%;background:${colors[i]}" title="${esc(g.label)}: ${n}"></i>`:''}).join('')}</span><span class="mk-month">${monthLabel(m)}${m===months[0]||m===months.at(-1)?'<sup>*</sup>':''}</span></button>`).join('')}</div></div></div><p class="mk-chart-caption">* Partial month. Height shows the number of recorded events, not their financial value.</p><div id="mk-month-detail" class="mk-detail"></div>`
+      const select=m=>{
+        const row=counts.find(c=>c.m===m)
+        currentEvents=row.list;currentLabel=monthLabel(m,true);updateHandoff()
+        host.querySelectorAll('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.month===m)))
+        records(host.querySelector('#mk-month-detail'),ordered(row.list),monthLabel(m,true))
+      }
+      host.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>select(b.dataset.month))
+      select(months.at(-1))
+      const chartScroll=host.querySelector('.mk-chart-scroll')
+      chartScroll.scrollLeft=chartScroll.scrollWidth
+    } else {
+      let query='',onlyActivity=true
+      host.innerHTML=`<div class="mk-section-title"><div><h2>Who appears in the records</h2><p>Compare the timing and types of events for each supplier.</p></div></div><div class="mk-table-tools"><label class="mk-search"><span>Find a supplier</span><input id="mk-search" type="search" placeholder="Company name" autocomplete="off"></label><label><input id="mk-activity" type="checkbox" checked> With recorded events only</label></div><div id="mk-suppliers"></div><div id="mk-supplier-detail" class="mk-detail"></div>`
+      const data=D.companies.filter(c=>!savedOnly||watch.ids.includes(c.id)).map(c=>({...c,list:events.filter(e=>parties(e).includes(c.id))})).sort((a,b)=>a.name.localeCompare(b.name))
+      function table() {
+        const rows=data.filter(c=>(!onlyActivity||c.list.length)&&c.name.toLowerCase().includes(query.toLowerCase()))
+        const visibleIds=new Set(rows.map(c=>c.id))
+        currentEvents=events.filter(e=>parties(e).some(id=>visibleIds.has(id)))
+        currentLabel=query||savedOnly?'Selected suppliers':'All suppliers'
+        updateHandoff()
+        host.querySelector('#mk-suppliers').innerHTML=`<p class="mk-table-count">${rows.length} suppliers · Alphabetical · ${months[0].slice(0,4)}–${months.at(-1).slice(0,4)}</p><div class="mk-table-scroll"><table class="mk-table"><thead><tr><th scope="col">Supplier</th><th scope="col" class="mk-monthly">Monthly activity <span>${months.map(m=>`<i>${monthLabel(m).slice(0,1)}</i>`).join('')}</span></th><th scope="col">Events</th><th scope="col">Event types</th><th scope="col"><span class="hp-sr">Read evidence</span></th></tr></thead><tbody>${rows.map(c=>`<tr><th scope="row"><a href="#company/${encodeURIComponent(c.id)}">${esc(c.name)}</a></th><td class="mk-monthly"><span class="mk-spark" aria-label="${esc(months.map(m=>`${monthLabel(m,true)}: ${c.list.filter(e=>e.date.startsWith(m)).length}`).join(', '))}">${months.map(m=>{const n=c.list.filter(e=>e.date.startsWith(m)).length;return `<i style="--dot:${Math.min(1,n/6)}" title="${esc(monthLabel(m,true))}: ${n}"></i>`}).join('')}</span></td><td class="mk-numeric">${c.list.length}</td><td><span class="mk-company-types">${D.groups.filter(g=>c.list.some(e=>e.group===g.id)).map(g=>`<span>${esc(short[g.id])}</span>`).join('')||'None recorded'}</span></td><td><button data-supplier="${esc(c.id)}" aria-label="Read ${esc(c.name)} events" ${c.list.length?'':'disabled'}>Read <span aria-hidden="true">↗</span></button></td></tr>`).join('')}</tbody></table></div>${rows.length?'':'<p class="mk-empty">No suppliers match these filters.</p>'}`
+        host.querySelectorAll('[data-supplier]').forEach(b=>b.onclick=()=>{
+          const c=data.find(c=>c.id===b.dataset.supplier)
+          panel(c.name+' · '+c.list.length+' events','<div id="mk-supplier-panel" class="mk-evidence"></div>')
+          records(helpers.drawer.querySelector('#mk-supplier-panel'),ordered(c.list),c.name)
+        })
+      }
+      host.querySelector('#mk-search').oninput=e=>{query=e.target.value;table()}
+      host.querySelector('#mk-activity').onchange=e=>{onlyActivity=e.target.checked;table()}
+      table()
     }
   }
 })()
@@ -2719,9 +3009,20 @@ SOFTWARE.
       e.preventDefault();byId('ask').focus()
     }
   })
+  let handoff = null
+  window.marketHandoff = (events,label) => {
+    handoff = {market:true,name:'Market selection',rows:events.slice(),detail:label}
+    location.hash='#agents'
+  }
+  function watchHandoff(events,matches) {
+    const name = matches ? 'Matching alerts' : 'Watchlist changes'
+    const facts = new Map(matches?.map(({event,facts})=>[event.id,facts]))
+    handoff = {name,rows:events.slice(),detail:name,facts}
+    location.hash='#agents'
+  }
   function agentPage() {
     const {events,label}=scope()
-    window.agentEntry(byId('page'), {events,label,saved:brief(),purpose:modes[audience],questions:prompts(brief())})
+    window.agentEntry(byId('page'), {events,label,saved:brief(),purpose:modes[audience],questions:prompts(brief()),handoff})
   }
   function render() {
     if(drawer.open) drawer.close()
@@ -2733,7 +3034,8 @@ SOFTWARE.
       audience=0
       selectedDay=''
     }
-    const active=/^(company|domain)\//.test(route)?'companies':route
+    if(route!=='agents') handoff = null
+    const active=/^(company|domain)\//.test(route)?'companies':route.split('/')[0]
     const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
@@ -2746,10 +3048,11 @@ SOFTWARE.
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(route==='home') home(byId('page'))
     else if(route==='agents') agentPage()
+    else if(active==='market') window.marketPage(byId('page'),route,{esc,date,icon,coverage,link,panel,drawer})
     else if(route==='watchlists') {
       const addId = pendingCompany
       pendingCompany = null
-      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage},addId)
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId)
     } else {
       window.explore(route)
       if(route.startsWith('company/')) companyWatchLink(route)

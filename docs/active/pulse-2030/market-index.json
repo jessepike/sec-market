@@ -1,0 +1,722 @@
+{
+  "schemaVersion": "1.0",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "dataUrl": "./market.json",
+  "eventCount": 217,
+  "noJavaScriptRequired": true,
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "schema": {
+    "events": "id, date, month, groupId, companyIds[], domainIds[], evidence[] (original company, date, source, url, text)",
+    "matching": "Use exact IDs. A shared deal can match several suppliers or domains; deduplicate by event id."
+  },
+  "domains": [
+    {
+      "id": "endpoint-xdr",
+      "name": "Endpoint and XDR",
+      "eventCount": 31
+    },
+    {
+      "id": "secops",
+      "name": "Security operations (SIEM/SOAR)",
+      "eventCount": 18
+    },
+    {
+      "id": "managed-security",
+      "name": "Managed security and MDR",
+      "eventCount": 6
+    },
+    {
+      "id": "network-sase",
+      "name": "Network and SASE",
+      "eventCount": 58
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud security",
+      "eventCount": 21
+    },
+    {
+      "id": "identity",
+      "name": "Identity",
+      "eventCount": 22
+    },
+    {
+      "id": "data",
+      "name": "Data security",
+      "eventCount": 14
+    },
+    {
+      "id": "resilience",
+      "name": "Cyber resilience",
+      "eventCount": 17
+    },
+    {
+      "id": "exposure",
+      "name": "Vulnerability and exposure management",
+      "eventCount": 31
+    },
+    {
+      "id": "appsec",
+      "name": "Application security",
+      "eventCount": 8
+    },
+    {
+      "id": "email",
+      "name": "Email security",
+      "eventCount": 5
+    },
+    {
+      "id": "ot-iot",
+      "name": "OT and IoT security",
+      "eventCount": 9
+    },
+    {
+      "id": "ai-security",
+      "name": "AI security",
+      "eventCount": 20
+    },
+    {
+      "id": "solution-providers",
+      "name": "Security solution providers and services",
+      "eventCount": 17
+    }
+  ],
+  "months": [
+    {
+      "id": "2025-12",
+      "name": "2025-12",
+      "eventCount": 3,
+      "dataUrl": "./months/2025-12.json"
+    },
+    {
+      "id": "2026-01",
+      "name": "2026-01",
+      "eventCount": 17,
+      "dataUrl": "./months/2026-01.json"
+    },
+    {
+      "id": "2026-02",
+      "name": "2026-02",
+      "eventCount": 22,
+      "dataUrl": "./months/2026-02.json"
+    },
+    {
+      "id": "2026-03",
+      "name": "2026-03",
+      "eventCount": 16,
+      "dataUrl": "./months/2026-03.json"
+    },
+    {
+      "id": "2026-04",
+      "name": "2026-04",
+      "eventCount": 13,
+      "dataUrl": "./months/2026-04.json"
+    },
+    {
+      "id": "2026-05",
+      "name": "2026-05",
+      "eventCount": 21,
+      "dataUrl": "./months/2026-05.json"
+    },
+    {
+      "id": "2026-06",
+      "name": "2026-06",
+      "eventCount": 25,
+      "dataUrl": "./months/2026-06.json"
+    },
+    {
+      "id": "2026-07",
+      "name": "2026-07",
+      "eventCount": 9,
+      "dataUrl": "./months/2026-07.json"
+    },
+    {
+      "id": "2026-08",
+      "name": "2026-08",
+      "eventCount": 18,
+      "dataUrl": "./months/2026-08.json"
+    },
+    {
+      "id": "2026-09",
+      "name": "2026-09",
+      "eventCount": 20,
+      "dataUrl": "./months/2026-09.json"
+    },
+    {
+      "id": "2026-10",
+      "name": "2026-10",
+      "eventCount": 13,
+      "dataUrl": "./months/2026-10.json"
+    },
+    {
+      "id": "2026-11",
+      "name": "2026-11",
+      "eventCount": 21,
+      "dataUrl": "./months/2026-11.json"
+    },
+    {
+      "id": "2026-12",
+      "name": "2026-12",
+      "eventCount": 19,
+      "dataUrl": "./months/2026-12.json"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "abnormal-security",
+      "name": "Abnormal Security",
+      "eventCount": 0
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua Security",
+      "eventCount": 1
+    },
+    {
+      "id": "arctic-wolf",
+      "name": "Arctic Wolf Networks",
+      "eventCount": 1
+    },
+    {
+      "id": "armis",
+      "name": "Armis Security",
+      "eventCount": 2
+    },
+    {
+      "id": "axonius",
+      "name": "Axonius",
+      "eventCount": 1
+    },
+    {
+      "id": "barracuda",
+      "name": "Barracuda Networks",
+      "eventCount": 0
+    },
+    {
+      "id": "beyondtrust",
+      "name": "BeyondTrust",
+      "eventCount": 0
+    },
+    {
+      "id": "bigid",
+      "name": "BigID",
+      "eventCount": 0
+    },
+    {
+      "id": "cato",
+      "name": "Cato Networks",
+      "eventCount": 2
+    },
+    {
+      "id": "chainguard",
+      "name": "Chainguard",
+      "eventCount": 0
+    },
+    {
+      "id": "checkpoint-email",
+      "name": "Check Point Email Security",
+      "eventCount": 0
+    },
+    {
+      "id": "checkpoint-sase",
+      "name": "Check Point",
+      "eventCount": 2
+    },
+    {
+      "id": "claroty",
+      "name": "Claroty",
+      "eventCount": 1
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "eventCount": 9
+    },
+    {
+      "id": "cohesity",
+      "name": "Cohesity",
+      "eventCount": 0
+    },
+    {
+      "id": "commvault",
+      "name": "Commvault Systems",
+      "eventCount": 9
+    },
+    {
+      "id": "crwd",
+      "name": "CrowdStrike",
+      "eventCount": 7
+    },
+    {
+      "id": "crwd-exposure",
+      "name": "CrowdStrike Falcon Exposure Management",
+      "eventCount": 0
+    },
+    {
+      "id": "cyberark",
+      "name": "CyberArk",
+      "eventCount": 1
+    },
+    {
+      "id": "cyera",
+      "name": "Cyera",
+      "eventCount": 7
+    },
+    {
+      "id": "delinea",
+      "name": "Delinea",
+      "eventCount": 2
+    },
+    {
+      "id": "dragos",
+      "name": "Dragos",
+      "eventCount": 2
+    },
+    {
+      "id": "esentire",
+      "name": "eSentire",
+      "eventCount": 0
+    },
+    {
+      "id": "exabeam",
+      "name": "Exabeam",
+      "eventCount": 0
+    },
+    {
+      "id": "expel",
+      "name": "Expel",
+      "eventCount": 2
+    },
+    {
+      "id": "forescout",
+      "name": "Forescout",
+      "eventCount": 1
+    },
+    {
+      "id": "fortinet",
+      "name": "Fortinet",
+      "eventCount": 4
+    },
+    {
+      "id": "github-advanced-security",
+      "name": "GitHub Advanced Security",
+      "eventCount": 0
+    },
+    {
+      "id": "google-secops",
+      "name": "Google SecOps",
+      "eventCount": 0
+    },
+    {
+      "id": "hiddenlayer",
+      "name": "HiddenLayer",
+      "eventCount": 1
+    },
+    {
+      "id": "ivanti",
+      "name": "Ivanti",
+      "eventCount": 2
+    },
+    {
+      "id": "jfrog",
+      "name": "JFrog",
+      "eventCount": 4
+    },
+    {
+      "id": "lakera",
+      "name": "Lakera AI",
+      "eventCount": 1
+    },
+    {
+      "id": "mimecast",
+      "name": "Mimecast",
+      "eventCount": 1
+    },
+    {
+      "id": "msft-defender",
+      "name": "Microsoft Defender for Endpoint",
+      "eventCount": 0
+    },
+    {
+      "id": "msft-defender-o365",
+      "name": "Microsoft Defender for Office 365",
+      "eventCount": 0
+    },
+    {
+      "id": "msft-entra",
+      "name": "Microsoft Entra ID",
+      "eventCount": 0
+    },
+    {
+      "id": "netskope",
+      "name": "Netskope",
+      "eventCount": 7
+    },
+    {
+      "id": "nozomi",
+      "name": "Nozomi Networks",
+      "eventCount": 1
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "eventCount": 12
+    },
+    {
+      "id": "optiv",
+      "name": "Optiv Security",
+      "eventCount": 2
+    },
+    {
+      "id": "orca",
+      "name": "Orca Security",
+      "eventCount": 0
+    },
+    {
+      "id": "panw",
+      "name": "Palo Alto Networks",
+      "eventCount": 10
+    },
+    {
+      "id": "panw-xsiam",
+      "name": "Palo Alto Networks Cortex XSIAM",
+      "eventCount": 0
+    },
+    {
+      "id": "ping-identity",
+      "name": "Ping Identity",
+      "eventCount": 1
+    },
+    {
+      "id": "proofpoint",
+      "name": "Proofpoint",
+      "eventCount": 2
+    },
+    {
+      "id": "protect-ai",
+      "name": "Protect AI",
+      "eventCount": 0
+    },
+    {
+      "id": "qualys",
+      "name": "Qualys",
+      "eventCount": 5
+    },
+    {
+      "id": "rapid7",
+      "name": "Rapid7",
+      "eventCount": 9
+    },
+    {
+      "id": "red-canary",
+      "name": "Red Canary",
+      "eventCount": 0
+    },
+    {
+      "id": "reliaquest",
+      "name": "ReliaQuest",
+      "eventCount": 1
+    },
+    {
+      "id": "rubrik",
+      "name": "Rubrik",
+      "eventCount": 7
+    },
+    {
+      "id": "s1",
+      "name": "SentinelOne",
+      "eventCount": 11
+    },
+    {
+      "id": "sailpoint",
+      "name": "SailPoint",
+      "eventCount": 6
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk",
+      "eventCount": 0
+    },
+    {
+      "id": "sonatype",
+      "name": "Sonatype",
+      "eventCount": 1
+    },
+    {
+      "id": "sophos",
+      "name": "Sophos",
+      "eventCount": 1
+    },
+    {
+      "id": "splunk",
+      "name": "Splunk",
+      "eventCount": 0
+    },
+    {
+      "id": "surepath",
+      "name": "SurePath AI",
+      "eventCount": 1
+    },
+    {
+      "id": "sysdig",
+      "name": "Sysdig",
+      "eventCount": 0
+    },
+    {
+      "id": "tenable",
+      "name": "Tenable",
+      "eventCount": 7
+    },
+    {
+      "id": "tines",
+      "name": "Tines",
+      "eventCount": 0
+    },
+    {
+      "id": "torq",
+      "name": "Torq",
+      "eventCount": 8
+    },
+    {
+      "id": "trend-micro",
+      "name": "Trend Micro",
+      "eventCount": 2
+    },
+    {
+      "id": "trustwave",
+      "name": "Trustwave",
+      "eventCount": 0
+    },
+    {
+      "id": "upwind",
+      "name": "Upwind",
+      "eventCount": 2
+    },
+    {
+      "id": "varonis",
+      "name": "Varonis Systems",
+      "eventCount": 7
+    },
+    {
+      "id": "veeam",
+      "name": "Veeam",
+      "eventCount": 1
+    },
+    {
+      "id": "veracode",
+      "name": "Veracode",
+      "eventCount": 0
+    },
+    {
+      "id": "witnessai",
+      "name": "WitnessAI",
+      "eventCount": 1
+    },
+    {
+      "id": "wiz",
+      "name": "Wiz",
+      "eventCount": 1
+    },
+    {
+      "id": "xage",
+      "name": "Xage Security",
+      "eventCount": 2
+    },
+    {
+      "id": "zenity",
+      "name": "Zenity",
+      "eventCount": 2
+    },
+    {
+      "id": "zscaler",
+      "name": "Zscaler",
+      "eventCount": 11
+    },
+    {
+      "id": "f5",
+      "name": "F5",
+      "eventCount": 7
+    },
+    {
+      "id": "akamai",
+      "name": "Akamai",
+      "eventCount": 6
+    },
+    {
+      "id": "aikido",
+      "name": "Aikido Security",
+      "eventCount": 2
+    },
+    {
+      "id": "7ai",
+      "name": "7AI",
+      "eventCount": 0
+    },
+    {
+      "id": "straiker",
+      "name": "Straiker",
+      "eventCount": 4
+    },
+    {
+      "id": "lumos",
+      "name": "Lumos",
+      "eventCount": 0
+    },
+    {
+      "id": "skyflow",
+      "name": "Skyflow",
+      "eventCount": 0
+    },
+    {
+      "id": "secuvy",
+      "name": "Secuvy",
+      "eventCount": 0
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "eventCount": 0
+    },
+    {
+      "id": "endor-labs",
+      "name": "Endor Labs",
+      "eventCount": 0
+    },
+    {
+      "id": "checkmarx",
+      "name": "Checkmarx",
+      "eventCount": 1
+    },
+    {
+      "id": "black-duck",
+      "name": "Black Duck",
+      "eventCount": 0
+    },
+    {
+      "id": "noma",
+      "name": "Noma Security",
+      "eventCount": 0
+    },
+    {
+      "id": "cdw",
+      "name": "CDW",
+      "eventCount": 9
+    },
+    {
+      "id": "insight",
+      "name": "Insight Enterprises",
+      "eventCount": 1
+    },
+    {
+      "id": "eplus",
+      "name": "ePlus",
+      "eventCount": 4
+    },
+    {
+      "id": "presidio",
+      "name": "Presidio",
+      "eventCount": 2
+    },
+    {
+      "id": "wwt",
+      "name": "World Wide Technology",
+      "eventCount": 0
+    },
+    {
+      "id": "guidepoint",
+      "name": "GuidePoint Security",
+      "eventCount": 0
+    },
+    {
+      "id": "trace3",
+      "name": "Trace3",
+      "eventCount": 1
+    },
+    {
+      "id": "xalient",
+      "name": "Xalient",
+      "eventCount": 0
+    },
+    {
+      "id": "tekstream",
+      "name": "TekStream",
+      "eventCount": 0
+    },
+    {
+      "id": "bitsio",
+      "name": "bitsIO",
+      "eventCount": 0
+    },
+    {
+      "id": "anomali",
+      "name": "Anomali",
+      "eventCount": 0
+    }
+  ],
+  "eventTypes": [
+    {
+      "id": "ownership",
+      "name": "Acquisitions & divestitures",
+      "eventCount": 33
+    },
+    {
+      "id": "funding",
+      "name": "Funding rounds",
+      "eventCount": 18
+    },
+    {
+      "id": "results",
+      "name": "Results & guidance",
+      "eventCount": 73
+    },
+    {
+      "id": "restructuring",
+      "name": "Restructuring & layoffs",
+      "eventCount": 9
+    },
+    {
+      "id": "debt",
+      "name": "Debt & credit ratings",
+      "eventCount": 18
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership changes",
+      "eventCount": 66
+    }
+  ],
+  "lookupExamples": [
+    {
+      "field": "domainIds",
+      "includes": "endpoint-xdr"
+    },
+    {
+      "field": "month",
+      "equals": "2026-12"
+    },
+    {
+      "field": "companyIds",
+      "includes": "okta"
+    },
+    {
+      "field": "groupId",
+      "equals": "ownership"
+    }
+  ]
+}

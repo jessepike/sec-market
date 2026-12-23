@@ -14,6 +14,8 @@ The [second local prototype](docs/active/pulse-2030/index.html) adds an interact
 
 [Supplier watchlists](docs/active/pulse-2030/watchlists.md) let readers preview alert rules on the same snapshot. Settings stay in this browser. No live monitoring or email.
 
+The local Market view compares domains, months and suppliers. The [agent guide](docs/active/pulse-2030/llms.txt) links to a static [market index](docs/active/pulse-2030/market-index.json) with monthly downloads. Readers can open selected events or watchlist alerts in the agent view without sharing list names or thresholds.
+
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 

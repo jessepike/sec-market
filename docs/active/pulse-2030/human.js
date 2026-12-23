@@ -438,9 +438,20 @@ SOFTWARE.
       e.preventDefault();byId('ask').focus()
     }
   })
+  let handoff = null
+  window.marketHandoff = (events,label) => {
+    handoff = {market:true,name:'Market selection',rows:events.slice(),detail:label}
+    location.hash='#agents'
+  }
+  function watchHandoff(events,matches) {
+    const name = matches ? 'Matching alerts' : 'Watchlist changes'
+    const facts = new Map(matches?.map(({event,facts})=>[event.id,facts]))
+    handoff = {name,rows:events.slice(),detail:name,facts}
+    location.hash='#agents'
+  }
   function agentPage() {
     const {events,label}=scope()
-    window.agentEntry(byId('page'), {events,label,saved:brief(),purpose:modes[audience],questions:prompts(brief())})
+    window.agentEntry(byId('page'), {events,label,saved:brief(),purpose:modes[audience],questions:prompts(brief()),handoff})
   }
   function render() {
     if(drawer.open) drawer.close()
@@ -452,7 +463,8 @@ SOFTWARE.
       audience=0
       selectedDay=''
     }
-    const active=/^(company|domain)\//.test(route)?'companies':route
+    if(route!=='agents') handoff = null
+    const active=/^(company|domain)\//.test(route)?'companies':route.split('/')[0]
     const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
@@ -465,10 +477,11 @@ SOFTWARE.
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(route==='home') home(byId('page'))
     else if(route==='agents') agentPage()
+    else if(active==='market') window.marketPage(byId('page'),route,{esc,date,icon,coverage,link,panel,drawer})
     else if(route==='watchlists') {
       const addId = pendingCompany
       pendingCompany = null
-      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage},addId)
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId)
     } else {
       window.explore(route)
       if(route.startsWith('company/')) companyWatchLink(route)

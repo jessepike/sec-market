@@ -16,16 +16,32 @@ FUNDING = [e for e in SNAPSHOT["feed"] if e["group"] == "funding"]
 def discover(origin):
     # Verify each representation against disk and against the evidence in the snapshot.
     docs = {}
-    for filename in ("", "llms.txt", "index.md", "snapshot.json"):
+    def readback(filename):
         with urlopen(origin + "/" + filename, timeout=6) as response:
             assert response.status == 200
             body = response.read()
         assert body == (HERE / (filename or "index.html")).read_bytes(), filename
-        docs[filename] = body.decode()
-    for path in ("llms.txt", "index.md", "snapshot.json"):
-        assert f'href="./{path}"' in docs[""]
-    for path in ("index.md", "snapshot.json"):
-        assert f"](./{path})" in docs["llms.txt"]
+        return body.decode()
+
+    for filename in ("", "llms.txt", "index.md", "snapshot.json", "market-index.json", "market.json"):
+        docs[filename] = readback(filename)
+        if filename:
+            assert f'href="./{filename}"' in docs[""].split("</head>")[0]
+        if filename not in ("", "llms.txt"):
+            assert f"](./{filename})" in docs["llms.txt"]
+    index = json.loads(docs["market-index.json"])
+    annual = json.loads(docs["market.json"])["events"]
+    assert index["eventCount"] == len(annual) == 217
+    monthly_ids = []
+    assert len(index["months"]) == 13
+    for month in index["months"]:
+        assert month["dataUrl"] == f'./months/{month["id"]}.json'
+        part = json.loads(readback(month["dataUrl"][2:]))
+        assert part["scope"] == month["id"] and len(part["events"]) == month["eventCount"]
+        assert part["events"] == [e for e in annual if e["month"] == month["id"]]
+        monthly_ids.extend(e["id"] for e in part["events"])
+    assert len(monthly_ids) == len(set(monthly_ids)) == len(annual)
+    assert set(monthly_ids) == {e["id"] for e in annual}
     snapshot = json.loads(docs["snapshot.json"])
     assert snapshot["feed"] == SNAPSHOT["feed"]
     assert len(snapshot["feed"]) == 16 and len(FUNDING) == 2
@@ -35,7 +51,7 @@ def discover(origin):
         for item in event["items"]:
             assert item["url"] in docs["index.md"]
     assert "CC BY 4.0" in docs["index.md"] and "CC BY 4.0" in docs["llms.txt"]
-    print("Read back all four local files, verified discovery, event dates, headlines and evidence URLs.")
+    print("Read back all 19 static files. All 217 market events appeared exactly once across 13 months.")
 
 
 def check_width(page):
@@ -87,8 +103,7 @@ def inspect_watchlists(page, width):
     page.locator("#wl-name").fill(name)
     page.locator("#wl-search").fill("F5")
     page.locator('[name=supplier][value=f5]').check()
-    for box in page.locator('[name=group]:checked').all()[::-1]:
-        box.uncheck()
+    expect(page.locator('[name=group]:checked')).to_have_count(0)
     page.locator("#wl-growth").check()
     threshold = page.locator("#wl-number")
     preview = page.locator("#wl-preview-title")
@@ -220,26 +235,122 @@ def inspect_phone(page):
     print("Day focus, 3 question presets, conditional agreement, meeting prompts, saved brief, JSON and Markdown downloads, filtered, full and empty views passed.")
 
 
+def inspect_market(page, width):
+    yearly = json.loads((HERE / "market.json").read_text())["events"]
+    page.goto(HTML+"#market")
+    expect(page.locator(".mk-map")).to_be_visible()
+    expect(page.locator("#mk-view [data-domain]")).to_have_count(len(SNAPSHOT["domains"]))
+    check_width(page)
+    tile = page.locator(".mk-tile").first
+    domain = tile.get_attribute("data-domain")
+    tile.click()
+    expected = [e for e in yearly if domain in e["domainIds"]]
+    expect(page.locator("#mk-domain-detail .mk-handoff")).to_contain_text(str(len(expected)))
+    page.locator("#mk-domain-detail [data-market-event]").first.click()
+    expect(page.locator("#drawer .mk-evidence a").first).to_have_attribute("href",expected[0]["evidence"][0]["url"])
+    page.keyboard.press("Escape")
+    tile.click()
+    expect(page.locator(".mk-context .mk-handoff")).to_contain_text("217")
+    page.locator('.mk-nav [href="#market/timeline"]').click()
+    month = "2026-11"
+    page.locator(f'[data-month="{month}"]').click()
+    expect(page.locator('#hp-nav a[aria-current]')).to_have_attribute("href","#market")
+    check_width(page)
+    if width == 390:
+        page.locator("#mk-month-detail .mk-handoff").click()
+        expect(page.locator("#ag-scope option").first).to_contain_text("Market selection")
+        result = packet(page)
+        assert result["events"] == [e for e in yearly if e["month"] == month]
+        assert result == json.loads(download(page))
+        page.locator('[data-format="md"]').click()
+        markdown = download(page)
+        assert markdown == page.locator(".agent-view pre").text_content()
+        assert all(i["url"] in markdown for e in result["events"] for i in e["evidence"])
+        page.locator('[data-format="json"]').click()
+        page.locator("#ag-scope").select_option(index=3)
+        assert packet(page) == json.loads((HERE / "market.json").read_text())
+        check_width(page)
+        page.goto(HTML+"#market/domains")
+    page.locator('.mk-nav [href="#market/suppliers"]').click()
+    page.locator("#mk-activity").uncheck()
+    expect(page.locator("#mk-suppliers [data-supplier]")).to_have_count(len(SNAPSHOT["companies"]))
+    page.locator("#mk-search").fill("Okta")
+    page.locator('[data-supplier="okta"]').click()
+    expected = [e for e in yearly if "okta" in e["companyIds"]]
+    expect(page.locator("#mk-supplier-panel .mk-handoff")).to_contain_text(str(len(expected)))
+    check_width(page)
+    page.keyboard.press("Escape")
+    page.locator('.mk-nav [href="#market/calendar"]').click()
+    expect(page.locator(".xp-calendar")).to_be_visible()
+    check_width(page)
+    page.goto(HTML+"#watchlists")
+    alerts = page.locator('[data-watch="alerts"]')
+    expect(alerts).to_have_attribute("aria-label","Alerts, 3 matches, 3 unread")
+    assert alerts.evaluate("e=>e.getBoundingClientRect().bottom<=innerHeight")
+    if width != 390:
+        return
+
+    page.locator('[data-watch="new"]').click()
+    expect(page.locator("[name=group]:checked")).to_have_count(0)
+    name = "Confidential demo"
+    page.locator("#wl-name").fill(name)
+    page.locator("#wl-search").fill("Okta")
+    page.locator('[name=supplier][value=okta]').check()
+    page.locator("#wl-growth").check()
+    page.locator("#wl-number").fill("14.347")
+    page.locator('#drawer button[type=submit]').click()
+    alerts.click()
+    expect(page.locator(".wl-chart-head")).to_contain_text("1 alert")
+    expect(page.locator(".wl-chart [data-day]")).to_have_count(1)
+    page.locator('.wl-chart [data-day="2026-12-02"]').click()
+    page.locator('[data-watch="agents"]').click()
+    expect(page.locator("#ag-scope option").first).to_contain_text("Matching alerts")
+    result = packet(page)
+    assert len(result["changes"]) == 1
+    change = result["changes"][0]
+    assert change["matchCategories"] == ["quarterlyGrowth"]
+    growth = change["reportedGrowth"]
+    assert growth["yearOverYear"] == "+12.4%" and growth["period"] == "Quarter ended 2026-10-31"
+    assert growth["url"] in [item["url"] for item in change["evidence"]]
+    page.locator('[data-format="md"]').click()
+    markdown = download(page)
+    assert growth["yearOverYear"] in markdown and growth["period"] in markdown
+    for value in (name,"14.347","unread"):
+        assert value not in str(result) + markdown
+    page.goto(HTML+"#market/domains")
+    page.locator("#mk-watch").check()
+    page.locator(".mk-context .mk-handoff").click()
+    expect(page.locator("#ag-scope option").first).to_contain_text("Market selection")
+    assert packet(page)["events"] == expected and name not in str(packet(page))
+    page.locator(".hp-brand").click()
+    page.locator(".hp-agent").click()
+    expect(page.locator("#ag-scope option").first).to_contain_text("Current view")
+    assert len(packet(page)["changes"]) == len(SNAPSHOT["feed"])
+    print("Market views, source links, annual and monthly data, filtered alerts and private settings passed.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:4177")
-    parser.add_argument("--section", choices=("all","watchlists","reader"), default="all")
+    parser.add_argument("--section", choices=("all","watchlists","reader","market"), default="all")
     args = parser.parse_args()
-    if args.section != "watchlists":
+    if args.section in ("reader","all"):
         discover(args.origin.rstrip("/"))
     errors, external = [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         try:
-            for width, height in ((1440,900), (320,700), (390,844)):
+            sections = ("reader","watchlists","market") if args.section == "all" else (args.section,)
+            sizes = ((1440,900), (320,700), (390,844))
+            for section, (width,height) in ((s,size) for s in sections for size in sizes):
                 page = browser.new_page(viewport={"width":width, "height":height}, reduced_motion="reduce")
                 page.set_default_timeout(5000)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on("request", lambda r: external.append(r.url) if r.url.startswith(("https:", "http:")) else None)
                 page.route("**/*", lambda route: route.abort() if route.request.url.startswith(("http:", "https:")) else route.continue_())
-                if args.section != "reader":
-                    inspect_watchlists(page,width)
-                if args.section == "watchlists":
+                if section != "reader":
+                    check = inspect_watchlists if section == "watchlists" else inspect_market
+                    check(page,width)
                     page.close()
                     continue
                 page.goto(HTML, wait_until="networkidle")

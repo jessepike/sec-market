@@ -85,6 +85,7 @@
 .wl-rule-sep{margin:0 8px;
   color:#8797ad}
 .wl-chart-head{display:flex;
+  margin-top:12px;
   justify-content:space-between;
   gap:12px;
   font-size:12px;
@@ -116,7 +117,10 @@
 .wl-more>div button{white-space:nowrap;
   text-align:left;
   border:0}
-.wl-results{margin-top:30px}
+.wl-export{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:11px 0 15px;color:var(--hp-sub);font-size:13px}
+.wl-export button{color:var(--hp-violet);background:#f5f3ff;border-color:#dbd7fa}
+.wl-results{margin-top:16px}
 .wl-results-head{display:flex;
   align-items:center;
   justify-content:space-between;
@@ -364,7 +368,7 @@
   gap:5px}
 .wl-chips{margin-top:16px}
 .wl-rule{font-size:12px;
-  margin-bottom:19px}
+  margin-bottom:12px}
 .wl-results-head{align-items:flex-start;
   flex-wrap:wrap}
 .wl-tabs button{font-size:13px;

@@ -1,0 +1,550 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-11",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-11-28-f4d24e34",
+      "date": "2026-11-28",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "eplus"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "eplus",
+          "date": "2026-11-28",
+          "text": "Amanda Dupree has been named the company’s Chief Legal Officer and Chief Compliance Officer, effective November 28, 2026",
+          "url": "https://www.eplus.com/who-we-are/investor-relations/press-releases/2026/12/eplus-announces-appointment-of-chief-legal-officer",
+          "source": "ePlus"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-23-02828834",
+      "date": "2026-11-23",
+      "month": "2026-11",
+      "groupId": "ownership",
+      "companyIds": [
+        "crwd",
+        "zscaler"
+      ],
+      "domainIds": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure",
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "crwd",
+          "date": "2026-11-23",
+          "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among Parent, Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and Zscaler, Inc., a Delaware corporation (the ‘Company’), pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time, Merger Sub” … It states the consideration as: “the right to receive 1.135 fully paid and non-assessable shares of Class A common stock of Parent”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm",
+          "source": "CrowdStrike"
+        },
+        {
+          "company": "zscaler",
+          "date": "2026-11-23",
+          "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, Zscaler, Inc., a Delaware corporation (the ‘Company’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and the Company, pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time,” … It states the consideration as: “the right to receive 1.135 fully paid and non-assessable shares of Class A common stock of Parent”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803d8k.htm",
+          "source": "Zscaler"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-23-481835ac",
+      "date": "2026-11-23",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "crwd"
+      ],
+      "domainIds": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "crwd",
+          "date": "2026-11-23",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-19-b21924ff",
+      "date": "2026-11-19",
+      "month": "2026-11",
+      "groupId": "debt",
+      "companyIds": [
+        "insight"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "insight",
+          "date": "2026-11-19",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-19. The filing describes it as: “On November 19, 2026, Insight Enterprises, Inc. (‘Insight’ or the ‘Company’) issued $750.0 million aggregate principal amount of 0.875% Convertible Senior Notes due 2031 (the ‘Notes’), which includes the full exercise by the initial purchasers of the Notes of their option to purchase an additional $100.0 million aggregate principal amount of Notes.”",
+          "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000089/nsit-20261119.htm",
+          "source": "Insight Enterprises"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-19-6c39ed83",
+      "date": "2026-11-19",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "panw"
+      ],
+      "domainIds": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "panw",
+          "date": "2026-11-19",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/0001327567-26-000033-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-13-29cb2350",
+      "date": "2026-11-13",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "commvault"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "commvault",
+          "date": "2026-11-13",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-11-13.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000041/cvlt-20261109.htm",
+          "source": "Commvault Systems"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-12-ca2c5e70",
+      "date": "2026-11-12",
+      "month": "2026-11",
+      "groupId": "debt",
+      "companyIds": [
+        "akamai"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "akamai",
+          "date": "2026-11-12",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-12. The filing describes it as: “On November 12, 2026, Akamai Technologies, Inc. (‘Akamai’) completed its previously announced offering of 1.00% Convertible Senior Notes due November 15, 2028 (the ‘2028 Notes’) and 1.00% Convertible Senior Notes due November 15, 2031 (the ‘2031 Notes’ and, together with the 2028 Notes, the ‘Notes’).” It states the amount as: “The aggregate principal amount of the 2028 Notes sold in the offering was $1.25 billion” … “the aggregate principal amount of the 2031 Notes sold in the offering was $1.25 billion”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000119312526458699/d58145d8k.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-12-cf152558",
+      "date": "2026-11-12",
+      "month": "2026-11",
+      "groupId": "debt",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-11-12",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-12. The filing describes it as: “On November 12, 2026 (the ‘Effective Date’), SentinelOne, Inc. (the ‘Company’) entered into a credit agreement (the ‘Credit Agreement’) by and among the Company, as borrower, Bank of America, N.A., as administrative agent (in such capacity, the ‘Administrative Agent’), collateral agent and L/C issuer, and the lenders from time to time party thereto (the ‘Lenders’).” It states the amount as: “The Credit Agreement provides for a senior secured revolving credit facility in an aggregate principal amount of $400.0 million, including a $60.0 million sublimit for the issuance of letters of credit.”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926126231/tm2629627d1_8k.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-10-9d6a6aa0",
+      "date": "2026-11-10",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "expel"
+      ],
+      "domainIds": [
+        "managed-security"
+      ],
+      "evidence": [
+        {
+          "company": "expel",
+          "date": "2026-11-10",
+          "text": "named Steve Kelley board chairman and chief executive officer",
+          "url": "https://expel.com/resource/expel-names-steve-kelley-chairman-and-ceo/",
+          "source": "Expel, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-10-f64782b7",
+      "date": "2026-11-10",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "expel"
+      ],
+      "domainIds": [
+        "managed-security"
+      ],
+      "evidence": [
+        {
+          "company": "expel",
+          "date": "2026-11-10",
+          "text": "He succeeds co-founder Dave Merkel, who remains on Expel’s board of directors.",
+          "url": "https://expel.com/resource/expel-names-steve-kelley-chairman-and-ceo/",
+          "source": "Expel, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-09-0f219fab",
+      "date": "2026-11-09",
+      "month": "2026-11",
+      "groupId": "debt",
+      "companyIds": [
+        "akamai"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "akamai",
+          "date": "2026-11-09",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-09. The filing describes it as: “On November 5, 2026, Akamai Technologies, Inc. (‘Akamai’) entered into an Amendment No. 4 (the ‘Fourth Amendment’), by and among Akamai, the financial institutions identified therein as lenders and JPMorgan Chase Bank, N.A., as administrative agent (the ‘Agent’), which amends that certain Credit Agreement (the ‘Credit Agreement’), dated November 22, 2022 (as amended on April 17, 2025, May 12, 2025, and May 18, 2026), by and among Akamai, the” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000119312526452631/d137487d8k.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-09-80d4a794",
+      "date": "2026-11-09",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "qualys"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "qualys",
+          "date": "2026-11-09",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/0001107843-26-000044-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-06-c3e9467f",
+      "date": "2026-11-06",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "jfrog"
+      ],
+      "domainIds": [
+        "appsec"
+      ],
+      "evidence": [
+        {
+          "company": "jfrog",
+          "date": "2026-11-06",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526451981/0001193125-26-451981-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-05-2ea0ba2a",
+      "date": "2026-11-05",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "presidio"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "presidio",
+          "date": "2026-11-05",
+          "text": "Presidio Appoints Doran Stienike as Chief Information Officer",
+          "url": "https://www.presidio.com/who-we-are/newsroom-press/presidio-achieves-two-industry-leading-trusted-security-frameworks-iso-27001-and-soc-2/",
+          "source": "Presidio"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-05-712a2a6b",
+      "date": "2026-11-05",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "checkmarx"
+      ],
+      "domainIds": [
+        "appsec"
+      ],
+      "evidence": [
+        {
+          "company": "checkmarx",
+          "date": "2026-11-05",
+          "text": "the appointment of Kobi Sivilya as Chief Information Security Officer (CISO) and Chief Information Officer (CIO)",
+          "url": "https://checkmarx.com/press-releases/checkmarx-appoints-kobi-sivilya-as-chief-information-security-officer/",
+          "source": "Checkmarx"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-05-9e68acbd",
+      "date": "2026-11-05",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "torq"
+      ],
+      "domainIds": [
+        "secops"
+      ],
+      "evidence": [
+        {
+          "company": "torq",
+          "date": "2026-11-05",
+          "text": "Torq Appoints Enterprise Technology Visionary Peter Polizzi as President and COO",
+          "url": "https://torq.io/news/torq-appoints-former-virgin-atlantic-ciso-john-white-as-field-ciso/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-05-a7dd87d9",
+      "date": "2026-11-05",
+      "month": "2026-11",
+      "groupId": "leadership",
+      "companyIds": [
+        "eplus"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "eplus",
+          "date": "2026-11-05",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-11-05.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1022408/000114036126042114/ef20084891_8k.htm",
+          "source": "ePlus"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-05-462e7c34",
+      "date": "2026-11-05",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "cloudflare"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "cloudflare",
+          "date": "2026-11-05",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/0001477333-26-000061-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-04-88cbeb08",
+      "date": "2026-11-04",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "rapid7"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "rapid7",
+          "date": "2026-11-04",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000050/0001560327-26-000050-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-04-e53dca49",
+      "date": "2026-11-04",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "varonis"
+      ],
+      "domainIds": [
+        "data"
+      ],
+      "evidence": [
+        {
+          "company": "varonis",
+          "date": "2026-11-04",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026070185/0001628280-26-070185-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-11-03-aba3e2c5",
+      "date": "2026-11-03",
+      "month": "2026-11",
+      "groupId": "results",
+      "companyIds": [
+        "tenable"
+      ],
+      "domainIds": [
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "tenable",
+          "date": "2026-11-03",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000054/0001660280-26-000054-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    }
+  ]
+}

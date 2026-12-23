@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026-03",
+  "snapshot": "2026-12-22",
+  "window": {
+    "from": "2025-12-22",
+    "through": "2026-12-22"
+  },
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "partialCoverage": true,
+  "limits": [
+    "Coverage is partial. No matches means none found in checked sources.",
+    "This local dated snapshot does not refresh. Missing information is unknown, never zero.",
+    "Keep source, date and reporting period with each fact. Event summaries are outside SEC revenue certification.",
+    "Grouped events may include several reports of one transaction. Do not add year events to recent feed events."
+  ],
+  "attribution": {
+    "name": "Security Market Pulse",
+    "url": "https://securitymarketpulse.com/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "events": [
+    {
+      "id": "market-2026-03-31-33b6b4e0",
+      "date": "2026-03-31",
+      "month": "2026-03",
+      "groupId": "results",
+      "companyIds": [
+        "netskope"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "netskope",
+          "date": "2026-03-31",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526135011/0001193125-26-135011-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-27-8cc9c19b",
+      "date": "2026-03-27",
+      "month": "2026-03",
+      "groupId": "leadership",
+      "companyIds": [
+        "cdw"
+      ],
+      "domainIds": [
+        "solution-providers"
+      ],
+      "evidence": [
+        {
+          "company": "cdw",
+          "date": "2026-03-27",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-27.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000016/cdw-20260324.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-25-0996bc14",
+      "date": "2026-03-25",
+      "month": "2026-03",
+      "groupId": "leadership",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-03-25",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-25.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000025/s-20260319.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-23-a8482ae8",
+      "date": "2026-03-23",
+      "month": "2026-03",
+      "groupId": "leadership",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-03-23",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-23.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000029/okta-20260319.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-19-039808fd",
+      "date": "2026-03-19",
+      "month": "2026-03",
+      "groupId": "results",
+      "companyIds": [
+        "rubrik"
+      ],
+      "domainIds": [
+        "resilience"
+      ],
+      "evidence": [
+        {
+          "company": "rubrik",
+          "date": "2026-03-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-19-a5aa9594",
+      "date": "2026-03-19",
+      "month": "2026-03",
+      "groupId": "results",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-03-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/0001583708-26-000020-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-19-829d0c2a",
+      "date": "2026-03-19",
+      "month": "2026-03",
+      "groupId": "results",
+      "companyIds": [
+        "sailpoint"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "sailpoint",
+          "date": "2026-03-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000003/0002030781-26-000003-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-18-0386a49b",
+      "date": "2026-03-18",
+      "month": "2026-03",
+      "groupId": "funding",
+      "companyIds": [
+        "xage"
+      ],
+      "domainIds": [
+        "ot-iot"
+      ],
+      "evidence": [
+        {
+          "company": "xage",
+          "date": "2026-03-18",
+          "text": "Xage closed a $15 million equity round led by Piva Capital in December 2025, reported 18 March 2026.",
+          "url": "https://finance.yahoo.com/news/xage-security-hits-record-growth-120000615.html",
+          "source": "Yahoo Finance"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-16-493bdb39",
+      "date": "2026-03-16",
+      "month": "2026-03",
+      "groupId": "debt",
+      "companyIds": [
+        "optiv"
+      ],
+      "domainIds": [
+        "managed-security"
+      ],
+      "evidence": [
+        {
+          "company": "optiv",
+          "date": "2026-03-16",
+          "text": "Optiv announced an agreement with creditors to amend and extend its credit facilities. Upon closing, the amendments would extend the First Lien Credit Agreement to August 2028 and the Second Lien Credit Agreement to August 2029.",
+          "url": "https://www.optiv.com/company/press-releases/optiv-strengthens-financial-position-lender-agreement-comprehensive",
+          "source": "Optiv Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-13-45273070",
+      "date": "2026-03-13",
+      "month": "2026-03",
+      "groupId": "leadership",
+      "companyIds": [
+        "f5"
+      ],
+      "domainIds": [
+        "network-sase"
+      ],
+      "evidence": [
+        {
+          "company": "f5",
+          "date": "2026-03-13",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-13.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000036/ffiv-20260312.htm",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-11-1453eb1b",
+      "date": "2026-03-11",
+      "month": "2026-03",
+      "groupId": "leadership",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-03-11",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-11.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000024/okta-20260305.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-11-e54df718",
+      "date": "2026-03-11",
+      "month": "2026-03",
+      "groupId": "ownership",
+      "companyIds": [
+        "wiz"
+      ],
+      "domainIds": [
+        "cloud"
+      ],
+      "evidence": [
+        {
+          "company": "wiz",
+          "date": "2026-03-11",
+          "text": "Acquisition closed by Google/Alphabet at $29.5 billion after purchase price adjustments.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm",
+          "source": "Alphabet Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-05-0e691b3f",
+      "date": "2026-03-05",
+      "month": "2026-03",
+      "groupId": "leadership",
+      "companyIds": [
+        "s1"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "s1",
+          "date": "2026-03-05",
+          "text": "SentinelOne disclosed in an 8-K that its board appointed Sonalee Parekh as Chief Financial Officer and principal financial officer on February 28, 2026, effective on a start date then set for March 24, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000009/s-20260228.htm",
+          "source": "SentinelOne, Inc."
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-05-1269e362",
+      "date": "2026-03-05",
+      "month": "2026-03",
+      "groupId": "results",
+      "companyIds": [
+        "crwd"
+      ],
+      "domainIds": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure"
+      ],
+      "evidence": [
+        {
+          "company": "crwd",
+          "date": "2026-03-05",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/0001535527-26-000010-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-05-f6ab90a4",
+      "date": "2026-03-05",
+      "month": "2026-03",
+      "groupId": "results",
+      "companyIds": [
+        "okta"
+      ],
+      "domainIds": [
+        "identity"
+      ],
+      "evidence": [
+        {
+          "company": "okta",
+          "date": "2026-03-05",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000020/0001660134-26-000020-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "id": "market-2026-03-01-0d6d3e3b",
+      "date": "2026-03-01",
+      "month": "2026-03",
+      "groupId": "debt",
+      "companyIds": [
+        "sophos"
+      ],
+      "domainIds": [
+        "endpoint-xdr"
+      ],
+      "evidence": [
+        {
+          "company": "sophos",
+          "date": "2026-03-01",
+          "text": "Moody's downgraded Sophos to B3 from B2, with outlook revised to stable.",
+          "url": "https://app.researchpool.com/index.php/provider/moodys-investors-service",
+          "source": "Moody's Investors Service"
+        }
+      ]
+    }
+  ]
+}
