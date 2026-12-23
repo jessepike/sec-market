@@ -238,6 +238,20 @@ def inspect_phone(page):
 def inspect_market(page, width):
     yearly = json.loads((HERE / "market.json").read_text())["events"]
     page.goto(HTML+"#market")
+    expect(page.locator(".mk-trend-svg")).to_be_visible()
+    expect(page.locator(".mk-trend-point")).to_have_count(13)
+    month = "2026-11"
+    page.locator(f'.mk-trend-point[data-month="{month}"]').click()
+    expected_month = [e for e in yearly if e["month"] == month]
+    expect(page.locator("#mk-trend-readout")).to_contain_text(f"{len(expected_month)} events")
+    expect(page.locator("#mk-trend-month")).to_have_value(month)
+    page.locator('[data-chart-mode="types"]').click()
+    expect(page.locator(f'.mk-column[data-month="{month}"]')).to_have_attribute("aria-pressed","true")
+    expect(page.locator(".mk-chart")).to_be_visible()
+    page.locator('[data-chart-mode="trend"]').click()
+    expect(page.locator(".mk-trend-svg")).to_be_visible()
+    check_width(page)
+    page.goto(HTML+"#market/domains")
     expect(page.locator(".mk-map")).to_be_visible()
     expect(page.locator("#mk-view [data-domain]")).to_have_count(len(SNAPSHOT["domains"]))
     check_width(page)
@@ -253,7 +267,7 @@ def inspect_market(page, width):
     expect(page.locator(".mk-context .mk-handoff")).to_contain_text("217")
     page.locator('.mk-nav [href="#market/timeline"]').click()
     month = "2026-11"
-    page.locator(f'[data-month="{month}"]').click()
+    page.locator(f'.mk-trend-point[data-month="{month}"]').click()
     expect(page.locator('#hp-nav a[aria-current]')).to_have_attribute("href","#market")
     check_width(page)
     if width == 390:

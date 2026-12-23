@@ -1518,6 +1518,41 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   .mk .mk-tile-value { font-size:24px }
   .mk-month sup { color:#485f81;font-size:11px }
 }
+.mk [hidden] { display:none!important }
+.mk-segments { display:flex;padding:3px;border:1px solid #dbe4f0;background:#f4f7fc;border-radius:10px;flex:none }
+.mk-segments button { border:0;background:transparent;color:#647794;padding:9px 13px;font-size:12px;border-radius:7px;white-space:nowrap }
+.mk-segments button[aria-pressed=true] { background:white;color:#2a56a9;box-shadow:0 1px 5px #24457816 }
+.mk-trend-top { display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:28px 0 32px }
+.mk-trend-top>div>span { font-size:10px;letter-spacing:.11em;color:#7a8ba4;display:block;margin-bottom:9px }
+.mk-trend-top strong { display:block;font:500 20px var(--display);letter-spacing:-.02em;color:#3659a1 }
+.mk-trend-top label { font-size:12px;color:#6a7e9b;display:flex;align-items:center;gap:8px }
+.mk-trend-top select { border:1px solid #d3dfee;border-radius:8px;background:white;color:#3a547e;padding:8px;font-size:12px;max-width:165px }
+.mk-trend-chart { display:flex;gap:15px;padding:12px 13px 29px 0 }
+.mk-trend-axis { width:25px;flex:none;display:flex;flex-direction:column;justify-content:space-between;color:#8a9ab0;font-size:11px;line-height:1;text-align:right;margin:-5px 0 }
+.mk-trend-plot { position:relative;flex:1;min-width:0;height:250px;background:repeating-linear-gradient(to top,#e6edf6 0 1px,transparent 1px 25%);border-bottom:1px solid #ccd9ed }
+.mk-trend-svg { width:100%;height:100%;overflow:visible;display:block }
+.mk-trend-path { fill:none;stroke:url(#mk-line-color);stroke-width:2.8;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round }
+.mk-partial-path { stroke-dasharray:5 6;stroke-width:2.2 }
+.mk-trend-point { position:absolute;transform:translate(-50%,-50%);padding:0;width:22px;height:30px;border:0;background:none;display:grid;place-items:center;z-index:2 }
+.mk-trend-point span { width:7px;height:7px;border-radius:50%;border:2px solid white;background:#4871cd;box-shadow:0 0 0 1px #4871cd;transition:box-shadow .15s }
+.mk-trend-point:hover span,.mk-trend-point[aria-pressed=true] span { width:10px;height:10px;background:#5e50bd;box-shadow:0 0 0 1px #6857c3,0 0 0 6px #7862d11a }
+.mk-partial-point span { background:white;border-color:#6b68bd;box-shadow:none;width:9px;height:9px }
+.mk-trend-point.mk-partial-point[aria-pressed=true] span { background:white;border-color:#6957c3 }
+.mk-trend-guide { position:absolute;inset:0 auto 0 100%;border-left:1px dashed #9382cf60;pointer-events:none }
+.mk-trend-months { position:absolute;inset:calc(100% + 12px) 0 auto;height:16px;color:#7285a0;font-size:11px }
+.mk-trend-months span { position:absolute;transform:translateX(-50%);white-space:nowrap }.mk-trend-months span:first-child { transform:none }.mk-trend-months span:last-child { transform:translateX(-100%) }
+.mk-trend-range { display:flex;justify-content:space-between;color:#8b9bb2;font-size:10px;margin:3px 12px 18px 40px }
+@media(max-width:600px) {
+ .mk-section-title:has(.mk-segments) { align-items:flex-start;flex-direction:column;gap:15px }
+ .mk-trend-top { align-items:flex-start;flex-direction:column;gap:17px;margin-top:22px;margin-bottom:20px }
+ .mk-trend-top strong { font-size:18px }.mk-trend-top label { align-self:flex-end }
+ .mk-trend-plot { height:215px }.mk-trend-chart { gap:10px;padding-right:10px }
+ .mk-trend-months span:not(.mk-major-month) { display:none }
+ .mk-trend-point { width:18px }
+}
+.mk-trend-top { margin:16px 0 18px }
+.mk-trend-plot { height:220px;background:repeating-linear-gradient(to top,#e6edf6 0 1px,transparent 1px var(--trend-grid-step,33.333%)) }
+@media(max-width:600px) { .mk-trend-top { margin:14px 0 16px;gap:12px }.mk-trend-plot { height:205px } }
 
 </style>
 </head>
@@ -2464,11 +2499,11 @@ Credit ${attribution}.
   }
   window.marketPage = (root,route,helpers) => {
     const {esc,date,coverage,link,panel}=helpers
-    const view=route.split('/')[1]||'domains'
+    const view=route.split('/')[1]||'timeline'
     const watch=window.pulseWatch?.active()
     if(!watch)savedOnly=false
     const events=D.year.filter(e=>!savedOnly||parties(e).some(id=>watch.ids.includes(id)))
-    const nav=`<nav class="mk-nav" aria-label="Market views">${[['domains','Domains'],['timeline','Timeline'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
+    const nav=`<nav class="mk-nav" aria-label="Market views">${[['timeline','Timeline'],['domains','Domains'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
     const header=`<header class="mk-head"><div class="mk-title"><h1>Security market activity</h1>${coverage}</div>${nav}</header>`
     if(view==='calendar') {
       window.explore('market')
@@ -2533,13 +2568,30 @@ Credit ${attribution}.
       const counts=months.map(m=>({m,list:events.filter(e=>e.date.startsWith(m))}))
       const peak=Math.max(1,...counts.map(c=>c.list.length))
       const ceil=Math.ceil(peak/10)*10
-      host.innerHTML=`<div class="mk-section-title"><div><h2>When events were recorded</h2><p>A monthly view of the same ${events.length} events. Select a column to explore.</p></div><span class="mk-unit">${months[0].slice(0,4)}–${months.at(-1).slice(0,4)}</span></div><div class="mk-legend">${D.groups.map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(short[g.id])}</span>`).join('')}</div><div class="mk-chart-scroll"><div class="mk-chart"><div class="mk-axis" aria-hidden="true">${[ceil,ceil/2,0].map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-columns">${counts.map(({m,list})=>`<button class="mk-column" data-month="${m}" aria-pressed="false" aria-label="${esc(monthLabel(m,true))}, ${list.length} events"><span class="mk-stack" style="height:${list.length/ceil*100}%"><b>${list.length}</b>${D.groups.map((g,i)=>{const n=list.filter(e=>e.group===g.id).length;return n?`<i style="height:${n/list.length*100}%;background:${colors[i]}" title="${esc(g.label)}: ${n}"></i>`:''}).join('')}</span><span class="mk-month">${monthLabel(m)}${m===months[0]||m===months.at(-1)?'<sup>*</sup>':''}</span></button>`).join('')}</div></div></div><p class="mk-chart-caption">* Partial month. Height shows the number of recorded events, not their financial value.</p><div id="mk-month-detail" class="mk-detail"></div>`
+      let selectedMonth=months.at(-1)
+      host.innerHTML=`<div class="mk-section-title"><div><h2>Monthly market activity</h2><p>Recorded events over the past year. Choose a month to read its sources.</p></div><div class="mk-segments" aria-label="Timeline presentation"><button data-chart-mode="trend" aria-pressed="true">Trend</button><button data-chart-mode="types" aria-pressed="false">By event type</button></div></div><div id="mk-trend"></div><div id="mk-types" hidden><div class="mk-legend">${D.groups.map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(short[g.id])}</span>`).join('')}</div><div class="mk-chart-scroll"><div class="mk-chart"><div class="mk-axis" aria-hidden="true">${[ceil,ceil/2,0].map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-columns">${counts.map(({m,list})=>`<button class="mk-column" data-month="${m}" aria-pressed="false" aria-label="${esc(monthLabel(m,true))}, ${list.length} events"><span class="mk-stack" style="height:${list.length/ceil*100}%"><b>${list.length}</b>${D.groups.map((g,i)=>{const n=list.filter(e=>e.group===g.id).length;return n?`<i style="height:${n/list.length*100}%;background:${colors[i]}" title="${esc(g.label)}: ${n}"></i>`:''}).join('')}</span><span class="mk-month">${monthLabel(m)}${m===months[0]||m===months.at(-1)?'<sup>*</sup>':''}</span></button>`).join('')}</div></div></div></div><p class="mk-chart-caption">Dashed ends and hollow points mark partial months: Dec 22–31, ${months[0].slice(0,4)} and Dec 1–22, ${months.at(-1).slice(0,4)}. Counts reflect events in the sources checked, not financial value or all market activity.</p><div id="mk-month-detail" class="mk-detail"></div>`
+      const positions=counts.map((c,i)=>({x:i/(counts.length-1)*1000,y:240-c.list.length/ceil*240}))
+      const line=points=>points.map((p,i)=>(i?'L':'M')+p.x+','+p.y).join(' ')
+      host.querySelector('#mk-trend').innerHTML=`<div class="mk-trend-top"><div><strong id="mk-trend-readout" aria-live="polite"></strong></div><label>Month <select id="mk-trend-month">${months.map(m=>`<option value="${m}">${esc(monthLabel(m,true))}</option>`).join('')}</select></label></div><div class="mk-trend-chart"><div class="mk-trend-axis" aria-hidden="true">${Array.from({length:ceil/10+1},(_,i)=>ceil-i*10).map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-trend-plot" style="--trend-grid-step:${100/(ceil/10)}%"><svg class="mk-trend-svg" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mk-line-color"><stop stop-color="#1675d8"/><stop offset="1" stop-color="#7954ce"/></linearGradient><linearGradient id="mk-line-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8ea3ef" stop-opacity=".26"/><stop offset="1" stop-color="#b8ccf5" stop-opacity=".03"/></linearGradient></defs><path d="${line(positions)} L1000,240 L0,240 Z" fill="url(#mk-line-area)"/><path d="${line(positions.slice(1,-1))}" class="mk-trend-path"/><path d="${line(positions.slice(0,2))} ${line(positions.slice(-2))}" class="mk-trend-path mk-partial-path"/></svg><div class="mk-trend-guide"></div>${counts.map(({m,list},i)=>`<button class="mk-trend-point ${i===0||i===counts.length-1?'mk-partial-point':''}" data-month="${m}" style="left:${positions[i].x/10}%;top:${positions[i].y/2.4}%" aria-label="${esc(monthLabel(m,true))}: ${list.length} recorded events${i===0||i===counts.length-1?', partial month':''}" aria-pressed="false"><span></span></button>`).join('')}<div class="mk-trend-months" aria-hidden="true">${months.map((m,i)=>`<span style="left:${positions[i].x/10}%" class="${i%3===0?'mk-major-month':''}">${monthLabel(m)}${i===0||i===counts.length-1?'*':''}</span>`).join('')}</div></div></div><div class="mk-trend-range"><span>Dec ${months[0].slice(0,4)}</span><span>Dec ${months.at(-1).slice(0,4)}</span></div>`
       const select=m=>{
+        selectedMonth=m
         const row=counts.find(c=>c.m===m)
         currentEvents=row.list;currentLabel=monthLabel(m,true);updateHandoff()
         host.querySelectorAll('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.month===m)))
+        host.querySelector('#mk-trend-readout').textContent=`${row.list.length} events · ${monthLabel(m,true)}${m===months[0]||m===months.at(-1)?' (partial)':''}`
+        host.querySelector('#mk-trend-month').value=m
+        host.querySelector('.mk-trend-guide').style.left=positions[months.indexOf(m)].x/10+'%'
         records(host.querySelector('#mk-month-detail'),ordered(row.list),monthLabel(m,true))
       }
+      host.querySelector('#mk-trend-month').onchange=e=>select(e.target.value)
+      host.querySelectorAll('[data-chart-mode]').forEach(b=>b.onclick=()=>{
+        const trend=b.dataset.chartMode==='trend'
+        host.querySelector('#mk-trend').hidden=!trend
+        host.querySelector('#mk-types').hidden=trend
+        host.querySelectorAll('[data-chart-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button===b)))
+        select(selectedMonth)
+        const scroll=host.querySelector('.mk-chart-scroll');scroll.scrollLeft=scroll.scrollWidth
+      })
       host.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>select(b.dataset.month))
       select(months.at(-1))
       const chartScroll=host.querySelector('.mk-chart-scroll')

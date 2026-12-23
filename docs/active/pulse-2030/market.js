@@ -25,11 +25,11 @@
   }
   window.marketPage = (root,route,helpers) => {
     const {esc,date,coverage,link,panel}=helpers
-    const view=route.split('/')[1]||'domains'
+    const view=route.split('/')[1]||'timeline'
     const watch=window.pulseWatch?.active()
     if(!watch)savedOnly=false
     const events=D.year.filter(e=>!savedOnly||parties(e).some(id=>watch.ids.includes(id)))
-    const nav=`<nav class="mk-nav" aria-label="Market views">${[['domains','Domains'],['timeline','Timeline'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
+    const nav=`<nav class="mk-nav" aria-label="Market views">${[['timeline','Timeline'],['domains','Domains'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
     const header=`<header class="mk-head"><div class="mk-title"><h1>Security market activity</h1>${coverage}</div>${nav}</header>`
     if(view==='calendar') {
       window.explore('market')
@@ -94,13 +94,30 @@
       const counts=months.map(m=>({m,list:events.filter(e=>e.date.startsWith(m))}))
       const peak=Math.max(1,...counts.map(c=>c.list.length))
       const ceil=Math.ceil(peak/10)*10
-      host.innerHTML=`<div class="mk-section-title"><div><h2>When events were recorded</h2><p>A monthly view of the same ${events.length} events. Select a column to explore.</p></div><span class="mk-unit">${months[0].slice(0,4)}–${months.at(-1).slice(0,4)}</span></div><div class="mk-legend">${D.groups.map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(short[g.id])}</span>`).join('')}</div><div class="mk-chart-scroll"><div class="mk-chart"><div class="mk-axis" aria-hidden="true">${[ceil,ceil/2,0].map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-columns">${counts.map(({m,list})=>`<button class="mk-column" data-month="${m}" aria-pressed="false" aria-label="${esc(monthLabel(m,true))}, ${list.length} events"><span class="mk-stack" style="height:${list.length/ceil*100}%"><b>${list.length}</b>${D.groups.map((g,i)=>{const n=list.filter(e=>e.group===g.id).length;return n?`<i style="height:${n/list.length*100}%;background:${colors[i]}" title="${esc(g.label)}: ${n}"></i>`:''}).join('')}</span><span class="mk-month">${monthLabel(m)}${m===months[0]||m===months.at(-1)?'<sup>*</sup>':''}</span></button>`).join('')}</div></div></div><p class="mk-chart-caption">* Partial month. Height shows the number of recorded events, not their financial value.</p><div id="mk-month-detail" class="mk-detail"></div>`
+      let selectedMonth=months.at(-1)
+      host.innerHTML=`<div class="mk-section-title"><div><h2>Monthly market activity</h2><p>Recorded events over the past year. Choose a month to read its sources.</p></div><div class="mk-segments" aria-label="Timeline presentation"><button data-chart-mode="trend" aria-pressed="true">Trend</button><button data-chart-mode="types" aria-pressed="false">By event type</button></div></div><div id="mk-trend"></div><div id="mk-types" hidden><div class="mk-legend">${D.groups.map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(short[g.id])}</span>`).join('')}</div><div class="mk-chart-scroll"><div class="mk-chart"><div class="mk-axis" aria-hidden="true">${[ceil,ceil/2,0].map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-columns">${counts.map(({m,list})=>`<button class="mk-column" data-month="${m}" aria-pressed="false" aria-label="${esc(monthLabel(m,true))}, ${list.length} events"><span class="mk-stack" style="height:${list.length/ceil*100}%"><b>${list.length}</b>${D.groups.map((g,i)=>{const n=list.filter(e=>e.group===g.id).length;return n?`<i style="height:${n/list.length*100}%;background:${colors[i]}" title="${esc(g.label)}: ${n}"></i>`:''}).join('')}</span><span class="mk-month">${monthLabel(m)}${m===months[0]||m===months.at(-1)?'<sup>*</sup>':''}</span></button>`).join('')}</div></div></div></div><p class="mk-chart-caption">Dashed ends and hollow points mark partial months: Dec 22–31, ${months[0].slice(0,4)} and Dec 1–22, ${months.at(-1).slice(0,4)}. Counts reflect events in the sources checked, not financial value or all market activity.</p><div id="mk-month-detail" class="mk-detail"></div>`
+      const positions=counts.map((c,i)=>({x:i/(counts.length-1)*1000,y:240-c.list.length/ceil*240}))
+      const line=points=>points.map((p,i)=>(i?'L':'M')+p.x+','+p.y).join(' ')
+      host.querySelector('#mk-trend').innerHTML=`<div class="mk-trend-top"><div><strong id="mk-trend-readout" aria-live="polite"></strong></div><label>Month <select id="mk-trend-month">${months.map(m=>`<option value="${m}">${esc(monthLabel(m,true))}</option>`).join('')}</select></label></div><div class="mk-trend-chart"><div class="mk-trend-axis" aria-hidden="true">${Array.from({length:ceil/10+1},(_,i)=>ceil-i*10).map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-trend-plot" style="--trend-grid-step:${100/(ceil/10)}%"><svg class="mk-trend-svg" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mk-line-color"><stop stop-color="#1675d8"/><stop offset="1" stop-color="#7954ce"/></linearGradient><linearGradient id="mk-line-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8ea3ef" stop-opacity=".26"/><stop offset="1" stop-color="#b8ccf5" stop-opacity=".03"/></linearGradient></defs><path d="${line(positions)} L1000,240 L0,240 Z" fill="url(#mk-line-area)"/><path d="${line(positions.slice(1,-1))}" class="mk-trend-path"/><path d="${line(positions.slice(0,2))} ${line(positions.slice(-2))}" class="mk-trend-path mk-partial-path"/></svg><div class="mk-trend-guide"></div>${counts.map(({m,list},i)=>`<button class="mk-trend-point ${i===0||i===counts.length-1?'mk-partial-point':''}" data-month="${m}" style="left:${positions[i].x/10}%;top:${positions[i].y/2.4}%" aria-label="${esc(monthLabel(m,true))}: ${list.length} recorded events${i===0||i===counts.length-1?', partial month':''}" aria-pressed="false"><span></span></button>`).join('')}<div class="mk-trend-months" aria-hidden="true">${months.map((m,i)=>`<span style="left:${positions[i].x/10}%" class="${i%3===0?'mk-major-month':''}">${monthLabel(m)}${i===0||i===counts.length-1?'*':''}</span>`).join('')}</div></div></div><div class="mk-trend-range"><span>Dec ${months[0].slice(0,4)}</span><span>Dec ${months.at(-1).slice(0,4)}</span></div>`
       const select=m=>{
+        selectedMonth=m
         const row=counts.find(c=>c.m===m)
         currentEvents=row.list;currentLabel=monthLabel(m,true);updateHandoff()
         host.querySelectorAll('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.month===m)))
+        host.querySelector('#mk-trend-readout').textContent=`${row.list.length} events · ${monthLabel(m,true)}${m===months[0]||m===months.at(-1)?' (partial)':''}`
+        host.querySelector('#mk-trend-month').value=m
+        host.querySelector('.mk-trend-guide').style.left=positions[months.indexOf(m)].x/10+'%'
         records(host.querySelector('#mk-month-detail'),ordered(row.list),monthLabel(m,true))
       }
+      host.querySelector('#mk-trend-month').onchange=e=>select(e.target.value)
+      host.querySelectorAll('[data-chart-mode]').forEach(b=>b.onclick=()=>{
+        const trend=b.dataset.chartMode==='trend'
+        host.querySelector('#mk-trend').hidden=!trend
+        host.querySelector('#mk-types').hidden=trend
+        host.querySelectorAll('[data-chart-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button===b)))
+        select(selectedMonth)
+        const scroll=host.querySelector('.mk-chart-scroll');scroll.scrollLeft=scroll.scrollWidth
+      })
       host.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>select(b.dataset.month))
       select(months.at(-1))
       const chartScroll=host.querySelector('.mk-chart-scroll')

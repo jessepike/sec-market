@@ -12,6 +12,8 @@ updated: 2026-12-20
 
 The [second local prototype](docs/active/pulse-2030/index.html) adds an interactive timeline and an agent entry. [Reader research](docs/active/pulse-2030/reader-research.md) proposes testing acquisition news in renewal reviews.
 
+The market opens on a monthly activity trend, with selectable months and an event-type column view. Both partial Decembers are marked. Local review only.
+
 [Supplier watchlists](docs/active/pulse-2030/watchlists.md) let readers preview alert rules on the same snapshot. Settings stay in this browser. No live monitoring or email.
 
 The local Market view compares domains, months and suppliers. The [agent guide](docs/active/pulse-2030/llms.txt) links to a static [market index](docs/active/pulse-2030/market-index.json) with monthly downloads. Readers can open selected events or watchlist alerts in the agent view without sharing list names or thresholds.

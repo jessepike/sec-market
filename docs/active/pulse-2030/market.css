@@ -73,3 +73,38 @@
   .mk .mk-tile-value { font-size:24px }
   .mk-month sup { color:#485f81;font-size:11px }
 }
+.mk [hidden] { display:none!important }
+.mk-segments { display:flex;padding:3px;border:1px solid #dbe4f0;background:#f4f7fc;border-radius:10px;flex:none }
+.mk-segments button { border:0;background:transparent;color:#647794;padding:9px 13px;font-size:12px;border-radius:7px;white-space:nowrap }
+.mk-segments button[aria-pressed=true] { background:white;color:#2a56a9;box-shadow:0 1px 5px #24457816 }
+.mk-trend-top { display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:28px 0 32px }
+.mk-trend-top>div>span { font-size:10px;letter-spacing:.11em;color:#7a8ba4;display:block;margin-bottom:9px }
+.mk-trend-top strong { display:block;font:500 20px var(--display);letter-spacing:-.02em;color:#3659a1 }
+.mk-trend-top label { font-size:12px;color:#6a7e9b;display:flex;align-items:center;gap:8px }
+.mk-trend-top select { border:1px solid #d3dfee;border-radius:8px;background:white;color:#3a547e;padding:8px;font-size:12px;max-width:165px }
+.mk-trend-chart { display:flex;gap:15px;padding:12px 13px 29px 0 }
+.mk-trend-axis { width:25px;flex:none;display:flex;flex-direction:column;justify-content:space-between;color:#8a9ab0;font-size:11px;line-height:1;text-align:right;margin:-5px 0 }
+.mk-trend-plot { position:relative;flex:1;min-width:0;height:250px;background:repeating-linear-gradient(to top,#e6edf6 0 1px,transparent 1px 25%);border-bottom:1px solid #ccd9ed }
+.mk-trend-svg { width:100%;height:100%;overflow:visible;display:block }
+.mk-trend-path { fill:none;stroke:url(#mk-line-color);stroke-width:2.8;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round }
+.mk-partial-path { stroke-dasharray:5 6;stroke-width:2.2 }
+.mk-trend-point { position:absolute;transform:translate(-50%,-50%);padding:0;width:22px;height:30px;border:0;background:none;display:grid;place-items:center;z-index:2 }
+.mk-trend-point span { width:7px;height:7px;border-radius:50%;border:2px solid white;background:#4871cd;box-shadow:0 0 0 1px #4871cd;transition:box-shadow .15s }
+.mk-trend-point:hover span,.mk-trend-point[aria-pressed=true] span { width:10px;height:10px;background:#5e50bd;box-shadow:0 0 0 1px #6857c3,0 0 0 6px #7862d11a }
+.mk-partial-point span { background:white;border-color:#6b68bd;box-shadow:none;width:9px;height:9px }
+.mk-trend-point.mk-partial-point[aria-pressed=true] span { background:white;border-color:#6957c3 }
+.mk-trend-guide { position:absolute;inset:0 auto 0 100%;border-left:1px dashed #9382cf60;pointer-events:none }
+.mk-trend-months { position:absolute;inset:calc(100% + 12px) 0 auto;height:16px;color:#7285a0;font-size:11px }
+.mk-trend-months span { position:absolute;transform:translateX(-50%);white-space:nowrap }.mk-trend-months span:first-child { transform:none }.mk-trend-months span:last-child { transform:translateX(-100%) }
+.mk-trend-range { display:flex;justify-content:space-between;color:#8b9bb2;font-size:10px;margin:3px 12px 18px 40px }
+@media(max-width:600px) {
+ .mk-section-title:has(.mk-segments) { align-items:flex-start;flex-direction:column;gap:15px }
+ .mk-trend-top { align-items:flex-start;flex-direction:column;gap:17px;margin-top:22px;margin-bottom:20px }
+ .mk-trend-top strong { font-size:18px }.mk-trend-top label { align-self:flex-end }
+ .mk-trend-plot { height:215px }.mk-trend-chart { gap:10px;padding-right:10px }
+ .mk-trend-months span:not(.mk-major-month) { display:none }
+ .mk-trend-point { width:18px }
+}
+.mk-trend-top { margin:16px 0 18px }
+.mk-trend-plot { height:220px;background:repeating-linear-gradient(to top,#e6edf6 0 1px,transparent 1px var(--trend-grid-step,33.333%)) }
+@media(max-width:600px) { .mk-trend-top { margin:14px 0 16px;gap:12px }.mk-trend-plot { height:205px } }
