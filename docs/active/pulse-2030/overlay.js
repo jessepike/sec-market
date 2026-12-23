@@ -11,12 +11,19 @@
   }
   const icon = key => icons[key]?`<svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`:''
   const label = ({state,label}) => `<span class="ho-label" data-state="${state}"><i class="ho-mark" aria-hidden="true"></i>${escape(label)}</span>`
+  function deadline({date,left}) {
+    const relative=left===0?'Due today':days(Math.abs(left))+(left<0?' past':' left')
+    const day=new Date(date+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})
+    return `<time class="front-deadline" datetime="${escape(date)}">
+      <span>${escape(day)}</span><b>${escape(date.slice(0,4))}</b><strong>${escape(relative)}</strong></time>`
+  }
   function render(d) {
     const body = icon(d.icon)+escape(d.action)
     const notice=d.command==='dates'&&d.notice
     const action = d.href && !d.disabled ? `<a class="ho-action" href="${escape(d.href)}">${body}</a>` :
       `<button type="button" class="ho-action" data-ho="${escape(d.command)}" ${notice?`data-review-date="${escape(d.id)}"`:''} ${d.disabled?'disabled':''}>${body}</button>`
     return `<article class="ho-card" data-state="${d.state}" ${notice?`data-notice-due="${escape(d.id)}"`:''}>
+      ${d.deadline?deadline(d.deadline):''}
       <div class="ho-copy">${label(d)}<h2>${escape(d.question)}</h2>
       <p>${escape(d.stake)}</p><p class="ho-next">${escape(d.next)}</p></div>
       <div class="ho-tools">${action}</div>
@@ -52,7 +59,9 @@
         `Renewal is ${when(p.date)}. ${p.auto==='no'?'Auto-renewal is off.':'Notice deadline unknown.'}`
       return {state:'yellow',label:passed?'Notice date passed':p.by?'Notice deadline':'Renewal review',
         question:passed?`What options remain for ${name(id)}?`:p.by?`Do you need to give ${name(id)} notice?`:`When does the ${name(id)} contract renew?`,
-        stake,next:p.auto==='no'?'Check the term end date.':'Check the notice clause and delivery method.',
+        deadline:screen==='home'&&p.by?{date:p.by,left:p.noticeLeft}:null,
+        stake:screen==='home'&&p.by?`${days(p.notice)} of notice for the ${when(p.date)} renewal.`:stake,
+        next:p.auto==='no'?'Check the term end date.':'Check the notice clause and delivery method.',
         action:p.by?(screen==='renewals'?'Check notice terms':'Review renewal'):'Check renewal date',...edit,id,notice:!!p.by,
         why:(p.by?`The saved notice period is ${days(p.notice)} before renewal on ${when(p.date)}. `:'')+
           'These dates use calendar days. Pausing alerts does not change a contract deadline.',

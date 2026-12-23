@@ -24,8 +24,12 @@ def replay(page):
     expect(page.locator('.sample-bar')).to_contain_text('Dec 22, 2026')
     assert page.evaluate('pulseWatch.localDay()')=='2026-12-22'
     assert page.evaluate('pulseWatch.all().length')==1
-    expect(page.locator('.rv-links > a')).to_contain_text('3 new records for Core suppliers since Dec 7')
-    expect(page.locator('.ho-card')).to_contain_text('Dec 31, 2026 (in 9 days)')
+    expect(page.locator('main h1')).to_have_text('Core suppliers')
+    expect(page.locator('.rv-links > a')).to_contain_text('3 new records since Dec 7')
+    deadline=page.locator('.ho-card .front-deadline')
+    expect(deadline).to_have_attribute('datetime','2026-12-31')
+    expect(deadline).to_contain_text('Dec 31')
+    expect(deadline).to_contain_text('9 days left')
     expect(page.locator('.ho-card')).to_contain_text('Mar 1, 2027')
     expect(page.locator('.arrival-follow')).to_contain_text('3 renewals in 90 days')
     alerts=page.locator('.arrival-follow a[href="#watchlists/alerts"]')
@@ -84,7 +88,7 @@ def replay(page):
     page.locator('#wl-name').fill('Sample edit')
     page.locator('#drawer button[type=submit]').click()
     page.locator('.hp-brand').click()
-    expect(page.locator('.rv-links > a')).to_contain_text('Sample edit')
+    expect(page.locator('main h1')).to_have_text('Sample edit')
     page.locator('.hp-agent').click()
     preview=packet(page)
     assert len(preview['changes'])==3
@@ -96,13 +100,13 @@ def replay(page):
     expect(page.locator('main')).to_contain_text('Review saved until replay or reload.')
     page.locator('#sample-replay').click()
     expect(alerts).to_contain_text('4 unread alerts')
-    expect(page.locator('.rv-links > a')).to_contain_text('Core suppliers')
+    expect(page.locator('main h1')).to_have_text('Core suppliers')
     assert page.evaluate("pulseSample.storage.getItem('pulse-2030-terms-v1')") is None
     page.locator('.ho-card .ho-action').click()
     expect(panel.locator('input')).not_to_be_checked()
     page.locator('#sample-exit').click()
     expect(page.locator('.sample-bar')).to_have_count(0)
-    expect(page.locator('.rv-links > a')).to_contain_text('Personal list')
+    expect(page.locator('main h1')).to_have_text('Personal list')
     assert page.evaluate('pulseWatch.all()')==original
     assert page.evaluate("localStorage.getItem('pulse-2030-terms-v1')")=='[]'
 

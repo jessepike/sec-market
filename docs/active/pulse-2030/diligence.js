@@ -179,7 +179,10 @@
     const stage=Object.hasOwn(steps,parts[0])?parts[0]:parts[0]==='evidence'?'shortlist':pro?'decide':'shortlist'
     const view=pro&&parts[0]==='brief'?'brief':'contracts'
     const ids=clean(parts)
-    if(parts.includes('sample-a'))sample=true
+    if(parts.includes('draft')){
+      const savedIds=window.termReview.latestIds()
+      if(savedIds){sample=savedIds.includes('sample-a');if(!sample)selected=clean(savedIds)}
+    }else if(parts.includes('sample-a'))sample=true
     else if(ids.length){
       sample=false
       selected=ids.length===1?clean([...ids,...initial]).slice(0,2):ids
@@ -239,7 +242,7 @@
               <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
             </nav>`:''}
           </div>
-          ${sample||!top?'':`<details class="dd-edit room-detail" ${focus?'open':''}>
+          ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>
             <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
         </header>
         <div id="dd-failure" role="alert"></div>

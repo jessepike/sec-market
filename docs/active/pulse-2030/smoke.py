@@ -80,6 +80,9 @@ def inspect_watchlists(page, width):
         page.locator('#hp-nav a[href="#watchlists"]').click()
     else:
         page.locator(".hp-watch").click()
+        expect(page.locator("#wl-name")).to_be_focused()
+        expect(page.locator('[name=supplier]:checked')).to_have_count(0)
+        page.locator("#wl-cancel").click()
     watch = lambda action: page.locator(f'[data-watch="{action}"]').first
     expect(watch("save")).to_be_visible()
     check_width(page)
@@ -182,15 +185,24 @@ def inspect_pulse(page, width):
     event_type = page.locator("#type")
     expected = Counter((e["date"], e["group"]) for e in SNAPSHOT["feed"])
 
+    def full_market():
+        expect(page.locator('[data-feed=new]')).to_have_attribute("aria-pressed","true")
+        expect(rows).to_have_count(page.evaluate("pulseWatch.events(pulseWatch.active()).length"))
+        page.locator('[data-feed=market]').click()
+        expect(rows).to_have_count(len(SNAPSHOT["feed"]))
+
     def check_reset():
         reset.click()
-        expect(rows).to_have_count(len(SNAPSHOT["feed"]))
+        expect(reset).to_be_hidden()
         expect(search).to_have_value("")
         expect(search).to_have_attribute("aria-expanded", "false")
         expect(event_type).to_have_value("")
         expect(wave).to_have_attribute("aria-pressed", "true")
         expect(page.locator('#signal [aria-pressed="true"], .mp-tracing, .hp-comp')).to_have_count(0)
         expect(page.locator("#hp-number")).to_have_text("1")
+        expect(page.locator('#events [data-save][aria-pressed="true"]')).to_have_count(0)
+        page.wait_for_function("window.scrollY === 0")
+        full_market()
         expect(page.locator('#events [data-save][aria-pressed="true"]')).to_have_count(1)
         assert page.evaluate("pulseWatch.active()") == watchlist
         page.wait_for_function("window.scrollY === 0")
@@ -198,6 +210,7 @@ def inspect_pulse(page, width):
 
     expect(page.locator('#hp-search')).to_be_hidden()
     expect(reset).to_be_hidden()
+    full_market()
     day.click()
     expect(reset).to_be_visible()
     expect(rows).to_have_count(2)
@@ -448,6 +461,10 @@ def inspect_market(page, width):
     page.locator(".hp-brand").click()
     page.locator(".hp-agent").click()
     expect(page.locator("#ag-scope option").first).to_contain_text("Current view")
+    tracked = page.evaluate("pulseWatch.events(pulseWatch.active()).map(e=>e.title)")
+    assert [change["summary"] for change in packet(page)["changes"]] == tracked
+    assert name not in str(packet(page)) and "14.347" not in str(packet(page))
+    page.locator("#ag-scope").select_option(index=1)
     assert len(packet(page)["changes"]) == len(SNAPSHOT["feed"])
     print("Market views, source links, annual and monthly data, filtered alerts and private settings passed.")
 

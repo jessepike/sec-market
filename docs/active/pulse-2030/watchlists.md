@@ -2,6 +2,12 @@
 
 A security leader can follow suppliers involved in a renewal. An advisor can keep a separate list for a different conversation. This local prototype uses the December 22, 2026 snapshot. It does not fetch new events or send notifications.
 
+## Start a review
+
+Open [the first visit](index.html?sample=first#home) to try it without touching your lists. **Compare suppliers** starts a Free shortlist with three public suppliers. Change any of them before you compare their records. **Track suppliers** opens an empty list. The two bars show how much access each fictional contract allows for a 45-day migration. Select a bar to see the clause, or choose **Try example** to review the fictional terms.
+
+On the ordinary homepage, a saved draft or supplier decision gives you a **Resume supplier review** link. When there is an active watchlist, its name heads the page. New records, unread alerts and deadlines come from separate checks. When no records are new, **My suppliers** shows the tracked changes from the last 30 days. **Full market** lets you look beyond the list. **Reset view** restores your list and clears filters.
+
 ## Return to a sample watchlist
 
 Open [the returning visit](index.html?sample=1#home) or choose **Try a returning visit** in Settings. The simulated calendar is December 22, 2026. The previous visit was December 7. **New for you** shows the three new records for Core suppliers. **Full market** shows all 16 records in the 30-day snapshot. These controls also appear for readers with new records in their active list.
@@ -10,11 +16,11 @@ The watchlist and contract dates are fictional. The sample has three renewals in
 
 Choose **Review renewal**, then **Security questions for renewal**. Flag the question about Okta’s historical disclosure, then open Watchlists to see the same flag. The fictional gateway advisory illustrates a separate question. These examples stay outside the event feed, alert totals and agent exports.
 
-Edits to sample watchlists and reviews last until replay, reload or exit. The sample uses memory only and leaves normal browser storage alone. Choose **Replay** to restore the starting point or **Exit** to return to your own watchlists.
+Switching between the two sample visits, replaying, reloading or exiting discards edits to sample watchlists and reviews. The sample uses memory only and leaves normal browser storage alone. Choose **Replay** to restore the starting point or **Exit** to return to your own watchlists.
 
 ## What to try
 
-1. Choose **Track suppliers** on the homepage or **Track supplier** on a company page. Name the list and select suppliers. Avoid customer names and sensitive information. The browser stores lists on this device when local storage is available.
+1. Choose **Track suppliers** on the first visit or **Track supplier** on a company page. Name the list and select suppliers. Avoid customer names and sensitive information. The browser stores lists on this device when local storage is available.
 2. New lists start with alerts off. Choose event types or set a threshold for quarterly revenue growth compared with the same quarter last year. A change matches if any selected type applies or the reported growth rate falls strictly below the threshold. For growth alone leave event types unchecked. A rate equal to the threshold does not qualify. Guidance, funding and missing figures cannot trigger a growth alert.
 3. Preview the matches, save and open a source. Mark alerts as read or pause them without losing the list. Leave all rules off to follow changes without alerts. A zero count means that no matching change was found in the sources checked.
 4. Use a second named list to try different rules. Return to the active list from the homepage. Choose **Open in agent view** to inspect or export only the changes in view. Alerts include a match category and, for growth matches, the reported figure, period and source. The meeting brief stays separate.
@@ -29,7 +35,7 @@ Choose any combination of **30 days**, **60 days** and **90 days** per supplier.
 
 Open **Watchlists** and select **Alerts** to see the most recent threshold reached for each contract. The next selected threshold creates a new unread alert. A reminder stays visible through the renewal date. Marking it read changes the unread count. Pausing hides alerts but leaves the calendar and deadlines visible. Saving a cleared date removes its notice settings and reminders. These calculations run when the view opens. No background process sends reminders.
 
-**Since my last visit** compares the current feed with the previous page load in this browser. **Compare suppliers** opens the side-by-side view. Neither link includes contract dates.
+**Since my last visit** compares the current feed with the previous page load in this browser. **Compare suppliers** under **Review tools** opens the side-by-side view. Neither link includes contract dates.
 
 ## Boundaries
 

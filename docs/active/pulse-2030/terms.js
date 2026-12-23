@@ -387,4 +387,7 @@
     draw(saved()?'A saved draft is available '+savedWhere+'.':'')
   }
   window.termReview.read=readReview
+  // The front door can illustrate the fictional clauses without reading a draft.
+  window.termReview.example=()=>freshReview(sampleIDs)
+  window.termReview.latestIds=()=>library()[0]?.ids.slice()
 })()

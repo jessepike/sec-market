@@ -128,14 +128,15 @@ SOFTWARE.
     const {people,domain,group,unknown}=selection
     const list=window.pulseWatch.active()
     const recent=list?window.pulseReviews.changes(list):[]
-    const scoped=recent.length>0 && !showMarket && !question
-    const feed=scoped?recent:D.feed
+    const scoped=!!list && !showMarket && !question
+    const newOnly=scoped&&recent.length>0
+    const feed=newOnly?recent:scoped?window.pulseWatch.events(list):D.feed
     const base=unknown?[]:feed.filter(e=>(!people.length||people.some(c=>concerns(e,c)))
       &&(!domain||D.companies.some(c=>c.domains.includes(domain.id)&&concerns(e,c))))
     const plot=base.filter(e=>!group||e.group===group)
     const events=plot.filter(e=>!selectedDay||e.date===selectedDay)
-    const label=[unknown?'No match':'', people.map(c=>c.name).join(', '),domain?.name,labels[group],selectedDay?date(selectedDay):scoped?'New records':'Last 30 days'].filter(Boolean).join(' · ')
-    return {base,plot,events,label,scoped,canSwitch:recent.length>0}
+    const label=[unknown?'No match':'', people.map(c=>c.name).join(', '),domain?.name,labels[group],selectedDay?date(selectedDay):newOnly?'New records':'Last 30 days'].filter(Boolean).join(' · ')
+    return {base,plot,events,label,scoped,newOnly,canSwitch:!!list,hasNew:recent.length>0}
   }
   function comparison(people) {
     if (!people.length) return ''
@@ -218,13 +219,16 @@ SOFTWARE.
     if(!byId('hp-reset-view')) return
     const active=(showMarket&&!byId('hp-feed-scope').hidden)||question||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
     byId('hp-reset-view').hidden=!active
-    byId('arrival-body').classList.toggle('filtered',!!(question||selectedDay||selection.group||selection.people.length||selection.domain))
+    const filtering=!!(question||selectedDay||selection.group||selection.people.length||selection.domain)
+    byId('arrival-body').classList.toggle('filtered',filtering)
+    byId('page').querySelector('.arrival').classList.toggle('front-searching',filtering)
   }
   function update() {
     const {people,domain,group,unknown}=selection
-    const {base,events,plot,scoped,canSwitch}=scope()
+    const {base,events,plot,scoped,newOnly,canSwitch,hasNew}=scope()
     const picker=byId('hp-feed-scope')
     picker.hidden=!canSwitch
+    picker.querySelector('[data-feed=new]').textContent=hasNew?'New for you':'My suppliers'
     for(const btn of picker.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(scoped===(btn.dataset.feed==='new')))
     const caption=[people.map(c=>c.name).join(', '),domain?.name,labels[group]].filter(Boolean).join(' · ')
     byId('hp-answer').innerHTML=unknown?
@@ -247,8 +251,8 @@ SOFTWARE.
     byId('hp-chart-hint').textContent=!plot.length?'':pulseView==='wave'
       ?'Select a day to filter the list.'
       :'Select a type to filter or a day to see its changes.'
-    byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} ${scoped?'since last visit':'in 30 days'}`
-    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':scoped?'New watchlist changes':'Market · last 30 days'
+    byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} ${newOnly?'since last visit':'in 30 days'}`
+    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':newOnly?'New watchlist changes':scoped?'Watchlist · last 30 days':'Market · last 30 days'
     byId('hp-results-title').classList.toggle('hp-sr',canSwitch&&!selectedDay)
     byId('hp-all').hidden=!selectedDay
     byId('type').innerHTML=`<option value="">All event types (${base.length})</option>`+D.groups.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.label)} (${base.filter(e=>e.group===g.id).length})</option>`).join('')
@@ -259,10 +263,10 @@ SOFTWARE.
     more.hidden=events.length<=limit || (!compact && !showAll) || !!(question || selectedDay || group || domain || people.length)
     more.textContent=showAll?'Show fewer changes':'Show all '+events.length+' changes'
     more.setAttribute('aria-expanded',String(showAll))
-    byId('events').innerHTML=events.map((e,i)=>row(e,i>=limit&&compact)).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
+    byId('events').innerHTML=events.map((e,i)=>row(e,i>=limit&&compact)).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} ${scoped?'<button data-show-market>Show full market</button>':'<button data-reset>Show all changes</button>'}</p>`
     byId('hp-status').textContent=`${events.length} matching changes. ${caption}`
     const host=byId('signal')
-    if(plot.length&&pulseView==='wave')window.drawPulse(host,plot,selectedDay,chooseDay,scoped?window.pulseReviews.previousThrough:null)
+    if(plot.length&&pulseView==='wave')window.drawPulse(host,plot,selectedDay,chooseDay,newOnly?window.pulseReviews.previousThrough:null)
     else {
       host._pulseCleanup?.()
       if(plot.length)byType(host,base,plot)
@@ -406,21 +410,84 @@ SOFTWARE.
         <a href="#companies">Browse all companies ${icon('next')}</a>
       </div></dialog>`
   }
+  function exampleCard(){
+    const draft=window.termReview.example()
+    const suppliers=draft.ids.map((id,i)=>({id,name:'Supplier '+String.fromCharCode(65+i)}))
+    const {rows}=overlay.derive({kind:'contracts',sample:true,suppliers,...draft})
+    const maximum=Math.max(draft.need,...rows.map(r=>r.n))
+    return `<section class="front-example" aria-label="Fictional contract comparison" style="--target:${100*draft.need/maximum}%">
+      <div><span>Fictional contracts</span>
+        <a data-front-example href="#diligence/pro/shortlist/sample-a">Try example ${icon('next',15)}</a></div>
+      <h2>Who allows at least ${draft.need} days to move data?</h2>
+      <div class="front-plot">${rows.map(r=>`<button type="button" data-front-clause="${r.id}" aria-expanded="false" aria-controls="front-clause">
+        <span>${r.name}</span>
+        <span class="front-track"><i style="width:${100*r.n/maximum}%"></i></span>
+        <strong>${r.n} days</strong>${icon('next',14)}
+      </button>`).join('')}</div>
+      <p id="front-clause" hidden></p>
+    </section>`
+  }
+  function wireExample(root){
+    const buttons=root.querySelectorAll('[data-front-clause]')
+    if(!buttons.length)return
+    const draft=window.termReview.example()
+    const detail=byId('front-clause')
+    for(const button of buttons)button.onclick=()=>{
+      const expand=button.getAttribute('aria-expanded')!=='true'
+      for(const other of buttons)other.setAttribute('aria-expanded',String(other===button&&expand))
+      const offer=draft.terms[button.dataset.frontClause]
+      const gap=offer.days-draft.need
+      detail.textContent=`${offer.exitRef} · ${offer.exitQuote}. ${gap===0?'Exact fit.':Math.abs(gap)+' days '+(gap<0?'short.':'extra.')}`
+      detail.hidden=!expand
+    }
+  }
+  function firstVisit(watch){
+    return `<div class="front-start">
+      <div class="front-purpose">
+        <h1>Which supplier would you sign with?</h1>
+        <p>Compare the companies behind the products. Track changes and notice deadlines through renewal.</p>
+        <div class="front-start-actions">
+          <a data-front-compare href="#diligence/free/shortlist/crwd/panw/zscaler">Compare suppliers ${icon('arrow',18)}</a>
+          <button class="hp-watch" data-front-track>${icon('bell',18)}Track suppliers</button>
+        </div>
+      </div>
+      ${exampleCard()}
+    </div>
+    <div class="front-meta"><div class="hp-context">${demo?`<time>Through ${date(D.date)}</time>`:'Through '+date(D.date)} ${coverage}</div>
+      ${window.pulseReviews.shortcuts(icon,watch,true,'')}
+    </div>`
+  }
+  function returning(watch,review,draftIds){
+    const {list,status,pending,upcoming,card}=watch
+    const pause=status==='Paused'?'Alerts paused':status==='Alerts off'?status:''
+    const title=list?.name||(review?'Supplier review':'Saved contract review')
+    const resume=review?`#diligence/${review.pro?'pro':'free'}/monitor/resume`:draftIds?'#diligence/pro/decide/draft':''
+    const count=list?list.ids.length:''
+    const sampleId=review?.id
+    const supplier=companies.get(sampleId)?.name||({'sample-a':'Supplier A','sample-b':'Supplier B'})[sampleId]
+    return `<div class="front-return">
+      <div class="hp-topline"><div>
+        <h1>${esc(title)}</h1>
+        <div class="hp-context">
+          ${list?`<span>${count} ${count===1?'supplier':'suppliers'}${pause?' · '+pause:''}</span>`:''}
+          <span>Through ${date(D.date)}</span> ${coverage}
+        </div>
+      </div>${window.pulseReviews.shortcuts(icon,watch,false,watchLink(watch))}</div>
+      <nav class="arrival-follow" aria-label="Watchlist activity">
+        ${pending&&card?.href!=='#watchlists/alerts'?`<a href="#watchlists/alerts">${icon('bell',18)} ${pending} unread ${pending===1?'alert':'alerts'} ${icon('next',14)}</a>`:''}
+        ${upcoming.length?`<a href="#watchlists/renewals">${upcoming.length} ${upcoming.length===1?'renewal':'renewals'} in 90 days ${icon('next',14)}</a>`:''}
+        ${resume?`<a data-front-resume href="${resume}">Resume supplier review${supplier?' · '+esc(supplier):''} ${icon('next',15)}</a>`:''}
+      </nav>
+    </div>`
+  }
   function home(root) {
     const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
-    const review=window.diligenceState.resume()
-    const firstAction=!watch.list && window.pulseReviews.firstVisit
-    root.innerHTML=`<div class="hp-home arrival">
+    const review=window.diligenceState.resume(), draftIds=window.termReview.latestIds()
+    const first=!watch.list&&!review&&!draftIds
+    root.innerHTML=`<div class="hp-home arrival" data-front="${first?'first':'return'}">
       <section class="hp-intro">
-        <div class="hp-topline"><div>
-          <h1>Supplier changes</h1>
-          <div class="hp-context">Through ${date(D.date)} ${coverage}</div>
-        </div>${window.pulseReviews.shortcuts(icon,watch,firstAction,watchLink(watch),esc)}</div>
+        ${first?firstVisit(watch):returning(watch,review,draftIds)}
         ${watch.card?overlay.render(watch.card):''}
-        ${watch.list&&(watch.pending||watch.upcoming.length)?`<nav class="arrival-follow" aria-label="Watchlist activity">
-          ${watch.pending&&watch.card?.href!=='#watchlists/alerts'?`<a href="#watchlists/alerts">${icon('bell',18)} ${watch.pending} unread ${watch.pending===1?'alert':'alerts'} ${icon('next',14)}</a>`:''}
-          ${watch.upcoming.length?`<a href="#watchlists/renewals">${watch.upcoming.length} ${watch.upcoming.length===1?'renewal':'renewals'} in 90 days ${icon('next',14)}</a>`:''}
-        </nav>`:''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
         <span id="hp-status" role="status" class="hp-sr"></span>
@@ -448,11 +515,11 @@ SOFTWARE.
             <span id="hp-chart-hint"></span>
           </section>
           <div class="arrival-actions">
-            ${review?`<a href="#diligence/${review.pro?'pro':'free'}/monitor/resume">Resume supplier review ${icon('next',15)}</a>`:''}
             <a href="#market">Explore market activity ${icon('next',15)}</a></div>
         </div>
       </div>
     </div>`
+    wireExample(root)
     byId('arrival-more').onclick=()=>{
       showAll=!showAll
       const articles=byId('events').querySelectorAll('article')
@@ -623,6 +690,11 @@ SOFTWARE.
     if(reviews&&!reviews.contains(e.target))reviews.open=false
     if(!b) return
     if(b.id==='settings-opener') openSettings()
+    if(b.hasAttribute('data-show-market'))byId('hp-feed-scope').querySelector('[data-feed=market]').click()
+    if(b.hasAttribute('data-front-track')){
+      pendingSettings={intent:'new'}
+      location.hash='#watchlists'
+    }
     if(b.dataset.track) {
       pendingCompany=b.dataset.track
       location.hash='#watchlists'
@@ -762,8 +834,9 @@ SOFTWARE.
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
     ${demo?`<aside class="sample-bar" aria-label="Sample visit"><div>
-      <strong>Sample visit · ${date(D.date)}</strong>
-      <span>Fictional watchlist and contract dates. Reload to reset.</span>
+      <strong>${window.pulseSample.mode==='first'?'First visit':'Returning visit'} <time>Sample · ${date(D.date)}</time></strong>
+      <small>${window.pulseSample.mode==='first'?'Temporary preview.':'Fictional watchlist and dates.'}</small>
+      <a class="sample-switch" href="?sample=${window.pulseSample.mode==='first'?'1':'first'}#home">${window.pulseSample.mode==='first'?'Returning visit':'First visit'} ${icon('next',14)}</a>
       <button id="sample-replay">${icon('reset',16)}Replay</button>
       <a href="${esc(location.pathname)}#home" id="sample-exit" aria-label="Exit sample">Exit ${icon('close',15)}</a>
     </div></aside>`:''}
