@@ -22,6 +22,21 @@ Record a decision in **Renew** and return to Pulse. Change the notice period or 
 
 Switching samples, replaying, reloading or exiting discards edits to sample watchlists and reviews. The sample uses memory only and leaves normal browser storage alone. Choose **Replay** to restore the starting point or **Exit** to return to your own watchlists.
 
+## Review 25 suppliers
+
+Choose [Pro · 25](index.html?sample=portfolio#home) in the sample bar or Settings. The simulated date is December 22, 2026. The supplier names are public. The contracts, deadlines, tasks and decisions are fictional. **Pro · 5** still opens the smaller exercise with its own dates.
+
+Start with Okta’s December 27 notice deadline. The draft gives the team 30 days to export data for a move that needs 45. Choose **Follow up with Procurement** to open the December 24 task. Enter an answer and save it as answered, then return to Pulse. The next open Okta task appears in its place. **Review decision** opens the supplier’s renewal record.
+
+**All** shows one entry per supplier with work. The first decision gets the top spot. The other suppliers appear in order of the next date for each. Ten suppliers have work in the sample. The category counts overlap.
+
+- **Decisions** shows six open choices. The list uses notice dates where known and otherwise uses the renewal date. The chart covers the five open decisions with notice dates. Select a bar to narrow the list.
+- **Renewals** shows eight contracts due within 90 days, including those with a recorded choice. A previous decision needs another look if its evidence or terms have changed.
+- **Follow-ups** shows seven open tasks across five owners. Choose **Filters** and select Procurement to see its two tasks. A supplier filter can narrow the list further. **Clear filters** returns to the earliest decision.
+- **Supplier activity** opens sourced records and the activity chart. Market records stay separate from private reviews and assignments.
+
+Recording a choice updates only the linked supplier’s review. It sends no notice. A later change to an answer can reopen that decision. Use **Replay** to start again. The ordinary homepage can use the same view for a watchlist with at least two linked Pro reviews.
+
 ## What to try
 
 1. Choose **Track suppliers** on the first visit or **Track supplier** on a company page. Name the list and select suppliers. Avoid customer names and sensitive information. The browser stores lists on this device when local storage is available.

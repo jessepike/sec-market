@@ -64,7 +64,7 @@
     const gap=known(t.days)&&known(c.need)?t.days-c.need:null
     const fit=gap===null?'Exit window unknown':gap<0?count(-gap)+' short':gap?count(gap)+' to spare':'Exact match'
     const tasks=(c.tasks||[]).filter(q=>q.ask&&(!q.supplier||q.supplier===id))
-    if(sample||!tasks.length)tasks.unshift({ask:sample?change.ask:'Who will confirm ongoing support and the notice process?',owner:'',due:'',suggested:true})
+    if(sample||(!tasks.length&&!c.portfolio))tasks.unshift({ask:sample?change.ask:'Who will confirm ongoing support and the notice process?',owner:'',due:'',suggested:true})
     const questions=tasks.map(q=>{
       const key=JSON.stringify([q.ask,q.owner,q.due])
       const saved=c.followups?.[key]
@@ -75,18 +75,69 @@
     return {...m,t,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
   }
 
+  // Match the chosen supplier AND the active list. A different review for the
+  // same supplier must never open just because it happened to be edited last.
+  function reviewIndex(list){
+    const index=new Map()
+    for(const [group,r] of records){
+      if(!r.pro||r.watchId!==list.id||r.sessionOnly||!list.ids.includes(r.id))continue
+      if(!index.has(r.id)||group===recent)index.set(r.id,group)
+    }
+    return index
+  }
+  function forSupplier(id){
+    const list=store.active()
+    const group=list&&reviewIndex(list).get(id)
+    return group?current(group):null
+  }
+
+  function details(choice,today,href){
+    const {t,gap,questions,review,stale}=model({choice,pro:true,sample:false,today})
+    const followups=questions.flatMap(({owner,due,ask,done},index)=>done?[]:[{
+      id:choice.id,owner,due,ask,overdue:!!due&&due<today,href:href+'/followup/'+index
+    }])
+    return {
+      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,followups,
+      decision:review?.decision||'pending',reason:review?.reason||'',recorded:!!review,stale,
+      href,followupHref:followups[0]?.href||href,fictional:!!window.pulseSample?.enabled
+    }
+  }
   function summary(record){
     if(!record?.pro||!record.watchId||record.watchId!==store.active()?.id)return null
     const choice=current(scope(record.ids))
     if(!choice?.pro||choice.watchId!==record.watchId||choice.id!==record.id)return null
-    const {t,gap,questions,review,stale}=model({choice,pro:true,sample:false,today:store.localDay()})
-    return {
-      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,
-      followups:questions.filter(q=>!q.done).map(({owner,due,ask})=>({owner,due,ask})),
-      decision:review?.decision||'pending',reason:review?.reason||'',recorded:!!review,stale,
-      href:'#diligence/pro/renew/resume',followupHref:'#diligence/pro/renew/resume/followup',
-      fictional:!!window.pulseSample?.enabled
-    }
+    const href='#diligence/pro/renew/resume'
+    return {...details(choice,store.localDay(),href),followupHref:href+'/followup'}
+  }
+
+  // A deadline can precede the renewal by months. Use the former to order
+  // decisions, the latter for the 90-day calendar. Recording is never delivery.
+  function portfolio(list){
+    const active=store.active()
+    if(!active||list?.id!==active.id)return null
+    const index=reviewIndex(active)
+    if(index.size<2&&!(window.pulseSample?.mode==='portfolio'&&active.id==='sample-portfolio'))return null
+    const today=store.localDay()
+    const items=store.renewals(active,today).map(({id,date,days,plan})=>{
+      const choice=index.has(id)?current(index.get(id)):null
+      const review=choice?details(choice,today,'#diligence/pro/renew/review/'+encodeURIComponent(id)):
+        {id,watchId:active.id,gap:null,need:null,days:null,recorded:false,stale:false,
+          followups:[],decision:'pending',reason:'',href:'#watchlists/renewals',fictional:!!window.pulseSample?.enabled}
+      const daysToTarget=plan?.noticeLeft??days
+      const pending=!!choice&&days!==null&&days>=0&&daysToTarget<=90&&
+        (review.stale||!review.recorded||review.decision==='pending')
+      const scheduled=days!==null&&days>=0&&days<=90
+      return {...review,name:D.companies.find(c=>c.id===id).name,linked:!!choice,paused:active.paused,pending,scheduled,
+        renewal:date||null,daysLeft:days,auto:plan?.auto||'unknown',leads:plan?.leads||[],
+        notice:plan?.notice??null,noticeBy:plan?.by||null,noticeLeft:plan?.noticeLeft??null,
+        target:plan?.by||date||null,daysToTarget}
+    })
+    items.sort((a,b)=>Number(b.pending)-Number(a.pending)||(a.daysToTarget??Infinity)-(b.daysToTarget??Infinity)||a.name.localeCompare(b.name))
+    const decisions=items.filter(item=>item.pending)
+    const renewals=items.filter(item=>item.scheduled).sort((a,b)=>a.daysLeft-b.daysLeft)
+    const followups=items.flatMap(item=>item.followups.map(task=>({...task,name:item.name})))
+      .sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.name.localeCompare(b.name))
+    return {items,today,decisions,renewals,followups}
   }
 
   // This exercise shares the existing sample calendar, never a real supplier's terms.
@@ -111,11 +162,33 @@
       records.set(recent,draft)
     }
   }
-  function open({suppliers,stage,sample,pro,onFailure}){
+  const fixtures=window.pulseSample?.drafts
+  if(fixtures){
+    const list=store.active(),today=store.localDay()
+    for(const {id,peer,days,need,tasks,outcome} of fixtures){
+      const ids=[id,peer]
+      const dates={renewal:list.renewals[id],...list.contracts[id]}
+      const draft={id,ids,portfolio:true,watchId:list.id,pro:true,need,tasks,...dates,
+        rationale:'Keep export access available throughout the migration.',
+        terms:{[id]:{...dates,days,exit:'Read-only access to export records after the term ends.',
+          exitRef:'Fictional draft §12',renewalRef:'Fictional draft §6'},[peer]:{}}}
+      if(outcome){
+        const [decision,reason,status]=outcome
+        const choice=status==='stale'?{...draft,need:30}:draft
+        const {reviewKey}=model({choice,today,pro:true,sample:false})
+        draft.renewalReview={decision,reason,reviewKey,updated:'2026-12-14'}
+      }
+      records.set(scope(ids),draft)
+    }
+    recent=scope(records.values().next().value.ids)
+    window.pulseSample.storage.setItem(key,JSON.stringify({records:[...records.values()],recent}))
+  }
+
+  function open({suppliers,stage,sample,pro,onFailure,reviewId}){
     const ids=suppliers.map(c=>c.id)
     const group=scope(ids)
     const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
-    const href=(target,paid=pro)=>'#diligence/'+(paid?'pro/':'free/')+target
+    const href=(target,paid=pro)=>'#diligence/'+(paid?'pro/':'free/')+target+(reviewId?'/review/'+encodeURIComponent(reviewId):'')
     const journey={suppliers,stage,sample,pro,today,href,choice:null,choose,save}
     function visible(record){
       if(!record)return null
@@ -166,7 +239,9 @@
       if(!ids.includes(id))return false
       const previous=current(group)
       const same=previous?.id===id
-      const record={...(same?previous:{}),id,ids,pro,sessionOnly,
+      // Reconfirming the same supplier in Free edits the calendar, not the
+      // review tier. The Free view still receives only the public fields.
+      const record={...(same?previous:{}),id,ids,pro:pro||!!(same&&previous.pro),sessionOnly,
         renewal:details.renewal||'',auto:details.auto||'unknown',notice:details.auto==='yes'?details.notice??null:null,
         basis:same?previous.basis:'notice',leads:same?previous.leads:sample?[30,60,90]:[]}
       if(pro)for(const field of ['terms','tasks','need','rationale','reviewedAt']){
@@ -191,10 +266,10 @@
         }
       }
       remember(record)
-      location.hash=href('monitor')
+      location.hash=reviewId&&id!==reviewId?'#diligence/'+(pro?'pro':'free')+'/monitor/resume':href('monitor')
       return true
     }
     return journey
   }
-  window.diligenceState={open,resume,model,summary}
+  window.diligenceState={open,resume,model,summary,forSupplier,portfolio}
 })()

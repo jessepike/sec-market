@@ -179,7 +179,16 @@
     const stage=Object.hasOwn(steps,parts[0])?parts[0]:parts[0]==='evidence'?'shortlist':pro?'decide':'shortlist'
     const view=pro&&parts[0]==='brief'?'brief':'contracts'
     const ids=clean(parts)
-    if(parts.includes('draft')){
+    let reviewId=parts[1]==='review'?parts[2]:null
+    if(parts[1]==='review'){
+      const linked=state.forSupplier(reviewId)
+      if(!linked){
+        root.innerHTML='<div class="dd-page"><h1>Review unavailable</h1><p>This supplier has no linked review on the active watchlist.</p><a href="#home">Return to Pulse</a></div>'
+        return
+      }
+      sample=false
+      selected=clean(linked.ids)
+    }else if(parts.includes('draft')){
       const savedIds=window.termReview.latestIds()
       if(savedIds){sample=savedIds.includes('sample-a');if(!sample)selected=clean(savedIds)}
     }else if(parts.includes('sample-a'))sample=true
@@ -213,7 +222,7 @@
     }
     function paint(focus){
       const suppliers=sample?demo:selected.map(id=>companies.get(id))
-      const j=state.open({suppliers,stage,pro,sample,onFailure})
+      const j=state.open({suppliers,stage,pro,sample,onFailure,reviewId})
       const {href,choice}=j
       const top=stage==='shortlist'
       const context=sample?`Fictional review · ${date(j.today)}`:
@@ -267,7 +276,7 @@
         if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j})
         else decision(host,api,j)
       }else if(choice){
-        window.continuityPage(host,{...api,journey:j,showFollowup:parts.includes('followup')})
+        window.continuityPage(host,{...api,journey:j,showFollowup:parts.includes('followup'),questionIndex:parts.includes('followup')?parts[parts.indexOf('followup')+1]:undefined})
       }else {
         host.innerHTML=`<section class="dd-wait"><h2>Which supplier will you ${stage==='monitor'?'monitor':'review for renewal'}?</h2>
           <p>Choose from ${esc(suppliers.map(s=>s.name).join(' or '))} to ${stage==='monitor'?'track changes':'check the notice deadline'}.</p>${next}</section>`
@@ -275,6 +284,7 @@
       if(focus)root.querySelector(focus)?.focus({preventScroll:true})
     }
     function revise(focus){
+      reviewId=null
       if(ids.length||parts.includes('sample-a'))history.replaceState(null,'','#diligence/'+tier+'/shortlist')
       paint(focus)
     }

@@ -3,9 +3,9 @@
 ;(() => {
   'use strict'
   const mode=new URLSearchParams(location.search).get('sample')
-  if(!['1','first','free','pro'].includes(mode))return
+  if(!['1','first','free','pro','portfolio'].includes(mode))return
   const through='2026-12-07'
-  const list={
+  let list={
     id:'sample-core',name:'Core suppliers',ids:['okta','cyera','sailpoint','s1','fortinet'],
     groups:['leadership','funding'],
     rules:[{metric:'growth',op:'below',value:20,supplier:'sailpoint'}],
@@ -16,12 +16,71 @@
       fortinet:{auto:'no',leads:[30,60]}
     }
   }
+  // The portfolio exercise uses public names only. All dates, assignments,
+  // agreements and decisions below are fictional and reset on a page reload.
+  function portfolio(){
+    const after=n=>new Date(Date.parse(D.date)+n*86400000).toISOString().slice(0,10)
+    // Supplier, comparison candidate, days to renewal, notice period, export days.
+    // Null means a fixed end date without auto-renewal.
+    const agreements=[
+      ['okta','ping-identity',35,30,30],
+      ['crwd','msft-defender',49,30,40],
+      ['s1','crwd',24,null,45],
+      ['panw','checkpoint-sase',69,30,25],
+      ['zscaler','cato',116,60,60],
+      ['cyera','bigid',90,15,35],
+      ['fortinet','panw',16,null,45],
+      ['f5','akamai',75,60,60],
+      ['sailpoint','okta',60,30,60],
+      ['rubrik','cohesity',145,45,30],
+      ['cloudflare','f5',152,30,60],
+      ['tenable','qualys',196,60,45],
+      ['rapid7','tenable',251,null,60],
+      ['netskope','zscaler',205,90,60],
+      ['proofpoint','mimecast',188,60,45],
+      ['cyberark','beyondtrust',230,90,30],
+      ['splunk','exabeam',280,60,45],
+      ['varonis','cyera',294,30,60],
+      ['wiz','orca',312,45,60],
+      ['snyk','checkmarx',235,60,45],
+      ['sophos','fortinet',344,null,45],
+      ['veeam','rubrik',195,30,60],
+      ['akamai','cloudflare',269,60,45],
+      ['qualys','rapid7',304,90,60],
+      ['armis','forescout',363,null,45]
+    ]
+    const tasks={
+      okta:[['Procurement',2,'Request 15 more days of migration access.'],['Legal',4,'Confirm the address for written notice.']],
+      crwd:[['Security',6,'Verify that the export includes the required records.']],
+      s1:[['IT',5,'Confirm the migration team can start before the term ends.']],
+      panw:[['Legal',14,'Check whether the draft covers deletion of backup copies.']],
+      f5:[['Finance',-2,'Confirm the budget for the proposed extension.']],
+      rubrik:[['Procurement',28,'Obtain the updated exit assistance schedule.']]
+    }
+    const outcomes={
+      crwd:['renew','The previous migration window covered the plan.','stale'],
+      s1:['pending','Waiting for the migration team to confirm availability.'],
+      fortinet:['renew','The planned migration fits the draft access window.'],
+      f5:['renegotiate','Ask for a shorter extension before committing funds.'],
+      sailpoint:['exit','The team has budgeted for a migration.']
+    }
+    list={id:'sample-portfolio',name:'Security suppliers',ids:[],renewals:{},contracts:{},
+      groups:['leadership','funding'],rules:[]}
+    return agreements.map(([id,peer,until,notice,days])=>{
+      list.ids.push(id)
+      list.renewals[id]=after(until)
+      list.contracts[id]={auto:notice===null?'no':'yes',notice,leads:[30,60,90],basis:notice===null?'renewal':'notice'}
+      return {id,peer,days,need:45,outcome:outcomes[id],
+        tasks:(tasks[id]||[]).map(([owner,offset,ask])=>({supplier:id,owner,due:after(offset),ask}))}
+    })
+  }
+  const drafts=mode==='portfolio'?portfolio():null
   const records=new Map(mode==='first'?[]:[
     ['pulse-2030-watch-v1',JSON.stringify({lists:[list],selected:list.id})],
     ['pulse-2030-visit-v1',JSON.stringify({at:through+'T12:00:00Z',through,
       ids:D.feed.filter(event=>event.date<=through).map(event=>event.id)})]
   ])
-  window.pulseSample={enabled:true,mode:mode==='1'?'free':mode,today:D.date,storage:{
+  window.pulseSample={enabled:true,drafts,mode:mode==='1'?'free':mode,today:D.date,storage:{
     getItem:key=>records.get(key)??null,
     setItem:(key,value)=>records.set(key,value),
     removeItem:key=>records.delete(key)

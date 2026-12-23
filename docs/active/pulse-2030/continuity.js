@@ -9,7 +9,7 @@
   const store=window.pulseWatch
   const opt=(value,label,selected)=>`<option value="${value}"${value===selected?' selected':''}>${label}</option>`
 
-  window.continuityPage=(host,{journey:j,date,link,esc,showFollowup})=>{
+  window.continuityPage=(host,{journey:j,date,link,esc,showFollowup,questionIndex})=>{
     const {sample,pro,today,stage,href,suppliers}=j
     const supplier=suppliers.find(s=>s.id===j.choice.id)
     const {id,name}=supplier
@@ -84,6 +84,7 @@
     }
 
     function questions(m){
+      if(!m.questions.length)return ''
       const open=m.questions.filter(q=>!q.done).length
       const status=q=>q.done?'Answered':!q.due?'Open':(q.due<today?'Overdue since ':'Due ')+stamp(q.due)
       return `<section id="ct-questions"><div class="ct-line"><h3>Review questions</h3>${open?label(open+' open'):'All answered'}</div>
@@ -148,6 +149,7 @@
       for(const event of events)lines.push([event.date,event.title,event.source,event.url].filter(Boolean).join(' · '))
       if(!events.length)lines.push('No changes found in this snapshot. Coverage is partial.')
       lines.push('','Review questions')
+      if(!questions.length)lines.push('No questions recorded.')
       for(const q of questions)lines.push(q.ask,[q.owner||'Unassigned',q.due,q.done?'Answered':'Open',q.answer].filter(Boolean).join(' · '))
       lines.push('',stale?'Previous decision · Review changed':'Renewal decision',review?[outcomes[review.decision],stamp(review.updated),review.reason].join(' · '):'Pending · No decision recorded.',
         'This review does not send notice or change the contract.')
@@ -293,7 +295,7 @@
     }
     draw()
     if(pro&&showFollowup){
-      const index=model().questions.findIndex(q=>!q.done)
+      const index=questionIndex===undefined?model().questions.findIndex(q=>!q.done):Number(questionIndex)
       const task=host.querySelector(`[data-question="${index}"]`)
       if(task){
         task.open=true

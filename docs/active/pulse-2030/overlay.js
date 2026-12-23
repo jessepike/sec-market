@@ -26,7 +26,7 @@
       ${d.deadline?deadline(d.deadline):''}
       <div class="ho-copy">${label(d)}<h2>${escape(d.question)}</h2>
       <p>${escape(d.stake)}</p><p class="ho-next">${escape(d.next)}</p></div>
-      <div class="ho-tools">${action}</div>
+      <div class="ho-tools">${action}${d.followup?`<a data-featured-task href="${escape(d.followup.href)}" aria-label="${escape(d.followup.caption+' · '+d.followup.description)}">${escape(d.followup.caption)} →</a>`:''}</div>
       <details class="ho-why"><summary>Why?</summary>
         <p>${escape(d.why)} ${d.source?`<a href="${escape(d.source)}">${escape(d.sourceName)}</a>`:''}</p>
         <details class="ho-receipt"><summary>Receipt</summary><p>${escape(d.receipt)}</p></details>

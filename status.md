@@ -16,6 +16,8 @@ The [second local prototype](docs/active/pulse-2030/index.html) adds an interact
 
 Compare the returning [Free](docs/active/pulse-2030/index.html?sample=free#home) and [Pro](docs/active/pulse-2030/index.html?sample=pro#home) visits. Both show the same five suppliers, three new records since Dec 7 and a Dec 31 notice deadline. Free opens the calendar. Pro resumes a fictional Okta renewal decision with 30 days of export access for a 45-day move. The homepage reflects saved answers, decisions and later changes that require another look. Switching samples, replaying or reloading resets only the preview.
 
+The [Pro preview with 25 suppliers](docs/active/pulse-2030/index.html?sample=portfolio#home) opens the earliest renewal decision and its next follow-up. Ten suppliers have work across six decisions, eight renewals and seven open tasks. Filter by supplier, owner or notice window. Dates, assignments and agreements are fictional. [Sample walkthrough](docs/active/pulse-2030/watchlists.md#review-25-suppliers)
+
 The separate [admin map](docs/active/pulse-admin/index.html) is a local file outside the reader build. It illustrates publishing with Nov 2 evidence and labeled simulations. It has no live controls. No public site changes or deployment.
 
 Search opens with the slash key. Settings opens suppliers, thresholds or renewal dates. Pulse offers daily activity as a wave or bars by event type. **Reset view** clears filters and returns to the initial scope.
