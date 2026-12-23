@@ -6,6 +6,8 @@ updated: 2026-12-20
 
 # Current state
 
+[Dec 23 UI review](docs/active/ui-review-2026-12-23/README.md) · Review only · T2 Public · Standards read at `122603304725722f555b1a5030a04b7db98d0b56`.
+
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 
