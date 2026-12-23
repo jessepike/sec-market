@@ -1,0 +1,53 @@
+/* The daily count markers carry the numbers. The contour field is illustrative. */
+.mp-landscape {
+  position:relative; isolation:isolate; width:100%; height:clamp(190px,20vw,248px);
+  font-family:var(--font,system-ui,sans-serif); font-variant-numeric:tabular-nums;
+  user-select:none; -webkit-user-select:none; color:#101e39;
+}
+.mp-landscape canvas {display:block; position:absolute; inset:0; width:100%; height:100%; transition:opacity .22s ease}
+.mp-landscape :is(.mp-point,.mp-key,.mp-caption,.mp-tick,.mp-guide) {position:absolute}
+.mp-landscape .mp-point {
+  --mp:#1269de;
+  appearance:none; border:0; margin:0; padding:0; background:transparent;
+  width:40px; height:40px; display:grid; place-items:center; font:inherit;
+  color:var(--mp); cursor:pointer; border-radius:50%; transform:translate(-50%,-50%);
+  transition:opacity .2s ease; -webkit-tap-highlight-color:transparent;
+}
+.mp-landscape .mp-point:focus-visible {outline:2px solid var(--mp); outline-offset:-5px}
+.mp-landscape .mp-key {
+  display:grid; place-items:center; color:white; background:var(--mp);
+  font-size:12px; line-height:1; font-weight:650; width:22px; height:22px;
+  border-radius:50%; border:2px solid white; box-shadow:0 2px 8px #30499b32;
+  transition:transform .2s ease;
+}
+.mp-landscape .mp-caption {
+  cursor:pointer; font-size:13px; font-weight:600; color:#243959;
+  line-height:20px; white-space:nowrap; letter-spacing:-.015em;
+  text-shadow:0 0 6px white,0 0 4px white,0 0 2px white;
+}
+.mp-tick {bottom:3px; font-size:12px; line-height:20px; white-space:nowrap; color:#536783}
+.mp-guide {height:1px; background:#b6c3da; left:0; right:0; bottom:31px}
+.mp-landscape .mp-highlight {display:none; position:absolute; width:1px; bottom:32px; pointer-events:none; background:linear-gradient(0deg,#234298b3,transparent)}
+.mp-landscape .mp-readout {
+  position:absolute; white-space:nowrap; bottom:0; padding:0 8px; background:#163465;
+  color:white; border-radius:6px; line-height:26px; font-size:12px; font-weight:550;
+  pointer-events:none; visibility:hidden;
+}
+.mp-landscape.mp-tracing canvas {opacity:.66}
+.mp-landscape.mp-tracing .mp-readout {visibility:visible}
+.mp-landscape.mp-tracing .mp-highlight {display:block}
+.mp-landscape.mp-tracing .mp-point:not(.mp-hot) {opacity:.5}
+.mp-landscape .mp-hot {z-index:1}
+.mp-landscape .mp-hot .mp-key { transform:scale(1.18); box-shadow:0 0 0 5px #386de322,0 4px 8px #24519b42 }
+.mp-landscape .mp-hot .mp-caption {color:var(--mp)}
+.mp-landscape.mp-empty {height:118px; display:grid; place-items:center}
+.mp-landscape.mp-empty p {margin:0 0 24px; font-size:14px; color:#56677b}
+@media(max-width:650px){
+  .mp-landscape{height:174px}
+  .mp-landscape .mp-caption,.mp-landscape .mp-tick{font-size:12px}
+  .mp-landscape .mp-key{width:20px; height:20px}
+  .mp-landscape .mp-point{width:32px; height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mp-landscape *{transition:none!important}
+}

@@ -1,0 +1,27 @@
+# Security Market Pulse
+
+> Local prototype. Public evidence about security suppliers through 2026-12-22. No live refresh or account. Read the files directly, without running JavaScript.
+
+## Start here
+
+- [Recent changes](./index.md) covers 16 grouped changes from 2026-11-23 to 2026-12-22, including dates, source links and coverage.
+- [Complete snapshot](./snapshot.json) includes 98 company, segment and product records, 14 domains and 217 grouped events in the trailing year.
+- [Published guide](https://securitymarketpulse.com/llms.txt) describes the public site. Its data, grouping and schema can differ from the local prototype.
+
+## Fields in snapshot.json
+
+- date is the snapshot date. window is the inclusive date range for feed.
+- feed holds recent changes. Use title for the summary. Join company to companies.id and group to groups.id. Each items entry retains its text, date, source and url. Multiple excerpts can describe a single transaction.
+- The CrowdStrike deal includes a supplementary company statement in feed only. Its terms are conditional. The company statement is separate from the SEC filing records and outside the SEC revenue checks.
+- companies lists names, aliases, tickers, kinds and domain IDs. Match domains to domains.id. Preserve revenue.period, the year-over-year growth basis and revenue.url. Check funding.date and funding.url separately. Missing fields mean unknown, never zero.
+- year groups the trailing year's events by transaction. Use the dates in items when citing individual reports. Do not add year to feed.
+- coverage reports read and registered sources by category. checks and passed describe SEC revenue checks. companies.certified applies to covered SEC figures only.
+- A browser export is a selection from feed. It uses changes with companyId, groupId and dated evidence. Meeting briefs keep purpose and openQuestions separate from findings. The local snapshot is independent of that selection.
+
+## Limits and attribution
+
+- Coverage is partial. No matches means none found in the checked sources.
+- Keep the reporting period, source and date with each fact. Do not infer a change to support, pricing or product quality.
+- SEC revenue checks cover specified financial figures. They do not certify the event summaries.
+
+Credit [Security Market Pulse](https://securitymarketpulse.com/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,452 @@
+/* Interface icons from lucide-react, bundled with their license.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+;(() => {
+  'use strict'
+  const app = document.getElementById('app')
+  const drawer = document.getElementById('drawer')
+  const byId = id => document.getElementById(id)
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, token =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[token]))
+  const date = (iso, full = true) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: full ? 'numeric' : undefined, timeZone: 'UTC'
+  })
+  const companies = new Map(D.companies.map(c => [c.id, c]))
+  const labels = {ownership: 'Acquisitions & divestitures', funding:'Funding rounds', results:'Results & guidance', restructuring:'Restructuring & layoffs', debt:'Debt & credit ratings', leadership:'Leadership changes'}
+  const categories = {ownership:'M&A', funding:'Funding', results:'Results', restructuring:'Restructuring', debt:'Debt & credit', leadership:'Leadership'}
+  const partial = D.coverage.some(g => g.read < g.registered)
+  const companyHref = id => '#company/' + encodeURIComponent(id)
+  const mark = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path fill="#7c3aed" d="M14.6 1.5 4.2 13.4c-.5.6-.1 1.5.7 1.5h5.6l-1.3 7.2c-.2.9 1 1.4 1.6.7l10.4-11.9c.5-.6.1-1.5-.7-1.5h-5.6l1.3-7.2c.2-.9-1-1.4-1.6-.7z"/></svg>'
+  const paths = {
+    find: 'm21 21-4.34-4.34', external:'M7 7h10v10M7 17 17 7', next:'m9 18 6-6-6-6',
+    arrow:'M5 12h14m-7-7 7 7-7 7', close:'M18 6 6 18M6 6l12 12', menu:'M4 5h16M4 12h16M4 19h16',
+    save:'M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z',
+    code:'m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16', filter:'M2 5h20M6 12h12M9 19h6',
+  }
+  const icon = (name, size=17) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/>${name==='find'?'<circle cx="11" cy="11" r="8"/>':''}</svg>`
+  const link = (url,text,desc=text) => /^https?:\/\//i.test(url) ? `<a class="hp-ext" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(desc)} (opens in a new tab)">${esc(text)}${icon('external',15)}</a>` : ''
+  const company = c => `<a href="${companyHref(c.id)}">${esc(c.name)}</a>`
+  const coverage = `<button data-coverage class="hp-coverage">${partial?'Partial coverage':'All sources read'}${icon('next',14)}</button>`
+  const sample = ['Who raised funding?', 'Compare CrowdStrike and Zscaler', 'What changed at F5?']
+  const saved = new Set()
+  const brief = () => D.feed.filter(e=>saved.has(e.id))
+  const normalize = s => String(s||'').toLowerCase().replace(/[’']s\b/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+  const has = (q,term) => (' '+q+' ').includes(' '+term+' ')
+  const names = c => [c.name, c.full, c.ticker?.split(' ')[0], ...c.aliases, c.name.replace(/ (Security|Networks|Systems|Enterprises)$/,'')].map(normalize).filter(Boolean)
+  const domainNames = {
+    'endpoint-xdr':['xdr','endpoint'], secops:['security operations','siem','soar'], 'managed-security':['mdr'],
+    'network-sase':['sase','network security'], cloud:['cloud'], identity:['iam'], exposure:['vulnerability','exposure'],
+    appsec:['appsec'], 'ot-iot':['ot','iot'], 'ai-security':['ai'], 'solution-providers':['solution providers']
+  }
+  const topics = {
+    ownership:/\b(acquir\w*|acquisitions?|mergers?|divest\w*|m a|buys?|bought|takeovers?|deals?)\b/,
+    funding:/\b(funding|financing|fundrais\w*|rais\w*|rounds?|venture)\b/,
+    results:/\b(results?|guidance|growth|revenues?|earnings|quarters?|filings?|grew|reported)\b/,
+    restructuring:/\b(restructur\w*|layoffs?|job cuts?|downsizing|shutdowns?)\b/,
+    debt:/\b(debt|credit|loans?|ratings?|borrow\w*)\b/,
+    leadership:/\b(leadership|boards?|executives?|appoint\w*|ceo|cfo)\b/
+  }
+  function suggestions(q) {
+    const key = normalize(q)
+    if (!key) return []
+    const score = c => Math.max(...names(c).map(n=>n===key ? 3 : n.startsWith(key) ? 2 : n.includes(key) ? 1 : 0))
+    return D.companies.filter(c=>score(c)>0).sort((a,b)=>score(b)-score(a)||
+      Number(a.kind!=='Company')-Number(b.kind!=='Company')||a.name.localeCompare(b.name))
+  }
+  function match(text,explicit) {
+    let q = normalize(text)
+    const people = []
+    // Match the longest company name first, so a product never silently becomes its parent.
+    const candidates = D.companies.flatMap(c=>names(c).map(n=>({n,c})))
+      .sort((a,b)=>b.n.length-a.n.length || Number(a.c.kind!=='Company')-Number(b.c.kind!=='Company'))
+    if (explicit) { people.push(explicit); q='' }
+    else for(const {n,c} of candidates) {
+      if((n.length===1&&q!==n) || !has(q,n)) continue
+      if(!people.includes(c)) people.push(c)
+      q=(' '+q+' ').replace(' '+n+' ',' ').trim()
+    }
+    const domain=D.domains.find(d=>[d.name,d.id,...(domainNames[d.id]||[])].some(k=>has(q,normalize(k))))
+    const group=Object.keys(topics).find(id=>topics[id].test(q)) || ''
+    if (!group && !domain && !people.length && q) {
+      const first=suggestions(q)[0]
+      if(first && q.length>=3) people.push(first)
+    }
+    const unknown = text.trim() && !people.length && !domain && !group && !/^(what changed|recent changes|all|all changes|all events|latest changes|market|show all)$/.test(q)
+    return {people,domain,group,unknown}
+  }
+  let question='', selection=match(''), selectedDay=''
+  const concerns=(event,c)=>event.items.some(i=>i.company===c.id)||event.company===c.id||has(normalize(event.title),normalize(c.name))
+  function scope() {
+    const {people,domain,group,unknown}=selection
+    const base=unknown?[]:D.feed.filter(e=>(!people.length||people.some(c=>concerns(e,c)))
+      &&(!domain||D.companies.some(c=>c.domains.includes(domain.id)&&concerns(e,c))))
+    const plot=base.filter(e=>!group||e.group===group)
+    const events=plot.filter(e=>!selectedDay||e.date===selectedDay)
+    const label=[unknown?'No match':'', people.map(c=>c.name).join(', '),domain?.name,labels[group],selectedDay?date(selectedDay):'Last 30 days'].filter(Boolean).join(' · ')
+    return {base,plot,events,label}
+  }
+  function comparison(people) {
+    if (!people.length) return ''
+    return `<div class="hp-comp">${people.map(c=>{
+      const r=c.revenue
+      const f=c.funding
+      return `<div><h3>${company(c)} ${icon('next',14)}</h3>${r?`
+        <span>Revenue ${esc(r.value)} <strong>${esc(r.growth)}</strong> year over year</span>
+        <small>${esc(r.period)} · ${link(r.url,c.certified?'SEC filing':'Company report')}</small>` :
+        f ? `<span>Funding round <strong>${esc(f.amount)}</strong></span><small>${date(f.date)} · ${link(f.url,'Source')}</small>` :
+        '<span>No separate revenue or funding figure on file.</span>'}</div>`
+    }).join('')}</div>`
+  }
+  function save(e) {
+    const active=saved.has(e.id)
+    return `<button data-save="${esc(e.id)}" aria-pressed="${active}" aria-label="${active?'Remove from':'Add to'} brief, ${esc(e.title)}">${icon('save',17)}<span>${active?'Saved':'Save'}</span></button>`
+  }
+  const category = e => (e.group==='results' && /guidance|expects/.test(e.title)) ? 'Guidance' : categories[e.group]
+  function row(e) {
+    const c=companies.get(e.company)
+    const title=e.title.startsWith(c.name)?company(c)+esc(e.title.slice(c.name.length)):esc(e.title)
+    return `<article class="hp-event">
+      <div class="hp-time"><time datetime="${e.date}">${date(e.date,false)}</time><span>${category(e)}</span></div>
+      <h3>${title}</h3>
+      <div class="hp-tools"><button data-event="${esc(e.id)}" aria-label="Details for ${esc(e.title)} ${date(e.date)}">Details ${icon('next',14)}</button>
+      ${link(e.url,e.source,'Source · '+e.source+' for '+e.title)}
+      ${save(e)}</div></article>`
+  }
+  function update() {
+    const {people,domain,group,unknown}=selection
+    const {base,events,plot}=scope()
+    const caption=[people.map(c=>c.name).join(', '),domain?.name,labels[group]].filter(Boolean).join(' · ')
+    byId('hp-answer').innerHTML=unknown?
+      `<p>No match for “${esc(question)}”. Try a company name, a market domain or an event type.</p>`:
+      `${caption?`<div class="hp-match">${esc(caption)} <button data-reset>Clear ${icon('close',14)}</button></div>`:''}
+      ${comparison(people)}`
+    const agreement = base.find(e=>e.group==='ownership'&&e.company==='crwd')
+    const announcement = agreement?.items.find(i=>i.source==='CrowdStrike announcement')
+    if (announcement && people.some(c=>c.id==='crwd') && people.some(c=>c.id==='zscaler')) {
+      byId('hp-answer').insertAdjacentHTML('beforeend', `<div class="hp-deal"><span>CrowdStrike described a single Falcon Flex contract as an option <strong>after closing</strong>. ${link(announcement.url,'Announcement')}</span><button data-event="${agreement.id}">Review the agreement ${icon('next')}</button></div>`)
+    }
+    byId('hp-clear').hidden=!byId('ask').value
+    byId('hp-vis').hidden=!plot.length
+    byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} in 30 days`
+    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Latest changes'
+    byId('hp-all').hidden=!selectedDay
+    byId('type').innerHTML=`<option value="">All event types (${base.length})</option>`+D.groups.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.label)} (${base.filter(e=>e.group===g.id).length})</option>`).join('')
+    byId('hp-type-label').textContent=(categories[group]||'All types')+' ('+plot.length+')'
+    byId('events').innerHTML=events.map(row).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
+    byId('hp-status').textContent=`${events.length} matching changes. ${caption}`
+    const host=byId('signal')
+    if(plot.length) window.drawPulse(host,plot,selectedDay,chooseDay)
+    else host.replaceChildren()
+  }
+  function chooseDay(day) {
+    selectedDay=day||''
+    update()
+    const el=byId('hp-event-head')
+    if(el.getBoundingClientRect().bottom>innerHeight-120) el.scrollIntoView({block:'center'})
+  }
+  function submit(text, c) {
+    question=text.trim()
+    selection=match(question,c)
+    selectedDay=''
+    byId('ask').value=question
+    byId('hp-complete').hidden=true
+    byId('ask').setAttribute('aria-expanded','false')
+    update()
+  }
+  function wireInput() {
+    const input=byId('ask'), menu=byId('hp-complete')
+    let matches=[], active=-1
+    function close() {
+      menu.hidden=true
+      active=-1
+      input.removeAttribute('aria-activedescendant')
+      input.setAttribute('aria-expanded','false')
+    }
+    function suggest() {
+      close()
+      byId('hp-clear').hidden=!input.value
+      matches=suggestions(input.value).slice(0,8)
+      if(!matches.length) return
+      menu.innerHTML=matches.map((c,i)=>`<button type="button" tabindex="-1" id="hp-opt-${i}" data-suggestion="${c.id}" role="option" aria-selected="false"><span>${esc(c.name)} <small>${esc(c.ticker)}</small></span><small>${c.kind}</small></button>`).join('')
+      menu.hidden=false
+      input.setAttribute('aria-expanded','true')
+    }
+    byId('hp-form').onsubmit=e=>{e.preventDefault();close();submit(input.value)}
+    input.oninput=suggest
+    input.onkeydown=e=>{
+      if(e.key==='Escape') {close();return}
+      if(menu.hidden||e.isComposing) return
+      if(e.key==='Enter'&&active>=0) {
+        e.preventDefault()
+        const c=matches[active]
+        close()
+        submit(c.name,c)
+      } else if(e.key==='ArrowDown'||e.key==='ArrowUp') {
+        e.preventDefault()
+        active=e.key==='ArrowUp'?(active<=0?matches.length-1:active-1):(active+1)%matches.length
+        Array.from(menu.children).forEach((el,i)=>el.setAttribute('aria-selected',i===active))
+        input.setAttribute('aria-activedescendant',menu.children[active].id)
+        menu.children[active].scrollIntoView({block:'nearest'})
+      }
+    }
+    menu.onmousedown=e=>e.preventDefault()
+    byId('hp-form').onfocusout=e=>{if(!byId('hp-form').contains(e.relatedTarget)) close()}
+  }
+  function home(root) {
+    root.innerHTML=`<div class="hp-home">
+      <section class="hp-intro">
+        <div class="hp-topline"><h1>What changed for your suppliers?</h1>
+        <div class="hp-context">Snapshot · ${date(D.date)}${coverage}</div></div>
+        <form id="hp-form">
+          ${icon('find',23)}
+          <input id="ask" type="text" value="${esc(question)}" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-controls="hp-complete" aria-expanded="false" aria-describedby="hp-help" aria-label="Search by company, domain or event type" placeholder="Ask about a supplier or event">
+          <button type="button" id="hp-clear" data-reset aria-label="Clear search" hidden>${icon('close')}</button>
+          <button id="hp-go" aria-label="Find changes">${icon('arrow',22)}</button>
+          <div id="hp-complete" role="listbox" aria-label="Company matches" hidden></div>
+        </form>
+        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}</div>
+        <div id="hp-help">Matches names, domains and event types in this snapshot.</div>
+        <div id="hp-answer"></div>
+        <span id="hp-status" role="status" class="hp-sr"></span>
+      </section>
+      <section id="hp-vis" aria-label="Daily changes"><div class="hp-line"><strong id="hp-chart-info"></strong><span>Select a day to filter</span></div><div id="signal"></div></section>
+      <section aria-labelledby="hp-results-title">
+        <div id="hp-event-head"><h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
+        <label class="hp-types">${icon('filter')}<span id="hp-type-label" aria-hidden="true"></span><select id="type" aria-label="Filter by event type"></select></label></div>
+        <div id="events"></div>
+      </section>
+    </div>`
+    byId('type').onchange=e=>{selection.group=e.target.value;selectedDay='';update()}
+    byId('hp-all').onclick=()=>chooseDay('')
+    wireInput()
+    update()
+  }
+
+  // Questions are prompts for the reader, never sourced findings.
+  const questions={
+    ownership:[
+      ['Who handles urgent support under our current contract?', 'Which licensing or pricing changes depend on the deal closing?'],
+      ['Which products and renewal dates should we price under today’s terms?', 'Which proposed changes need written confirmation after closing?']
+    ],
+    results:['Which figures apply to the product we use, and which describe the company overall?', 'Which figures can we tie to the customer’s product? What evidence would confirm that?'],
+    funding:['What support or delivery commitments are in writing for the next term?', 'Which commitments are documented independently of the funding announcement?'],
+    leadership:['Who owns our support escalations and renewal today?', 'Who can confirm the current escalation path in writing?'],
+    restructuring:['Has the supplier confirmed support staffing for our region?', 'Which named support contacts and response times can we confirm?'],
+    debt:['Which service obligations are guaranteed through the renewal period?', 'Which service commitments can we document for the customer?'],
+    guidance:['What has the supplier delivered so far, and what is still a forecast?', 'Which results are reported and which figures are management projections?']
+  }
+  let audience=0
+  let openRows=[]
+  const modes=['Renewal review','Customer meeting']
+  const prompts=list=>[...new Set(list.flatMap(e=>questions[category(e)==='Guidance'?'guidance':e.group][audience]))]
+  const ordered=e=>e.items.slice().sort((a,b)=>Number(b.source==='CrowdStrike announcement')-Number(a.source==='CrowdStrike announcement'))
+  function meeting() {
+    return `<section id="hp-meeting"><h3>Questions for the meeting</h3>
+      <div class="hp-modes">${modes.map((m,i)=>`<button data-mode="${i}" aria-pressed="${i===audience}">${m}</button>`).join('')}</div>
+      <ul>${prompts(openRows).map(q=>`<li>${q}</li>`).join('')}</ul></section>`
+  }
+  function panel(title,content) {
+    const opener=document.activeElement
+    drawer.className='hp-drawer'
+    drawer.setAttribute('aria-labelledby','hp-title')
+    drawer.innerHTML=`<div class="hp-cap"><strong id="hp-title">${esc(title)}</strong><button data-close aria-label="Close">${icon('close',21)}</button></div>${content}`
+    if(!drawer.open) {
+      drawer.onclose=()=>{if(opener?.isConnected) opener.focus({preventScroll:true})}
+      drawer.showModal()
+      drawer.scrollTop=0
+    }
+  }
+  function sources(e,skip) {
+    const groups=new Map()
+    for(const i of ordered(e)) if(i!==skip) groups.set(i.url,[...(groups.get(i.url)||[]),i])
+    return [...groups.values()].map(([i,...rest])=>`<div class="hp-source">
+      <strong>${esc(i.source)} · ${date(i.date)}</strong>
+      ${[i,...rest].map(s=>`<p>${esc(s.text)}</p>`).join('')}
+      ${link(i.url,'View source',i.source)}</div>`).join('')
+  }
+  function detail(e) {
+    openRows=[e]
+    const terms=e.items.find(i=>i.source==='CrowdStrike announcement')
+    panel(category(e)+' · '+date(e.date),`${terms?`<h2>CrowdStrike and Zscaler</h2>
+      <p>${esc(terms.text)}</p>${link(terms.url,terms.source)}`:`<h2>${esc(e.title)}</h2>`}
+      ${e.company==='xage'&&e.group==='funding'?'<p>Total funding to date <strong>$155M</strong></p>':''}
+      <div class="hp-actions">${save(e)}<button data-brief>Open brief</button>${company(companies.get(e.company))}</div>
+      ${meeting()}<h3>Public records</h3>${terms?`<p>${esc(e.title)}</p>`:''}${sources(e,terms)}`)
+  }
+  function showCoverage() {
+    panel('Source coverage',`<h2>Snapshot through ${date(D.date)}</h2>
+      <p>A zero count means no matching events were found in the sources checked. Some sources could not be read.</p>
+      ${D.coverage.map(g=>`<section class="hp-source"><h3>${esc(g.label)}</h3>
+        <strong>${g.read} of ${g.registered} read</strong><p>${esc(g.scope)}</p>
+        ${g.reasons.length?`<details><summary>Why ${g.registered-g.read} went unread</summary><ul>${g.reasons.map(r=>`<li>${r.count} · ${esc(r.text)}</li>`).join('')}</ul></details>`:''}</section>`).join('')}
+      <h3>SEC revenue checks</h3><strong>${D.passed?`All ${D.checks} passed`:'Incomplete'}</strong>
+      <p>Certified revenue figures are re-derived from SEC filings. These checks cover only those figures.</p>
+      ${link('https://securitymarketpulse.com/method/','How it works')}`)
+  }
+  const limits=()=>`Snapshot through ${date(D.date)}. ${D.coverage.map(g=>g.label+' '+g.read+' of '+g.registered+' read').join('. ')}.`
+  const facts=e=>[date(e.date)+' · '+e.title,...ordered(e).flatMap(i=>[
+    ...(i.source==='CrowdStrike announcement'||i.text.includes('total funding')?[i.text]:[]),i.source+' · '+date(i.date)+' '+i.url
+  ])]
+  function briefText() {
+    return ['Security Market Pulse','https://securitymarketpulse.com/',limits(),'',
+      ...brief().flatMap(e=>[...new Set(facts(e)),'']),
+      'Open questions for the '+modes[audience].toLowerCase(),...prompts(brief())].join('\n')
+  }
+  function showBrief() {
+    openRows=brief()
+    panel('Meeting brief',openRows.length?`<h2>${openRows.length} saved ${openRows.length===1?'change':'changes'}</h2>
+      <p>${esc(limits())} Your selections last until you reload.</p>
+      <div class="hp-actions"><button class="hp-primary" data-copy>Copy brief</button><a href="#agents">Open in agent view</a><button data-clear-all>Clear all</button></div>
+      <p id="hp-copy-status" role="status"></p>
+      ${meeting()}<h3>Selected facts</h3>
+      ${openRows.map(e=>`<div class="hp-source"><strong>${date(e.date)} · ${esc(e.title)}</strong>
+        ${ordered(e).filter(i=>i.source==='CrowdStrike announcement'||i.text.includes('total funding')).map(i=>`<p>${esc(i.text)}</p>`).join('')}
+        <div class="hp-actions">${[...new Map(ordered(e).map(i=>[i.url,link(i.url,i.source)])).values()].join('')}
+        <button data-remove="${e.id}">Remove</button></div></div>`).join('')}`:
+      `<h2>Choose facts for a meeting</h2><p>Use Save beside a change to collect its source and date. Choose questions for a renewal review or customer meeting, then copy the brief. Your selections stay in this tab until you reload.</p><button data-view>Browse changes</button>`)
+  }
+  function updateSaved() {
+    byId('hp-number').textContent=saved.size
+    for(const btn of document.querySelectorAll('[data-save]')) {
+      const e=D.feed.find(x=>x.id===btn.dataset.save)
+      const active=saved.has(e.id)
+      btn.setAttribute('aria-pressed',active)
+      btn.setAttribute('aria-label',(active?'Remove from':'Add to')+' brief, '+e.title)
+      btn.querySelector('span').textContent=active?'Saved':'Save'
+    }
+  }
+  drawer.onclick=async e=>{
+    if(e.target.closest('a[href^="#"],[data-close]')||e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left) drawer.close()
+    const b=e.target.closest('button')
+    if(!b) return
+    if(b.hasAttribute('data-view')) { drawer.close();location.hash='#home' }
+    if(b.hasAttribute('data-clear-all')||b.dataset.remove) {
+      if(b.dataset.remove) saved.delete(b.dataset.remove)
+      else saved.clear()
+      updateSaved()
+      showBrief()
+      drawer.querySelector('[data-close]').focus({preventScroll:true})
+      if(location.hash==='#agents') agentPage()
+    }
+    if(b.dataset.mode) {
+      audience=Number(b.dataset.mode)
+      if(location.hash==='#agents') agentPage()
+      byId('hp-meeting').outerHTML=meeting()
+      drawer.querySelector(`[data-mode="${audience}"]`).focus({preventScroll:true})
+      if(byId('hp-copy-status')) byId('hp-copy-status').textContent=''
+    }
+    if(b.hasAttribute('data-copy')) {
+      const box=byId('hp-copy-status'), text=briefText()
+      try { await navigator.clipboard.writeText(text);box.textContent='Brief copied with sources and open questions.' }
+      catch { box.innerHTML=`Select and copy the brief below.<textarea readonly aria-label="Meeting brief text">${esc(text)}</textarea>`;box.firstElementChild.select() }
+    }
+  }
+  function menu(open) {
+    byId('hp-nav').classList.toggle('open',open)
+    byId('hp-menu').setAttribute('aria-expanded',open)
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button')
+    if(b?.id==='hp-menu') {menu(b.getAttribute('aria-expanded')!=='true');return}
+    menu(false)
+    if(!b) return
+    if(b.hasAttribute('data-brief')) showBrief()
+    if(b.dataset.save) {
+      const id=b.dataset.save
+      if(saved.has(id)) saved.delete(id)
+      else saved.add(id)
+      updateSaved()
+    }
+    if(b.dataset.event) detail(D.feed.find(i=>i.id===b.dataset.event))
+    if(b.hasAttribute('data-coverage')) showCoverage()
+    if(b.dataset.query) submit(sample[b.dataset.query])
+    if(b.hasAttribute('data-reset')) submit('')
+    if(b.dataset.suggestion) {
+      const c=companies.get(b.dataset.suggestion)
+      submit(c.name,c)
+    }
+  })
+  document.addEventListener('keydown',e=>{
+    if(drawer.open) return
+    if(e.key==='Escape'&&byId('hp-menu').getAttribute('aria-expanded')==='true'){menu(false);byId('hp-menu').focus()}
+    if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&byId('ask')){
+      e.preventDefault();byId('ask').focus()
+    }
+  })
+  function agentPage() {
+    const {events,label}=scope()
+    window.agentEntry(byId('page'), {events,label,saved:brief(),purpose:modes[audience],questions:prompts(brief())})
+  }
+  function render() {
+    if(drawer.open) drawer.close()
+    let route=location.hash.slice(1)||'home'
+    if(route==='renewal') {
+      route='home'
+      question=sample[1]
+      selection=match(question)
+      audience=0
+      selectedDay=''
+    }
+    const active=/^(company|domain)\//.test(route)?'companies':route
+    const nav=[['home','Pulse'],['companies','Companies'],['market','Market']]
+    app.innerHTML=`<header class="hp-bar"><div>
+      <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
+      <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+      <button class="hp-brief" data-brief aria-label="Meeting brief">${icon('save',18)}<span>Brief</span><b id="hp-number">${saved.size}</b></button>
+      <a href="#agents" class="hp-agent" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}For agents</a>
+      <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
+    </div></header>
+    <main id="page" tabindex="-1"></main>
+    <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
+    if(route==='home') home(byId('page'))
+    else if(route==='agents') agentPage()
+    else window.explore(route)
+    window.scrollTo({top:0,behavior:'instant'})
+    byId('page').focus({preventScroll:true})
+    document.title=(byId('page').querySelector('h1')?.textContent||'Pulse')+' | Security Market Pulse'
+  }
+  window.addEventListener('hashchange',render)
+  render()
+})()

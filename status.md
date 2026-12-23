@@ -10,6 +10,8 @@ updated: 2026-12-20
 
 [Dec 23 reader prototype](docs/active/reader-prototype/README.md) uses the Dec 22 tracker snapshot from preview `9620edfa`. It runs offline for local review. No release.
 
+The [second local prototype](docs/active/pulse-2030/index.html) adds an interactive timeline and an agent entry. [Reader research](docs/active/pulse-2030/reader-research.md) proposes testing acquisition news in renewal reviews.
+
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 
