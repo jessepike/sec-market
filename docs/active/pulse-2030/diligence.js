@@ -251,6 +251,7 @@
               <a data-dd-tab="contracts" href="${href('decide')}" ${view==='contracts'?'aria-current="page"':''}>Contracts</a>
               <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
             </nav>`:''}
+            ${pro&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
           </div>
           ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>
             <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
@@ -273,7 +274,7 @@
           ${pro?'':`<div class="dd-progress"><a data-dd-cta href="${href('shortlist',true)}">Preview contract review in Pro ${icon('next')}</a>${next}</div>`}
         </div>`
       }else if(stage==='decide'){
-        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j})
+        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j,importing:parts[0]==='import'})
         else decision(host,api,j)
       }else if(choice){
         window.continuityPage(host,{...api,journey:j,showFollowup:parts.includes('followup'),questionIndex:parts.includes('followup')?parts[parts.indexOf('followup')+1]:undefined})

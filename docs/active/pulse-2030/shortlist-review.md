@@ -40,8 +40,18 @@ For a public supplier, the underlying records still end on December 22, 2026. Th
 
 Use only nonconfidential examples. Decisions and watchlists stay in the browser, apart from briefs you download. The returning-visit sample keeps edits in memory until replay or reload. The prototype checks a snapshot when opened. It sends no alerts or notices, changes no agreement and processes no payments.
 
+## Import a draft agreement
+
+Open [Import contract](index.html#diligence/pro/import) from the Pro shortlist or Contracts. Pick a supplier and try the fictional contract. The first clause changes Supplier A’s exit access from 15 days to 30 days. Review **Exit and portability** and **Auto-renewal**, check the topics you want, then choose **Apply to draft**. The comparison recalculates the gap against your 45-day move. Applying a draft leaves the watchlist alone. Use **Save draft** if you need the approved terms after a reload.
+
+You can also paste an excerpt or choose a nonconfidential text-based PDF, DOCX, TXT or Markdown file up to 10 MB. The prototype reads up to 500,000 characters, 200 PDF pages or 8 MB of DOCX body XML. It skips headers, footers and attachments in Word. Scanned PDFs need text recognition first. Keep the [local PDF reader](contract-reader/README.md) beside the prototype when copying it to another folder.
+
+Keyword matching finds candidate passages. Verify each against the source. A missing match leaves the term unknown. Expand **View source text** to select a passage, then choose **Use selected source text** under the topic. Check the excerpt and proposed fields before selecting a topic. A selected topic replaces its previous values, including fields left blank. Unchecked topics keep their existing terms.
+
+Files, file names and the full source stay out of storage. Terms and excerpts you choose can appear in saved reviews and downloaded briefs. The public snapshot and agent export contain no private contract fields. A real upload service would require a separate privacy review.
+
 ## Pricing experiment
 
 Keep public facts, basic monitoring and renewal dates free. Test a $49 shortlist review first because purchases can be occasional. In a separate trial, offer frequent reviewers a $20 monthly plan for saved comparisons and ongoing monitoring. Keep the two offers separate so a buyer can’t get the same review for less by subscribing for a month. Track whether buyers share the brief with procurement and return for another decision.
 
-These are proposed tests. Start with manually entered facts and clause references. Contract uploads would require a separate private workflow.
+These are proposed tests. This local prototype offers no paid service.

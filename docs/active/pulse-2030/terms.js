@@ -76,7 +76,7 @@
     }
     return withTrackedDates(saved||freshReview(ids),choice)
   }
-  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey})=>{
+  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey,importing})=>{
     const ids=suppliers.map(c=>c.id), scope=listKey(ids), brief=view==='brief'
     const fresh=()=>freshReview(ids)
     const saved=()=>library().find(r=>listKey(r.ids)===scope)
@@ -117,7 +117,7 @@
       const p=topic==='renewal'?plan(c):null
       const quote=c[topic+'Quote'], ref=c[topic+'Ref']
       return `<div class="tr-cell">
-        ${c[topic+'Edited']?'<small class="tr-entered">Manually entered</small>':''}
+        ${c[topic+'Imported']?'<small class="tr-entered">Imported into draft</small>':c[topic+'Edited']?'<small class="tr-entered">Manually entered</small>':''}
         ${p?.by?`<b data-tr-deadline="${id}">Notice by ${date(p.by)}</b><div>${days(p.notice)} before ${date(p.date)}</div>`:esc(summary(c,topic))||'<span class="tr-unknown">Unknown</span>'}
         ${quote?`<details><summary>${esc(ref||'Excerpt')}</summary><q>${esc(quote)}</q></details>`:ref?`<small>${esc(ref)}</small>`:''}
       </div>`
@@ -237,11 +237,35 @@
       }
       supplier.focus()
     }
+    function importTerms(editor){
+      const selected=editor?[editor.company]:suppliers
+      const values=id=>editor?Object.fromEntries(new FormData(editor.form)):t(id)
+      window.importContract({host,esc,topics,suppliers:selected,preferred:chosen?.id,values,editing:!!editor,
+        apply(id,patch,used){
+          if(editor){
+            for(const [name,value] of Object.entries(patch))editor.form.elements[name].value=value??''
+            for(const topic of used)editor.imports.add(topic)
+            editor.preview()
+            editor.form.querySelector('[role=status]').textContent='Imported into this form. Apply terms to update your draft.'
+            return
+          }
+          const v=t(id)
+          Object.assign(v,patch)
+          for(const k of used){
+            v[k+'Edited']=true
+            v[k+'Imported']=true
+          }
+          draw('Added '+used.length+(used.length===1?' term':' terms')+' to the draft for '+suppliers.find(c=>c.id===id).name+'. The watchlist is unchanged.')
+          host.querySelector('.tr-status').scrollIntoView({block:'nearest'})
+        }
+      })
+    }
     function edit(c){
       const id=c.id, v=t(id), list=sample?null:window.pulseWatch.active()
       const watchDate=list?.renewals[id]
       panel('Review contract terms',`<form class="tr-form" id="tr-editor">
         <h2>${esc(c.name)}</h2><p>${window.pulseSample?.enabled?'Fictional contract terms. ':''}Use nonconfidential examples only. Leave unconfirmed terms blank. Check the contract before relying on dates.</p>
+        <button type="button" data-import-contract>Import contract</button><p role="status"></p>
         ${topics.map(([k,title])=>`<fieldset><legend>${title}</legend>
           ${k==='exit'?field('days','Days of access after exit',v.days,'number'):''}
           ${k==='renewal'?`${watchDate?action('import','Use active watchlist dates','tr-link'):''}
@@ -271,6 +295,8 @@
         preview()
       }
       form.oninput=preview
+      const imports=new Set()
+      form.querySelector('[data-import-contract]').onclick=()=>importTerms({company:c,form,preview,imports})
       preview()
       form.querySelector('[data-tr-cancel]').onclick=()=>drawer.close()
       form.onsubmit=e=>{
@@ -281,12 +307,13 @@
           const keys=[k,...(k==='renewal'?['notice','auto']:k==='exit'?['days']:[])]
           const changed=keys.some(key=>(next[key]??(key==='auto'?'unknown':''))!==(v[key]??(key==='auto'?'unknown':'')))
           const fixture=sample?example[id]:window.pulseSample?.enabled&&v[k+'Ref']?.startsWith('Fictional draft')?v:null
-          if(changed && fixture)for(const suffix of ['Quote','Ref']){
+          if(changed && fixture&&!imports.has(k))for(const suffix of ['Quote','Ref']){
             const field=k+suffix
             if(next[field]===fixture[field])next[field]=''
           }
           if(k==='renewal' && changed && next.renewalRef===v.renewalRef && v.renewalRef==='Tracked dates · Confirm against the contract')next.renewalRef=''
           next[k+'Edited']=v[k+'Edited']||changed||[k+'Ref',k+'Quote'].some(key=>next[key]!== (v[key]||''))
+          if(imports.has(k)||v[k+'Imported']&&!changed)next[k+'Imported']=true
         }
         state.terms[id]=next
         drawer.close()
@@ -386,6 +413,10 @@
       }
     }
     draw(saved()?'A saved draft is available '+savedWhere+'.':'')
+    if(importing){
+      history.replaceState(null,'',journey.href('decide'))
+      importTerms()
+    }
   }
   window.termReview.read=readReview
   // The front door can illustrate the fictional clauses without reading a draft.

@@ -2167,6 +2167,62 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   .tr-form :is(input,textarea,select) {font-size:16px}
 }
 
+/* A private, staged import stays separate from the comparison until applied. */
+.dd-page .dd-tools [data-import-contract],#tr-editor [data-import-contract] {display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--ho-edge);border-radius:10px;box-shadow:var(--ho-rest);padding:7px 13px;font:600 14px var(--font);color:var(--hp-blue);background:white;cursor:pointer}
+.dd-tools:has(.dd-toggle) [data-import-contract] {margin-left:auto}
+dialog.ci-dialog {margin:0 0 0 auto;width:min(680px,100vw);height:100%;max-height:100%;max-width:100%;padding:0 28px 20px;overflow-y:auto;scroll-padding-block:78px 95px;border:none;background:white;box-shadow:-12px 0 36px #16244a26}
+.ci-dialog .hp-cap {z-index:2;justify-content:space-between;margin-bottom:21px}
+.ci-dialog .hp-cap button {width:44px;height:44px;justify-content:center;border:1px solid var(--ho-edge);border-radius:10px;box-shadow:var(--ho-rest);color:var(--ink)}
+.ci-dialog :is(h2,p,textarea,input,button,label,summary) {overflow-wrap:anywhere}
+body .ci-dialog #ci-source h2:focus,body .ci-dialog #ci-stage h2:focus {outline:none}
+.ci-dialog p {font-size:15px;color:var(--ink-2)}
+.ci-dialog .tr-form button,.ci-dialog summary,.ci-dialog :is(input,select) {min-height:44px}
+.ci-dialog .tr-form :is(input:not([type=checkbox]),textarea,select) {width:100%;min-width:0;padding:9px 11px;border-radius:9px;background:white;color:var(--ink);border:1px solid #b9c8da;font:400 16px/1.4 var(--font)}
+.ci-dialog .tr-form :is(input,select):disabled {background:#f1f4f8;color:var(--hp-sub)}
+.ci-dialog .tr-form label {font-size:15px;font-weight:600}
+.ci-dialog .tr-form .tr-primary {background:white;color:var(--hp-blue);border:1px solid #9bb8e7;box-shadow:var(--ho-rest)}
+.ci-dialog .tr-form button:disabled {color:var(--hp-sub);border-color:var(--line);box-shadow:none;cursor:default}
+#ci-source .ci-file {margin:19px 0 16px;padding:13px 17px 17px;background:#f6f8fb;border:1px dashed #a2b7d3;border-radius:12px}
+#ci-source .ci-file label {margin:0}
+#ci-source .ci-file small {display:block;margin-top:7px;color:var(--hp-sub);font-size:14px}
+#ci-source #ci-file {background:transparent;padding:0;font-size:14px;border:none}
+#ci-source #ci-file::file-selector-button {border:1px solid var(--ho-edge);border-radius:9px;padding:6px 12px;min-height:44px;box-shadow:var(--ho-rest);background:white;color:var(--hp-blue);font:600 14px var(--font);cursor:pointer;margin-right:10px}
+#ci-source #ci-text {height:120px}
+.ci-dialog .ci-choices,.ci-choices>div,.ci-dialog .tr-footer,.ci-line {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:space-between}
+.ci-dialog .ci-choices {border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+.ci-dialog .tr-form button.tr-link {background:none;box-shadow:none;border:none}
+.ci-dialog .tr-form [role=alert],.ci-dialog .tr-form [role=status] {margin:0}
+.ci-dialog .tr-form [role=alert]:not(:empty) {font-weight:600;color:#b45309;margin-top:8px}
+#ci-stage summary {display:flex;align-items:center;gap:9px;color:var(--hp-blue);cursor:pointer;font:600 14px var(--font)}
+#ci-stage summary::-webkit-details-marker {display:none}
+#ci-stage summary::before {content:"";display:inline-block;width:7px;height:7px;border-bottom:2px solid;border-right:2px solid;transform:rotate(-45deg)}
+#ci-stage details[open]>summary::before {transform:rotate(45deg)}
+#ci-stage .ci-full textarea {height:180px}
+#ci-stage section {border-radius:12px;border:1px solid var(--line);margin:10px 0;padding:3px 15px 2px}
+#ci-stage section:has(input:checked) {border-color:#7ea5e3;box-shadow:inset 3px 0 #5781cf}
+#ci-stage .ci-line label {display:flex;align-items:center;gap:8px;min-height:44px;margin:0;color:var(--ink);font-size:16px;cursor:pointer}
+#ci-stage .ci-line input {margin:0;width:21px;height:21px;min-height:0;accent-color:var(--hp-blue);cursor:pointer}
+#ci-stage .ci-line span {font-size:13px;color:var(--hp-sub)}
+#ci-stage .ci-preview {margin:0 0 2px}
+#ci-stage .ci-old {font-size:14px;color:var(--hp-sub);border-left:2px solid #c3d1e5;padding-left:10px;margin:8px 0 4px}
+#ci-stage .ci-fields {margin-bottom:12px}
+#ci-stage .tr-footer {margin:0;bottom:-20px;padding:12px 0 18px;box-shadow:0 -7px 9px #ffffffd6}
+#ci-stage [data-ci-back] {margin-right:auto}
+@media(max-width:640px){
+  dialog.ci-dialog {padding:0 15px 14px}
+  .ci-dialog .hp-cap {margin-bottom:15px;padding-block:6px}
+  .ci-dialog .tr-form label,.ci-dialog p {font-size:14px}
+  #ci-source .ci-file {padding:12px;margin:12px 0}
+  .ci-dialog .ci-choices {margin-top:10px;padding-top:0;gap:0 9px}
+  .ci-choices>div {margin-left:auto}
+  #ci-stage .tr-footer {bottom:-14px;padding:9px 0 13px;font-size:13px;gap:5px}
+  #ci-stage .tr-footer .tr-btn {padding:3px 6px;font-size:13px}
+  #ci-stage section {padding-inline:11px}
+  #ci-stage .ci-line label {font-size:15px}
+  #ci-stage .ci-line {gap:0 4px}
+  .dd-tools:has(.dd-toggle) [data-import-contract] {margin:0}
+}
+
 /* Human Overlay, layered over the shared Attention-First base.
    Only attention marks describe state. Chart series still identify dates and suppliers. */
 :root {
@@ -5941,7 +5997,11 @@ Credit ${attribution}.
     const ids=suppliers.map(c=>c.id)
     const group=scope(ids)
     const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
-    const href=(target,paid=pro)=>'#diligence/'+(paid?'pro/':'free/')+target+(reviewId?'/review/'+encodeURIComponent(reviewId):'')
+    const href=(target,paid=pro)=>{
+      const suffix=reviewId?'/review/'+encodeURIComponent(reviewId):
+        paid&&!sample&&['decide','brief','import'].includes(target)?'/'+ids.map(encodeURIComponent).join('/'):''
+      return '#diligence/'+(paid?'pro/':'free/')+target+suffix
+    }
     const journey={suppliers,stage,sample,pro,today,href,choice:null,choose,save}
     function visible(record){
       if(!record)return null
@@ -6028,6 +6088,461 @@ Credit ${attribution}.
 })()
 
 ;
+// Read only the selected file. No bytes, extracted text or file names enter storage.
+;(() => {
+  'use strict'
+  const MiB=1024*1024, maxText=500000, maxXML=8*MiB, maxPages=200
+  const formats='Choose a PDF, DOCX, TXT or Markdown file.'
+  class ReadError extends Error {}
+  function fail(message){throw new ReadError(message)}
+  function checkLength(n){
+    if(n>maxText)fail('This contract exceeds 500,000 characters. Import a shorter excerpt.')
+  }
+  function decode(bytes){
+    const encoding=bytes[0]===255&&bytes[1]===254?'utf-16le':
+      bytes[0]===254&&bytes[1]===255?'utf-16be':'utf-8'
+    return new TextDecoder(encoding,{fatal:true}).decode(bytes)
+  }
+
+  // Read only word/document.xml. Ignore macros, relationships, embedded files,
+  // external resources and every other part of the Office package.
+  function checksum(bytes){
+    let crc=-1
+    for(const byte of bytes){
+      crc^=byte
+      for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)
+    }
+    return (crc^-1)>>>0
+  }
+  async function documentPart(bytes){
+    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+    const word=i=>view.getUint16(i,true), dword=i=>view.getUint32(i,true)
+    const invalid=()=>fail('This DOCX file is damaged or incomplete. Save a new copy in Word.')
+    if(dword(0)===0xe011cfd0)fail('This Word file may be encrypted or in the older DOC format. Save an unlocked DOCX copy.')
+    let end=bytes.length-22
+    const earliest=Math.max(0,end-65535)
+    while(end>=earliest&&(dword(end)!==0x06054b50||end+22+word(end+20)!==bytes.length))end--
+    if(end<earliest||word(end+4)||word(end+6)||word(end+8)!==word(end+10))invalid()
+    const count=word(end+10), start=dword(end+16)
+    if(count>4096)fail('This Word file has too many parts. Save a text-only copy.')
+    if(start+dword(end+12)!==end)invalid()
+    let part
+    for(let i=0,p=start;i<count;i++){
+      if(dword(p)!==0x02014b50)invalid()
+      const nameLength=word(p+28), name=bytes.subarray(p+46,p+46+nameLength)
+      const next=p+46+nameLength+word(p+30)+word(p+32)
+      if(next>end)invalid()
+      if(nameLength===17&&decode(name)==='word/document.xml'){
+        if(part)invalid()
+        const size=dword(p+24), packed=dword(p+20), method=word(p+10), local=dword(p+42)
+        if(size>maxXML)fail('The Word document body exceeds 8 MB. Import a shorter excerpt.')
+        if(word(p+8)&1)fail('This DOCX is encrypted. Choose an unlocked copy.')
+        if(dword(local)!==0x04034b50||word(local+8)!==method||word(local+6)&1)invalid()
+        const offset=local+30+word(local+26)+word(local+28)
+        if(offset+packed>start||decode(bytes.subarray(local+30,local+30+word(local+26)))!=='word/document.xml')invalid()
+        const data=bytes.subarray(offset,offset+packed)
+        if(method===0)part=data
+        else if(method===8){
+          if(!window.DecompressionStream)fail('This browser cannot open DOCX files. Use a text copy.')
+          const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+          part=new Uint8Array(size)
+          let written=0
+          for await(const chunk of stream){
+            if(written+chunk.length>size)invalid()
+            part.set(chunk,written)
+            written+=chunk.length
+          }
+          if(written!==size)invalid()
+        }else fail('This Word compression format is unsupported. Save a new DOCX copy.')
+        if(part.length!==size||checksum(part)!==dword(p+16))invalid()
+      }
+      p=next
+    }
+    if(!part)invalid()
+    return decode(part)
+  }
+  async function docx(bytes){
+    const xml=await documentPart(bytes)
+    if(/<!DOCTYPE|<!ENTITY/i.test(xml))fail('This Word document has unsupported XML. Save a text-only copy.')
+    const doc=new DOMParser().parseFromString(xml,'application/xml')
+    const ns=doc.documentElement.namespaceURI
+    if(doc.documentElement.localName!=='document'||!['http://schemas.openxmlformats.org/wordprocessingml/2006/main',
+      'http://purl.oclc.org/ooxml/wordprocessingml/main'].includes(ns))fail('The Word document body is invalid. Save a new DOCX copy.')
+    const body=doc.getElementsByTagNameNS(ns,'body')[0]
+    const walker=doc.createTreeWalker(body,NodeFilter.SHOW_ELEMENT,node=>
+      node.namespaceURI===ns&&['del','moveFrom'].includes(node.localName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT)
+    let output=''
+    for(let node=walker.nextNode();node;node=walker.nextNode()){
+      if(node.namespaceURI!==ns)continue
+      if(node.localName==='t')output+=node.textContent
+      else if(node.localName==='tab')output+='\t'
+      else if(['p','br','cr'].includes(node.localName))output+='\n'
+      checkLength(output.length)
+    }
+    return output
+  }
+
+  // A local classic script can load from both file:// and the preview server.
+  // Only a PDF selection needs this dependency. Its worker runs from local bytes.
+  let library
+  function loadPDF(){
+    if(!library)library=new Promise((resolve,reject)=>{
+      const script=document.createElement('script')
+      script.src=new URL('./contract-reader/pdf-reader.min.js',location.href).href
+      script.onload=()=>resolve(window.pulsePdf)
+      script.onerror=()=>{
+        library=null
+        reject(new ReadError('The local PDF reader is unavailable. Open the complete preview or paste the text.'))
+      }
+      document.head.append(script)
+    })
+    return library
+  }
+  async function pdf(bytes){
+    if(!new TextDecoder().decode(bytes.subarray(0,1024)).includes('%PDF-'))fail('This file does not appear to be a PDF. '+formats)
+    const lib=await loadPDF()
+    const url=URL.createObjectURL(new Blob([lib.source],{type:'text/javascript'}))
+    let port,worker,task,timer
+    try{
+      port=new Worker(url)
+      worker=lib.PDFWorker.create({port})
+      task=lib.getDocument({data:bytes,worker,useWorkerFetch:false,useWasm:false,
+        enableXfa:false,disableFontFace:true,useSystemFonts:true,stopAtErrors:true,verbosity:0})
+      async function extract(){
+        const doc=await task.promise
+        if(doc.numPages>maxPages)fail('This PDF exceeds 200 pages. Import a shorter excerpt.')
+        let output=''
+        for(let i=1;i<=doc.numPages;i++){
+          const page=await doc.getPage(i)
+          for await(const chunk of page.streamTextContent()){
+            for(const item of chunk.items){
+              if(typeof item.str!=='string')continue
+              output+=item.str
+              if(item.hasEOL)output+='\n'
+              checkLength(output.length)
+            }
+          }
+          output+='\n\n'
+          page.cleanup()
+        }
+        return output
+      }
+      return await Promise.race([extract(),new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(new ReadError('This PDF took too long to read. Try a smaller excerpt.')),30000)
+        port.onerror=()=>reject(new ReadError('The local PDF reader could not start. Paste the contract text.'))
+      })])
+    }catch(error){
+      if(error.name==='PasswordException')fail('This PDF is password protected. Choose an unlocked copy.')
+      throw error
+    }finally{
+      clearTimeout(timer)
+      task?.destroy().catch(()=>{})
+      worker?.destroy()
+      port?.terminate()
+      URL.revokeObjectURL(url)
+    }
+  }
+
+  async function read(file){
+    const type=file?.name?.split('.').pop().toLowerCase()
+    if(!['pdf','docx','txt','md'].includes(type))fail(formats)
+    if(!file.size)fail('This file is empty. Choose another copy.')
+    if(file.size>10*MiB)fail('Choose a file no larger than 10 MB.')
+    try{
+      const bytes=new Uint8Array(await file.arrayBuffer())
+      const text=type==='pdf'?await pdf(bytes):type==='docx'?await docx(bytes):decode(bytes)
+      if(/[\x00-\x08\x0e-\x1f]/.test(text))fail('The file contains unreadable characters. Save a UTF-8 text copy.')
+      const result=text.replace(/\r\n?/g,'\n').trim()
+      if(!result)fail('No readable text was found. For a scan, use text recognition first or paste the text.')
+      checkLength(result.length)
+      return result
+    }catch(error){
+      if(error instanceof ReadError)throw error
+      fail(type==='pdf'?'This PDF could not be read. Choose an unlocked text-based PDF.':
+        type==='docx'?'This DOCX could not be read. Save an unlocked copy in Word.':
+        'This text file could not be read. Save a UTF-8 copy.')
+    }
+  }
+  window.contractReader={read}
+})()
+
+;
+// Find passages for a reader to review. Keep the source text separate from
+// the normalized copy used for keyword matching and optional field hints.
+;(() => {
+  'use strict'
+  const topics = {
+    exit: /\b(?:exit|portability|export(?:s|ed|ing)?|retriev(?:e|al)|transition assistance|migration|post[- ]termination access|return of (?:customer )?data|(?:termination|expiry|expiration).{0,100}access|access.{0,100}(?:termination|expiry|expiration))\b/,
+    renewal: /\b(?:renew(?:s|ed|al|als|ing)?|nonrenewal|autorenew(?:s|al)?|term (?:ends|expires)|expiration date|end date|notice of non-renewal)\b/,
+    incident: /\b(?:incidents?|breach(?:es)?|unauthori[sz]ed (?:access|disclosure)|security event|notify.{0,50}(?:compromise|intrusion))\b/,
+    data: /\b(?:data (?:use|processing|security|protection|residency|sharing|use restrictions)|personal (?:data|information)|(?:customer|client) data|sub[- ]?processors?|encryption|encrypt(?:ed|s)?|model training|security (?:controls|measures|standards|obligations)|safeguards)\b/,
+    deletion: /\b(?:delet(?:e|es|ed|ion|ing)|destroy(?:s|ed)?|destruction|eras(?:e|ure)|purge|retention|backup copies)\b/,
+    support: /\b(?:support|service levels?|sla|uptime|availability commitment|response time|escalation|business continuity|disaster recovery)\b/
+  }
+  const plain = s => s.toLowerCase().replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim()
+  window.contractMatch = text => {
+    const entries=Object.entries(topics)
+    const matches=Object.fromEntries(entries.map(([key])=>[key,[]]))
+    // PDF lines can wrap in the middle of a sentence. Split at paragraph,
+    // section and completed line boundaries, keeping internal whitespace.
+    const passages=String(text??'').split(/\r?\n[ \t]*\r?\n|(?<=[.;!?])\r?\n|\r?\n(?=[ \t]*(?:§|\d+(?:\.\d+)*[.)]|section\b|[•*-] ))|(?<=[.;]) +(?=§\s*\d|section \d)/i)
+    for(const source of new Set(passages.map(s=>s.trim()))){
+      const s=plain(source)
+      for(const [topic,re] of entries)if(re.test(s))matches[topic].push(source)
+    }
+    return matches
+  }
+
+  // Hints require a direct link between a date and renewal/end language.
+  // Ignore slash dates, competing dates and invalid calendar days.
+  const months='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ')
+  function termDate(s){
+    const dates=[...s.matchAll(/\b(\d{4}-\d{2}-\d{2})\b|\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? (\d{1,2}),? (\d{4})\b/g)]
+    if(dates.length!==1||/\d\/\d/.test(s))return
+    const [d]=dates
+    if(!/\b(?:renews?|renewal(?: date)?|expires|ends|expiration date|end date)(?: automatically)?(?: on| is)?[: ]*$/i.test(s.slice(0,d.index)))return
+    const two=n=>String(n).padStart(2,'0')
+    const iso=d[1]||[d[4],two(months.indexOf(d[2].slice(0,3))+1),two(d[3])].join('-')
+    const stamp=Date.parse(iso)
+    if(Number.isFinite(stamp)&&new Date(stamp).toISOString().startsWith(iso+'T'))return iso
+  }
+
+  function duration(s){
+    if(/\b(?:business|working|banking) days?\b|\b(?:up to|between|approximately|or more)\b|\d[.,-]\d+ (?:calendar )?days?\b|\d (?:or|to|-) \d/.test(s))return
+    const spans=[...s.matchAll(/\b(\d{1,4})[ -](?:calendar )?days?\b/g)]
+    if(spans.length!==1)return
+    const [span]=spans
+    return {days:Number(span[1]),marked:s.slice(0,span.index)+'#days'+s.slice(span.index+span[0].length)}
+  }
+
+  window.contractFields=(topic,excerpt)=>{
+    const s=plain(String(excerpt??''))
+    const hints={}
+    if(!s||/\b(?:might|could|optional|proposed|subject to|if applicable|tbd|at (?:its|our) discretion)\b/.test(s))return hints
+    const span=duration(s)
+    if(topic==='exit' && span){
+      const {marked,days}=span
+      if(/\b(?:not|no|before|prior|unless|if|delete|deleted|deletion|retention|destroy|requests?|notice|notify|pay|fees?)\b/.test(s))return hints
+      const after=/\b(?:(?:after|following|upon|from) (?:the )?(?:termination|expiry|expiration|end of (?:the )?term)|post-termination)\b/
+      const access=/\b(?:access|export|retrieve|download|portability)\b/
+      if(marked.split(/[.;!?]/).some(part=>part.includes('#days')&&after.test(part)&&access.test(part)))hints.days=days
+    }
+    if(topic==='renewal'){
+      const no=/\b(?:no (?:automatic|auto)[ -]renewal|(?:does |will |shall )not (?:automatically renew|auto[ -]?renew|renew(?: automatically)?)|auto(?:matic)?[ -]?renewal[: ]+(?:no|off|disabled))\b/
+      const yes=/\b(?:automatically renews?|renews? automatically|auto[ -]?renews?|auto(?:matic)?[ -]?renewal[: ]+(?:yes|on|enabled))\b/
+      const remainder=s.replace(no,'')
+      if(no.test(s)&&yes.test(remainder)||/\b(?:may|can|if)\b(?! \d{1,2},? \d{4})/.test(s))return hints
+      if(no.test(s))hints.auto='no'
+      else if(yes.test(s)&&!/\b(?:not|no|non-automatic)\b/.test(s))hints.auto='yes'
+      const date=termDate(s)
+      if(date && (!no.test(s)||/\b(?:ends|expires|expiration date|end date)\b/.test(s)))hints.renewal=date
+      if(hints.auto==='yes' && span && /#days['’]? (?:of )?(?:prior )?(?:written )?notice\b|\bnotice(?: period)?(?: of| is| at least)?[: ]+#days|\bnotice (?:at least )?#days (?:before|prior to)/.test(span.marked)){
+        hints.notice=span.days
+      }
+    }
+    return hints
+  }
+})()
+
+;
+// The source lives only in this dialog. Only explicitly checked fields enter the draft.
+;(() => {
+  'use strict'
+  const example=[
+    '§1 Exit. Customer may export its records for 30 days after termination.',
+    '§2 Renewal. This agreement automatically renews on 2027-12-31 unless either party gives 60 days’ written notice.',
+    '§3 Incident notice. Provider must report a security incident within 24 hours of discovery.',
+    '§4 Data use. Provider may process customer data only to deliver the service.',
+    '§5 Deletion. Provider must delete all copies within 45 days after expiry.',
+    '§6 Support. Technical support is available 24 hours a day.'
+  ].join('\n\n')
+  const button=(key,text,cls='')=>`<button type="button" data-ci-${key} class="tr-btn ${cls}">${text}</button>`
+  const cancel=button('cancel','Cancel','tr-link')
+  const close=`<button type="button" aria-label="Close import" data-ci-close><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>`
+  const number=s=>s===''?null:Number(s)
+  const labelFor={days:'Exit access (days)',notice:'Notice (calendar days)',renewal:'Renewal or end date'}
+  function importContract({host,esc,topics,suppliers,preferred,values,apply,editing}){
+    const dialog=document.createElement('dialog')
+    dialog.className='hp-drawer ci-dialog'
+    dialog.setAttribute('aria-labelledby','ci-head')
+    host.append(dialog)
+    const find=s=>dialog.querySelector(s)
+    const cancelImport=()=>dialog.close()
+    dialog.onclose=()=>dialog.remove()
+    dialog.onclick=e=>{if(e.target.closest('[data-ci-close],[data-ci-cancel]'))cancelImport()}
+    let id=suppliers.find(c=>c.id===preferred)?.id||suppliers[0].id
+    const shell=(title,html)=>{
+      dialog.innerHTML=`<header class="hp-cap"><strong id="ci-head">${title}</strong>${close}</header>${html}`
+      dialog.scrollTop=0
+      if(!dialog.open)dialog.showModal()
+      find('h2').focus({preventScroll:true})
+    }
+    function source(text=''){
+      shell('Import contract',`<form id="ci-source" class="tr-form" autocomplete="off">
+        <h2 tabindex="-1">Whose terms are you reviewing?</h2>
+        <p>Use nonconfidential examples only. The file stays in this browser. Only terms you select can enter your draft.</p>
+        <label>Supplier<select id="ci-supplier">${suppliers.map(c=>`<option value="${esc(c.id)}" ${c.id===id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+        <div class="ci-file">
+          <label for="ci-file">Choose a contract</label>
+          <input type="file" id="ci-file" accept=".pdf,.docx,.txt,.md">
+          <small>Text-based PDF, DOCX, TXT or Markdown · Up to 10 MB</small>
+        </div>
+        <label>Or paste contract text<textarea id="ci-text" rows="4" spellcheck="false" placeholder="Paste a clause or agreement here">${esc(text)}</textarea></label>
+        <p role="status"></p><p role="alert"></p>
+        <div class="ci-choices">${button('example','Try a fictional contract','tr-link')}
+          <div>${cancel}<button class="tr-btn tr-primary" data-ci-review>Review text</button></div></div>
+      </form>`)
+      const form=find('#ci-source'),paste=find('#ci-text'),file=find('#ci-file')
+      const error=find('[role=alert]'), status=find('[role=status]')
+      find('#ci-supplier').onchange=e=>{id=e.target.value}
+      find('[data-ci-example]').onclick=()=>stage(example,'Fictional contract')
+      form.onsubmit=e=>{
+        e.preventDefault()
+        if(!paste.value.trim()){error.textContent='Paste some text, choose a file or try the example.';paste.focus();return}
+        if(paste.value.length>500000){error.textContent='Paste up to 500,000 characters at a time.';return}
+        stage(paste.value,'Pasted contract')
+      }
+      file.onchange=async()=>{
+        const selected=file.files[0]
+        if(!selected)return
+        error.textContent=''
+        status.textContent='Reading the contract in this browser…'
+        const controls=form.querySelectorAll('input,select,textarea,button:not([data-ci-cancel])')
+        controls.forEach(control=>control.disabled=true)
+        try{
+          const result=await window.contractReader.read(selected)
+          if(dialog.open&&form.isConnected)stage(result,'Imported contract')
+        }catch(e){
+          error.textContent=e.message
+          status.textContent=''
+          file.value=''
+          controls.forEach(control=>control.disabled=false)
+        }
+      }
+    }
+    function stage(text,origin){
+      const matches=window.contractMatch(text), current=values(id)
+      const supplier=suppliers.find(c=>c.id===id)
+      const hits=topics.filter(([key])=>matches[key].length).length
+      const num=(key,val)=>`<label>${labelFor[key]}<input name="${key}" type="number" min="0" max="9999" step="1" value="${esc(val??'')}"></label>`
+      const passage=(key,raw)=>{
+        const quote=raw.trim().slice(0,350)
+        const hints=window.contractFields(key,raw)
+        const auto=hints.auto||'unknown'
+        const section=quote.match(/^(?:§\s*|section\s+)\d+(?:\.\d+)*/i)?.[0]
+        const ref=raw?origin+(section?' · '+section:''):''
+        const dates=key==='renewal'
+        return `<div class="ci-fields">
+          ${raw.length>350?'<p>Only the first 350 characters are suggested. Check the full source below and shorten as needed.</p>':''}
+          <label>Source excerpt<textarea name="${key}Quote" maxlength="350" spellcheck="false">${esc(quote)}</textarea></label>
+          <label>Source or clause<input name="${key}Ref" maxlength="350" value="${esc(ref)}"></label>
+          ${key==='exit'?num('days',hints.days):''}
+          ${dates?`<label>Renewal or end date<input type="date" name="renewal" min="1000-01-01" max="9999-12-31" value="${esc(hints.renewal||'')}"></label>
+          <div class="tr-pair"><label>Auto-renews<select name="auto">
+          <option value="unknown">Unknown</option><option value="yes" ${auto==='yes'?'selected':''}>Yes</option>
+          <option value="no" ${auto==='no'?'selected':''}>No</option></select></label>
+          ${num('notice',hints.notice)}</div>`:
+          `<label>Draft term<textarea name="${key}" maxlength="1000">${esc(quote)}</textarea></label>`}
+          <button type="button" class="tr-btn" data-ci-select-text>Use selected source text</button>
+        </div>`
+      }
+      const topic=([key,title])=>{
+        const choices=matches[key]
+        const old=[key==='exit'&&current.days!=null&&current.days!==''?current.days+' days of access':'',current[key],
+          key==='renewal'&&current.auto==='yes'?'Auto-renews':key==='renewal'&&current.auto==='no'?'Auto-renewal off':'',
+          key==='renewal'&&current.notice!=null&&current.notice!==''?current.notice+' days of notice':'',
+          current[key+'Ref'],current[key+'Quote']].filter(Boolean).join(' · ')
+        return `<section data-ci-topic="${key}">
+          <div class="ci-line"><label><input type="checkbox" data-ci-use="${key}">${title}</label>
+            <span>${choices.length?choices.length+(choices.length===1?' match':' matches'):'No match'}</span></div>
+          <p class="ci-preview"><b>Proposed</b> <span></span></p>
+          ${old?`<p class="ci-old"><b>Current</b> ${esc(old)}</p>`:''}
+          <details><summary>${choices.length?'Review and edit':'Enter terms manually'}</summary>
+            ${choices.length>1?`<label>Matching passage<select data-ci-match>${choices.map((m,i)=>`<option value="${i}">${i+1}. ${esc(m.slice(0,85))}</option>`).join('')}</select></label>`:''}
+            ${passage(key,choices[0]||'')}
+          </details>
+        </section>`
+      }
+      shell('Review contract',`<form class="tr-form" id="ci-stage" autocomplete="off" novalidate>
+        <h2 tabindex="-1">${esc(supplier.name)}</h2>
+        <p>${origin} · ${hits} of ${topics.length} topics matched. Check the wording and dates. Keyword matches can miss terms.</p>
+        <p>Choose only the topics to replace. A blank or unknown value clears the current entry for a selected topic.</p>
+        <details class="ci-full"><summary>View source text</summary>
+          <label>Select text here, then choose the topic to fill.<textarea readonly spellcheck="false"></textarea></label>
+        </details>
+        ${topics.map(topic).join('')}
+        <p role="alert"></p>
+        <div class="tr-footer">${button('back','Change source','tr-link')}${cancel}
+          <button class="tr-btn tr-primary" data-ci-apply disabled>${editing?'Use in editor':'Apply to draft'} <span>(<span data-ci-count>0</span>)</span></button>
+        </div>
+      </form>`)
+      const form=find('#ci-stage'), raw=find('.ci-full textarea'), error=find('[role=alert]')
+      raw.value=text
+      const selected=()=>[...form.querySelectorAll('[data-ci-use]:checked')].map(c=>c.dataset.ciUse)
+      const block=k=>find('[data-ci-topic="'+k+'"]')
+      const checked=k=>block(k).querySelector('input[type=checkbox]')
+      const val=name=>form.elements.namedItem(name).value.trim()
+      const sync=key=>{
+        const picked=selected()
+        find('[data-ci-count]').textContent=picked.length
+        find('[data-ci-apply]').disabled=!picked.length
+        const section=block(key)
+        const auto=key==='renewal'?val('auto'):''
+        if(key==='renewal')form.elements.notice.disabled=auto!=='yes'
+        const date=key==='renewal'?val('renewal'):''
+        const access=key==='exit'?val('days'):''
+        const note=key==='renewal'?[date,auto==='yes'?'Auto-renews':auto==='no'?'Auto-renewal off':'',
+          auto==='yes'&&val('notice')!==''?val('notice')+' days of notice':''].filter(Boolean).join(' · '):access!==''?access+' days of access':''
+        const copy=val(key+'Quote'),value=key!=='renewal'?val(key):''
+        section.querySelector('.ci-preview span').textContent=[note,copy,value!==copy?value:''].filter(Boolean).join(' · ')||'No passage found. Check the source or enter the term manually.'
+      }
+      for(const [key] of topics){
+        const section=block(key)
+        const change=excerpt=>{
+          section.querySelector('.ci-fields').outerHTML=passage(key,excerpt)
+          checked(key).checked=false
+          sync(key)
+        }
+        const picker=section.querySelector('[data-ci-match]')
+        if(picker)picker.onchange=()=>change(matches[key][picker.value])
+        section.onclick=e=>{
+          if(!e.target.closest('[data-ci-select-text]'))return
+          const selection=raw.value.slice(raw.selectionStart,raw.selectionEnd).trim()
+          if(selection)change(selection)
+          else{find('.ci-full').open=true;raw.focus()}
+        }
+        section.oninput=()=>sync(key)
+        sync(key)
+      }
+      find('[data-ci-back]').onclick=()=>source(origin==='Pasted contract'?text:'')
+      form.onsubmit=e=>{
+        e.preventDefault()
+        const used=selected(),patch={}
+        if(!used.length)return
+        for(const key of used){
+          const section=block(key)
+          const fields=section.querySelectorAll('.ci-fields [name]')
+          const invalid=[...fields].find(f=>!f.checkValidity()||f.maxLength>0&&f.value.length>f.maxLength)
+          const blank=!val(key+'Quote')&&!val(key)
+          if(invalid||blank){
+            section.querySelector('details').open=true
+            error.textContent=blank?'Enter a term or clear the empty selection.':'Check the highlighted value.'
+            const target=invalid||section.querySelector('textarea')
+            target.focus();target.reportValidity()
+            return
+          }
+          for(const f of fields)patch[f.name]=f.disabled?null:f.type==='number'?number(f.value):f.value.trim()
+        }
+        dialog.close()
+        apply(id,patch,used)
+      }
+    }
+    source()
+  }
+  window.importContract=importContract
+})()
+
+;
 // Private draft values are never attached to D, the shared brief or the agent view.
 ;(() => {
   'use strict'
@@ -6106,7 +6621,7 @@ Credit ${attribution}.
     }
     return withTrackedDates(saved||freshReview(ids),choice)
   }
-  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey})=>{
+  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey,importing})=>{
     const ids=suppliers.map(c=>c.id), scope=listKey(ids), brief=view==='brief'
     const fresh=()=>freshReview(ids)
     const saved=()=>library().find(r=>listKey(r.ids)===scope)
@@ -6147,7 +6662,7 @@ Credit ${attribution}.
       const p=topic==='renewal'?plan(c):null
       const quote=c[topic+'Quote'], ref=c[topic+'Ref']
       return `<div class="tr-cell">
-        ${c[topic+'Edited']?'<small class="tr-entered">Manually entered</small>':''}
+        ${c[topic+'Imported']?'<small class="tr-entered">Imported into draft</small>':c[topic+'Edited']?'<small class="tr-entered">Manually entered</small>':''}
         ${p?.by?`<b data-tr-deadline="${id}">Notice by ${date(p.by)}</b><div>${days(p.notice)} before ${date(p.date)}</div>`:esc(summary(c,topic))||'<span class="tr-unknown">Unknown</span>'}
         ${quote?`<details><summary>${esc(ref||'Excerpt')}</summary><q>${esc(quote)}</q></details>`:ref?`<small>${esc(ref)}</small>`:''}
       </div>`
@@ -6267,11 +6782,35 @@ Credit ${attribution}.
       }
       supplier.focus()
     }
+    function importTerms(editor){
+      const selected=editor?[editor.company]:suppliers
+      const values=id=>editor?Object.fromEntries(new FormData(editor.form)):t(id)
+      window.importContract({host,esc,topics,suppliers:selected,preferred:chosen?.id,values,editing:!!editor,
+        apply(id,patch,used){
+          if(editor){
+            for(const [name,value] of Object.entries(patch))editor.form.elements[name].value=value??''
+            for(const topic of used)editor.imports.add(topic)
+            editor.preview()
+            editor.form.querySelector('[role=status]').textContent='Imported into this form. Apply terms to update your draft.'
+            return
+          }
+          const v=t(id)
+          Object.assign(v,patch)
+          for(const k of used){
+            v[k+'Edited']=true
+            v[k+'Imported']=true
+          }
+          draw('Added '+used.length+(used.length===1?' term':' terms')+' to the draft for '+suppliers.find(c=>c.id===id).name+'. The watchlist is unchanged.')
+          host.querySelector('.tr-status').scrollIntoView({block:'nearest'})
+        }
+      })
+    }
     function edit(c){
       const id=c.id, v=t(id), list=sample?null:window.pulseWatch.active()
       const watchDate=list?.renewals[id]
       panel('Review contract terms',`<form class="tr-form" id="tr-editor">
         <h2>${esc(c.name)}</h2><p>${window.pulseSample?.enabled?'Fictional contract terms. ':''}Use nonconfidential examples only. Leave unconfirmed terms blank. Check the contract before relying on dates.</p>
+        <button type="button" data-import-contract>Import contract</button><p role="status"></p>
         ${topics.map(([k,title])=>`<fieldset><legend>${title}</legend>
           ${k==='exit'?field('days','Days of access after exit',v.days,'number'):''}
           ${k==='renewal'?`${watchDate?action('import','Use active watchlist dates','tr-link'):''}
@@ -6301,6 +6840,8 @@ Credit ${attribution}.
         preview()
       }
       form.oninput=preview
+      const imports=new Set()
+      form.querySelector('[data-import-contract]').onclick=()=>importTerms({company:c,form,preview,imports})
       preview()
       form.querySelector('[data-tr-cancel]').onclick=()=>drawer.close()
       form.onsubmit=e=>{
@@ -6311,12 +6852,13 @@ Credit ${attribution}.
           const keys=[k,...(k==='renewal'?['notice','auto']:k==='exit'?['days']:[])]
           const changed=keys.some(key=>(next[key]??(key==='auto'?'unknown':''))!==(v[key]??(key==='auto'?'unknown':'')))
           const fixture=sample?example[id]:window.pulseSample?.enabled&&v[k+'Ref']?.startsWith('Fictional draft')?v:null
-          if(changed && fixture)for(const suffix of ['Quote','Ref']){
+          if(changed && fixture&&!imports.has(k))for(const suffix of ['Quote','Ref']){
             const field=k+suffix
             if(next[field]===fixture[field])next[field]=''
           }
           if(k==='renewal' && changed && next.renewalRef===v.renewalRef && v.renewalRef==='Tracked dates · Confirm against the contract')next.renewalRef=''
           next[k+'Edited']=v[k+'Edited']||changed||[k+'Ref',k+'Quote'].some(key=>next[key]!== (v[key]||''))
+          if(imports.has(k)||v[k+'Imported']&&!changed)next[k+'Imported']=true
         }
         state.terms[id]=next
         drawer.close()
@@ -6416,6 +6958,10 @@ Credit ${attribution}.
       }
     }
     draw(saved()?'A saved draft is available '+savedWhere+'.':'')
+    if(importing){
+      history.replaceState(null,'',journey.href('decide'))
+      importTerms()
+    }
   }
   window.termReview.read=readReview
   // The front door can illustrate the fictional clauses without reading a draft.
@@ -6990,6 +7536,7 @@ Credit ${attribution}.
               <a data-dd-tab="contracts" href="${href('decide')}" ${view==='contracts'?'aria-current="page"':''}>Contracts</a>
               <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
             </nav>`:''}
+            ${pro&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
           </div>
           ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>
             <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
@@ -7012,7 +7559,7 @@ Credit ${attribution}.
           ${pro?'':`<div class="dd-progress"><a data-dd-cta href="${href('shortlist',true)}">Preview contract review in Pro ${icon('next')}</a>${next}</div>`}
         </div>`
       }else if(stage==='decide'){
-        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j})
+        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j,importing:parts[0]==='import'})
         else decision(host,api,j)
       }else if(choice){
         window.continuityPage(host,{...api,journey:j,showFollowup:parts.includes('followup'),questionIndex:parts.includes('followup')?parts[parts.indexOf('followup')+1]:undefined})

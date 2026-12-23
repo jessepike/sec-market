@@ -104,3 +104,59 @@
   .tr-form fieldset {padding:5px 10px}
   .tr-form :is(input,textarea,select) {font-size:16px}
 }
+
+/* A private, staged import stays separate from the comparison until applied. */
+.dd-page .dd-tools [data-import-contract],#tr-editor [data-import-contract] {display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--ho-edge);border-radius:10px;box-shadow:var(--ho-rest);padding:7px 13px;font:600 14px var(--font);color:var(--hp-blue);background:white;cursor:pointer}
+.dd-tools:has(.dd-toggle) [data-import-contract] {margin-left:auto}
+dialog.ci-dialog {margin:0 0 0 auto;width:min(680px,100vw);height:100%;max-height:100%;max-width:100%;padding:0 28px 20px;overflow-y:auto;scroll-padding-block:78px 95px;border:none;background:white;box-shadow:-12px 0 36px #16244a26}
+.ci-dialog .hp-cap {z-index:2;justify-content:space-between;margin-bottom:21px}
+.ci-dialog .hp-cap button {width:44px;height:44px;justify-content:center;border:1px solid var(--ho-edge);border-radius:10px;box-shadow:var(--ho-rest);color:var(--ink)}
+.ci-dialog :is(h2,p,textarea,input,button,label,summary) {overflow-wrap:anywhere}
+body .ci-dialog #ci-source h2:focus,body .ci-dialog #ci-stage h2:focus {outline:none}
+.ci-dialog p {font-size:15px;color:var(--ink-2)}
+.ci-dialog .tr-form button,.ci-dialog summary,.ci-dialog :is(input,select) {min-height:44px}
+.ci-dialog .tr-form :is(input:not([type=checkbox]),textarea,select) {width:100%;min-width:0;padding:9px 11px;border-radius:9px;background:white;color:var(--ink);border:1px solid #b9c8da;font:400 16px/1.4 var(--font)}
+.ci-dialog .tr-form :is(input,select):disabled {background:#f1f4f8;color:var(--hp-sub)}
+.ci-dialog .tr-form label {font-size:15px;font-weight:600}
+.ci-dialog .tr-form .tr-primary {background:white;color:var(--hp-blue);border:1px solid #9bb8e7;box-shadow:var(--ho-rest)}
+.ci-dialog .tr-form button:disabled {color:var(--hp-sub);border-color:var(--line);box-shadow:none;cursor:default}
+#ci-source .ci-file {margin:19px 0 16px;padding:13px 17px 17px;background:#f6f8fb;border:1px dashed #a2b7d3;border-radius:12px}
+#ci-source .ci-file label {margin:0}
+#ci-source .ci-file small {display:block;margin-top:7px;color:var(--hp-sub);font-size:14px}
+#ci-source #ci-file {background:transparent;padding:0;font-size:14px;border:none}
+#ci-source #ci-file::file-selector-button {border:1px solid var(--ho-edge);border-radius:9px;padding:6px 12px;min-height:44px;box-shadow:var(--ho-rest);background:white;color:var(--hp-blue);font:600 14px var(--font);cursor:pointer;margin-right:10px}
+#ci-source #ci-text {height:120px}
+.ci-dialog .ci-choices,.ci-choices>div,.ci-dialog .tr-footer,.ci-line {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:space-between}
+.ci-dialog .ci-choices {border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+.ci-dialog .tr-form button.tr-link {background:none;box-shadow:none;border:none}
+.ci-dialog .tr-form [role=alert],.ci-dialog .tr-form [role=status] {margin:0}
+.ci-dialog .tr-form [role=alert]:not(:empty) {font-weight:600;color:#b45309;margin-top:8px}
+#ci-stage summary {display:flex;align-items:center;gap:9px;color:var(--hp-blue);cursor:pointer;font:600 14px var(--font)}
+#ci-stage summary::-webkit-details-marker {display:none}
+#ci-stage summary::before {content:"";display:inline-block;width:7px;height:7px;border-bottom:2px solid;border-right:2px solid;transform:rotate(-45deg)}
+#ci-stage details[open]>summary::before {transform:rotate(45deg)}
+#ci-stage .ci-full textarea {height:180px}
+#ci-stage section {border-radius:12px;border:1px solid var(--line);margin:10px 0;padding:3px 15px 2px}
+#ci-stage section:has(input:checked) {border-color:#7ea5e3;box-shadow:inset 3px 0 #5781cf}
+#ci-stage .ci-line label {display:flex;align-items:center;gap:8px;min-height:44px;margin:0;color:var(--ink);font-size:16px;cursor:pointer}
+#ci-stage .ci-line input {margin:0;width:21px;height:21px;min-height:0;accent-color:var(--hp-blue);cursor:pointer}
+#ci-stage .ci-line span {font-size:13px;color:var(--hp-sub)}
+#ci-stage .ci-preview {margin:0 0 2px}
+#ci-stage .ci-old {font-size:14px;color:var(--hp-sub);border-left:2px solid #c3d1e5;padding-left:10px;margin:8px 0 4px}
+#ci-stage .ci-fields {margin-bottom:12px}
+#ci-stage .tr-footer {margin:0;bottom:-20px;padding:12px 0 18px;box-shadow:0 -7px 9px #ffffffd6}
+#ci-stage [data-ci-back] {margin-right:auto}
+@media(max-width:640px){
+  dialog.ci-dialog {padding:0 15px 14px}
+  .ci-dialog .hp-cap {margin-bottom:15px;padding-block:6px}
+  .ci-dialog .tr-form label,.ci-dialog p {font-size:14px}
+  #ci-source .ci-file {padding:12px;margin:12px 0}
+  .ci-dialog .ci-choices {margin-top:10px;padding-top:0;gap:0 9px}
+  .ci-choices>div {margin-left:auto}
+  #ci-stage .tr-footer {bottom:-14px;padding:9px 0 13px;font-size:13px;gap:5px}
+  #ci-stage .tr-footer .tr-btn {padding:3px 6px;font-size:13px}
+  #ci-stage section {padding-inline:11px}
+  #ci-stage .ci-line label {font-size:15px}
+  #ci-stage .ci-line {gap:0 4px}
+  .dd-tools:has(.dd-toggle) [data-import-contract] {margin:0}
+}

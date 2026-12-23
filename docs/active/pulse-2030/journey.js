@@ -204,7 +204,11 @@
     const ids=suppliers.map(c=>c.id)
     const group=scope(ids)
     const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
-    const href=(target,paid=pro)=>'#diligence/'+(paid?'pro/':'free/')+target+(reviewId?'/review/'+encodeURIComponent(reviewId):'')
+    const href=(target,paid=pro)=>{
+      const suffix=reviewId?'/review/'+encodeURIComponent(reviewId):
+        paid&&!sample&&['decide','brief','import'].includes(target)?'/'+ids.map(encodeURIComponent).join('/'):''
+      return '#diligence/'+(paid?'pro/':'free/')+target+suffix
+    }
     const journey={suppliers,stage,sample,pro,today,href,choice:null,choose,save}
     function visible(record){
       if(!record)return null
