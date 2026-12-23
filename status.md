@@ -8,6 +8,8 @@ updated: 2026-12-20
 
 [Dec 23 UI review](docs/active/ui-review-2026-12-23/README.md) · Review only · T2 Public · Standards read at `122603304725722f555b1a5030a04b7db98d0b56`.
 
+[Dec 23 reader prototype](docs/active/reader-prototype/README.md) uses the Dec 22 tracker snapshot from preview `9620edfa`. It runs offline for local review. No release.
+
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 

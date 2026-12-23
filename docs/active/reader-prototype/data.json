@@ -1,0 +1,5638 @@
+{
+  "date": "2026-12-22",
+  "groups": [
+    {
+      "id": "ownership",
+      "label": "Acquisitions & divestitures"
+    },
+    {
+      "id": "funding",
+      "label": "Funding rounds"
+    },
+    {
+      "id": "results",
+      "label": "Results & guidance"
+    },
+    {
+      "id": "restructuring",
+      "label": "Restructuring & layoffs"
+    },
+    {
+      "id": "debt",
+      "label": "Debt & credit ratings"
+    },
+    {
+      "id": "leadership",
+      "label": "Leadership changes"
+    }
+  ],
+  "feed": [
+    {
+      "id": "0899932e",
+      "date": "2026-12-17",
+      "company": "okta",
+      "group": "leadership",
+      "title": "Okta appointed Padmanabhan Srinivasan to its board.",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-12-17",
+          "text": "appointment of Padmanabhan Srinivasan to the company’s board of directors, effective as of December 17, 2026",
+          "url": "https://www.okta.com/newsroom/press-releases/okta-names-paddy-srinivasan-to-board-of-directors/",
+          "source": "Okta"
+        }
+      ],
+      "url": "https://www.okta.com/newsroom/press-releases/okta-names-paddy-srinivasan-to-board-of-directors/",
+      "source": "Okta"
+    },
+    {
+      "id": "200d1d03",
+      "date": "2026-12-16",
+      "company": "cyera",
+      "group": "funding",
+      "title": "Cyera raised $1B in new funding.",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-12-16",
+          "text": "$1 billion in new funding",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+          "source": "Cyera"
+        }
+      ],
+      "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+      "source": "Cyera"
+    },
+    {
+      "id": "0d10b26a",
+      "date": "2026-12-09",
+      "company": "xage",
+      "group": "funding",
+      "title": "Xage Security raised $65M in a round led by GI Partners.",
+      "items": [
+        {
+          "company": "xage",
+          "date": "2026-12-09",
+          "text": "raised $65 million in a new equity financing led by GI Partners",
+          "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/",
+          "source": "Xage Security, Inc."
+        },
+        {
+          "company": "xage",
+          "date": "2026-12-09",
+          "text": "brings Xage’s total funding to $155 million",
+          "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/",
+          "source": "Xage Security, Inc."
+        }
+      ],
+      "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/",
+      "source": "Xage Security, Inc."
+    },
+    {
+      "id": "filing-sailpoint-2026-10-31",
+      "date": "2026-12-09",
+      "company": "sailpoint",
+      "group": "results",
+      "title": "SailPoint reported $329M in revenue for the quarter ended Oct 31, up 16.5% year over year.",
+      "items": [
+        {
+          "company": "sailpoint",
+          "date": "2026-12-09",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000023/0002030781-26-000023-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000023/0002030781-26-000023-index.htm",
+      "source": "SEC 10-Q"
+    },
+    {
+      "id": "filing-s1-2026-10-31",
+      "date": "2026-12-04",
+      "company": "s1",
+      "group": "results",
+      "title": "SentinelOne reported $315M in revenue for the quarter ended Oct 31, up 21.5% year over year.",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-12-04",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/0001583708-26-000064-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/0001583708-26-000064-index.htm",
+      "source": "SEC 10-Q"
+    },
+    {
+      "id": "60d99dc4",
+      "date": "2026-12-03",
+      "company": "f5",
+      "group": "debt",
+      "title": "F5 expects to use a term loan of up to $500M to help buy Zenity.",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 expects to fund the transaction with cash on its balance sheet and proceeds from a new senior unsecured term loan facility of up to $500 million.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ],
+      "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+      "source": "F5"
+    },
+    {
+      "id": "6ae4c645",
+      "date": "2026-12-03",
+      "company": "f5",
+      "group": "results",
+      "title": "F5 raised its fiscal 2027 revenue growth guidance from 8–9% to 9–10%.",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 is raising its fiscal year 2027 revenue growth guidance to 9% to 10%, up from its prior guidance of 8% to 9%.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ],
+      "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+      "source": "F5"
+    },
+    {
+      "id": "7c254b01",
+      "date": "2026-12-03",
+      "company": "f5",
+      "group": "results",
+      "title": "F5 expects Zenity to add at least one percentage point to revenue growth in each of fiscal 2028 and 2029.",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 expects Zenity to contribute at least one percentage point of incremental revenue growth in each of fiscal years 2028 and 2029.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ],
+      "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+      "source": "F5"
+    },
+    {
+      "id": "9cd4407a",
+      "date": "2026-12-03",
+      "company": "f5",
+      "group": "ownership",
+      "title": "F5 agreed to buy Zenity for about $700M, subject to regulatory approval.",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "The acquisition is subject to regulatory approvals and other customary closing conditions and is expected to close in F5’s second quarter of fiscal year 2027.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        },
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 will acquire Zenity for approximately $700 million in purchase consideration subject to customary adjustments on a cash-free debt-free basis, plus additional equity for the retention of employees.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ],
+      "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+      "source": "F5"
+    },
+    {
+      "id": "filing-netskope-2026-10-31",
+      "date": "2026-12-02",
+      "company": "netskope",
+      "group": "results",
+      "title": "Netskope reported $233M in revenue for the quarter ended Oct 31, up 26.7% year over year.",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm",
+      "source": "SEC 10-Q"
+    },
+    {
+      "id": "filing-okta-2026-10-31",
+      "date": "2026-12-02",
+      "company": "okta",
+      "group": "results",
+      "title": "Okta reported $834M in revenue for the quarter ended Oct 31, up 12.4% year over year.",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm",
+      "source": "SEC 10-Q"
+    },
+    {
+      "id": "filing-rubrik-2026-10-31",
+      "date": "2026-12-02",
+      "company": "rubrik",
+      "group": "results",
+      "title": "Rubrik reported $462M in revenue for the quarter ended Oct 31, up 31.8% year over year.",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm",
+      "source": "SEC 10-Q"
+    },
+    {
+      "id": "filing-zscaler-2026-10-31",
+      "date": "2026-12-02",
+      "company": "zscaler",
+      "group": "results",
+      "title": "Zscaler reported $949M in revenue for the quarter ended Oct 31, up 20.5% year over year.",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm",
+      "source": "SEC 10-Q"
+    },
+    {
+      "id": "6bea5200",
+      "date": "2026-11-28",
+      "company": "eplus",
+      "group": "leadership",
+      "title": "ePlus named Amanda Dupree chief legal officer and chief compliance officer.",
+      "items": [
+        {
+          "company": "eplus",
+          "date": "2026-11-28",
+          "text": "Amanda Dupree has been named the company’s Chief Legal Officer and Chief Compliance Officer, effective November 28, 2026",
+          "url": "https://www.eplus.com/who-we-are/investor-relations/press-releases/2026/12/eplus-announces-appointment-of-chief-legal-officer",
+          "source": "ePlus"
+        }
+      ],
+      "url": "https://www.eplus.com/who-we-are/investor-relations/press-releases/2026/12/eplus-announces-appointment-of-chief-legal-officer",
+      "source": "ePlus"
+    },
+    {
+      "id": "EV-filing-crwd-0001104659-26-130785",
+      "date": "2026-11-23",
+      "company": "crwd",
+      "group": "ownership",
+      "title": "CrowdStrike agreed to acquire Zscaler for 1.135 CrowdStrike shares per Zscaler share.",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-11-23",
+          "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among Parent, Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and Zscaler, Inc., a Delaware corporation (the ‘Company’), pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time, Merger Sub” … It states the consideration as: “the right to receive 1.135 fully paid and non-assessable shares of Class A common stock of Parent”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm",
+          "source": "CrowdStrike"
+        },
+        {
+          "company": "zscaler",
+          "date": "2026-11-23",
+          "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, Zscaler, Inc., a Delaware corporation (the ‘Company’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and the Company, pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time,” … It states the consideration as: “the right to receive 1.135 fully paid and non-assessable shares of Class A common stock of Parent”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803d8k.htm",
+          "source": "Zscaler"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm",
+      "source": "CrowdStrike"
+    },
+    {
+      "id": "filing-crwd-2026-10-31",
+      "date": "2026-11-23",
+      "company": "crwd",
+      "group": "results",
+      "title": "CrowdStrike reported $1.58B in revenue for the quarter ended Oct 31, up 28.3% year over year.",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-11-23",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.htm",
+      "source": "SEC 10-Q"
+    }
+  ],
+  "companies": [
+    {
+      "id": "abnormal-security",
+      "name": "Abnormal Security",
+      "full": "Abnormal Security",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "email"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$250 million",
+        "date": "2024-08-06",
+        "url": "https://abnormal.ai/newsroom/press-releases/series-d-5b-valuation"
+      },
+      "filings": []
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua Security",
+      "full": "Aqua Security",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "cloud"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$135 million",
+        "date": "2021-03-10",
+        "url": "https://www.prnewswire.com/news-releases/aqua-security-announces-135-million-in-series-e-funding-at-a-1-billion-valuation-301243855.html"
+      },
+      "filings": []
+    },
+    {
+      "id": "arctic-wolf",
+      "name": "Arctic Wolf Networks",
+      "full": "Arctic Wolf Networks, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Arctic Wolf Networks"
+      ],
+      "ticker": "",
+      "domains": [
+        "managed-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$150 million",
+        "date": "2021-07-13",
+        "url": "https://arcticwolf.com/resources/blog/arctic-wolf-closes-record-breaking-series-f-funding/"
+      },
+      "filings": []
+    },
+    {
+      "id": "armis",
+      "name": "Armis Security",
+      "full": "Armis Security Ltd.",
+      "kind": "Company",
+      "aliases": [
+        "Armis Security"
+      ],
+      "ticker": "",
+      "domains": [
+        "ot-iot"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "axonius",
+      "name": "Axonius",
+      "full": "Axonius, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Axonius"
+      ],
+      "ticker": "",
+      "domains": [
+        "exposure"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$200 million",
+        "date": "2022-03-08",
+        "url": "https://www.axonius.com/newsroom/press-release/axonius-closes-200m-series-e-funding-round"
+      },
+      "filings": []
+    },
+    {
+      "id": "barracuda",
+      "name": "Barracuda Networks",
+      "full": "Barracuda Networks",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "email"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "beyondtrust",
+      "name": "BeyondTrust",
+      "full": "BeyondTrust",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "identity"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "bigid",
+      "name": "BigID",
+      "full": "BigID",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "data"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$60 million",
+        "date": "2024-03",
+        "url": "https://tracxn.com/d/companies/bigid/__pHSLjAzI2aqF63ud9QosF69usdaBPTT49_kou_rHtgw/funding-and-investors"
+      },
+      "filings": []
+    },
+    {
+      "id": "cato",
+      "name": "Cato Networks",
+      "full": "Cato Networks",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "network-sase"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$409 million (initial close $359M plus extension $50M)",
+        "date": "2025-06-30",
+        "url": "https://www.prnewswire.com/news-releases/cato-networks-raises-359-million-at-a-valuation-of-more-than-4-8-billion-302494283.html"
+      },
+      "filings": []
+    },
+    {
+      "id": "chainguard",
+      "name": "Chainguard",
+      "full": "Chainguard",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$280 million",
+        "date": "2025-10-23",
+        "url": "https://siliconangle.com/2025/10/23/chainguard-secures-280m-expand-trusted-open-source-software-platform/"
+      },
+      "filings": []
+    },
+    {
+      "id": "checkpoint-email",
+      "name": "Check Point Email Security",
+      "full": "Check Point Email Security",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "CHKP",
+      "domains": [
+        "email"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "checkpoint-sase",
+      "name": "Check Point",
+      "full": "Check Point",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "CHKP",
+      "domains": [
+        "network-sase",
+        "email"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "$669.8 million",
+        "growth": "-1.1%",
+        "prior": "+1.3%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1015922/000117891326004953/zk2636310.htm"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "claroty",
+      "name": "Claroty",
+      "full": "Claroty Ltd.",
+      "kind": "Company",
+      "aliases": [
+        "Claroty"
+      ],
+      "ticker": "",
+      "domains": [
+        "ot-iot"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$150 million",
+        "date": "2026-01-22",
+        "url": "https://siliconangle.com/2026/01/22/industrial-cybersecurity-startup-claroty-nabs-150m-funding-round/"
+      },
+      "filings": []
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "full": "Cloudflare",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "NET",
+      "domains": [
+        "network-sase"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$782,513,000",
+        "growth": "+39.2%",
+        "prior": "+35.9%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/0001477333-26-000061-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-05",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/0001477333-26-000061-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-08-06",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000054/0001477333-26-000054-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-05-08",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000038/0001477333-26-000038-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-02-26",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/0001477333-26-000016-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cohesity",
+      "name": "Cohesity",
+      "full": "Cohesity",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "resilience"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "majority of equity in the Veritas combination transaction",
+        "date": "2024-12-10",
+        "url": "https://www.cohesity.com/newsroom/press/cohesity-becomes-worlds-largest-data-protection-provider-after-completing-combination-with-veritas-enterprise-data-protection-business/"
+      },
+      "filings": []
+    },
+    {
+      "id": "commvault",
+      "name": "Commvault Systems",
+      "full": "Commvault Systems, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Commvault"
+      ],
+      "ticker": "CVLT",
+      "domains": [
+        "resilience"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$312,389,000",
+        "growth": "+13.1%",
+        "prior": "+11.4%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000035/0001169561-26-000035-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-10-28",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000035/0001169561-26-000035-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-07-29",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000024/0001169561-26-000024-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-05-11",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000017/0001169561-26-000017-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-01-28",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000006/0001169561-26-000006-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "crwd",
+      "name": "CrowdStrike",
+      "full": "CrowdStrike Holdings, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "CrowdStrike"
+      ],
+      "ticker": "CRWD",
+      "domains": [
+        "cloud",
+        "endpoint-xdr",
+        "exposure"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$1,583,419,000",
+        "growth": "+28.3%",
+        "prior": "+25.8%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-23",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-08-27",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/0001535527-26-000031-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-06-04",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000025/0001535527-26-000025-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-03-05",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/0001535527-26-000010-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "crwd-exposure",
+      "name": "CrowdStrike Falcon Exposure Management",
+      "full": "CrowdStrike Falcon Exposure Management",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "CRWD",
+      "domains": [
+        "exposure"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "cyberark",
+      "name": "CyberArk",
+      "full": "CyberArk",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "CYBR (prior to delisting)",
+      "domains": [
+        "identity"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "cyera",
+      "name": "Cyera",
+      "full": "Cyera",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "data"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$1B",
+        "date": "2026-12-16",
+        "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise"
+      },
+      "filings": []
+    },
+    {
+      "id": "delinea",
+      "name": "Delinea",
+      "full": "Delinea",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "identity"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "dragos",
+      "name": "Dragos",
+      "full": "Dragos, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Dragos"
+      ],
+      "ticker": "",
+      "domains": [
+        "ot-iot"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "esentire",
+      "name": "eSentire",
+      "full": "eSentire, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "eSentire"
+      ],
+      "ticker": "",
+      "domains": [
+        "managed-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "exabeam",
+      "name": "Exabeam",
+      "full": "Exabeam, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Exabeam"
+      ],
+      "ticker": "",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "expel",
+      "name": "Expel",
+      "full": "Expel, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Expel"
+      ],
+      "ticker": "",
+      "domains": [
+        "managed-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$171.3 million (expanded Series E total; initial Series E $140.3 million; cumulative company funding $288.8 million)",
+        "date": "2022-10-03",
+        "url": "https://expel.com/resource/expel-raises-140-million-in-series-e-funding/"
+      },
+      "filings": []
+    },
+    {
+      "id": "forescout",
+      "name": "Forescout",
+      "full": "Forescout Technologies, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Forescout Technologies"
+      ],
+      "ticker": "",
+      "domains": [
+        "ot-iot"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "fortinet",
+      "name": "Fortinet",
+      "full": "Fortinet",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "FTNT",
+      "domains": [
+        "network-sase"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$2,078,400,000",
+        "growth": "+20.5%",
+        "prior": "+25.6%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/0001262039-26-000027-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-10-30",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/0001262039-26-000027-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-07-30",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000021/0001262039-26-000021-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-05-08",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000013/0001262039-26-000013-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-02-25",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/0001262039-26-000007-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "github-advanced-security",
+      "name": "GitHub Advanced Security",
+      "full": "GitHub Advanced Security",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "google-secops",
+      "name": "Google SecOps",
+      "full": "Google SecOps",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "GOOGL",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "hiddenlayer",
+      "name": "HiddenLayer",
+      "full": "HiddenLayer, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "HiddenLayer"
+      ],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$100 million",
+        "date": "2026-09-02",
+        "url": "https://www.hiddenlayer.com/news/hiddenlayer-100m-series-b-ai-security"
+      },
+      "filings": []
+    },
+    {
+      "id": "ivanti",
+      "name": "Ivanti",
+      "full": "Ivanti, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Ivanti"
+      ],
+      "ticker": "",
+      "domains": [
+        "exposure"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "jfrog",
+      "name": "JFrog",
+      "full": "JFrog Ltd.",
+      "kind": "Company",
+      "aliases": [
+        "JFrog"
+      ],
+      "ticker": "FROG",
+      "domains": [
+        "appsec"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$179,170,000",
+        "growth": "+30.9%",
+        "prior": "+28.7%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526451981/0001193125-26-451981-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-06",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526451981/0001193125-26-451981-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-08-07",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526340294/0001193125-26-340294-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-05-08",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526214647/0001193125-26-214647-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-02-13",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526051382/0001193125-26-051382-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "lakera",
+      "name": "Lakera AI",
+      "full": "Lakera AI (Lakera)",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "mimecast",
+      "name": "Mimecast",
+      "full": "Mimecast",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "email"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "msft-defender",
+      "name": "Microsoft Defender for Endpoint",
+      "full": "Microsoft Defender for Endpoint",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "MSFT",
+      "domains": [
+        "endpoint-xdr"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "msft-defender-o365",
+      "name": "Microsoft Defender for Office 365",
+      "full": "Microsoft Defender for Office 365",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "MSFT",
+      "domains": [
+        "email"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "msft-entra",
+      "name": "Microsoft Entra ID",
+      "full": "Microsoft Entra ID",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "MSFT",
+      "domains": [
+        "identity"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "netskope",
+      "name": "Netskope",
+      "full": "Netskope",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "NTSK",
+      "domains": [
+        "network-sase"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$233,348,000",
+        "growth": "+26.7%",
+        "prior": "+29.2%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-12-02",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-09-02",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526380428/0001193125-26-380428-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-06-03",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526255732/0001193125-26-255732-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-03-31",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526135011/0001193125-26-135011-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "nozomi",
+      "name": "Nozomi Networks",
+      "full": "Nozomi Networks, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Nozomi Networks"
+      ],
+      "ticker": "",
+      "domains": [
+        "ot-iot"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "full": "Okta",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "OKTA",
+      "domains": [
+        "identity"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$834,000,000",
+        "growth": "+12.4%",
+        "prior": "+10.6%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-12-02",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-08-27",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000069/0001660134-26-000069-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-05-29",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000051/0001660134-26-000051-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-03-05",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000020/0001660134-26-000020-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "optiv",
+      "name": "Optiv Security",
+      "full": "Optiv Security Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Optiv Security"
+      ],
+      "ticker": "",
+      "domains": [
+        "managed-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "orca",
+      "name": "Orca Security",
+      "full": "Orca Security",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "cloud"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$550 million",
+        "date": "2021-10-05",
+        "url": "https://orca.security/resources/press-releases/orca-security-series-c-550-million-announcement/"
+      },
+      "filings": []
+    },
+    {
+      "id": "panw",
+      "name": "Palo Alto Networks",
+      "full": "Palo Alto Networks, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Palo Alto Networks"
+      ],
+      "ticker": "PANW",
+      "domains": [
+        "ai-security",
+        "cloud",
+        "endpoint-xdr",
+        "network-sase",
+        "secops"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$3,445,000,000",
+        "growth": "+39.2%",
+        "prior": "+34.5%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/0001327567-26-000033-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-19",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/0001327567-26-000033-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-09-10",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/0001327567-26-000023-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-06-03",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000015/0001327567-26-000015-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-02-18",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000005/0001327567-26-000005-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "panw-xsiam",
+      "name": "Palo Alto Networks Cortex XSIAM",
+      "full": "Palo Alto Networks Cortex XSIAM",
+      "kind": "Product",
+      "aliases": [],
+      "ticker": "PANW",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "ping-identity",
+      "name": "Ping Identity",
+      "full": "Ping Identity",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "identity"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "proofpoint",
+      "name": "Proofpoint",
+      "full": "Proofpoint",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "email"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "protect-ai",
+      "name": "Protect AI",
+      "full": "Protect AI, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Protect AI"
+      ],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "qualys",
+      "name": "Qualys",
+      "full": "Qualys, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Qualys"
+      ],
+      "ticker": "QLYS",
+      "domains": [
+        "exposure"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$188,049,000",
+        "growth": "+10.7%",
+        "prior": "+11.0%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/0001107843-26-000044-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-09",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/0001107843-26-000044-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-08-04",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000035/0001107843-26-000035-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-05-05",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000015/0001107843-26-000015-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-02-20",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/0001107843-26-000008-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "rapid7",
+      "name": "Rapid7",
+      "full": "Rapid7, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Rapid7"
+      ],
+      "ticker": "RPD",
+      "domains": [
+        "exposure"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$212,404,000",
+        "growth": "-2.5%",
+        "prior": "-1.5%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000050/0001560327-26-000050-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-04",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000050/0001560327-26-000050-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-08-10",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000044/0001560327-26-000044-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-05-05",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000033/0001560327-26-000033-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-02-19",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/0001560327-26-000008-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "red-canary",
+      "name": "Red Canary",
+      "full": "Red Canary, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Red Canary"
+      ],
+      "ticker": "",
+      "domains": [
+        "managed-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "reliaquest",
+      "name": "ReliaQuest",
+      "full": "ReliaQuest, LLC",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "managed-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$500 million+",
+        "date": "2025-03-31",
+        "url": "https://reliaquest.com/news-and-press/reliaquest-raises-more-than-500-million-in-funding-at-a-valuation-of-3-4-billion/"
+      },
+      "filings": []
+    },
+    {
+      "id": "rubrik",
+      "name": "Rubrik",
+      "full": "Rubrik, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Rubrik"
+      ],
+      "ticker": "RBRK",
+      "domains": [
+        "resilience"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$461,514,000",
+        "growth": "+31.8%",
+        "prior": "+37.9%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-12-02",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-09-01",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000060/0001943896-26-000060-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-06-05",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000047/0001943896-26-000047-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-03-19",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "name": "SentinelOne",
+      "full": "SentinelOne, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "SentinelOne"
+      ],
+      "ticker": "S",
+      "domains": [
+        "endpoint-xdr"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$314,676,000",
+        "growth": "+21.5%",
+        "prior": "+20.6%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/0001583708-26-000064-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-12-04",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/0001583708-26-000064-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-08-28",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000055/0001583708-26-000055-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-05-28",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000041/0001583708-26-000041-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-03-19",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/0001583708-26-000020-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "sailpoint",
+      "name": "SailPoint",
+      "full": "SailPoint",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "SAIL",
+      "domains": [
+        "identity"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$328,554,000",
+        "growth": "+16.5%",
+        "prior": "+16.8%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000023/0002030781-26-000023-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-12-09",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000023/0002030781-26-000023-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-09-10",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000021/0002030781-26-000021-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-06-10",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000011/0002030781-26-000011-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-03-19",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000003/0002030781-26-000003-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk",
+      "full": "Snyk, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Snyk"
+      ],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$196.5 million",
+        "date": "2022-12-13",
+        "url": "https://snyk.io/news/snyk-closes-196-5-million-series-g-funding-at-7-4-billion-valuation/"
+      },
+      "filings": []
+    },
+    {
+      "id": "sonatype",
+      "name": "Sonatype",
+      "full": "Sonatype Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Sonatype"
+      ],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "sophos",
+      "name": "Sophos",
+      "full": "Sophos Group (Sophos Ltd)",
+      "kind": "Company",
+      "aliases": [
+        "Sophos Group (Sophos"
+      ],
+      "ticker": "",
+      "domains": [
+        "endpoint-xdr"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "splunk",
+      "name": "Splunk",
+      "full": "Splunk",
+      "kind": "Segment",
+      "aliases": [],
+      "ticker": "CSCO",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "surepath",
+      "name": "SurePath AI",
+      "full": "SurePath AI, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "SurePath AI"
+      ],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "sysdig",
+      "name": "Sysdig",
+      "full": "Sysdig",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "cloud"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "tenable",
+      "name": "Tenable",
+      "full": "Tenable Holdings, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Tenable"
+      ],
+      "ticker": "TENB",
+      "domains": [
+        "exposure"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$276,387,000",
+        "growth": "+9.5%",
+        "prior": "+8.6%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000054/0001660280-26-000054-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-03",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000054/0001660280-26-000054-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-08-04",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000035/0001660280-26-000035-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-05-05",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000023/0001660280-26-000023-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-02-27",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000005/0001660280-26-000005-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tines",
+      "name": "Tines",
+      "full": "Tines",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$125 million",
+        "date": "2025-02-11",
+        "url": "https://www.bloomberg.com/news/articles/2025-02-11/goldman-softbank-back-ai-startup-tines-valued-at-1-13-billion"
+      },
+      "filings": []
+    },
+    {
+      "id": "torq",
+      "name": "Torq",
+      "full": "Torq",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$140,000,000",
+        "date": "2026-01-15",
+        "url": "https://torq.io/news/torq-captures-140m-in-series-d-capital/"
+      },
+      "filings": []
+    },
+    {
+      "id": "trend-micro",
+      "name": "Trend Micro",
+      "full": "Trend Micro Incorporated",
+      "kind": "Company",
+      "aliases": [
+        "Trend Micro"
+      ],
+      "ticker": "4704 (Tokyo Stock Exchange)",
+      "domains": [
+        "endpoint-xdr"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "¥75.3 billion (about $473 million at ¥159.25 per $1)",
+        "growth": "+9%",
+        "prior": "+13%",
+        "period": "Q3 2026",
+        "url": "https://newsroom.trendmicro.com/2026-11-12-Trend-Micro-Reports-Q3-2026-Results-with-9-Net-Sales-Growth-and-an-18-Operating-Margin"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "trustwave",
+      "name": "Trustwave",
+      "full": "Trustwave Holdings, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Trustwave"
+      ],
+      "ticker": "",
+      "domains": [
+        "managed-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "upwind",
+      "name": "Upwind",
+      "full": "Upwind",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "cloud"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$250 million",
+        "date": "2026-01-26",
+        "url": "https://www.upwind.io/feed/building-next-wave-cloud-security-upwind"
+      },
+      "filings": []
+    },
+    {
+      "id": "varonis",
+      "name": "Varonis Systems",
+      "full": "Varonis Systems, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Varonis"
+      ],
+      "ticker": "VRNS",
+      "domains": [
+        "data"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$189,461,000",
+        "growth": "+17.3%",
+        "prior": "+18.3%",
+        "period": "Quarter ended 2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026070185/0001628280-26-070185-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-11-04",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026070185/0001628280-26-070185-index.htm",
+          "period": "2026-09-30"
+        },
+        {
+          "date": "2026-07-29",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026050630/0001628280-26-050630-index.htm",
+          "period": "2026-06-30"
+        },
+        {
+          "date": "2026-04-29",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026028411/0001628280-26-028411-index.htm",
+          "period": "2026-03-31"
+        },
+        {
+          "date": "2026-02-04",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026005450/0001628280-26-005450-index.htm",
+          "period": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "veeam",
+      "name": "Veeam",
+      "full": "Veeam Software",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "resilience"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "veracode",
+      "name": "Veracode",
+      "full": "Veracode, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Veracode"
+      ],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "witnessai",
+      "name": "WitnessAI",
+      "full": "WitnessAI",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$58 million",
+        "date": "2026-01-13",
+        "url": "https://witness.ai/blog/witnessai-raises-58m-to-help-enterprises-move-faster-with-ai-safely/"
+      },
+      "filings": []
+    },
+    {
+      "id": "wiz",
+      "name": "Wiz",
+      "full": "Wiz",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "cloud"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "xage",
+      "name": "Xage Security",
+      "full": "Xage Security, Inc.",
+      "kind": "Company",
+      "aliases": [
+        "Xage Security"
+      ],
+      "ticker": "",
+      "domains": [
+        "ot-iot"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$65M",
+        "date": "2026-12-09",
+        "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/"
+      },
+      "filings": []
+    },
+    {
+      "id": "zenity",
+      "name": "Zenity",
+      "full": "Zenity",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$125 million",
+        "date": "2026-08-03",
+        "url": "https://zenity.io/company-overview/newsroom/company-news/zenity-raises-125-million-to-secure-the-era-of-1-billion-ai-agents"
+      },
+      "filings": []
+    },
+    {
+      "id": "zscaler",
+      "name": "Zscaler",
+      "full": "Zscaler",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "ZS",
+      "domains": [
+        "network-sase"
+      ],
+      "certified": true,
+      "revenue": {
+        "value": "$949,326,000",
+        "growth": "+20.5%",
+        "prior": "+24.9%",
+        "period": "Quarter ended 2026-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm"
+      },
+      "funding": null,
+      "filings": [
+        {
+          "date": "2026-12-02",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm",
+          "period": "2026-10-31"
+        },
+        {
+          "date": "2026-09-03",
+          "form": "10-K (derived)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/0001713683-26-000157-index.htm",
+          "period": "2026-07-31"
+        },
+        {
+          "date": "2026-05-26",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000096/0001713683-26-000096-index.htm",
+          "period": "2026-04-30"
+        },
+        {
+          "date": "2026-02-26",
+          "form": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000048/0001713683-26-000048-index.htm",
+          "period": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "name": "F5",
+      "full": "F5",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "FFIV",
+      "domains": [
+        "network-sase"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "$917 million",
+        "growth": "+13.2%",
+        "prior": null,
+        "period": "Q4 FY2026",
+        "url": "https://www.f5.com/company/news/press-releases/earnings-q4-fy26"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "akamai",
+      "name": "Akamai",
+      "full": "Akamai",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "AKAM",
+      "domains": [
+        "network-sase"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "$1,122.0 million",
+        "growth": "+6.4%",
+        "prior": null,
+        "period": "Q3 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001086222/000108622226000097/exhibit991-q32026.htm"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "aikido",
+      "name": "Aikido Security",
+      "full": "Aikido Security",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$60 million",
+        "date": "2026-01-14",
+        "url": "https://siliconangle.com/2026/01/14/aikido-security-raises-60m-series-b-1b-valuation-unify-application-security/"
+      },
+      "filings": []
+    },
+    {
+      "id": "7ai",
+      "name": "7AI",
+      "full": "7AI",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$130 million",
+        "date": "2025-12-04",
+        "url": "https://www.securityweek.com/agentic-security-firm-7ai-raises-130-million/"
+      },
+      "filings": []
+    },
+    {
+      "id": "straiker",
+      "name": "Straiker",
+      "full": "Straiker",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$64 million",
+        "date": "2026-06-30",
+        "url": "https://fintech.global/2026/06/30/straiker-raises-64m-to-lock-down-the-ai-agent-era/"
+      },
+      "filings": []
+    },
+    {
+      "id": "lumos",
+      "name": "Lumos",
+      "full": "Lumos",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "identity"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$35 million",
+        "date": "2024-05-23",
+        "url": "https://www.businesswire.com/news/home/20240523314788/en"
+      },
+      "filings": []
+    },
+    {
+      "id": "skyflow",
+      "name": "Skyflow",
+      "full": "Skyflow",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "data"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$30 million",
+        "date": "2024-03-28",
+        "url": "https://www.businesswire.com/news/home/20240328765469/en"
+      },
+      "filings": []
+    },
+    {
+      "id": "secuvy",
+      "name": "Secuvy",
+      "full": "Secuvy",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "data"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "full": "Semgrep",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$100 million",
+        "date": "2025-02-05",
+        "url": "https://www.securityweek.com/semgrep-raises-100m-for-ai-powered-code-security-platform/"
+      },
+      "filings": []
+    },
+    {
+      "id": "endor-labs",
+      "name": "Endor Labs",
+      "full": "Endor Labs",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$93 million",
+        "date": "2025-04-23",
+        "url": "https://endorlabs.com/learn/why-we-raised-a-93m-series-b-in-this-market"
+      },
+      "filings": []
+    },
+    {
+      "id": "checkmarx",
+      "name": "Checkmarx",
+      "full": "Checkmarx",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "black-duck",
+      "name": "Black Duck",
+      "full": "Black Duck Software",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "appsec"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "noma",
+      "name": "Noma Security",
+      "full": "Noma Security",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "ai-security"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$100 million",
+        "date": "2025-07-31",
+        "url": "https://www.securityweek.com/noma-security-raises-100-million-for-ai-security-platform/"
+      },
+      "filings": []
+    },
+    {
+      "id": "cdw",
+      "name": "CDW",
+      "full": "CDW",
+      "kind": "Company",
+      "aliases": [
+        "CDW Corporation"
+      ],
+      "ticker": "CDW",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "$6,755 million",
+        "growth": "+17.7%",
+        "prior": null,
+        "period": "Q3 2026",
+        "url": "https://investor.cdw.com/news/news-details/2026/CDW-Reports-Third-Quarter-2026-Earnings/default.aspx"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "insight",
+      "name": "Insight Enterprises",
+      "full": "Insight Enterprises",
+      "kind": "Company",
+      "aliases": [
+        "Insight"
+      ],
+      "ticker": "NSIT",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "$2,441.5 million",
+        "growth": "+21.8%",
+        "prior": null,
+        "period": "Q3 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000076/nsit-20261105xerx8kex991.htm"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "eplus",
+      "name": "ePlus",
+      "full": "ePlus",
+      "kind": "Company",
+      "aliases": [
+        "ePlus inc."
+      ],
+      "ticker": "PLUS",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "$667.9 million",
+        "growth": "+9.7%",
+        "prior": null,
+        "period": "Q2 FY2027",
+        "url": "https://www.eplus.com/who-we-are/investor-relations/press-releases/2026/11/eplus-reports-second-quarter-and-first-half-financial-results-fiscal-year-2027"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "presidio",
+      "name": "Presidio",
+      "full": "Presidio",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "wwt",
+      "name": "World Wide Technology",
+      "full": "World Wide Technology",
+      "kind": "Company",
+      "aliases": [
+        "WWT"
+      ],
+      "ticker": "",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "guidepoint",
+      "name": "GuidePoint Security",
+      "full": "GuidePoint Security",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "terms not disclosed",
+        "date": "2023-10-10",
+        "url": "https://www.guidepointsecurity.com/newsroom/guidepoint-security-attracts-new-round-of-growth-capital/"
+      },
+      "filings": []
+    },
+    {
+      "id": "trace3",
+      "name": "Trace3",
+      "full": "Trace3",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "xalient",
+      "name": "Xalient",
+      "full": "Xalient",
+      "kind": "Company",
+      "aliases": [
+        "Xalient Holdings Limited"
+      ],
+      "ticker": "",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": {
+        "value": "£85.0 million",
+        "growth": "+62.9%",
+        "prior": null,
+        "period": "Year ended December 31, 2024, filed annual accounts",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/09714903/filing-history/MzQ4MDIzMzI2OWFkaXF6a2N4/document?format=xhtml&download=1"
+      },
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "tekstream",
+      "name": "TekStream",
+      "full": "TekStream",
+      "kind": "Company",
+      "aliases": [
+        "TekStream Solutions"
+      ],
+      "ticker": "",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "bitsio",
+      "name": "bitsIO",
+      "full": "bitsIO",
+      "kind": "Company",
+      "aliases": [],
+      "ticker": "",
+      "domains": [
+        "solution-providers"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": null,
+      "filings": []
+    },
+    {
+      "id": "anomali",
+      "name": "Anomali",
+      "full": "Anomali",
+      "kind": "Company",
+      "aliases": [
+        "Anomali Inc.",
+        "ThreatStream"
+      ],
+      "ticker": "",
+      "domains": [
+        "secops"
+      ],
+      "certified": false,
+      "revenue": null,
+      "funding": {
+        "amount": "$40 million",
+        "date": "2018-01-17",
+        "url": "https://techcrunch.com/2018/01/17/anomali-secures-40-million-series-d-led-by-lumia-capital-to-scale-threat-detection-solution/"
+      },
+      "filings": []
+    }
+  ],
+  "domains": [
+    {
+      "id": "endpoint-xdr",
+      "name": "Endpoint and XDR",
+      "scope": "Endpoint detection and response and extended detection and response platforms."
+    },
+    {
+      "id": "secops",
+      "name": "Security operations (SIEM/SOAR)",
+      "scope": "Security information and event management, and security orchestration, automation and response."
+    },
+    {
+      "id": "managed-security",
+      "name": "Managed security and MDR",
+      "scope": "Managed detection and response and outsourced security operations."
+    },
+    {
+      "id": "network-sase",
+      "name": "Network and SASE",
+      "scope": "Network security, secure access service edge, and secure service edge."
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud security",
+      "scope": "Cloud-native application protection platforms and cloud security posture management."
+    },
+    {
+      "id": "identity",
+      "name": "Identity",
+      "scope": "Identity and access management, privileged access management, and identity governance."
+    },
+    {
+      "id": "data",
+      "name": "Data security",
+      "scope": "Data security posture management, data loss prevention, and data discovery and classification."
+    },
+    {
+      "id": "resilience",
+      "name": "Cyber resilience",
+      "scope": "Backup, recovery and ransomware recovery treated as security."
+    },
+    {
+      "id": "exposure",
+      "name": "Vulnerability and exposure management",
+      "scope": "Vulnerability scanning, exposure management, and attack-surface management."
+    },
+    {
+      "id": "appsec",
+      "name": "Application security",
+      "scope": "Application security testing and software-supply-chain security."
+    },
+    {
+      "id": "email",
+      "name": "Email security",
+      "scope": "Email security and business email compromise protection."
+    },
+    {
+      "id": "ot-iot",
+      "name": "OT and IoT security",
+      "scope": "Operational-technology and industrial IoT security."
+    },
+    {
+      "id": "ai-security",
+      "name": "AI security",
+      "scope": "Security for how organizations use, build and run AI: control of staff use of AI tools, protection of AI applications and models, and security for AI agents."
+    },
+    {
+      "id": "solution-providers",
+      "name": "Security solution providers and services",
+      "scope": "Resellers, integrators and security service firms that sell, deploy and run the vendors' products."
+    }
+  ],
+  "year": [
+    {
+      "date": "2026-12-18",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-12-18",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-18.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000089/okta-20261217.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-12-18",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-18.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926139128/tm2632161d1_8k.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-12-17",
+          "text": "appointment of Padmanabhan Srinivasan to the company’s board of directors, effective as of December 17, 2026",
+          "url": "https://www.okta.com/newsroom/press-releases/okta-names-paddy-srinivasan-to-board-of-directors/",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "group": "funding",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-12-16",
+          "text": "$1 billion in new funding",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-12-11",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-11.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000116/cdw-20261208.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-12-10",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "group": "funding",
+      "items": [
+        {
+          "company": "xage",
+          "date": "2026-12-09",
+          "text": "raised $65 million in a new equity financing led by GI Partners",
+          "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/",
+          "source": "Xage Security, Inc."
+        },
+        {
+          "company": "xage",
+          "date": "2026-12-09",
+          "text": "brings Xage’s total funding to $155 million",
+          "url": "https://xage.com/press/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era/",
+          "source": "Xage Security, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "group": "results",
+      "items": [
+        {
+          "company": "sailpoint",
+          "date": "2026-12-09",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000023/0002030781-26-000023-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-12-08",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-08.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000067/s-20261203.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "group": "results",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-12-04",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/0001583708-26-000064-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "group": "debt",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 expects to fund the transaction with cash on its balance sheet and proceeds from a new senior unsecured term loan facility of up to $500 million.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "group": "results",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 is raising its fiscal year 2027 revenue growth guidance to 9% to 10%, up from its prior guidance of 8% to 9%.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "group": "results",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 expects Zenity to contribute at least one percentage point of incremental revenue growth in each of fiscal years 2028 and 2029.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "The acquisition is subject to regulatory approvals and other customary closing conditions and is expected to close in F5’s second quarter of fiscal year 2027.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        },
+        {
+          "company": "f5",
+          "date": "2026-12-03",
+          "text": "F5 will acquire Zenity for approximately $700 million in purchase consideration subject to customary adjustments on a cash-free debt-free basis, plus additional equity for the retention of employees.",
+          "url": "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-12-02",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-12-02.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-20261202.htm",
+          "source": "Netskope"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "group": "results",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/0001193125-26-485434-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "group": "results",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/0001660134-26-000087-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "group": "results",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/0001943896-26-000068-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "group": "results",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-12-02",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/0001713683-26-000257-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "eplus",
+          "date": "2026-11-28",
+          "text": "Amanda Dupree has been named the company’s Chief Legal Officer and Chief Compliance Officer, effective November 28, 2026",
+          "url": "https://www.eplus.com/who-we-are/investor-relations/press-releases/2026/12/eplus-announces-appointment-of-chief-legal-officer",
+          "source": "ePlus"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-11-23",
+          "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among Parent, Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and Zscaler, Inc., a Delaware corporation (the ‘Company’), pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time, Merger Sub” … It states the consideration as: “the right to receive 1.135 fully paid and non-assessable shares of Class A common stock of Parent”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm",
+          "source": "CrowdStrike"
+        },
+        {
+          "company": "zscaler",
+          "date": "2026-11-23",
+          "text": "Form 8-K (Item 1.01) reporting a merger agreement for CrowdStrike to acquire Zscaler, filed 2026-11-23. The filing describes it as: “On November 22, 2026, Zscaler, Inc., a Delaware corporation (the ‘Company’), entered into an Agreement and Plan of Merger (the ‘Merger Agreement’) among CrowdStrike Holdings, Inc., a Delaware corporation (‘Parent’), Neon Speedway, Inc., a Delaware corporation and a wholly owned direct Subsidiary of Parent (‘Merger Sub’), and the Company, pursuant to which, on the terms and subject to the conditions set forth therein, at the Effective Time,” … It states the consideration as: “the right to receive 1.135 fully paid and non-assessable shares of Class A common stock of Parent”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803d8k.htm",
+          "source": "Zscaler"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "group": "results",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-11-23",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "group": "debt",
+      "items": [
+        {
+          "company": "insight",
+          "date": "2026-11-19",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-19. The filing describes it as: “On November 19, 2026, Insight Enterprises, Inc. (‘Insight’ or the ‘Company’) issued $750.0 million aggregate principal amount of 0.875% Convertible Senior Notes due 2031 (the ‘Notes’), which includes the full exercise by the initial purchasers of the Notes of their option to purchase an additional $100.0 million aggregate principal amount of Notes.”",
+          "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000089/nsit-20261119.htm",
+          "source": "Insight Enterprises"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "group": "results",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-11-19",
+          "text": "Filed 10-Q for the quarter ended 2026-10-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/0001327567-26-000033-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-11-13",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-11-13.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000041/cvlt-20261109.htm",
+          "source": "Commvault Systems"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "group": "debt",
+      "items": [
+        {
+          "company": "akamai",
+          "date": "2026-11-12",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-12. The filing describes it as: “On November 12, 2026, Akamai Technologies, Inc. (‘Akamai’) completed its previously announced offering of 1.00% Convertible Senior Notes due November 15, 2028 (the ‘2028 Notes’) and 1.00% Convertible Senior Notes due November 15, 2031 (the ‘2031 Notes’ and, together with the 2028 Notes, the ‘Notes’).” It states the amount as: “The aggregate principal amount of the 2028 Notes sold in the offering was $1.25 billion” … “the aggregate principal amount of the 2031 Notes sold in the offering was $1.25 billion”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000119312526458699/d58145d8k.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "group": "debt",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-11-12",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-12. The filing describes it as: “On November 12, 2026 (the ‘Effective Date’), SentinelOne, Inc. (the ‘Company’) entered into a credit agreement (the ‘Credit Agreement’) by and among the Company, as borrower, Bank of America, N.A., as administrative agent (in such capacity, the ‘Administrative Agent’), collateral agent and L/C issuer, and the lenders from time to time party thereto (the ‘Lenders’).” It states the amount as: “The Credit Agreement provides for a senior secured revolving credit facility in an aggregate principal amount of $400.0 million, including a $60.0 million sublimit for the issuance of letters of credit.”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926126231/tm2629627d1_8k.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "expel",
+          "date": "2026-11-10",
+          "text": "named Steve Kelley board chairman and chief executive officer",
+          "url": "https://expel.com/resource/expel-names-steve-kelley-chairman-and-ceo/",
+          "source": "Expel, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "expel",
+          "date": "2026-11-10",
+          "text": "He succeeds co-founder Dave Merkel, who remains on Expel’s board of directors.",
+          "url": "https://expel.com/resource/expel-names-steve-kelley-chairman-and-ceo/",
+          "source": "Expel, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "group": "debt",
+      "items": [
+        {
+          "company": "akamai",
+          "date": "2026-11-09",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-11-09. The filing describes it as: “On November 5, 2026, Akamai Technologies, Inc. (‘Akamai’) entered into an Amendment No. 4 (the ‘Fourth Amendment’), by and among Akamai, the financial institutions identified therein as lenders and JPMorgan Chase Bank, N.A., as administrative agent (the ‘Agent’), which amends that certain Credit Agreement (the ‘Credit Agreement’), dated November 22, 2022 (as amended on April 17, 2025, May 12, 2025, and May 18, 2026), by and among Akamai, the” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000119312526452631/d137487d8k.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "group": "results",
+      "items": [
+        {
+          "company": "qualys",
+          "date": "2026-11-09",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000044/0001107843-26-000044-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "group": "results",
+      "items": [
+        {
+          "company": "jfrog",
+          "date": "2026-11-06",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526451981/0001193125-26-451981-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "presidio",
+          "date": "2026-11-05",
+          "text": "Presidio Appoints Doran Stienike as Chief Information Officer",
+          "url": "https://www.presidio.com/who-we-are/newsroom-press/presidio-achieves-two-industry-leading-trusted-security-frameworks-iso-27001-and-soc-2/",
+          "source": "Presidio"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "checkmarx",
+          "date": "2026-11-05",
+          "text": "the appointment of Kobi Sivilya as Chief Information Security Officer (CISO) and Chief Information Officer (CIO)",
+          "url": "https://checkmarx.com/press-releases/checkmarx-appoints-kobi-sivilya-as-chief-information-security-officer/",
+          "source": "Checkmarx"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-11-05",
+          "text": "Torq Appoints Enterprise Technology Visionary Peter Polizzi as President and COO",
+          "url": "https://torq.io/news/torq-appoints-former-virgin-atlantic-ciso-john-white-as-field-ciso/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "eplus",
+          "date": "2026-11-05",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-11-05.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1022408/000114036126042114/ef20084891_8k.htm",
+          "source": "ePlus"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "group": "results",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-11-05",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/0001477333-26-000061-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "group": "results",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-11-04",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000050/0001560327-26-000050-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "group": "results",
+      "items": [
+        {
+          "company": "varonis",
+          "date": "2026-11-04",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026070185/0001628280-26-070185-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "group": "results",
+      "items": [
+        {
+          "company": "tenable",
+          "date": "2026-11-03",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000054/0001660280-26-000054-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "group": "results",
+      "items": [
+        {
+          "company": "fortinet",
+          "date": "2026-10-30",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/0001262039-26-000027-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "group": "results",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-10-28",
+          "text": "Filed 10-Q for the quarter ended 2026-09-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000035/0001169561-26-000035-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "ivanti",
+          "date": "2026-10-20",
+          "text": "promoted Sterling Parker to Chief Customer Officer (CCO)",
+          "url": "https://www.ivanti.com/company/press-releases/2026/ivanti-appoints-robert-ruelas-as-chief-revenue-officer-and-promotes-sterling-parker-to-chief-customer-officer",
+          "source": "Ivanti, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "ivanti",
+          "date": "2026-10-20",
+          "text": "appointed industry veteran Robert Ruelas as Chief Revenue Officer (CRO)",
+          "url": "https://www.ivanti.com/company/press-releases/2026/ivanti-appoints-robert-ruelas-as-chief-revenue-officer-and-promotes-sterling-parker-to-chief-customer-officer",
+          "source": "Ivanti, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-10-19",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-10-19.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000106/cdw-20261015.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "group": "debt",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-10-16",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-10-16. The filing describes it as: “On October 16, 2026, SentinelOne, Inc. (the ‘Company’) completed its previously announced private offering (the ‘Offering’) of $1,250,000,000 aggregate principal amount of 0.00% Convertible Senior Notes due 2031 (the ‘Notes’), including the exercise in full of the initial purchasers’ option to purchase up to an additional $187,500,000 aggregate principal amount of the Notes (the ‘Option’).”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000110465926116654/tm2627397d1_8k.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "proofpoint",
+          "date": "2026-10-15",
+          "text": "Ontario Teachers’ Pension Plan has also agreed to make an investment into Proofpoint in connection with the transaction.",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquire-varonis-creating-global-leader-data-and-ai-security",
+          "source": "Proofpoint"
+        },
+        {
+          "company": "proofpoint",
+          "date": "2026-10-15",
+          "text": "Varonis will be acquired by Proofpoint, a portfolio company of Thoma Bravo, in an all-cash transaction valued at approximately $6.3 billion",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquire-varonis-creating-global-leader-data-and-ai-security",
+          "source": "Proofpoint"
+        },
+        {
+          "company": "varonis",
+          "date": "2026-10-15",
+          "text": "Varonis and Proofpoint announced a definitive agreement for Proofpoint to acquire Varonis in an all-cash transaction valued at approximately $6.3 billion, or $49.75 per share. The companies expect closing in the first half of 2027, subject to shareholder and regulatory approvals; they remain separate companies until closing.",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquire-varonis-creating-global-leader-data-and-ai-security",
+          "source": "Varonis Systems, Inc. and Proofpoint, Inc."
+        },
+        {
+          "company": "varonis",
+          "date": "2026-11-06",
+          "text": "Form PREM14A reporting a preliminary proxy statement for a proposed merger, filed 2026-11-06.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026116540/ea031065201ex-fee.htm",
+          "source": "Varonis"
+        },
+        {
+          "company": "varonis",
+          "date": "2026-11-16",
+          "text": "Form DEFM14A reporting a definitive proxy statement for a proposed merger, filed 2026-11-16.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm",
+          "source": "Varonis"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-10-15",
+          "text": "appointment of Sam Balaji to its Board of Directors, effective October 15, 2026",
+          "url": "https://investor.cdw.com/news/news-details/2026/CDW-Appoints-Sam-Balaji-to-Board-of-Directors/default.aspx",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "varonis",
+          "date": "2026-10-15",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-10-15.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026109901/ea0308610-8k_varonis.htm",
+          "source": "Varonis"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "group": "debt",
+      "items": [
+        {
+          "company": "tenable",
+          "date": "2026-10-13",
+          "text": "Tenable entered into a credit agreement with JPMorgan Chase Bank, N.A. as administrative agent for a senior secured revolving credit facility of $400.0 million, including a $40.0 million sublimit for letters of credit; as of the effective date the company had no outstanding revolving loans and approximately $200,000 of outstanding letters of credit under the facility.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000046/tenb-20261013.htm",
+          "source": "Tenable Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "tenable",
+          "date": "2026-10-06",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-10-06.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000042/tenb-20261005.htm",
+          "source": "Tenable"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "trace3",
+          "date": "2026-10-01",
+          "text": "Trace3 completed its purchase of Calian Group's U.S. Commercial IT assets.",
+          "url": "https://4142176.fs1.hubspotusercontent-na1.net/hubfs/4142176/_MARKETING/_ARCHIVE/Webflow%20PDFs/Announcements/Trace3%20Acquisition%20of%20Calian%20US%20Final.pdf",
+          "source": "Trace3"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "reliaquest",
+          "date": "2026-10-01",
+          "text": "ReliaQuest announced that Krish Venkataraman will join the company as Chief Financial Officer on October 5, 2026. The company's release states he most recently served as Chief Financial Officer of Solink, and previously was President of Dataiku and Chief Financial Officer of Socure.",
+          "url": "https://reliaquest.com/news-and-press/reliaquest-names-krish-venkataraman-chief-financial-officer/",
+          "source": "ReliaQuest, LLC"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "group": "results",
+      "items": [
+        {
+          "company": "trend-micro",
+          "date": "2026-09-30",
+          "text": "a 9% year-over-year increase in consolidated net sales",
+          "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html",
+          "source": "www.prnewswire.com"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-09-25",
+          "text": "CDW Completes Acquisition of Lovelytics",
+          "url": "https://investor.cdw.com/news/news-details/2026/CDW-Completes-Acquisition-of-Lovelytics/default.aspx",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-09-24",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-09-24.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000030/cvlt-20260922.htm",
+          "source": "Commvault Systems"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-09-24",
+          "text": "Zscaler disclosed that Ross Tackett would succeed Mike Rich as Chief Revenue Officer effective October 1, 2026. Rich would remain as a strategic advisor through December 31, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000193/zs-20260924.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "delinea",
+          "date": "2026-09-23",
+          "text": "Timothy Regan appointed Chief Financial Officer of Delinea.",
+          "url": "https://www.globenewswire.com/news-release/2026/09/23/3367539/0/en/delinea-appoints-timothy-regan-as-chief-financial-officer.html",
+          "source": "Delinea"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "upwind",
+          "date": "2026-09-23",
+          "text": "Upwind stated it is acquiring Aegis and launching the Upwind AI Lab.",
+          "url": "https://www.upwind.io/feed/building-the-future-introducing-the-upwind-ai-security-lab",
+          "source": "Upwind Security"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "group": "funding",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-09-22",
+          "text": "Cyera announced a $400 million growth-equity investment from Goldman Sachs Alternatives at a valuation of over $12 billion.",
+          "url": "https://www.cyera.com/press-releases/cyera-announces-400-million-investment-from-goldman-sachs-to-build-the-trust-layer-for-the-agentic-enterprise",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "group": "debt",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-09-21",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-09-21. The filing describes it as: “On September 21, 2026, CDW LLC, an Illinois limited liability company (‘CDW’), and CDW Finance Corporation, a Delaware corporation (‘CDW Finance’ and, together with CDW, the ‘Co-Issuers’), completed the sale of $600,000,000 aggregate principal amount of 5.700% Senior Notes due 2029 (the ‘2029 Notes’) at an issue price of 99.908% of the principal amount of the 2029 Notes, $500,000,000 aggregate principal amount of 6.100% Senior Notes due 2032” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000119312526396653/d240122d8k.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-09-18",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-09-18.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000072/okta-20260914.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "dragos",
+          "date": "2026-09-16",
+          "text": "the majority investment in Dragos closed on September 16, 2026",
+          "url": "https://newsroom.accenture.com/news/2026/accenture-to-strengthen-critical-infrastructure-defense-with-end-to-end-cybersecurity-platform-in-age-of-ai-driven-cyber-threats-and-geopolitical-risk",
+          "source": "newsroom.accenture.com"
+        },
+        {
+          "company": "dragos",
+          "date": "2026-09-16",
+          "text": "Accenture's release carries a note stating that the majority investment in Dragos closed on September 16, 2026, and that NetRise and runZero, which closed on July 31, 2026 and September 17, 2026, were acquired by Dragos as part of the closing terms.",
+          "url": "https://newsroom.accenture.com/news/2026/accenture-to-strengthen-critical-infrastructure-defense-with-end-to-end-cybersecurity-platform-in-age-of-ai-driven-cyber-threats-and-geopolitical-risk",
+          "source": "Accenture plc"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "group": "debt",
+      "items": [
+        {
+          "company": "tenable",
+          "date": "2026-09-15",
+          "text": "Tenable completed the issuance of $800 million of 0.25% convertible senior notes due 2031.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000039/tenb-20260910.htm",
+          "source": "Tenable Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "group": "results",
+      "items": [
+        {
+          "company": "sailpoint",
+          "date": "2026-09-10",
+          "text": "Q2 FY2027 revenue $308.8 million, +16.8% YoY; ARR $1,230.7 million, +25.3% YoY.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000021/sail-20260731.htm",
+          "source": "SailPoint, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-03",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-09-03",
+          "text": "Cyera completed its acquisition of Oasis Security.",
+          "url": "https://www.cyera.com/press-releases/cyera-completes-acquisition-of-oasis-security",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-03",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-09-03",
+          "text": "Restructuring and other charges of $5.5 million in Q4 FY2026 and $10.3 million for full FY2026, described as severance and termination benefits.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000156/zs-07312026_991.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-03",
+      "group": "results",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-09-03",
+          "text": "Q4 FY2026 revenue $898.2 million, +25% YoY; ARR $3,771 million, +25% YoY.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000156/zs-07312026_991.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-09-02",
+          "text": "The transaction is valued at approximately $525 million",
+          "url": "https://investor.cdw.com/news/news-details/2026/CDW-to-Acquire-Lovelytics-to-Turn-Customer-Data-into-Business-Value/default.aspx",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "group": "funding",
+      "items": [
+        {
+          "company": "hiddenlayer",
+          "date": "2026-09-02",
+          "text": "HiddenLayer raised a $100 million Series B round led by Delta-v Capital, with participation from Ten Eleven Ventures, Morgan Stanley, M12, and Booz Allen Ventures, and reported signing more than 50 new platform customers.",
+          "url": "https://www.hiddenlayer.com/news/hiddenlayer-100m-series-b-ai-security",
+          "source": "HiddenLayer, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-09-02",
+          "text": "$3.5 million in restructuring costs recognized in Q2 FY2027 ended July 31, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526380188/ntsk-ex99_1.htm",
+          "source": "Netskope, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "group": "results",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-09-02",
+          "text": "Q2 FY2027 revenue $220.5 million, +29% YoY; ARR $899 million, +27% YoY.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526380188/ntsk-ex99_1.htm",
+          "source": "Netskope, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "group": "results",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-09-01",
+          "text": "Palo Alto Networks reported Q4 FY2026 revenue of $3.41 billion, up 34% year over year, for the quarter ended 2026-07-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm",
+          "source": "Palo Alto Networks, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-31",
+          "text": "Four board members — Michael Burns, Benjamin Holzman, Thomas Schodorf, and Reeny Sondhi — resigned from the board, effective August 27, 2026, disclosed in an 8-K (Item 5.02). The filing states the resignations were not due to any disagreement with the company.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000046/rp-20260827.htm",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-08-27",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-08-27.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000055/rbrk-20260826.htm",
+          "source": "Rubrik"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "group": "results",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-08-27",
+          "text": "Rubrik reported Q2 FY2027 revenue of $427.3 million, up 38% year over year, and subscription ARR of $1.66 billion, up 33% year over year, for the quarter ended July 31, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001943896/000194389626000055/rubrikinc-991pressrelease7.htm",
+          "source": "Rubrik, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "group": "results",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-08-27",
+          "text": "SentinelOne reported Q2 FY2027 revenue of $292 million, up 21% year over year, for the quarter ended 2026-07-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001583708/000158370826000052/sentineloneq227exhibit991.htm",
+          "source": "SentinelOne, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "group": "results",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-08-26",
+          "text": "CrowdStrike reported Q2 FY2027 revenue of $1.47 billion, up 26% year over year, for the quarter ended 2026-07-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000029/crwd-20260826xex991.htm",
+          "source": "CrowdStrike Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "group": "results",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-08-26",
+          "text": "Q2 FY2027 revenue $805 million, +11% YoY.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000069/okta-20260731.htm",
+          "source": "Okta, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "group": "results",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-08-26",
+          "text": "Okta reported cRPO (current remaining performance obligations) of $2.585 billion at July 31, 2026, up 14% compared to the second quarter of fiscal 2026; RPO was $4.858 billion, up 17%.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000068/okta-7312026_ex991.htm",
+          "source": "Okta, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-08-21",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-08-21.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526361122/d180372d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-13",
+      "group": "debt",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-08-13",
+          "text": "$2.5 billion aggregate principal of 0% Convertible Senior Notes due 2031 issued, ~$2,462.3 million net proceeds.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000095010326012340/dp251721_8k.htm",
+          "source": "Cloudflare, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-13",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "trend-micro",
+          "date": "2026-08-13",
+          "text": "Trend Micro cut FY2026 operating-income guidance from ¥56.4 billion to ¥44.4 billion, citing rising artificial-intelligence and cloud-computing costs.",
+          "url": "https://newsroom.trendmicro.com/2026-08-13-Trend-Micro-Reports-Earnings-Results-for-Q2-2026",
+          "source": "Trend Micro Incorporated"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-10",
+          "text": "Form 8-K (Item 2.05) reporting costs associated with an exit or disposal activity, filed 2026-08-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000043/rp-20260807.htm",
+          "source": "Rapid7"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "group": "results",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-10",
+          "text": "Rapid7 reported Q2 2026 revenue of $210.9 million, down 1.5% year over year, for the quarter ended 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001560327/000156032726000043/q22026rapid78-kex991.htm",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-08-07",
+          "text": "Rapid7 approved a workforce reduction of approximately 12% with estimated charges of $10 million to $11 million, primarily for severance and benefits.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001560327/000156032726000043/rp-20260807.htm",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-06",
+      "group": "results",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-08-06",
+          "text": "Q2 2026 revenue $696.1 million, +36% YoY.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000053/q226exhibit991.htm",
+          "source": "Cloudflare, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-06",
+      "group": "results",
+      "items": [
+        {
+          "company": "jfrog",
+          "date": "2026-08-06",
+          "text": "JFrog reported Q2 2026 revenue of $163.8 million, up 29% year over year, including cloud revenue of $87.5 million, up 53% year over year and equal to 53% of total revenue.",
+          "url": "https://investors.jfrog.com/news/news-details/2026/JFrog-Announces-Second-Quarter-2026-Results/default.aspx",
+          "source": "JFrog Ltd."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-08-05",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-08-05.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000064/cdw-20260803.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-04",
+      "group": "results",
+      "items": [
+        {
+          "company": "qualys",
+          "date": "2026-08-04",
+          "text": "Qualys reported Q2 2026 revenue of $182.2 million, up 11% year over year, for the quarter ended 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001107843/000110784326000034/qlys-20260804xex991.htm",
+          "source": "Qualys, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-03",
+      "group": "funding",
+      "items": [
+        {
+          "company": "zenity",
+          "date": "2026-08-03",
+          "text": "Zenity raised a $125 million Series C round led by Norwest, with participation from Qumra Capital, SoftBank Vision Fund 2, Hitachi Ventures, LG Technology Ventures, Vertex Ventures, Third Point Ventures, DTCP, and Intel Capital.",
+          "url": "https://zenity.io/company-overview/newsroom/company-news/zenity-raises-125-million-to-secure-the-era-of-1-billion-ai-agents",
+          "source": "Zenity"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "group": "results",
+      "items": [
+        {
+          "company": "checkpoint-sase",
+          "date": "2026-07-30",
+          "text": "Q2 2026 revenue $674 million, +1% YoY; Security Subscriptions revenue $333 million, +12% YoY.",
+          "url": "https://www.checkpoint.com/press-releases/check-point-software-reports-2026-second-quarter-financial-results/",
+          "source": "Check Point Software Technologies Ltd."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "group": "results",
+      "items": [
+        {
+          "company": "fortinet",
+          "date": "2026-07-30",
+          "text": "Filed 10-Q for the quarter ended 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000021/0001262039-26-000021-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "group": "results",
+      "items": [
+        {
+          "company": "tenable",
+          "date": "2026-07-29",
+          "text": "Tenable reported Q2 2026 revenue of $268.5 million, up 8.6% year over year, for the quarter ended 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001660280/000166028026000032/q22026financialresults-ear.htm",
+          "source": "Tenable Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-28",
+      "group": "results",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-07-28",
+          "text": "Commvault reported Q1 FY2027 revenue of $314.1 million, up 11% year over year, and subscription ARR of $1,054 million, up 22% year over year, for the quarter ended June 30, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000020/q1fy27pressrelease.htm",
+          "source": "Commvault Systems, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-28",
+      "group": "results",
+      "items": [
+        {
+          "company": "varonis",
+          "date": "2026-07-28",
+          "text": "Varonis reported Q2 2026 revenue of $180.0 million, up 18.3% year over year, and total SaaS ARR of $726.0 million, up 52% year over year, for the quarter ended June 30, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001361113/000117184326004948/exh_991.htm",
+          "source": "Varonis Systems, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-27",
+      "group": "results",
+      "items": [
+        {
+          "company": "cato",
+          "date": "2026-07-27",
+          "text": "ARR surpassed $415 million, with 42% year-over-year growth.",
+          "url": "https://www.prnewswire.com/il/news-releases/cato-networks-exceeds-415m-in-arr-fueled-by-42-yoy-growth-and-enterprise-demand-302833667.html",
+          "source": "Cato Networks"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-13",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "presidio",
+          "date": "2026-07-13",
+          "text": "Presidio completed its acquisition of LookingPoint, a California-based IT solutions provider.",
+          "url": "https://www.presidio.com/who-we-are/newsroom-press/presidio-acquires-lookingpoint/",
+          "source": "Presidio"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "eplus",
+          "date": "2026-07-06",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-07-06.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1022408/000102240826000064/plus-20260706.htm",
+          "source": "ePlus"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "straiker",
+          "date": "2026-07-02",
+          "text": "appointment of Sriram “Sri” Puthucode as chief revenue officer (CRO)",
+          "url": "https://www.straiker.ai/blog/straiker-appoints-sriram-puthucode-as-chief-revenue-officer",
+          "source": "Straiker"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "aikido",
+          "date": "2026-06-30",
+          "text": "Today, Aikido acquires Root.",
+          "url": "https://www.aikido.dev/blog/aikido-acquires-root",
+          "source": "Aikido Security"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-06-30",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000042/cloud-20260630.htm",
+          "source": "Cloudflare"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "group": "funding",
+      "items": [
+        {
+          "company": "straiker",
+          "date": "2026-06-30",
+          "text": "Straiker closed a $64 million Series A.",
+          "url": "https://fintech.global/2026/06/30/straiker-raises-64m-to-lock-down-the-ai-agent-era/",
+          "source": "FinTech Global"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-29",
+      "group": "results",
+      "items": [
+        {
+          "company": "straiker",
+          "date": "2026-06-29",
+          "text": "In less than a year, Straiker has grown run-rate revenue by more than 15x",
+          "url": "https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce",
+          "source": "Straiker"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-29",
+      "group": "funding",
+      "items": [
+        {
+          "company": "straiker",
+          "date": "2026-06-29",
+          "text": "total funding to $85 million",
+          "url": "https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce",
+          "source": "Straiker"
+        },
+        {
+          "company": "straiker",
+          "date": "2026-06-29",
+          "text": "$64 million Series A",
+          "url": "https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce",
+          "source": "Straiker"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-29",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "sailpoint",
+          "date": "2026-06-29",
+          "text": "SailPoint completed its acquisition of Entro Security Ltd. and Entro Security Inc. on June 29, 2026 for total cash consideration of approximately $122.6 million, per its 10-Q for the quarter ended July 31, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000021/sail-20260731.htm",
+          "source": "SailPoint, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-06-25",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "mimecast",
+          "date": "2026-06-25",
+          "text": "Ranjan Singh appointed CEO effective June 25, 2026, succeeding Marc van Zadelhoff.",
+          "url": "https://www.mimecast.com/resources/press-releases/",
+          "source": "Mimecast"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-23",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-06-23",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-23.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000059/ffiv-20260617.htm",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-23",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-06-23",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-23.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000054/okta-20260618.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-18",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "dragos",
+          "date": "2026-06-18",
+          "text": "Accenture disclosed an agreement to acquire a majority stake in Dragos, along with all of runZero and NetRise, in a filing accompanying its Q3 FY2026 earnings, dated June 18, 2026.",
+          "url": "https://www.helpnetsecurity.com/2026/06/19/accenture-dragos-runzero-netrise-acquisition/",
+          "source": "Help Net Security"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-15",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "surepath",
+          "date": "2026-06-15",
+          "text": "F5 completed its acquisition of SurePath AI for $50.1 million, recording $39.1 million of goodwill; F5 stated the transaction's impact on its operating results was immaterial.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000067/ffiv-20260630.htm",
+          "source": "F5, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-06-12",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "sailpoint",
+          "date": "2026-06-12",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-12.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000015/sail-20260608.htm",
+          "source": "SailPoint"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-11",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "qualys",
+          "date": "2026-06-11",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-11.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000024/qlys-20260610.htm",
+          "source": "Qualys"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-10",
+      "group": "funding",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "Cyera raised $600 million led by Evolution Equity Partners at a $12 billion valuation.",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        },
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "backed by over $2.3 billion",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        },
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "latest funding round of $600 million",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        },
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "total funding over $2 billion",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-10",
+      "group": "results",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-06-10",
+          "text": "tripling ARR three years in a row",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-10",
+      "group": "results",
+      "items": [
+        {
+          "company": "sailpoint",
+          "date": "2026-06-10",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000011/0002030781-26-000011-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "sonatype",
+          "date": "2026-06-09",
+          "text": "Sonatype named three new C-suite executives: Casey Watson as Chief Revenue Officer, Jason McClelland as Chief Marketing Officer, and Sherri Manning as Chief Human Resources Officer.",
+          "url": "https://www.sonatype.com/press-releases/sonatype-strengthens-leadership-team-for-ai-driven-growth",
+          "source": "Sonatype Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-06-05",
+      "group": "results",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-06-05",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000047/0001943896-26-000047-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-04",
+      "group": "results",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-06-04",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000025/0001535527-26-000025-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-03",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-06-03",
+          "text": "CFO Drew Del Matto disclosed intention to retire; remains CFO while successor is sought, then transitions to advisory.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526255439/ck0002063196-20260603.htm",
+          "source": "Netskope, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-06-03",
+      "group": "results",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-06-03",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526255732/0001193125-26-255732-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-03",
+      "group": "results",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-06-03",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000015/0001327567-26-000015-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "varonis",
+          "date": "2026-06-02",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-06-02.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000117184326003887/f8k_060226.htm",
+          "source": "Varonis"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "optiv",
+          "date": "2026-06-02",
+          "text": "Optiv announced the sale of its advisory, consulting and transformation (ACT) project-based services business to Vobis Ventures; the deal closed June 1, 2026. Optiv said its managed services and staff augmentation remain in-house.",
+          "url": "https://www.optiv.com/company/press-releases/optiv-sells-advisory-consulting-and-transformation-act-business-vobis",
+          "source": "Optiv Security Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-06-01",
+          "text": "Rapid7 appointed Wael Mohamed as Chief Executive Officer. Corey Thomas, CEO for 13+ years, became executive chairman.",
+          "url": "https://investors.rapid7.com/news/news-details/2026/Rapid7-Appoints-Wael-Mohamed-Chief-Executive-Officer-Corey-Thomas-to-Become-Executive-Chairman/default.aspx",
+          "source": "Rapid7, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-29",
+      "group": "results",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-05-29",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000051/0001660134-26-000051-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-28",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-05-28",
+          "text": "SentinelOne disclosed a planned reduction of approximately 8% of its full-time workforce and an estimated one-time charge of approximately $25 million in an SEC filing dated 2026-05-28.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001583708/000158370826000039/s-20260528.htm",
+          "source": "SentinelOne, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-28",
+      "group": "results",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-05-28",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000041/0001583708-26-000041-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-27",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-05-27",
+          "text": "Zscaler acquired all outstanding equity of Symmetry Systems, Inc. for cash consideration of $152.9 million, and issued $16.9 million in restricted stock subject to post-combination service vesting conditions.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-26",
+      "group": "results",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-05-26",
+          "text": "Filed 10-Q for the quarter ended 2026-04-30.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000096/0001713683-26-000096-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-22",
+      "group": "debt",
+      "items": [
+        {
+          "company": "akamai",
+          "date": "2026-05-22",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-05-22. The filing describes it as: “On May 22, 2026, Akamai Technologies, Inc. (‘Akamai’) completed its previously announced offering of 0.00% Convertible Senior Notes due 2030 (the ‘2030 Notes’) and 0.00% Convertible Senior Notes due 2032 (the ‘2032 Notes’ and, together with the 2030 Notes, the ‘Notes’). The Notes were sold in a private placement under a purchase agreement, dated as of May 19, 2026, entered into by and between Akamai and each of J.P.” It states the amount as: “The aggregate principal amount of the 2030 Notes sold in the offering was $1.75 billion” … “the aggregate principal amount of the 2032 Notes sold in the offering was $1.75 billion”",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000119312526237084/d144441d8k.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-21",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-05-21",
+          "text": "Torq Snaps Up Jit",
+          "url": "https://torq.io/news/torq-snaps-up-jit-to-automate-cybersecurity-stacks/",
+          "source": "Torq"
+        },
+        {
+          "company": "torq",
+          "date": "2026-05-21",
+          "text": "Torq Acquires Jit",
+          "url": "https://torq.io/news/torq-acquires-jit-for-the-ai-soc-context-graph/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-20",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-05-20",
+          "text": "Torq Acquires Jit",
+          "url": "https://torq.io/news/torq-acquires-jit-to-boost-ai-security-platform/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-19",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "axonius",
+          "date": "2026-05-19",
+          "text": "Axonius named Joe Diamond permanent CEO; co-founder Dean Sysman moved to executive chairman.",
+          "url": "https://www.axonius.com/newsroom/press-release/axonius-surpasses-200m-arr-appoints-joe-diamond-ceo",
+          "source": "Axonius, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-19",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-05-19",
+          "text": "Torq announced the acquisition of Jit, a Boston-based company it describes as an AI context graph cybersecurity company.",
+          "url": "https://torq.io/news/torq-acquires-jit/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "group": "debt",
+      "items": [
+        {
+          "company": "akamai",
+          "date": "2026-05-18",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-05-18. The filing describes it as: “On May 18, 2026, Akamai Technologies, Inc. (‘Akamai’) entered into an Amendment No. 3 (the ‘Third Amendment’), by and among Akamai, the financial institutions identified therein as lenders and JPMorgan Chase Bank, N.A., as administrative agent (the ‘Agent’), which amends that certain Credit Agreement (the ‘Credit Agreement’), dated November 22, 2022 (as amended on April 17, 2025 and May 12, 2025), by and among Akamai, the financial institutions” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000119312526228949/d123781d8k.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-13",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "akamai",
+          "date": "2026-05-13",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-05-13.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000064/akam-20260513.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-11",
+      "group": "results",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-05-11",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000017/0001169561-26-000017-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "group": "results",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-05-08",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000038/0001477333-26-000038-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "group": "results",
+      "items": [
+        {
+          "company": "fortinet",
+          "date": "2026-05-08",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000013/0001262039-26-000013-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "group": "results",
+      "items": [
+        {
+          "company": "jfrog",
+          "date": "2026-05-08",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526214647/0001193125-26-214647-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-07",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-05-07",
+          "text": "Restructuring charge guided at $140.0-150.0 million ($105-110M cash, $35-40M non-cash), affecting approximately 1,100 employees, tied to shift to agentic AI-first operating model.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000035/q126exhibit991.htm",
+          "source": "Cloudflare, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "group": "results",
+      "items": [
+        {
+          "company": "qualys",
+          "date": "2026-05-05",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000015/0001107843-26-000015-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "group": "results",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-05-05",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000033/0001560327-26-000033-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "group": "results",
+      "items": [
+        {
+          "company": "tenable",
+          "date": "2026-05-05",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000023/0001660280-26-000023-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "checkpoint-sase",
+          "date": "2026-05-01",
+          "text": "Sherif Seddik appointed Chief Revenue Officer effective May 1, 2026, succeeding Itai Greenberg.",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001015922/000117891326002310/a2635159.htm",
+          "source": "Check Point Software Technologies Ltd."
+        }
+      ]
+    },
+    {
+      "date": "2026-04-29",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "veeam",
+          "date": "2026-04-29",
+          "text": "the appointment of Rashmi Garde as Chief Legal Officer (CLO)",
+          "url": "https://www.veeam.com/company/press-release/veeamrashmigardeaschieflegalofficer.html",
+          "source": "Veeam Software"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-29",
+      "group": "results",
+      "items": [
+        {
+          "company": "varonis",
+          "date": "2026-04-29",
+          "text": "Filed 10-Q for the quarter ended 2026-03-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026028411/0001628280-26-028411-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-04-28",
+          "text": "Commvault disclosed two restructuring plans initiated during fiscal 2026 covering workforce reductions, technology transitions, and office lease closures, with total fiscal 2026 charges of $32.2 million, plus an additional $2.4 million recorded in the first quarter of fiscal 2027.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000013/q4fy26pressrelease.htm",
+          "source": "Commvault Systems, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "group": "debt",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-04-28",
+          "text": "Commvault disclosed that it issued $900 million in convertible notes during fiscal 2026, along with $99.6 million spent on related capped-call purchases.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000013/q4fy26pressrelease.htm",
+          "source": "Commvault Systems, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-04-28",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-28.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000044/ffiv-20260424.htm",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-23",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-04-23",
+          "text": "Cyera completed its acquisition of Ryft.",
+          "url": "https://www.cyera.com/press-releases/cyera-acquires-ryft-to-extend-its-agentic-ai-security-platform",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-22",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-04-22",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-22.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000119312526170498/d118360d8k.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-21",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-04-21",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-21.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000018/crwd-20260416.htm",
+          "source": "CrowdStrike"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-20",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "armis",
+          "date": "2026-04-20",
+          "text": "ServiceNow closed its acquisition of Armis on April 20, 2026, and disclosed that Armis was expected to contribute approximately 125 basis points to ServiceNow's second-quarter and full-year 2026 subscription revenue growth, with integration-related headwinds of approximately 25 basis points to subscription gross margin, 75 basis points to operating margin, and 200 basis points to free cash flow margin.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000054/erq1fy26.htm",
+          "source": "ServiceNow, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-04-16",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-04-16",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-04-16.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000082/zs-20260415.htm",
+          "source": "Zscaler"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-15",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-04-15",
+          "text": "Raj Judge, EVP of Corporate Strategy, informed Zscaler of his resignation on April 15, 2026, with departure effective July 31, 2026. He resigned as an officer and as a member of the Board of Directors effective April 15, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000082/zs-20260415.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-04-13",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-04-13",
+          "text": "Commvault announced the appointment of Gary Merrill as Chief Financial Officer and principal financial officer, effective April 13, 2026; he ceased to serve as Chief Commercial Officer as of that date.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000008/cvlt-20260408.htm",
+          "source": "Commvault Systems, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-04-13",
+      "group": "debt",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-04-13",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-04-13. The filing describes it as: “On April 8, 2026, Palo Alto Networks, Inc. (the ‘Company’) entered into three lease amendments (collectively, the ‘Amendments’) extending the term of the Company’s leases (collectively, the ‘Leases’) of the following properties: (i) Building E comprised of approximately 290,082 rentable square feet and located at 3000 Tannery Way, Santa Clara, California, (ii) Building G comprised of approximately 309,559 square feet and located at 3200 Tannery” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526151637/d49517d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-31",
+      "group": "results",
+      "items": [
+        {
+          "company": "netskope",
+          "date": "2026-03-31",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526135011/0001193125-26-135011-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2026-03-27",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-27.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000016/cdw-20260324.htm",
+          "source": "CDW"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-25",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-03-25",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-25.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000025/s-20260319.htm",
+          "source": "SentinelOne"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-23",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-03-23",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-23.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000029/okta-20260319.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-19",
+      "group": "results",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-03-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-19",
+      "group": "results",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-03-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/0001583708-26-000020-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-19",
+      "group": "results",
+      "items": [
+        {
+          "company": "sailpoint",
+          "date": "2026-03-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000003/0002030781-26-000003-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-18",
+      "group": "funding",
+      "items": [
+        {
+          "company": "xage",
+          "date": "2026-03-18",
+          "text": "Xage closed a $15 million equity round led by Piva Capital in December 2025, reported 18 March 2026.",
+          "url": "https://finance.yahoo.com/news/xage-security-hits-record-growth-120000615.html",
+          "source": "Yahoo Finance"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-16",
+      "group": "debt",
+      "items": [
+        {
+          "company": "optiv",
+          "date": "2026-03-16",
+          "text": "Optiv announced an agreement with creditors to amend and extend its credit facilities. Upon closing, the amendments would extend the First Lien Credit Agreement to August 2028 and the Second Lien Credit Agreement to August 2029.",
+          "url": "https://www.optiv.com/company/press-releases/optiv-strengthens-financial-position-lender-agreement-comprehensive",
+          "source": "Optiv Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-03-13",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "f5",
+          "date": "2026-03-13",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-13.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000036/ffiv-20260312.htm",
+          "source": "F5"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-11",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-03-11",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-03-11.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000024/okta-20260305.htm",
+          "source": "Okta"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-11",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "wiz",
+          "date": "2026-03-11",
+          "text": "Acquisition closed by Google/Alphabet at $29.5 billion after purchase price adjustments.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm",
+          "source": "Alphabet Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-03-05",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "s1",
+          "date": "2026-03-05",
+          "text": "SentinelOne disclosed in an 8-K that its board appointed Sonalee Parekh as Chief Financial Officer and principal financial officer on February 28, 2026, effective on a start date then set for March 24, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000009/s-20260228.htm",
+          "source": "SentinelOne, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-03-05",
+      "group": "results",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2026-03-05",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/0001535527-26-000010-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-05",
+      "group": "results",
+      "items": [
+        {
+          "company": "okta",
+          "date": "2026-03-05",
+          "text": "Filed 10-K (derived) for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000020/0001660134-26-000020-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-01",
+      "group": "debt",
+      "items": [
+        {
+          "company": "sophos",
+          "date": "2026-03-01",
+          "text": "Moody's downgraded Sophos to B3 from B2, with outlook revised to stable.",
+          "url": "https://app.researchpool.com/index.php/provider/moodys-investors-service",
+          "source": "Moody's Investors Service"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "group": "results",
+      "items": [
+        {
+          "company": "tenable",
+          "date": "2026-02-27",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000005/0001660280-26-000005-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-26",
+      "group": "results",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-02-26",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/0001477333-26-000016-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-26",
+      "group": "results",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-02-26",
+          "text": "Filed 10-Q for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000048/0001713683-26-000048-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-25",
+      "group": "results",
+      "items": [
+        {
+          "company": "fortinet",
+          "date": "2026-02-25",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/0001262039-26-000007-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-24",
+      "group": "results",
+      "items": [
+        {
+          "company": "cato",
+          "date": "2026-02-24",
+          "text": "ARR surpassed $350 million, +43% YoY, for full year 2025.",
+          "url": "https://www.prnewswire.com/il/news-releases/cato-networks-surpasses-350-million-arr-with-43-yoy-growth-in-2025-302694952.html",
+          "source": "Cato Networks"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-23",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "arctic-wolf",
+          "date": "2026-02-23",
+          "text": "Arctic Wolf announced it acquired Sevco Security, an exposure assessment platform provider. Sevco's technology will operate on the Arctic Wolf Aurora Platform.",
+          "url": "https://arcticwolf.com/resources/press-releases/arctic-wolf-acquires-exposure-assessment-platform-visionary-sevco-security/",
+          "source": "Arctic Wolf Networks, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-02-20",
+      "group": "results",
+      "items": [
+        {
+          "company": "qualys",
+          "date": "2026-02-20",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/0001107843-26-000008-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-19",
+      "group": "results",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-02-19",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/0001560327-26-000008-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-18",
+      "group": "results",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-02-18",
+          "text": "Filed 10-Q for the quarter ended 2026-01-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000005/0001327567-26-000005-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-17",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "akamai",
+          "date": "2026-02-17",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-17.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000004/akam-20260211.htm",
+          "source": "Akamai Technologies"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-13",
+      "group": "results",
+      "items": [
+        {
+          "company": "jfrog",
+          "date": "2026-02-13",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526051382/0001193125-26-051382-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-12",
+      "group": "restructuring",
+      "items": [
+        {
+          "company": "aqua",
+          "date": "2026-02-12",
+          "text": "announced the next phase of its company transformation",
+          "url": "https://www.aquasec.com/news/aqua-security-doubles-down-on-runtime-to-deliver-measurable-cloud-risk-reduction/",
+          "source": "Aqua Security"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-12",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "proofpoint",
+          "date": "2026-02-12",
+          "text": "Proofpoint announced it had acquired Acuvity, an AI enterprise security and governance company.",
+          "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-acquires-acuvity-deliver-ai-security-and-governance-across",
+          "source": "Proofpoint, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "cyberark",
+          "date": "2026-02-11",
+          "text": "CyberArk ceased to exist as an independent SEC filer and public entity, absorbed into Palo Alto Networks.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1598110/000110465926018360/tm266096d1_1512g.htm",
+          "source": "CyberArk Software Ltd."
+        },
+        {
+          "company": "panw",
+          "date": "2026-02-11",
+          "text": "Palo Alto Networks closed its acquisition of CyberArk Software Ltd. for approximately $25 billion in equity value.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526045600/d40626d8k.htm",
+          "source": "Palo Alto Networks, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "forescout",
+          "date": "2026-02-11",
+          "text": "the appointment of Dirk Decker as Regional Director for Central Europe",
+          "url": "https://www.forescout.com/press-releases/forescout-appoints-dirk-decker-as-regional-director-for-central-europe/",
+          "source": "Forescout Technologies, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "group": "debt",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-02-11",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2026-02-11. The filing describes it as: “In connection with the consummation of the Merger (as defined below), on February 11, 2026 (the ‘Closing Date’), Palo Alto Networks, Inc., a Delaware corporation (‘PANW’), and CyberArk Software Ltd., a company organized under the laws of the State of Israel (‘CyberArk’), entered into that certain First Supplemental Indenture (the ‘Supplemental Indenture’) to that certain Indenture, dated as of June 10, 2025 (the ‘Indenture’), between CyberArk,” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526045600/d40626d8k.htm",
+          "source": "Palo Alto Networks"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-02-10",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000009/cloud-20260206.htm",
+          "source": "Cloudflare"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "rapid7",
+          "date": "2026-02-10",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-10.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000004/rp-20260210.htm",
+          "source": "Rapid7"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-06",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-02-06",
+          "text": "Rubrik announced that Brian McCarthy, President of Global Sales and Field Operations, resigned effective February 6, 2026, and promoted Jesse Green, previously President of Rubrik Americas, to Chief Revenue Officer.",
+          "url": "https://ir.rubrik.com/news-events/press-releases/news-details/2026/Rubrik-Promotes-Jesse-Green-to-Chief-Revenue-Officer/default.aspx",
+          "source": "Rubrik, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-02-05",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "zscaler",
+          "date": "2026-02-05",
+          "text": "Zscaler acquired all outstanding equity of SquareX Holdings, Inc., a browser security company, for cash consideration of $112.8 million, and issued $37.4 million in restricted stock subject to post-combination service vesting conditions.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm",
+          "source": "Zscaler, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-02-04",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "rubrik",
+          "date": "2026-02-04",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-02-04.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1943896/000119312526037791/d52441d8k.htm",
+          "source": "Rubrik"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-04",
+      "group": "results",
+      "items": [
+        {
+          "company": "varonis",
+          "date": "2026-02-04",
+          "text": "Filed 10-K (derived) for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026005450/0001628280-26-005450-index.htm",
+          "source": "SEC 10-K (derived)"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-29",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "nozomi",
+          "date": "2026-01-29",
+          "text": "Mitsubishi Electric Corporation completed its acquisition of Nozomi Networks, which now operates as a wholly owned subsidiary while maintaining independent, vendor-neutral operations.",
+          "url": "https://www.prnewswire.com/news-releases/nozomi-networks-enters-next-phase-of-growth-as-mitsubishi-electric-completes-acquisition-302673652.html",
+          "source": "Mitsubishi Electric Corporation / Nozomi Networks, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-01-29",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "panw",
+          "date": "2026-01-29",
+          "text": "Palo Alto Networks completed its acquisition of Chronosphere; Chronosphere continues as a wholly owned subsidiary of the company.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526029489/d884183dex991.htm",
+          "source": "Palo Alto Networks, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-01-28",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "armis",
+          "date": "2026-01-28",
+          "text": "ServiceNow's fourth-quarter 2025 results release states that ServiceNow announced its intent to acquire Armis, and that the transaction was expected to close in the second half of 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000005/erq4fy25.htm",
+          "source": "ServiceNow, Inc."
+        }
+      ]
+    },
+    {
+      "date": "2026-01-28",
+      "group": "results",
+      "items": [
+        {
+          "company": "commvault",
+          "date": "2026-01-28",
+          "text": "Filed 10-Q for the quarter ended 2025-12-31.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000006/0001169561-26-000006-index.htm",
+          "source": "SEC 10-Q"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-26",
+      "group": "funding",
+      "items": [
+        {
+          "company": "upwind",
+          "date": "2026-01-26",
+          "text": "Upwind raised a $250 million Series B round led by Bessemer Venture Partners, achieving unicorn status.",
+          "url": "https://www.upwind.io/feed/building-next-wave-cloud-security-upwind",
+          "source": "Upwind Security"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-22",
+      "group": "funding",
+      "items": [
+        {
+          "company": "claroty",
+          "date": "2026-01-22",
+          "text": "Claroty raised $150 million in growth equity led by Golub Growth at a $3 billion valuation.",
+          "url": "https://siliconangle.com/2026/01/22/industrial-cybersecurity-startup-claroty-nabs-150m-funding-round/",
+          "source": "SiliconANGLE"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-16",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "cloudflare",
+          "date": "2026-01-16",
+          "text": "Cloudflare Acquires Astro to Accelerate the Future of High-Performance Web Development",
+          "url": "https://www.cloudflare.com/press/press-releases/2026/page/4/",
+          "source": "Cloudflare"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-15",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "delinea",
+          "date": "2026-01-15",
+          "text": "Delinea announced it signed a definitive agreement to acquire StrongDM.",
+          "url": "https://delinea.com/news/delinea-strongdm-to-unite-redefine-identity-security-for-the-ai-era",
+          "source": "Delinea"
+        },
+        {
+          "company": "delinea",
+          "date": "2026-03-05",
+          "text": "Delinea announced it completed its acquisition of StrongDM.",
+          "url": "https://www.globenewswire.com/news-release/2026/03/05/3250113/0/en/delinea-completes-strongdm-acquisition-to-secure-ai-agents-with-continuous-identity-authorization.html",
+          "source": "Delinea"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-15",
+      "group": "funding",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-01-15",
+          "text": "$140M in Series D Capital",
+          "url": "https://torq.io/news/torq-captures-140m-in-series-d-capital/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-14",
+      "group": "funding",
+      "items": [
+        {
+          "company": "aikido",
+          "date": "2026-01-14",
+          "text": "Aikido Security raised $60 million in a Series B led by DST Global at a $1 billion valuation.",
+          "url": "https://siliconangle.com/2026/01/14/aikido-security-raises-60m-series-b-1b-valuation-unify-application-security/",
+          "source": "SiliconANGLE"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-13",
+      "group": "funding",
+      "items": [
+        {
+          "company": "witnessai",
+          "date": "2026-01-13",
+          "text": "WitnessAI raised a $58 million strategic funding round led by Sound Ventures, with participation from Fin Capital, Samsung Ventures, Qualcomm Ventures, Forgepoint Capital Partners, Silver Buckshot Ventures, and existing investors Google Ventures and Ballistic Ventures.",
+          "url": "https://witness.ai/blog/witnessai-raises-58m-to-help-enterprises-move-faster-with-ai-safely/",
+          "source": "WitnessAI"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-12",
+      "group": "funding",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-01-12",
+          "text": "$1.2B Valuation",
+          "url": "https://torq.io/news/torq-raises-140m-series-d-at-1-2b-valuation/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-11",
+      "group": "funding",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-01-11",
+          "text": "$1.2B Valuation",
+          "url": "https://torq.io/news/torq-hits-1-2b-valuation-in-new-funding/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-09",
+      "group": "funding",
+      "items": [
+        {
+          "company": "torq",
+          "date": "2026-01-09",
+          "text": "Torq raised a $140 million Series D round led by Merlin Ventures at a $1.2 billion valuation.",
+          "url": "https://torq.io/news/torq-seriesd/",
+          "source": "Torq"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-08",
+      "group": "funding",
+      "items": [
+        {
+          "company": "cyera",
+          "date": "2026-01-08",
+          "text": "Cyera announced a $400 million Series F funding round led by funds managed by Blackstone, bringing its total funding to over $1.7 billion and its valuation to $9 billion.",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-400m-to-meet-rapidly-growing-demand-for-ai-security-among-enterprises",
+          "source": "Cyera"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-08",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "eplus",
+          "date": "2026-01-08",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2026-01-08.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1022408/000102240826000009/form8-k.htm",
+          "source": "ePlus"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-07",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "ping-identity",
+          "date": "2026-01-07",
+          "text": "With the acquisition of Keyless now complete, Ping adds Zero-Knowledge Biometrics to its portfolio. Financial terms of the transaction were not disclosed.",
+          "url": "https://www.prnewswire.com/news-releases/ping-identity-marks-digital-trust-milestone-with-zero-knowledge-biometrics-in-the-age-of-ai-302654492.html",
+          "source": "Ping Identity"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-31",
+      "group": "ownership",
+      "items": [
+        {
+          "company": "lakera",
+          "date": "2025-12-31",
+          "text": "Check Point Software Technologies completed its acquisition of Lakera AI during the fourth quarter of 2025, for approximately $190 million in net cash consideration.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1015922/000117891326000437/zk2634351.htm",
+          "source": "Check Point Software Technologies Ltd"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-29",
+      "group": "leadership",
+      "items": [
+        {
+          "company": "crwd",
+          "date": "2025-12-29",
+          "text": "Form 8-K (Item 5.02) reporting a change in directors or certain officers, filed 2025-12-29.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465925124912/tm2534248d1_8k.htm",
+          "source": "CrowdStrike"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-23",
+      "group": "debt",
+      "items": [
+        {
+          "company": "cdw",
+          "date": "2025-12-23",
+          "text": "Form 8-K (Item 2.03) reporting the creation of a direct financial obligation, filed 2025-12-23. The filing describes it as: “On December 17, 2025 (the ‘Effective Date’), CDW LLC, an Illinois limited liability company (‘CDW’), entered into a new five-year $2,884.5 million senior unsecured credit facility (the ‘Senior Credit Facility’), consisting of (a) a term loan facility in the amount of $634.5 million, fully funded on the Effective Date, and (b) a revolving loan facility in the amount of $2,250.0 million, with a letter of credit subfacility of $175,000,000 and a” …",
+          "url": "https://www.sec.gov/Archives/edgar/data/1402057/000119312525329779/d43199d8k.htm",
+          "source": "CDW"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "sec",
+      "label": "SEC filings",
+      "scope": "Quarterly reports, current reports and structured financial data",
+      "registered": 64,
+      "read": 63,
+      "lastReadAt": "2026-12-22T06:19:18.175699Z",
+      "reasons": [
+        {
+          "text": "the page could not be read",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "label": "Company newsrooms",
+      "scope": "Press releases, wire copies and investor pages",
+      "registered": 130,
+      "read": 84,
+      "lastReadAt": "2026-12-22T06:54:32.483399Z",
+      "reasons": [
+        {
+          "text": "the source address is not yet confirmed",
+          "count": 36
+        },
+        {
+          "text": "the site blocked automated reading",
+          "count": 5
+        },
+        {
+          "text": "the page could not be read",
+          "count": 2
+        },
+        {
+          "text": "the page was not found",
+          "count": 2
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "Pages behind published facts",
+      "scope": "Each cited page re-read to confirm it still loads",
+      "registered": 258,
+      "read": 232,
+      "lastReadAt": "2026-12-22T06:19:59.241307Z",
+      "reasons": [
+        {
+          "text": "the site blocked automated reading",
+          "count": 22
+        },
+        {
+          "text": "the page moved to an address not yet approved",
+          "count": 3
+        },
+        {
+          "text": "the page was not found",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "checks": 80,
+  "passed": true
+}
