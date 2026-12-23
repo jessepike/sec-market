@@ -99,7 +99,7 @@
     const overlay=window.pulseOverlay
     const decision=()=>overlay.derive({kind:'contracts',sample,suppliers,terms:state.terms,need:state.need})
     let review
-    const intro=sample?'Fictional review · May 3, 2027':'Manual review · Use nonconfidential examples only'
+    const intro=sample?'Fictional review · May 3, 2027':window.pulseSample?.enabled?'Fictional contract terms and decisions · Public supplier records':'Manual review · Use nonconfidential examples only'
     const action=(s,label,cls='')=>`<button type="button" class="tr-btn ${cls}" data-tr-${s}>${label}</button>`
     const label=(c,i)=>`<strong class="tr-company" style="--tr-color:${colors[i]}">${esc(c.name)}</strong>`
     function bars() {
@@ -197,7 +197,7 @@
         </select></label>
         <div class="tr-choice-summary" aria-live="polite"></div>
         <label>Reason for this choice (optional)<textarea name="rationale" maxlength="1000" placeholder="What should your team revisit before renewal?"></textarea></label>
-        <p>Save this review for monitoring. No agreement is signed or sent.</p>
+        <p>${window.pulseSample?.enabled?'Fictional contract terms. ':''}Save this review for monitoring. No agreement is signed or sent.</p>
         <p>Use nonconfidential examples. This decision stays ${savedWhere}.</p>
         <div class="tr-footer"><button type="submit" class="tr-btn tr-primary">Save and monitor →</button>${cancel}</div></form>`)
       const form=drawer.querySelector('#tr-choice'), {supplier,rationale}=form.elements
@@ -241,7 +241,7 @@
       const id=c.id, v=t(id), list=sample?null:window.pulseWatch.active()
       const watchDate=list?.renewals[id]
       panel('Review contract terms',`<form class="tr-form" id="tr-editor">
-        <h2>${esc(c.name)}</h2><p>Use nonconfidential examples only. Leave unconfirmed terms blank. Check the contract before relying on dates.</p>
+        <h2>${esc(c.name)}</h2><p>${window.pulseSample?.enabled?'Fictional contract terms. ':''}Use nonconfidential examples only. Leave unconfirmed terms blank. Check the contract before relying on dates.</p>
         ${topics.map(([k,title])=>`<fieldset><legend>${title}</legend>
           ${k==='exit'?field('days','Days of access after exit',v.days,'number'):''}
           ${k==='renewal'?`${watchDate?action('import','Use active watchlist dates','tr-link'):''}
@@ -280,9 +280,10 @@
         for(const [k] of topics){
           const keys=[k,...(k==='renewal'?['notice','auto']:k==='exit'?['days']:[])]
           const changed=keys.some(key=>(next[key]??(key==='auto'?'unknown':''))!==(v[key]??(key==='auto'?'unknown':'')))
-          if(changed && sample)for(const suffix of ['Quote','Ref']){
+          const fixture=sample?example[id]:window.pulseSample?.enabled&&v[k+'Ref']?.startsWith('Fictional draft')?v:null
+          if(changed && fixture)for(const suffix of ['Quote','Ref']){
             const field=k+suffix
-            if(next[field]===example[id][field])next[field]=''
+            if(next[field]===fixture[field])next[field]=''
           }
           if(k==='renewal' && changed && next.renewalRef===v.renewalRef && v.renewalRef==='Tracked dates · Confirm against the contract')next.renewalRef=''
           next[k+'Edited']=v[k+'Edited']||changed||[k+'Ref',k+'Quote'].some(key=>next[key]!== (v[key]||''))
@@ -325,7 +326,7 @@
       panel('Saved '+savedWhere,`<div class="tr-form"><h2>Saved reviews</h2>
         <p>Opening a saved review replaces any unsaved changes for that shortlist. Removing it clears that draft too.</p>
         ${records.map((r,i)=>`<fieldset><legend>${esc(names(r.ids))}</legend>
-          <p>${r.ids.includes('sample-a')?'Fictional sample':'Manual terms'} · ${esc(r.savedOn||'')}</p>
+          <p>${r.ids.includes('sample-a')||window.pulseSample?.enabled?'Fictional sample':'Manual terms'} · ${esc(r.savedOn||'')}</p>
           <div class="tr-heading">${action('load="'+i+'"','Open review','tr-primary')}${action('delete="'+i+'"','Remove','tr-link')}</div></fieldset>`).join('')}</div>`)
       drawer.querySelectorAll('[data-tr-load]').forEach(b=>b.onclick=()=>{
         const r=records[b.dataset.trLoad]

@@ -14,7 +14,7 @@ The [second local prototype](docs/active/pulse-2030/index.html) adds an interact
 
 [Try a first visit](docs/active/pulse-2030/index.html?sample=first#home). Compare suppliers opens an editable public shortlist. Track suppliers starts an empty watchlist. The fictional example compares 15 and 60 days of access with a 45-day move. Select a bar to see the clause. A saved review or watchlist replaces this introduction on the normal homepage.
 
-[Try a returning visit](docs/active/pulse-2030/index.html?sample=1#home) with a fictional watchlist and contract dates. Pulse shows three new supplier records since Dec 7 and a Dec 31 notice deadline. Even on a quiet visit, the active list stays in scope. Full market shows the whole snapshot. Review renewal opens the calendar and a security question you can flag across Watchlists and Renewals. Both previews run in memory. Switching, reloading or replaying clears preview edits and leaves the reader’s own lists alone.
+Compare the returning [Free](docs/active/pulse-2030/index.html?sample=free#home) and [Pro](docs/active/pulse-2030/index.html?sample=pro#home) visits. Both show the same five suppliers, three new records since Dec 7 and a Dec 31 notice deadline. Free opens the calendar. Pro resumes a fictional Okta renewal decision with 30 days of export access for a 45-day move. The homepage reflects saved answers, decisions and later changes that require another look. Switching samples, replaying or reloading resets only the preview.
 
 The separate [admin map](docs/active/pulse-admin/index.html) is a local file outside the reader build. It illustrates publishing with Nov 2 evidence and labeled simulations. It has no live controls. No public site changes or deployment.
 

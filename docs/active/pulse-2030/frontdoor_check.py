@@ -19,7 +19,7 @@ FRONT_AUDIT = AUDIT.replace(
     '.hp-bar,', '.hp-bar,.sample-bar,.arrival-follow,.arrival-actions,#hp-feed-scope,'
     '[data-front-compare],[data-front-example],[data-front-resume],[data-show-market],.hp-watch,.rv-links,'
 )
-GUARD_SAMPLE = """if(['first','1'].includes(new URLSearchParams(location.search).get('sample'))){
+GUARD_SAMPLE = """if(['first','1','free','pro'].includes(new URLSearchParams(location.search).get('sample'))){
   for (const name of ['localStorage','sessionStorage']) Object.defineProperty(window,name,{
     get() { console.error('Sample accessed ' + name); throw Error(name) }
   })
@@ -182,8 +182,8 @@ def previews(page):
     assert '30 days short' in first and '15 days extra' in second, (first,second)
     expect(page.locator('[data-front-clause=sample-a]')).to_have_attribute('aria-expanded','false')
     expect(page.locator('[data-front-clause=sample-b]')).to_have_attribute('aria-expanded','true')
-    page.locator('.sample-switch').tap()
-    expect(page).to_have_url(HTML+'?sample=1#home')
+    page.locator('[data-preview=free]').tap()
+    expect(page).to_have_url(HTML+'?sample=free#home')
     expect(page.locator(RETURN+' h1')).to_have_text('Core suppliers')
     expect(page.locator('.rv-links [href="#since"]').first).to_contain_text('3 new records')
     expect(page.locator('.front-deadline')).to_have_attribute('datetime','2026-12-31')
@@ -197,7 +197,7 @@ def previews(page):
     page.locator('.hp-brand').click()
     expect(page.locator(RETURN)).to_be_visible()
     expect(page.locator('.arrival-follow [href="#watchlists/alerts"]')).to_have_count(0)
-    page.locator('.sample-switch').press('Enter')
+    page.locator('[data-preview=first]').press('Enter')
     expect(page).to_have_url(HTML+'?sample=first#home')
     expect(page.locator(FIRST)).to_be_visible()
     assert page.evaluate('pulseWatch.active()') is None

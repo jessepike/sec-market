@@ -46,7 +46,7 @@
     const status=list?.paused?'Paused':off?'Alerts off':unread.length+' unread'
     return {list,today,rows,due,reminders,matches,perf,enabled,upcoming,status,unread,pending:unread.length,total:alerts.length}
   }
-  function calendar(w,screen) {
+  function calendar(w,screen,review) {
     const {list,due,rows,upcoming,today,pending,unread}=w
     const edit=screen==='renewals'?{command:'dates'}:{href:'#watchlists/renewals'}
     const target=due[0]||(screen==='home'?upcoming.find(r=>r.days===0):upcoming[0])
@@ -57,12 +57,21 @@
       const dueIn=p.noticeLeft===0?'today':passed?days(-p.noticeLeft)+' ago':'in '+days(p.noticeLeft)
       const stake=p.by?`Notice ${passed?'was due':'is due'} ${when(p.by)} (${dueIn}) for the ${when(p.date)} renewal.`:
         `Renewal is ${when(p.date)}. ${p.auto==='no'?'Auto-renewal is off.':'Notice deadline unknown.'}`
+      const decision=screen==='home'&&review?.id===id&&p.by&&review
+      const outcome=decision&&({renew:'Renew',renegotiate:'Renegotiate',exit:'Exit'})[decision.decision]
+      const changed=decision?.stale
+      const current=outcome&&!changed
+      const prompt=passed?`What options remain for ${name(id)}?`:changed?
+        `Does the ${name(id)} decision still hold?`:current?`${name(id)} · ${outcome}`:`Should you renew with ${name(id)}?`
       return {state:'yellow',label:passed?'Notice date passed':p.by?'Notice deadline':'Renewal review',
-        question:passed?`What options remain for ${name(id)}?`:p.by?`Do you need to give ${name(id)} notice?`:`When does the ${name(id)} contract renew?`,
+        question:decision?prompt:passed?`What options remain for ${name(id)}?`:p.by?`Do you need to give ${name(id)} notice?`:`When does the ${name(id)} contract renew?`,
         deadline:screen==='home'&&p.by?{date:p.by,left:p.noticeLeft}:null,
         stake:screen==='home'&&p.by?`${days(p.notice)} of notice for the ${when(p.date)} renewal.`:stake,
-        next:p.auto==='no'?'Check the term end date.':'Check the notice clause and delivery method.',
-        action:p.by?(screen==='renewals'?'Check notice terms':'Review renewal'):'Check renewal date',...edit,id,notice:!!p.by,
+        next:changed?'Review the changes since the decision was recorded.':current?
+          'Decision recorded. Confirm any required notice was sent.':decision&&!passed?
+          'Review the exit terms before you decide.':p.auto==='no'?'Check the term end date.':'Check the notice clause and delivery method.',
+        action:decision?'Review decision':p.by?(screen==='renewals'?'Check notice terms':'Review renewal'):'Check renewal date',
+        ...(decision?{href:decision.href}:edit),id,notice:!!p.by,
         why:(p.by?`The saved notice period is ${days(p.notice)} before renewal on ${when(p.date)}. `:'')+
           'These dates use calendar days. Pausing alerts does not change a contract deadline.',
         source:'#company/'+encodeURIComponent(id),sourceName:'View '+name(id),
@@ -151,7 +160,7 @@
         ...derive({stopped:true}),disabled:false,action:input.screen==='home'?'Open watchlist':'Review session data',
         ...(input.screen==='home'?{href:'#watchlists'}:{command:'edit'})
       }:
-        input.list?.id||input.screen==='renewals'?calendar(w,input.screen):null
+        input.list?.id||input.screen==='renewals'?calendar(w,input.screen,input.review):null
       return {...w,card}
     }
     if(kind==='coverage')return {state:'yellow',label:D.coverage.some(g=>g.read<g.registered)?'Partial coverage':'Last known coverage'}

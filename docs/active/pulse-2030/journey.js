@@ -20,34 +20,110 @@
     }
     recent=data?.recent
   }catch{/* An unavailable browser store still allows a review in this tab. */}
-  const resume=()=>records.get(recent)
+  const linked=r=>!r.sessionOnly&&r.watchId&&store.all().find(l=>l.id===r.watchId&&l.ids.includes(r.id))
+  function current(group){
+    if(!records.has(group))return null
+    const r=copy(records.get(group))
+    const list=linked(r)
+    if(list){
+      // A watchlist edit supersedes the calendar copied into the original review.
+      Object.assign(r,{renewal:list.renewals[r.id]||'',auto:'unknown',notice:null,leads:[],basis:'notice'},list.contracts[r.id])
+    }else if(r.watchId){
+      r.watchId=null
+      r.watchRemoved=true
+    }
+    return r
+  }
+  const resume=()=>current(recent)
+  const count=n=>n+' day'+(n===1?'':'s')
+  const known=n=>Number.isInteger(n)&&n>=0
+  const delta=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
+  // Use this same snapshot for the home decision, Monitor, Renew and the brief.
+  function model({choice:c,sample,pro,today}){
+    const id=c.id
+    const change=id==='sample-a'?{
+      title:'The support lead changes July 1.',
+      source:'Fictional customer letter',
+      then:'The April 12 update kept the existing lead through September.',
+      ask:'Who owns escalations during the support handover?',
+    }:{
+      title:'The lender committed $5M toward the $18M debt maturity.',
+      source:'Fictional financing update',
+      then:'The annual report showed $9M cash and $18M due within a year.',
+      ask:'How will the supplier fund the rest of the debt coming due?',
+    }
+    const events=sample?[{...change,date:'2027-06-08'}]:store.events({ids:[id]}).map(e=>{
+      const item=e.items.find(i=>i.company===id)||e.items[0]
+      return {date:e.date,title:e.title,source:item?.source||'Source',url:item?.url||e.url}
+    }).sort((a,b)=>b.date.localeCompare(a.date))
+    const plan=store.plan(c.renewal,c,today)
+    const list=c.watchId?store.all().find(l=>l.id===c.watchId&&l.ids.includes(id)):null
+    const m={c,plan,list,events,change,days:plan?delta(plan.date,today):null}
+    if(!pro)return m
+    const t=c.terms?.[id]||{}
+    const gap=known(t.days)&&known(c.need)?t.days-c.need:null
+    const fit=gap===null?'Exit window unknown':gap<0?count(-gap)+' short':gap?count(gap)+' to spare':'Exact match'
+    const tasks=(c.tasks||[]).filter(q=>q.ask&&(!q.supplier||q.supplier===id))
+    if(sample||!tasks.length)tasks.unshift({ask:sample?change.ask:'Who will confirm ongoing support and the notice process?',owner:'',due:'',suggested:true})
+    const questions=tasks.map(q=>{
+      const key=JSON.stringify([q.ask,q.owner,q.due])
+      const saved=c.followups?.[key]
+      return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
+    })
+    const reviewKey=JSON.stringify([id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events])
+    const review=c.renewalReview
+    return {...m,t,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
+  }
+
+  function summary(record){
+    if(!record?.pro||!record.watchId||record.watchId!==store.active()?.id)return null
+    const choice=current(scope(record.ids))
+    if(!choice?.pro||choice.watchId!==record.watchId||choice.id!==record.id)return null
+    const {t,gap,questions,review,stale}=model({choice,pro:true,sample:false,today:store.localDay()})
+    return {
+      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,
+      followups:questions.filter(q=>!q.done).map(({owner,due,ask})=>({owner,due,ask})),
+      decision:review?.decision||'pending',reason:review?.reason||'',recorded:!!review,stale,
+      href:'#diligence/pro/renew/resume',followupHref:'#diligence/pro/renew/resume/followup',
+      fictional:!!window.pulseSample?.enabled
+    }
+  }
+
+  // This exercise shares the existing sample calendar, never a real supplier's terms.
+  if(window.pulseSample?.mode==='pro'){
+    const list=store.active()
+    if(list?.id==='sample-core'){
+      const id='okta',ids=[id,'sailpoint']
+      const notice=list.contracts[id]
+      const dates={renewal:list.renewals[id],auto:notice.auto,notice:notice.notice}
+      const draft={
+        id,ids,watchId:list.id,pro:true,need:45,...dates,leads:notice.leads,basis:notice.basis,
+        rationale:'Maintain access to records throughout the migration.',
+        terms:{
+          [id]:{...dates,days:30,exit:'Read-only export access after the agreement ends.',
+            exitRef:'Fictional draft §12',exitQuote:'30 calendar days to export records',
+            renewalRef:'Fictional draft §6'},
+          sailpoint:{}
+        },
+        tasks:[{supplier:id,owner:'Procurement',due:'2026-12-28',ask:'Request 15 more days of migration access.'}]
+      }
+      recent=scope(ids)
+      records.set(recent,draft)
+    }
+  }
   function open({suppliers,stage,sample,pro,onFailure}){
     const ids=suppliers.map(c=>c.id)
     const group=scope(ids)
     const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
     const href=(target,paid=pro)=>'#diligence/'+(paid?'pro/':'free/')+target
     const journey={suppliers,stage,sample,pro,today,href,choice:null,choose,save}
-    const linked=r=>!r.sessionOnly&&r.watchId&&store.all().find(l=>l.id===r.watchId&&l.ids.includes(r.id))
-    function current(){
-      if(!records.has(group))return null
-      const r=copy(records.get(group))
-      const list=linked(r)
-      if(list) {
-        // Watchlist edits take precedence over the saved decision's original dates.
-        Object.assign(r,{renewal:list.renewals[r.id]||'',auto:'unknown',notice:null,leads:[],basis:'notice'},list.contracts[r.id])
-      }else if(!sample&&r.watchId){
-        r.watchId=null
-        r.watchRemoved=true
-      }
-      return r
-    }
     function visible(record){
       if(!record)return null
       const r=copy(record)
       if(!pro)for(const key of privateFields)delete r[key]
       return r
     }
-    journey.choice=visible(current())
+    journey.choice=visible(current(group))
 
     function persist(r){
       // Commit just this shortlist. Another session-only or failed edit must
@@ -75,7 +151,7 @@
       return store.persistent()
     }
     function save(changes){
-      const r=current()
+      const r=current(group)
       if(!r)return false
       const list=!r.sessionOnly&&linked(r)
       for(const field of ['auto','notice','renewal','leads','basis',...(pro?['followups','renewalReview']:[])]){
@@ -88,7 +164,7 @@
     }
     function choose(id,details,sessionOnly=false){
       if(!ids.includes(id))return false
-      const previous=current()
+      const previous=current(group)
       const same=previous?.id===id
       const record={...(same?previous:{}),id,ids,pro,sessionOnly,
         renewal:details.renewal||'',auto:details.auto||'unknown',notice:details.auto==='yes'?details.notice??null:null,
@@ -120,5 +196,5 @@
     }
     return journey
   }
-  window.diligenceState={open,resume}
+  window.diligenceState={open,resume,model,summary}
 })()

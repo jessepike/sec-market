@@ -216,7 +216,8 @@
       const j=state.open({suppliers,stage,pro,sample,onFailure})
       const {href,choice}=j
       const top=stage==='shortlist'
-      const context=sample?`Fictional review · ${date(j.today)}`:`Public records · ${date(D.date)}`
+      const context=sample?`Fictional review · ${date(j.today)}`:
+        `Public records · ${date(D.date)}${window.pulseSample?.enabled?' · Fictional contract terms':''}`
       const caption=sample?'Use public suppliers':'Use fictional example'
       const next=`<a data-dd-next class="dd-advance" href="${href('decide')}">${pro?'Review contract terms':'Choose a supplier'} ${icon('arrow')}</a>`
       root.innerHTML=`<div class="dd-page dd-journey">
@@ -266,7 +267,7 @@
         if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j})
         else decision(host,api,j)
       }else if(choice){
-        window.continuityPage(host,{...api,journey:j})
+        window.continuityPage(host,{...api,journey:j,showFollowup:parts.includes('followup')})
       }else {
         host.innerHTML=`<section class="dd-wait"><h2>Which supplier will you ${stage==='monitor'?'monitor':'review for renewal'}?</h2>
           <p>Choose from ${esc(suppliers.map(s=>s.name).join(' or '))} to ${stage==='monitor'?'track changes':'check the notice deadline'}.</p>${next}</section>`

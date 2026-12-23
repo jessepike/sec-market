@@ -4,56 +4,20 @@
   'use strict'
   const count=n=>n+' day'+(n===1?'':'s')
   const known=n=>Number.isInteger(n)&&n>=0
-  const delta=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
   const outcomes={pending:'Pending',renew:'Renew',renegotiate:'Renegotiate',exit:'Exit'}
   const validDate=value=>/^\d{4}-\d\d-\d\d$/.test(value)&&Number.isFinite(Date.parse(value))
   const store=window.pulseWatch
   const opt=(value,label,selected)=>`<option value="${value}"${value===selected?' selected':''}>${label}</option>`
 
-  window.continuityPage=(host,{journey:j,date,link,esc})=>{
+  window.continuityPage=(host,{journey:j,date,link,esc,showFollowup})=>{
     const {sample,pro,today,stage,href,suppliers}=j
     const supplier=suppliers.find(s=>s.id===j.choice.id)
     const {id,name}=supplier
     const renewing=stage==='renew'
     const stamp=d=>validDate(d)?date(d):'Unknown'
     const label=(text,state='yellow')=>window.pulseOverlay.label({label:text,state})
-    const change=id==='sample-a'?{
-      title:'The support lead changes July 1.',
-      source:'Fictional customer letter',
-      then:'The April 12 update kept the existing lead through September.',
-      ask:'Who owns escalations during the support handover?',
-    }:{
-      title:'The lender committed $5M toward the $18M debt maturity.',
-      source:'Fictional financing update',
-      then:'The annual report showed $9M cash and $18M due within a year.',
-      ask:'How will the supplier fund the rest of the debt coming due?',
-    }
-    const events=sample?[{...change,date:'2027-06-08'}]:store.events({ids:[id]}).map(e=>{
-      const item=e.items.find(i=>i.company===id)||e.items[0]
-      return {date:e.date,title:e.title,source:item?.source||'Source',url:item?.url||e.url}
-    }).sort((a,b)=>b.date.localeCompare(a.date))
-
-    // Keep one calculation for the chart, reminder preview and saved brief.
-    function model(){
-      const c=j.choice
-      const plan=store.plan(c.renewal,c,today)
-      const list=c.watchId?store.all().find(l=>l.id===c.watchId&&l.ids.includes(id)):null
-      const m={c,plan,list,days:plan?delta(plan.date,today):null}
-      if(!pro)return m
-      const t=c.terms?.[id]||{}
-      const gap=known(t.days)&&known(c.need)?t.days-c.need:null
-      const fit=gap===null?'Exit window unknown':gap<0?count(-gap)+' short':gap?count(gap)+' to spare':'Exact match'
-      const tasks=(c.tasks||[]).filter(q=>q.ask&&(!q.supplier||q.supplier===id))
-      if(sample||!tasks.length)tasks.unshift({ask:sample?change.ask:'Who will confirm ongoing support and the notice process?',owner:'',due:'',suggested:true})
-      const questions=tasks.map(q=>{
-        const key=JSON.stringify([q.ask,q.owner,q.due])
-        const saved=c.followups?.[key]
-        return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
-      })
-      const reviewKey=JSON.stringify([id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events])
-      const review=c.renewalReview
-      return {...m,t,gap,fit,questions,reviewKey,review,stale:review&&review.reviewKey!==reviewKey}
-    }
+    const model=()=>window.diligenceState.model(j)
+    const {events,change}=model()
 
     function schedule(p,paused=false){
       if(!p)return '<p>Add a renewal date to schedule reminders.</p>'
@@ -170,7 +134,7 @@
 
     function brief(m){
       const {plan:p,c,t,review,questions,fit,stale}=m
-      const lines=[name+' · Renewal review',sample?'Fictional exercise · '+stamp(today):'Private review · '+stamp(today),
+      const lines=[name+' · Renewal review',sample?'Fictional exercise · '+stamp(today):window.pulseSample?.enabled?'Fictional contract terms and decisions · '+stamp(today):'Private review · '+stamp(today),
         'Selection reason · '+(c.rationale||'Unknown'),
         'Renewal · '+stamp(p?.date),'Auto-renews · '+(p?.auto||'Unknown'),
         'Notice by · '+(p?.auto==='no'?'Not applicable':stamp(p?.by)),
@@ -328,5 +292,18 @@
       host.querySelector('[data-download]').onclick=()=>brief(m)
     }
     draw()
+    if(pro&&showFollowup){
+      const index=model().questions.findIndex(q=>!q.done)
+      const task=host.querySelector(`[data-question="${index}"]`)
+      if(task){
+        task.open=true
+        // The outer route restores scroll and focus after the page is built.
+        requestAnimationFrame(()=>{
+          if(!task.isConnected)return
+          task.querySelector('[name=note]').focus({preventScroll:true})
+          task.scrollIntoView({block:'center',behavior:'instant'})
+        })
+      }
+    }
   }
 })()

@@ -1,9 +1,9 @@
-/* Both previews use the same local snapshot. Nothing in it reads or
+/* These previews use the same local snapshot. Nothing in it reads or
    writes the reader's saved data. A reload restores the original scenario. */
 ;(() => {
   'use strict'
   const mode=new URLSearchParams(location.search).get('sample')
-  if(!['1','first'].includes(mode))return
+  if(!['1','first','free','pro'].includes(mode))return
   const through='2026-12-07'
   const list={
     id:'sample-core',name:'Core suppliers',ids:['okta','cyera','sailpoint','s1','fortinet'],
@@ -21,7 +21,7 @@
     ['pulse-2030-visit-v1',JSON.stringify({at:through+'T12:00:00Z',through,
       ids:D.feed.filter(event=>event.date<=through).map(event=>event.id)})]
   ])
-  window.pulseSample={enabled:true,mode,today:D.date,storage:{
+  window.pulseSample={enabled:true,mode:mode==='1'?'free':mode,today:D.date,storage:{
     getItem:key=>records.get(key)??null,
     setItem:(key,value)=>records.set(key,value),
     removeItem:key=>records.delete(key)

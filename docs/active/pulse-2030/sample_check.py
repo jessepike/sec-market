@@ -20,7 +20,7 @@ def replay(page):
     }""")
     original=page.evaluate("pulseWatch.all()")
     page.locator('#settings-opener').click()
-    page.locator('.sample-entry').click()
+    page.locator('.sample-entry[data-preview=free]').click()
     expect(page.locator('.sample-bar')).to_contain_text('Dec 22, 2026')
     assert page.evaluate('pulseWatch.localDay()')=='2026-12-22'
     assert page.evaluate('pulseWatch.all().length')==1

@@ -10,13 +10,17 @@ On the ordinary homepage, a saved draft or supplier decision gives you a **Resum
 
 ## Return to a sample watchlist
 
-Open [the returning visit](index.html?sample=1#home) or choose **Try a returning visit** in Settings. The simulated calendar is December 22, 2026. The previous visit was December 7. **New for you** shows the three new records for Core suppliers. **Full market** shows all 16 records in the 30-day snapshot. These controls also appear for readers with new records in their active list.
+Open [Free](index.html?sample=free#home) or [Pro](index.html?sample=pro#home) from **Try a sample visit** in Settings. Both start with the same five suppliers, activity, alerts and renewal dates. The [original returning link](index.html?sample=1#home) opens Free. The simulated calendar is December 22, 2026. The previous visit was December 7. **New for you** shows the three new records for Core suppliers. **Full market** shows all 16 records in the 30-day snapshot. These controls also appear for readers with new records in their active list.
 
 The watchlist and contract dates are fictional. The sample has three renewals in 90 days. The March 1 Okta renewal has a 60-day notice period, so the notice date is December 31. The four unread alerts include a renewal reminder, two events and a quarterly growth threshold. Reading those alerts leaves the visit comparison intact.
 
-Choose **Review renewal**, then **Security questions for renewal**. Flag the question about Okta’s historical disclosure, then open Watchlists to see the same flag. The fictional gateway advisory illustrates a separate question. These examples stay outside the event feed, alert totals and agent exports.
+In Free, choose **Review renewal**, then **Security questions for renewal**. Flag the question about Okta’s historical disclosure, then open Watchlists to see the same flag. The fictional gateway advisory illustrates a separate question. These examples stay outside the event feed, alert totals and agent exports.
 
-Switching between the two sample visits, replaying, reloading or exiting discards edits to sample watchlists and reviews. The sample uses memory only and leaves normal browser storage alone. Choose **Replay** to restore the starting point or **Exit** to return to your own watchlists.
+In Pro, **Review decision** opens the saved Okta renewal review. The draft terms and dates are fictional. The team needs 45 days to move its data and the draft allows 30. **Review follow-up** opens the question assigned to Procurement for December 28. Record an answer, mark it answered and return to Pulse. The open item disappears. The access gap stays until the applied terms change. **Show activity chart** brings back the same wave as Free.
+
+Record a decision in **Renew** and return to Pulse. Change the notice period or a saved answer and revisit Pulse to see which decision needs another look. Full market hides the contract panel, and only the linked watchlist shows those terms. The normal homepage uses the reader’s saved Pro review when it matches the active list.
+
+Switching samples, replaying, reloading or exiting discards edits to sample watchlists and reviews. The sample uses memory only and leaves normal browser storage alone. Choose **Replay** to restore the starting point or **Exit** to return to your own watchlists.
 
 ## What to try
 
