@@ -52,8 +52,8 @@ write('snapshot.json', JSON.stringify({...snapshotData, about:whole.about, limit
 write('index.md', markdown(whole))
 write('llms.txt', guide())
 
-const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css','watch.css','market.css','performance.css','visit.css','compare.css','diligence.css','terms.css','overlay.css','room.css','continuity.css','security-sample.css','front.css','portfolio.css'].map(read)].join('\n')
-const script = ['const D = ' + json, ...['sample.js',base+'explore.js','pulse.js','market-agent.js','agent.js','overlay.js','watch-store.js','security-sample.js','watch.js','performance.js','market.js','visit.js','compare.js','journey.js','contract-reader.js','contract-match.js','contract-import.js','terms.js','continuity.js','diligence.js','portfolio.js','human.js'].map(read)].join('\n;\n')
+const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css','watch.css','market.css','performance.css','visit.css','compare.css','diligence.css','terms.css','overlay.css','room.css','continuity.css','security-sample.css','front.css','portfolio.css','pair-view.css'].map(read)].join('\n')
+const script = ['const D = ' + json, ...['sample.js',base+'explore.js','pulse.js','market-agent.js','agent.js','overlay.js','watch-store.js','security-sample.js','watch.js','performance.js','market.js','visit.js','compare.js','journey.js','contract-reader.js','contract-match.js','contract-import.js','agreement-pair.js','pair-view.js','terms.js','continuity.js','diligence.js','portfolio.js','human.js'].map(read)].join('\n;\n')
 if (/<\/script/i.test(script) || /<\/style/i.test(styles)) throw Error('Unexpected closing tag')
 new vm.Script(script)
 const document = `<!doctype html>

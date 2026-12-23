@@ -4,6 +4,16 @@ Internal example for May 3, 2027. Both suppliers, all figures, documents and quo
 
 Both security monitoring products passed technical review. The team needs 45 days to move its logs and detection rules. Supplier A generated more cash and has less debt due soon. Supplier B offers enough time to move, but its financing plan needs confirmation.
 
+## Compare both contracts
+
+[Open the two sample contracts](index.html?sample=contracts#diligence/pro/decide/sample-a). The review starts with a 45-day move. Use **Compare exit clauses** to read both excerpts and the proposed request for Supplier A. Select **Read draft** under either supplier to inspect or download the full original. The support update at the end is a separate buyer note.
+
+**Differences** shows the five topics that differ or need confirmation. **All terms** also shows the matching data safeguards. Open any topic to see the potential consequence and a question for the supplier. A missing schedule means the deadline is unknown. The two incident clocks begin at different points, so comparing the hours alone can be misleading.
+
+Select **Add to brief** on any open topic. **Open brief** shows the question with its suggested owner. Use **Edit follow-ups** to change it or set a date. The downloaded brief includes the current differences, source references and your selected questions. These are prompts for the fictional negotiation. Verify each term with the supplier and your reviewers before signing.
+
+Change **Days needed** or use **Edit terms** to try a counteroffer. The comparison recalculates the gap and calendar dates. Changes to an excerpt can require another review. Questions added to the brief are editable copies, so revisit them when the deal changes. No messages go to suppliers. In this preview, **Replay** or a reload restores the original drafts and leaves saved reviews outside the preview alone.
+
 ## Evidence for the decision
 
 | Question | Supplier A | Supplier B |
@@ -20,8 +30,8 @@ Both security monitoring products passed technical review. The team needs 45 day
 | Owner | Due | Question to resolve |
 |---|---|---|
 | Adviser and Finance | May 7 | Can B document committed financing for the debt coming due? |
-| Procurement | May 10 | Will A commit to at least 45 days of access, exportable rules and a deletion schedule? |
-| Legal and the CISO | May 12 | Which incident trigger meets our needs? Confirm notice recipients and delivery instructions in each draft. |
+| Procurement | May 10 | Who at Supplier A can approve changes to the agreement before May 14? |
+| Legal and the CISO | May 12 | Who can sign off on the final notice terms for our team? |
 
 ## Follow the choice into renewal
 

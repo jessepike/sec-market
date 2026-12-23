@@ -232,11 +232,11 @@
       root.innerHTML=`<div class="dd-page dd-journey">
         <header class="dd-head">
           <div class="dd-top">
-            <h1>Supplier due diligence</h1>
+            <h1>${sample&&pro&&stage==='decide'&&view==='contracts'?'Compare contracts':'Supplier due diligence'}</h1>
             <div class="dd-plan"><span>Plan preview</span>
               <nav aria-label="Plan preview">
                 <a data-dd-free href="${href(stage,false)}" ${pro?'':'aria-current="page"'}>Free</a>
-                <a data-dd-pro href="${href(stage,true)}" ${pro?'aria-current="page"':''}>Pro · $20/mo</a>
+                <a data-dd-pro href="${href(stage,true)}" ${pro?'aria-current="page"':''}>Pro<span> · $20/mo</span></a>
               </nav>
             </div>
           </div>
@@ -251,6 +251,7 @@
               <a data-dd-tab="contracts" href="${href('decide')}" ${view==='contracts'?'aria-current="page"':''}>Contracts</a>
               <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
             </nav>`:''}
+            ${pro&&(top||stage==='decide')&&window.pulseSample?.mode!=='contracts'?'<a data-pair-entry href="?sample=contracts#diligence/pro/decide/sample-a">Compare sample contracts</a>':''}
             ${pro&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
           </div>
           ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>

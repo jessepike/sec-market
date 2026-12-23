@@ -180,6 +180,9 @@ def check(page, shots, width):
             assert min(box['height'],box['width']) >= 44, box
     why.press('Enter')
     card.locator('.ho-action').press('Enter')
+    expect(page.locator('[data-pair-note=exit]')).to_be_visible()
+    expect(page.locator('[data-pair-topic=exit] summary')).to_be_focused()
+    page.locator('[data-tr-edit=sample-a]').press('Enter')
     expect(page.locator('#drawer #tr-editor')).to_be_visible()
     page.keyboard.press('Escape')
     page.locator('#tr-need').fill('12')

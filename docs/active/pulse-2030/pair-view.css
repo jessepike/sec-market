@@ -1,0 +1,143 @@
+/* One question and its supporting measure. The drafts below share column order. */
+.dd-page:has([data-pair-view]) {max-width:1120px;padding-top:17px}
+.dd-page:has([data-pair-view]) .dd-head nav.dd-tabs {margin-top:6px}
+.dd-page:has([data-pair-view]) .dd-tools {margin-top:5px}
+.pair-overview {display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.pair-overview .tr-attention .ho-card {margin:0;height:100%}
+.pair-overview .tr-visual {padding:10px 17px}
+.pair-overview .tr-visual h2 {font-size:18px}
+.pair-overview .tr-heading {margin:0}
+.pair-overview .tr-bar {grid-template-columns:102px 1fr 66px 108px;gap:9px;min-height:33px}
+.pair-overview .tr-track {height:10px}
+.pair-overview .tr-company,.pair-overview .tr-bar b {font-size:14px}
+.pair-heading,.pair-head>div,.pair-heading [role=group],.pair-take,.pair-head>div>span {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pair-heading {justify-content:space-between;margin:20px 0 12px}
+.pair-heading [role=group] {gap:3px;padding:3px;border:1px solid var(--line);background:#e9eff8;border-radius:11px}
+.pair-heading button,.pair-head button {min-height:36px;border:0;background:none;color:var(--hp-blue);padding:0;font:600 14px var(--font);cursor:pointer}
+.pair-heading button {border-radius:8px;color:var(--ink-2);padding:6px 12px}
+.pair-heading button span {margin-left:3px;font-variant-numeric:tabular-nums}
+.pair-heading button[aria-pressed=true] {color:var(--hp-blue);background:white;box-shadow:var(--ho-rest)}
+.pair-table {border:1px solid var(--line);background:white;border-radius:14px;--cols:minmax(190px,23%) repeat(2,minmax(0,1fr)) 20px}
+.pair-cols,.tr .pair-row>summary {display:grid;grid-template-columns:var(--cols);align-items:center;gap:18px;padding:10px 18px}
+.pair-head {position:sticky;top:0;z-index:2;background:#f1f5fa;border-radius:14px 14px 0 0;border-bottom:1px solid var(--line);color:var(--ink);font:600 15px/1.35 var(--font)}
+.pair-head>div {gap:0 10px;justify-content:space-between}
+.pair-head>div:first-child {display:block}
+.pair-head small,.pair-row small {display:block;font:500 13px/1.35 var(--font);color:var(--hp-sub);margin-top:2px}
+.pair-row {scroll-margin-top:100px}
+.pair-row+.pair-row {border-top:1px solid var(--line)}
+.tr .pair-row>summary {list-style:none;color:var(--ink-2);font:400 15px/1.4 var(--font);min-height:70px;text-decoration:none}
+.pair-row summary::-webkit-details-marker {display:none}
+.tr .pair-row>summary strong {font-weight:600;color:var(--ink)}
+.pair-row summary svg {color:var(--hp-blue)}
+.pair-row[open] summary svg {transform:rotate(180deg)}
+.pair-row[open] summary,.tr .pair-row summary:hover {background:#f2f7ff}
+.pair-row:last-child:not([open]) summary {border-radius:0 0 14px 14px}
+.pair-row[open] {box-shadow:inset 3px 0 var(--hp-blue)}
+.pair-head button:hover,.pair-heading button:hover {text-decoration:underline}
+.pair-detail {padding:14px 18px 17px}
+.pair-detail h3 {font-size:16px}
+.pair-context,.pair-sources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.pair-context p,.pair-sources p {margin:5px 0 0;color:var(--ink-2)}
+.pair-take {margin-top:10px;color:var(--hp-sub);font-size:14px}
+.pair-take button:disabled {cursor:default;box-shadow:none;color:var(--ink-2)}
+.pair-sources {font-size:14px;margin-top:13px;border-top:1px solid var(--line);padding-top:13px;color:var(--hp-sub)}
+.pair-sources strong {color:var(--ink);display:block}
+.pair-feedback:not(:empty) {padding:10px 0 0;font-size:14px}
+.pair-doc pre {white-space:pre-wrap;font:400 16px/1.6 var(--font);overflow-wrap:anywhere}
+.pair-doc .tr-heading {color:var(--hp-sub);font-size:14px}
+.pair-doc button {min-height:44px;border-radius:10px;padding:7px 12px;background:white;box-shadow:var(--ho-rest);border:1px solid var(--ho-edge)}
+.pair-sr {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.pair-row>summary:focus-visible {outline-offset:-3px!important}
+@media(max-width:1050px){
+ .pair-overview {grid-template-columns:1fr;gap:11px}
+ .pair-overview .tr-visual {display:grid;grid-template-columns:164px 1fr;gap:14px;align-items:center}
+ .pair-overview .tr-bar {grid-template-columns:94px 1fr 64px 106px;gap:7px}
+ .pair-head>div:not(:first-child) {flex-direction:column;align-items:flex-start}
+ .pair-cols,.tr .pair-row>summary {gap:12px;padding:10px 14px}
+ .pair-table {--cols:minmax(135px,23%) repeat(2,minmax(0,1fr)) 18px}
+}
+@media(max-width:725px){
+ .pair-overview .tr-visual {display:block}
+ .pair-heading {margin:14px 0 10px;gap:8px}
+ .pair-heading h2 {font-size:19px}
+ .pair-head button,.pair-heading button,.pair-take :is(a,button),[data-pair-entry] {display:inline-flex;min-height:44px;align-items:center}
+ .pair-heading button {font-size:13px;padding:4px 9px}
+ .pair-heading [role=group] {gap:0;padding:1px}
+ .pair-heading button span {margin-left:6px}
+ .pair-head>div>span {gap:0 10px}
+ .pair-head>div:first-child {display:none}
+ .pair-cols,.tr .pair-row>summary {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:12px;font-size:14px}
+ .pair-cols.pair-head {padding-bottom:0}
+ .pair-head button {font-size:13px}
+ .tr .pair-row>summary {position:relative}
+ .pair-row summary>span:first-child {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px 9px;align-items:baseline;padding-right:19px}
+ .pair-row summary>span:nth-child(3) {border-left:1px solid var(--line);padding-left:7px;margin-left:-7px;align-self:stretch}
+ .pair-row summary>span:nth-child(2) {align-self:stretch}
+ .pair-row summary svg {position:absolute;right:9px;top:13px}
+ .pair-row small {margin:0}
+ .pair-detail {padding:14px;font-size:14px}
+ .pair-context,.pair-sources {grid-template-columns:1fr;gap:14px}
+ .pair-take {gap:4px 10px;margin-top:7px}
+ .pair-take a {font-size:13px}
+ .pair-take .tr-btn {padding:6px 10px}
+ .pair-overview .tr-bar {grid-template-columns:minmax(0,1fr) 105px;gap:4px;padding:5px 0}
+ .pair-overview .tr-track {grid-area:2/1}
+ .pair-overview .tr-gap {grid-area:2/2}
+ .pair-overview .tr-visual {padding:7px 12px}
+ .pair-overview .tr-heading h2 {font-size:16px}
+ .pair-overview .tr-heading input#tr-need {min-height:44px;width:65px}
+ .pair-overview .tr-heading label {gap:6px}
+}
+@media(max-width:375px){
+ .pair-head>div>span {gap:0 6px}
+ .pair-head button {font-size:12px}
+ .pair-row {scroll-margin-top:140px}
+}
+.pair-head button {border-radius:8px;box-shadow:none!important}
+.pair-head button:hover {background:white;box-shadow:var(--ho-lift)!important}
+.dd-plan a[data-dd-pro] {gap:0}
+.dd-page:has([data-pair-view]) .dd-plan a[data-dd-pro] {gap:3px}
+.pair-doc,.pair-doc pre {color:var(--ink)}
+@media(max-width:1050px){
+ .pair-overview .tr-visual {grid-template-columns:186px 1fr}
+ .pair-overview #tr-need {width:64px}
+}
+@media(max-width:700px){
+ .sample-bar:has(.pair-sandbox)>div {flex-wrap:nowrap;width:var(--hp-wide)}
+ .sample-bar .pair-sandbox {width:auto;padding:0}
+ .dd-page:has([data-pair-view]) {padding-top:8px}
+ .dd-page:has([data-pair-view]) .dd-plan {width:auto}
+ .dd-page:has([data-pair-view]) .dd-plan span {display:none}
+ .dd-page:has([data-pair-view]) .dd-top h1 {font-size:clamp(18px,5.6vw,27px)}
+ .dd-page:has([data-pair-view]) .dd-plan a {padding:3px}
+ .dd-page:has([data-pair-view]) .dd-head nav.dd-tabs {margin-top:0}
+ .dd-page:has([data-pair-view]) .dd-tools {gap:0 8px;justify-content:space-between}
+ .dd-page:has([data-pair-view]) .dd-tools b {display:none}
+ .dd-page:has([data-pair-view]) .dd-tools :is(a,button) {font-size:13px}
+ .dd-page:has([data-pair-view]) .dd-tools [data-import-contract] {padding:6px}
+ .dd-page:has([data-pair-view]) .dd-docs {gap:10px}
+ .pair-overview .tr-attention .ho-card {padding-block:9px}
+ .pair-overview .ho-card .ho-copy>.ho-label {margin-bottom:8px}
+ .pair-overview .ho-card .ho-tools .ho-action {margin-top:5px}
+ .pair-overview .tr-heading label {max-width:none}
+ .pair-overview .tr-heading h2 {flex:0 0 auto}
+ .pair-overview .tr-bar {grid-template-columns:86px 1fr 53px 102px;column-gap:6px}
+ .pair-overview .tr-bar b,.pair-overview .tr-company {font-size:13px}
+ .pair-overview .tr-company {gap:3px}
+ .pair-overview .tr-track {grid-area:1/2;height:8px}
+ .pair-overview .tr-gap {grid-area:1/4;font-size:13px}
+ .pair-overview .tr-track em {top:-4px;bottom:-4px}
+ .pair-overview .tr-bar b {grid-area:1/3}
+ .pair-overview .tr-visual {padding-block:4px}
+ .pair-heading {margin:10px 0}
+ .pair-heading h2 {font-size:17px}
+ .pair-heading button {font-size:13px;padding-inline:7px}
+}
+@media(max-width:370px){
+ .pair-overview .tr-bar {grid-template-columns:65px 1fr 49px 96px;column-gap:4px}
+ .pair-overview .tr-bar .tr-company:before {display:none}
+ .pair-overview .tr-bar b,.pair-overview .tr-company,.pair-overview .tr-gap {font-size:12px}
+ .pair-heading {gap:4px}
+ .pair-heading button {font-size:12px;padding-inline:4px}
+ .pair-heading h2 {font-size:15px}
+}

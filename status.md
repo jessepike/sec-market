@@ -18,6 +18,8 @@ Compare the returning [Free](docs/active/pulse-2030/index.html?sample=free#home)
 
 The 25-supplier Pro preview compares a [busy day](docs/active/pulse-2030/index.html?sample=portfolio#home) with a [quiet day](docs/active/pulse-2030/index.html?sample=quiet#home) on the same calendar. Once decisions are recorded, follow-ups answered and alerts read, the homepage shows recent changes and upcoming dates. Dates, assignments and agreements are fictional. [Sample walkthrough](docs/active/pulse-2030/watchlists.md#review-25-suppliers)
 
+[Compare two fictional contracts](docs/active/pulse-2030/index.html?sample=contracts#diligence/pro/decide/sample-a). The comparison opens five differences or unknowns for review. Read both originals, test the migration target and add specific requests to the editable brief. Replay or reload resets the example. [Walkthrough](docs/active/pulse-2030/shortlist-review.md#compare-both-contracts)
+
 The [Pro importer](docs/active/pulse-2030/index.html#diligence/pro/import) accepts nonconfidential examples locally. A reader checks proposed excerpts before applying selected terms to a comparison draft. [Walkthrough and limitations](docs/active/pulse-2030/shortlist-review.md#import-a-draft-agreement)
 
 The separate [admin map](docs/active/pulse-admin/index.html) is a local file outside the reader build. It illustrates publishing with Nov 2 evidence and labeled simulations. It has no live controls. No public site changes or deployment.

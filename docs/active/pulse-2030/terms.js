@@ -6,30 +6,11 @@
   const savedWhere=window.pulseSample?.enabled?'until replay or reload':'in this browser'
   let saveFailed=false
   const colors=['#205dda','#008477','#8148c8','#b75017']
-  const example={
-    'sample-a':{
-      days:15,exit:'Read-only access and log export. Rule export is not specified in the draft.',
-      exitRef:'§12',exitQuote:'15 days of read-only access',
-      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §4',
-      deletion:'Deletion schedule unavailable for review.',
-      incident:'Within 24 hours of confirmed unauthorized access.',incidentRef:'§8',incidentQuote:'after confirming unauthorized access',
-      renewal:'2027-09-30',auto:'yes',notice:90,renewalRef:'§6',
-      support:'Existing support lead through September.',supportRef:'April 12 acquisition update'
-    },
-    'sample-b':{
-      days:60,exit:'Log and rule export in JSON. Includes 20 hours of migration help.',
-      exitRef:'§9',exitQuote:'60 days to export logs and rules in JSON',
-      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §§3–5',
-      deletion:'All copies within 30 days after the export window, with written confirmation.',deletionRef:'Data terms §§3–5',
-      incident:'Within 48 hours of suspected unauthorized access.',incidentRef:'§7',incidentQuote:'after first suspecting unauthorized access',
-      renewal:'2027-09-30',auto:'yes',notice:30,renewalRef:'§5',
-      support:'New operations chief. Support contact unconfirmed.',supportRef:'April 14 leadership announcement'
-    }
-  }
+  const example=window.agreementPair.terms
   const tasks=[
     {supplier:'sample-b',owner:'Adviser and Finance',due:'2027-05-07',ask:'Can B document committed financing for the debt coming due?'},
-    {supplier:'sample-a',owner:'Procurement',due:'2027-05-10',ask:'Will A provide access for the full migration, let us export rules and confirm a deletion schedule?'},
-    {supplier:'',owner:'Legal and the CISO',due:'2027-05-12',ask:'Which incident trigger meets our needs? Confirm how and where to send renewal notices.'}
+    {supplier:'sample-a',owner:'Procurement',due:'2027-05-10',ask:'Who at Supplier A can approve changes to the agreement before May 14?'},
+    {supplier:'',owner:'Legal and the CISO',due:'2027-05-12',ask:'Who can sign off on the final notice terms for our team?'}
   ]
   const topics=[
     ['exit','Exit and portability'],['renewal','Auto-renewal'],['incident','Incident notice'],
@@ -97,8 +78,14 @@
       return 'Renews '+date(p.date)+'. '+(p.by?days(p.notice)+' of notice. Notice by '+date(p.by)+'.':'Notice period unknown.')
     }
     const overlay=window.pulseOverlay
-    const decision=()=>overlay.derive({kind:'contracts',sample,suppliers,terms:state.terms,need:state.need})
-    let review
+    const decision=()=>{
+      const card=overlay.derive({kind:'contracts',sample,suppliers,terms:state.terms,need:state.need})
+      if(pair&&card.command==='exit'&&card.rows.some(r=>r.diff<0))
+        return {...card,action:'Compare exit clauses',command:'matrix'}
+      return card
+    }
+    const pair=sample&&!brief
+    let review,comparison
     const intro=sample?'Fictional review · May 3, 2027':window.pulseSample?.enabled?'Fictional contract terms and decisions · Public supplier records':'Manual review · Use nonconfidential examples only'
     const action=(s,label,cls='')=>`<button type="button" class="tr-btn ${cls}" data-tr-${s}>${label}</button>`
     const label=(c,i)=>`<strong class="tr-company" style="--tr-color:${colors[i]}">${esc(c.name)}</strong>`
@@ -148,15 +135,17 @@
       host.innerHTML=`<section class="tr">
         <div class="tr-status" role="status">${esc(note)}</div>
         ${brief?briefBody():''}
+        ${pair?'<div class="pair-overview">':''}
         <div class="tr-attention" aria-live="polite">${overlay.render(saveFailed?overlay.derive({stopped:true,download:true}):review)}</div>
         <div class="tr-visual">
-          <div class="tr-heading"><h2>Time to move your data</h2>
+          <div class="tr-heading"><h2>${pair?'Exit access':'Time to move your data'}</h2>
             <label>Days needed <input type="number" min="1" max="9999" step="1" id="tr-need" placeholder="Days" value="${state.need??''}"></label></div>
           <div class="tr-bars">${bars()}</div>
-          <span class="tr-hint">Confirm which data and settings you can export during the access period.</span>
+          ${pair?'':'<span class="tr-hint">Confirm which data and settings you can export during the access period.</span>'}
         </div>
+        ${pair?'</div><div data-pair-view></div>':''}
         <div class="tr-tools">
-          <span>${chosen?'Monitoring '+esc(chosen.name):state.tasks.length+' follow-up question'+(state.tasks.length===1?'':'s')}</span>
+          <span data-question-count>${chosen?'Monitoring '+esc(chosen.name):state.tasks.length+' follow-up question'+(state.tasks.length===1?'':'s')}</span>
           <details class="tr-options room-detail">
             <summary>Drafts</summary><div>
             ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
@@ -166,7 +155,7 @@
           ${action('save',saveFailed?'Retry save':has?'Update draft':'Save draft')}
           ${journey?`<button type="button" class="tr-btn tr-primary tr-choose" data-tr-decide ${saveFailed?'disabled':''}>${chosen?'Review decision':'Choose supplier'} →</button>`:''}
         </div>
-        ${matrix()}
+        ${pair?'':matrix()}
         <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay ${savedWhere}. No files are uploaded.</span>
         <a href="${journey?journey.href(brief?'decide':'brief'):'#diligence/pro'+(brief?'':'/brief')}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
       </section>`
@@ -177,12 +166,14 @@
         const observer=new ResizeObserver(()=>{if(grid.isConnected)check();else observer.disconnect()})
         observer.observe(grid)
       }
+      if(pair)comparison=window.pairView(host,{state,esc,panel,drawer,overlay,journey,chosen,label,suppliers})
       const input=host.querySelector('#tr-need')
       input.oninput=()=>{
         state.need=input.validity.valid?parse(input.value):null
         review=decision()
         if(!saveFailed)host.querySelector('.tr-attention').innerHTML=overlay.render(review)
         host.querySelector('.tr-bars').innerHTML=bars()
+        if(pair)comparison.refresh()
         host.querySelector('.tr-status').textContent=input.validity.valid?'':'Enter a whole number from 1 to 9,999.'
       }
     }
@@ -377,6 +368,13 @@
       const lines=['# Supplier decision brief','',intro,'',chosen?'Monitoring '+md(chosen.name)+'. '+md(choice.rationale||'No reason recorded.'):'No supplier selected for monitoring.','',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
       for(const task of state.tasks)lines.push(`- ${md(taskScope(task))} · ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
       if(!state.tasks.length)lines.push('No questions entered.')
+      if(sample){
+        lines.push('','## Contract differences for review','')
+        for(const row of window.agreementPair.compare(state)){
+          if(row.kind==='same')continue
+          lines.push('### '+md(row.title)+' · '+md(row.label),'', 'Supplier A · '+md(row.a),'Supplier B · '+md(row.b),'',md(row.impact),'')
+        }
+      }
       for(const c of suppliers){
         const v=t(c.id)
         lines.push('','## '+md(c.name),'')
@@ -399,7 +397,10 @@
       if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
       if(b.dataset.ho==='target')host.querySelector('#tr-need').focus()
       else if(b.dataset.ho==='exit')edit(suppliers.find(c=>c.id===review.id))
-      else if(b.dataset.ho==='matrix')host.querySelector('.tr-grid').focus()
+      else if(b.dataset.ho==='matrix'){
+        if(pair)comparison.show('exit')
+        else host.querySelector('.tr-grid').focus()
+      }
       else if(has('edit'))edit(suppliers.find(c=>c.id===b.dataset.trEdit))
       else if(has('actions'))editTasks()
       else if(has('decide')&&!saveFailed)chooseSupplier()

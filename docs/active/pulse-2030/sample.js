@@ -3,7 +3,7 @@
 ;(() => {
   'use strict'
   const mode=new URLSearchParams(location.search).get('sample')
-  if(!['1','first','free','pro','portfolio','quiet'].includes(mode))return
+  if(!['1','first','free','pro','portfolio','quiet','contracts'].includes(mode))return
   const through='2026-12-07'
   let list={
     id:'sample-core',name:'Core suppliers',ids:['okta','cyera','sailpoint','s1','fortinet'],
@@ -96,7 +96,7 @@
     })
   }
   const drafts=['portfolio','quiet'].includes(mode)?portfolio():null
-  const records=new Map(mode==='first'?[]:[
+  const records=new Map(['first','contracts'].includes(mode)?[]:[
     ['pulse-2030-watch-v1',JSON.stringify({lists:[list],selected:list.id})],
     ['pulse-2030-visit-v1',JSON.stringify({at:through+'T12:00:00Z',through,
       ids:D.feed.filter(event=>event.date<=through).map(event=>event.id)})]

@@ -3530,6 +3530,150 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
   .port-rest summary {position:absolute;top:19px;right:16px;margin:0}
 }
 
+/* One question and its supporting measure. The drafts below share column order. */
+.dd-page:has([data-pair-view]) {max-width:1120px;padding-top:17px}
+.dd-page:has([data-pair-view]) .dd-head nav.dd-tabs {margin-top:6px}
+.dd-page:has([data-pair-view]) .dd-tools {margin-top:5px}
+.pair-overview {display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.pair-overview .tr-attention .ho-card {margin:0;height:100%}
+.pair-overview .tr-visual {padding:10px 17px}
+.pair-overview .tr-visual h2 {font-size:18px}
+.pair-overview .tr-heading {margin:0}
+.pair-overview .tr-bar {grid-template-columns:102px 1fr 66px 108px;gap:9px;min-height:33px}
+.pair-overview .tr-track {height:10px}
+.pair-overview .tr-company,.pair-overview .tr-bar b {font-size:14px}
+.pair-heading,.pair-head>div,.pair-heading [role=group],.pair-take,.pair-head>div>span {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pair-heading {justify-content:space-between;margin:20px 0 12px}
+.pair-heading [role=group] {gap:3px;padding:3px;border:1px solid var(--line);background:#e9eff8;border-radius:11px}
+.pair-heading button,.pair-head button {min-height:36px;border:0;background:none;color:var(--hp-blue);padding:0;font:600 14px var(--font);cursor:pointer}
+.pair-heading button {border-radius:8px;color:var(--ink-2);padding:6px 12px}
+.pair-heading button span {margin-left:3px;font-variant-numeric:tabular-nums}
+.pair-heading button[aria-pressed=true] {color:var(--hp-blue);background:white;box-shadow:var(--ho-rest)}
+.pair-table {border:1px solid var(--line);background:white;border-radius:14px;--cols:minmax(190px,23%) repeat(2,minmax(0,1fr)) 20px}
+.pair-cols,.tr .pair-row>summary {display:grid;grid-template-columns:var(--cols);align-items:center;gap:18px;padding:10px 18px}
+.pair-head {position:sticky;top:0;z-index:2;background:#f1f5fa;border-radius:14px 14px 0 0;border-bottom:1px solid var(--line);color:var(--ink);font:600 15px/1.35 var(--font)}
+.pair-head>div {gap:0 10px;justify-content:space-between}
+.pair-head>div:first-child {display:block}
+.pair-head small,.pair-row small {display:block;font:500 13px/1.35 var(--font);color:var(--hp-sub);margin-top:2px}
+.pair-row {scroll-margin-top:100px}
+.pair-row+.pair-row {border-top:1px solid var(--line)}
+.tr .pair-row>summary {list-style:none;color:var(--ink-2);font:400 15px/1.4 var(--font);min-height:70px;text-decoration:none}
+.pair-row summary::-webkit-details-marker {display:none}
+.tr .pair-row>summary strong {font-weight:600;color:var(--ink)}
+.pair-row summary svg {color:var(--hp-blue)}
+.pair-row[open] summary svg {transform:rotate(180deg)}
+.pair-row[open] summary,.tr .pair-row summary:hover {background:#f2f7ff}
+.pair-row:last-child:not([open]) summary {border-radius:0 0 14px 14px}
+.pair-row[open] {box-shadow:inset 3px 0 var(--hp-blue)}
+.pair-head button:hover,.pair-heading button:hover {text-decoration:underline}
+.pair-detail {padding:14px 18px 17px}
+.pair-detail h3 {font-size:16px}
+.pair-context,.pair-sources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.pair-context p,.pair-sources p {margin:5px 0 0;color:var(--ink-2)}
+.pair-take {margin-top:10px;color:var(--hp-sub);font-size:14px}
+.pair-take button:disabled {cursor:default;box-shadow:none;color:var(--ink-2)}
+.pair-sources {font-size:14px;margin-top:13px;border-top:1px solid var(--line);padding-top:13px;color:var(--hp-sub)}
+.pair-sources strong {color:var(--ink);display:block}
+.pair-feedback:not(:empty) {padding:10px 0 0;font-size:14px}
+.pair-doc pre {white-space:pre-wrap;font:400 16px/1.6 var(--font);overflow-wrap:anywhere}
+.pair-doc .tr-heading {color:var(--hp-sub);font-size:14px}
+.pair-doc button {min-height:44px;border-radius:10px;padding:7px 12px;background:white;box-shadow:var(--ho-rest);border:1px solid var(--ho-edge)}
+.pair-sr {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.pair-row>summary:focus-visible {outline-offset:-3px!important}
+@media(max-width:1050px){
+ .pair-overview {grid-template-columns:1fr;gap:11px}
+ .pair-overview .tr-visual {display:grid;grid-template-columns:164px 1fr;gap:14px;align-items:center}
+ .pair-overview .tr-bar {grid-template-columns:94px 1fr 64px 106px;gap:7px}
+ .pair-head>div:not(:first-child) {flex-direction:column;align-items:flex-start}
+ .pair-cols,.tr .pair-row>summary {gap:12px;padding:10px 14px}
+ .pair-table {--cols:minmax(135px,23%) repeat(2,minmax(0,1fr)) 18px}
+}
+@media(max-width:725px){
+ .pair-overview .tr-visual {display:block}
+ .pair-heading {margin:14px 0 10px;gap:8px}
+ .pair-heading h2 {font-size:19px}
+ .pair-head button,.pair-heading button,.pair-take :is(a,button),[data-pair-entry] {display:inline-flex;min-height:44px;align-items:center}
+ .pair-heading button {font-size:13px;padding:4px 9px}
+ .pair-heading [role=group] {gap:0;padding:1px}
+ .pair-heading button span {margin-left:6px}
+ .pair-head>div>span {gap:0 10px}
+ .pair-head>div:first-child {display:none}
+ .pair-cols,.tr .pair-row>summary {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:12px;font-size:14px}
+ .pair-cols.pair-head {padding-bottom:0}
+ .pair-head button {font-size:13px}
+ .tr .pair-row>summary {position:relative}
+ .pair-row summary>span:first-child {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px 9px;align-items:baseline;padding-right:19px}
+ .pair-row summary>span:nth-child(3) {border-left:1px solid var(--line);padding-left:7px;margin-left:-7px;align-self:stretch}
+ .pair-row summary>span:nth-child(2) {align-self:stretch}
+ .pair-row summary svg {position:absolute;right:9px;top:13px}
+ .pair-row small {margin:0}
+ .pair-detail {padding:14px;font-size:14px}
+ .pair-context,.pair-sources {grid-template-columns:1fr;gap:14px}
+ .pair-take {gap:4px 10px;margin-top:7px}
+ .pair-take a {font-size:13px}
+ .pair-take .tr-btn {padding:6px 10px}
+ .pair-overview .tr-bar {grid-template-columns:minmax(0,1fr) 105px;gap:4px;padding:5px 0}
+ .pair-overview .tr-track {grid-area:2/1}
+ .pair-overview .tr-gap {grid-area:2/2}
+ .pair-overview .tr-visual {padding:7px 12px}
+ .pair-overview .tr-heading h2 {font-size:16px}
+ .pair-overview .tr-heading input#tr-need {min-height:44px;width:65px}
+ .pair-overview .tr-heading label {gap:6px}
+}
+@media(max-width:375px){
+ .pair-head>div>span {gap:0 6px}
+ .pair-head button {font-size:12px}
+ .pair-row {scroll-margin-top:140px}
+}
+.pair-head button {border-radius:8px;box-shadow:none!important}
+.pair-head button:hover {background:white;box-shadow:var(--ho-lift)!important}
+.dd-plan a[data-dd-pro] {gap:0}
+.dd-page:has([data-pair-view]) .dd-plan a[data-dd-pro] {gap:3px}
+.pair-doc,.pair-doc pre {color:var(--ink)}
+@media(max-width:1050px){
+ .pair-overview .tr-visual {grid-template-columns:186px 1fr}
+ .pair-overview #tr-need {width:64px}
+}
+@media(max-width:700px){
+ .sample-bar:has(.pair-sandbox)>div {flex-wrap:nowrap;width:var(--hp-wide)}
+ .sample-bar .pair-sandbox {width:auto;padding:0}
+ .dd-page:has([data-pair-view]) {padding-top:8px}
+ .dd-page:has([data-pair-view]) .dd-plan {width:auto}
+ .dd-page:has([data-pair-view]) .dd-plan span {display:none}
+ .dd-page:has([data-pair-view]) .dd-top h1 {font-size:clamp(18px,5.6vw,27px)}
+ .dd-page:has([data-pair-view]) .dd-plan a {padding:3px}
+ .dd-page:has([data-pair-view]) .dd-head nav.dd-tabs {margin-top:0}
+ .dd-page:has([data-pair-view]) .dd-tools {gap:0 8px;justify-content:space-between}
+ .dd-page:has([data-pair-view]) .dd-tools b {display:none}
+ .dd-page:has([data-pair-view]) .dd-tools :is(a,button) {font-size:13px}
+ .dd-page:has([data-pair-view]) .dd-tools [data-import-contract] {padding:6px}
+ .dd-page:has([data-pair-view]) .dd-docs {gap:10px}
+ .pair-overview .tr-attention .ho-card {padding-block:9px}
+ .pair-overview .ho-card .ho-copy>.ho-label {margin-bottom:8px}
+ .pair-overview .ho-card .ho-tools .ho-action {margin-top:5px}
+ .pair-overview .tr-heading label {max-width:none}
+ .pair-overview .tr-heading h2 {flex:0 0 auto}
+ .pair-overview .tr-bar {grid-template-columns:86px 1fr 53px 102px;column-gap:6px}
+ .pair-overview .tr-bar b,.pair-overview .tr-company {font-size:13px}
+ .pair-overview .tr-company {gap:3px}
+ .pair-overview .tr-track {grid-area:1/2;height:8px}
+ .pair-overview .tr-gap {grid-area:1/4;font-size:13px}
+ .pair-overview .tr-track em {top:-4px;bottom:-4px}
+ .pair-overview .tr-bar b {grid-area:1/3}
+ .pair-overview .tr-visual {padding-block:4px}
+ .pair-heading {margin:10px 0}
+ .pair-heading h2 {font-size:17px}
+ .pair-heading button {font-size:13px;padding-inline:7px}
+}
+@media(max-width:370px){
+ .pair-overview .tr-bar {grid-template-columns:65px 1fr 49px 96px;column-gap:4px}
+ .pair-overview .tr-bar .tr-company:before {display:none}
+ .pair-overview .tr-bar b,.pair-overview .tr-company,.pair-overview .tr-gap {font-size:12px}
+ .pair-heading {gap:4px}
+ .pair-heading button {font-size:12px;padding-inline:4px}
+ .pair-heading h2 {font-size:15px}
+}
+
 </style>
 </head>
 <body>
@@ -3543,7 +3687,7 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
 ;(() => {
   'use strict'
   const mode=new URLSearchParams(location.search).get('sample')
-  if(!['1','first','free','pro','portfolio','quiet'].includes(mode))return
+  if(!['1','first','free','pro','portfolio','quiet','contracts'].includes(mode))return
   const through='2026-12-07'
   let list={
     id:'sample-core',name:'Core suppliers',ids:['okta','cyera','sailpoint','s1','fortinet'],
@@ -3636,7 +3780,7 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
     })
   }
   const drafts=['portfolio','quiet'].includes(mode)?portfolio():null
-  const records=new Map(mode==='first'?[]:[
+  const records=new Map(['first','contracts'].includes(mode)?[]:[
     ['pulse-2030-watch-v1',JSON.stringify({lists:[list],selected:list.id})],
     ['pulse-2030-visit-v1',JSON.stringify({at:through+'T12:00:00Z',through,
       ids:D.feed.filter(event=>event.date<=through).map(event=>event.id)})]
@@ -6543,6 +6687,313 @@ Credit ${attribution}.
 })()
 
 ;
+// The original drafts never change. A review gets a copy and can replace individual terms.
+;(() => {
+  'use strict'
+  const A='sample-a', B='sample-b'
+  const safeguards='The supplier may use customer data only to provide this service and must encrypt it at rest.'
+  const renewal=notice=>'The agreement automatically renews on September 30, 2027 for one year unless either party gives the other at least '+notice+' calendar days of written notice of nonrenewal. Notice must arrive by the deadline.'
+  const erase='Within 30 days after the export window closes, Supplier B must delete all copies, including backups, and confirm deletion in writing.'
+  const updates={
+    [A]:'The existing support lead will stay through September.',
+    [B]:'A new operations chief has been appointed. The support contact remains unconfirmed.'
+  }
+  const terms={
+    [A]:{
+      days:15,exit:'Read-only access and log export. Rule export is not specified in the draft.',
+      exitRef:'§12',exitQuote:'15 days of read-only access',
+      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §4',dataQuote:safeguards,
+      deletion:'Deletion schedule unavailable for review.',
+      incident:'Within 24 hours of confirmed unauthorized access.',incidentRef:'§8',incidentQuote:'after confirming unauthorized access',
+      renewal:'2027-09-30',auto:'yes',notice:90,renewalRef:'§6',renewalQuote:renewal(90),
+      support:'Existing support lead through September.',supportRef:'April 12 acquisition update',supportQuote:updates[A]
+    },
+    [B]:{
+      days:60,exit:'Log and rule export in JSON. Includes 20 hours of migration help.',
+      exitRef:'§9',exitQuote:'60 days to export logs and rules in JSON',
+      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §§3–5',dataQuote:safeguards,
+      deletion:'All copies within 30 days after the export window, with written confirmation.',
+      deletionRef:'Data terms §§3–5',deletionQuote:erase,
+      incident:'Within 48 hours of suspected unauthorized access.',incidentRef:'§7',incidentQuote:'after first suspecting unauthorized access',
+      renewal:'2027-09-30',auto:'yes',notice:30,renewalRef:'§5',renewalQuote:renewal(30),
+      support:'New operations chief. Support contact unconfirmed.',supportRef:'April 14 leadership announcement',supportQuote:updates[B]
+    }
+  }
+  const scope='§1 Service. The supplier will collect security logs, run customer detection rules and display alerts for the customer’s security team.'
+  const fees='§2 Subscription. The customer will pay $8,000 monthly for up to 50 named users. Invoices are due within 30 days of receipt.'
+  const privacy='Each party will limit access to confidential information to personnel who need it to perform this agreement. This duty continues after the agreement ends.'
+  const start='The subscription starts June 1, 2027. The initial term runs through September 29, 2027.'
+  const breach='Either party may end the agreement if the other party fails to correct a material default within 30 days of written notice.'
+  const signatures='For the customer ____________________     For the supplier ____________________'
+  const note=id=>'Separate buyer note · Outside the agreement\n'+terms[id].supportRef+' · 2027\n'+updates[id]
+  const documents={
+    [A]:[
+      'Supplier A · Security monitoring agreement\nFictional draft for Example Customer · May 3, 2027',
+      scope,fees,
+      '§3 Customer duties. The customer will authorize users and configure log sources.',
+      '§4 Confidentiality. '+privacy,
+      '§5 Term. '+start,
+      '§6 Renewal. '+terms[A].renewalQuote,
+      '§7 Support. Supplier A will accept requests through its portal around the clock and respond to critical outages within one hour.',
+      '§8 Incident notice. Supplier A will notify the customer within 24 hours '+terms[A].incidentQuote+' to the customer’s records.',
+      '§9 Ownership. The customer retains its rights to submitted records and detection rules.',
+      '§10 Termination. '+breach,
+      '§11 Agreement. The data terms below form part of this agreement. Changes require a written amendment signed by both parties.',
+      '§12 Exit. After termination or expiry, the customer has '+terms[A].exitQuote+' to the service and may export its logs during that time.',
+      'Data terms §4. '+safeguards,
+      signatures,note(A)
+    ].join('\n\n'),
+    [B]:[
+      'Supplier B · Security monitoring agreement\nFictional draft for Example Customer · May 3, 2027',
+      scope,fees,
+      '§3 Access and ownership. The customer authorizes its users and retains its rights to submitted records and detection rules.',
+      '§4 Term. '+start,
+      '§5 Renewal. '+terms[B].renewalQuote,
+      '§6 Support. Supplier B will accept requests through its portal around the clock and respond to critical outages within one hour.',
+      '§7 Incident notice. Supplier B will notify the customer within 48 hours '+terms[B].incidentQuote+' to the customer’s records.',
+      '§8 Termination. '+breach,
+      '§9 Exit. After termination or expiry, the customer has '+terms[B].exitQuote+'. The subscription price includes 20 hours of migration help.',
+      '§10 Confidentiality. '+privacy,
+      '§11 Agreement. The data terms below form part of this agreement. Changes require a written amendment signed by both parties.',
+      'Data terms §3. These terms apply to records held by Supplier B and its service providers.',
+      'Data terms §4. '+safeguards,
+      'Data terms §5. '+erase,
+      signatures,note(B)
+    ].join('\n\n')
+  }
+  const valid=n=>Number.isInteger(n)&&n>=0&&n<=9999
+  const days=n=>n+' day'+(n===1?'':'s')
+  const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+  const ids=[A,B]
+  const unchanged=(v,id,key)=>!v[key+'Edited']&&!v[key+'Imported']&&
+    [key,key+'Ref',key+'Quote',...(key==='exit'?['days']:key==='renewal'?['auto','notice']:[])]
+      .every(k=>(v[k]??'')===(terms[id][k]??''))
+  function compare(state){
+    const pair=ids.map(id=>state.terms[id]||{})
+    const original=key=>pair.every((v,i)=>unchanged(v,ids[i],key))
+    const need=state.need
+    function exit(){
+      const values=pair.map((v,i)=>{
+        const window=valid(v.days)?days(v.days):'Unknown access period'
+        const detail=unchanged(v,ids[i],'exit')?
+          (i?'Logs and rules in JSON, up to 20 hours of help':'Log export included. Rule export unknown'):v.exit
+        return [window,detail].filter(Boolean).join(' · ')
+      })
+      const base={key:'exit',title:'Exit and portability',owner:'Procurement',a:values[0],b:values[1],supplier:''}
+      if(!valid(need)||!need)return {...base,kind:'unknown',label:'Target unknown',
+        impact:'The team needs a migration estimate to check both access periods.',
+        ask:'How many days will it take to move and test the logs and detection rules?'}
+      const gaps=pair.map((v,i)=>({id:ids[i],name:i?'B':'A',gap:valid(v.days)?need-v.days:null})).filter(r=>r.gap>0)
+      if(gaps.length)return {...base,kind:'gap',supplier:gaps.length===1?gaps[0].id:'',
+        label:days(Math.max(...gaps.map(r=>r.gap)))+' short',
+        impact:gaps.map(r=>'Supplier '+r.name+' falls '+days(r.gap)+' short').join('. ')+'. Access could end before the move is complete.',
+        ask:'Will you provide at least '+days(need)+' of access after exit and let us export logs and detection rules in a usable format?'}
+      const unknown=pair.some(v=>!valid(v.days)||!v.exitRef||!v.exit)
+      const same=!unknown&&pair[0].days===pair[1].days&&pair[0].exit===pair[1].exit
+      return {...base,kind:unknown?'unknown':same?'same':'different',label:unknown?'Check terms':same?'Same terms':'Different terms',
+        impact:unknown?'An access period or its supporting clause is missing.':original('exit')?
+          'Both windows cover the move. Only Supplier B explicitly includes detection rules.':'Both access periods meet the target. Check which records can be moved.',
+        ask:'Will you confirm the export formats and let us test a migration before signing?'}
+    }
+    function renew(){
+      const plans=pair.map(v=>window.pulseWatch.plan(v.renewal,v))
+      const values=plans.map(p=>p?.by?days(p.notice)+' · Notice by '+fmt(p.by):
+        !p?'Unknown date':p.auto==='no'?'Ends '+fmt(p.date)+' · No auto-renewal':fmt(p.date)+' · Notice unknown')
+      const base={key:'renewal',title:'Auto-renewal',owner:'Procurement',supplier:'',a:values[0],b:values[1]}
+      if(plans.some((p,i)=>!p||!pair[i].renewalRef||(!p.by&&p.auto!=='no')))
+        return {...base,kind:'unknown',label:'Check dates',impact:'A deadline cannot be confirmed from the available dates and references.',
+          ask:'Will you confirm the end date, any automatic renewal and the deadline for written notice?'}
+      const [a,b]=plans
+      const delta=a.by&&b.by?(Date.parse(a.by)-Date.parse(b.by))/86400000:0
+      const same=a.date===b.date&&a.auto===b.auto&&a.notice===b.notice
+      const earlier=delta<0?'A':'B'
+      return {...base,kind:same?'same':'different',label:delta?days(Math.abs(delta))+' apart':same?'Same dates':'Different terms',
+        impact:delta?'Supplier '+earlier+' requires notice '+days(Math.abs(delta))+' earlier. Waiting until the later deadline could lock in another term.':
+          same?'The end date and renewal settings match. Check the delivery instructions in both drafts.':'The end dates or renewal conditions differ. Check each timeline separately.',
+        ask:original('renewal')?'Will Supplier A accept 30 days of notice and specify the delivery address and proof of receipt?':
+          'Will you confirm the notice method and recipient in writing?',supplier:original('renewal')?A:''}
+    }
+    function topic(key,title,owner,details){
+      const base={key,title,owner,supplier:''}
+      if(original(key))return {...base,...details}
+      // Manual edits and imports are never assessed using the old draft’s wording.
+      const values=pair.map(v=>v[key]?.trim()||'Unknown')
+      const unknown=pair.some(v=>!v[key]?.trim()||!v[key+'Ref']?.trim())
+      const same=!unknown&&values[0]===values[1]
+      return {...base,a:values[0],b:values[1],kind:unknown?'unknown':same?'same':'different',
+        label:unknown?'Check source':same?'Same wording':'Review changes',
+        impact:'The draft has changed. Check the current wording and references before relying on this comparison.',
+        ask:'Will you confirm the scope and timing of the revised '+title.toLowerCase()+' terms in writing?'}
+    }
+    return [
+      exit(),
+      topic('deletion','Data deletion','Privacy',{
+        kind:'unknown',label:'Timing unknown',supplier:A,
+        a:'Unknown · No deletion schedule supplied',b:'All copies, including backups, within 30 days after export access ends',
+        impact:'Supplier A gives no date for removing records. Copies could remain after the service ends.',
+        ask:'Will you delete all copies, including backups, within 30 days after export access ends and confirm in writing?'}),
+      topic('incident','Incident notice','Security',{
+        kind:'different',label:'Different triggers',
+        a:'24 hours after confirmation',b:'48 hours after first suspicion',
+        impact:'Confirmation can take time. A 24-hour clock that starts later could delay the first warning.',
+        ask:'Will you notify us within 24 hours of first suspicion and send updates while you investigate?'}),
+      renew(),
+      topic('support','Support continuity','IT',{
+        kind:'unknown',label:'Owner unknown',
+        a:'Current lead through September, per acquisition update',b:'New operations chief · Support lead unknown',
+        impact:'Supplier A (§7) and Supplier B (§6) promise a one-hour response to critical outages. Neither names an escalation owner.',
+        ask:'Will you name a primary escalation contact and backup, and tell us before either changes?'}),
+      topic('data','Data use and security','Privacy',{
+        kind:'same',label:'Same use and encryption',a:terms[A].data,b:terms[B].data,
+        impact:'Both drafts limit use to service delivery and require encryption at rest.',
+        ask:'Will you confirm that the same limits apply to every service provider handling our records?'})
+    ]
+  }
+  // Use the exact source paragraphs when a reader opens an original term.
+  const clauses=Object.fromEntries(ids.map(id=>{
+    const paragraphs=documents[id].split('\n\n')
+    const rows=['exit','renewal','incident','data','deletion','support'].map(key=>{
+      const quote=terms[id][key+'Quote']
+      return [key,quote?paragraphs.find(p=>p.includes(quote)):'']
+    })
+    return [id,Object.fromEntries(rows)]
+  }))
+  window.agreementPair={terms,documents,compare,clauses,unchanged}
+})()
+
+;
+// Both columns refer to the current draft. The source documents remain available separately.
+;(() => {
+  'use strict'
+  window.pairView=(host,{state,esc,panel,drawer,overlay,journey,chosen,label,suppliers})=>{
+    const pair=window.agreementPair
+    const root=host.querySelector('[data-pair-view]')
+    const brief=journey.href('brief')
+    const names=new Map(suppliers.map(c=>[c.id,c.name]))
+    const arrows='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 7 5 5 5-5"/></svg>'
+    const action=(key,value,text,desc)=>`<button type="button" data-${key}="${esc(value)}" aria-label="${esc(desc)}">${text}</button>`
+    const head=(c,i)=>`<div>${label(c,i)}<span>${action('pair-doc',c.id,'Read draft','Read original draft for '+c.name)}
+      ${action('tr-edit',c.id,'Edit terms','Edit terms for '+c.name)}</span></div>`
+    root.innerHTML=`<div class="pair-heading">
+        <h2>Before you sign</h2>
+        <div role="group" aria-label="Topics to compare">
+          <button data-pair-filter="different">Differences <span></span></button>
+          <button data-pair-filter="all">All terms <span></span></button>
+        </div>
+      </div>
+      <div class="pair-table">
+        <div class="pair-cols pair-head">
+          <div>Topic <small>Select to review risks and requests</small></div>
+          ${suppliers.map(head).join('')}
+        </div>
+        <div class="pair-body"></div>
+      </div>`
+    const find=s=>root.querySelector(s)
+    const body=find('.pair-body')
+    let rows,filter='different'
+    function source({id,name},key){
+      const term=state.terms[id]
+      const original=pair.unchanged(term,id,key)
+      const quote=original?pair.clauses[id][key]:term[key+'Quote']
+      const ref=term[key+'Ref']
+      const note=original?'':term[key+'Imported']?'Imported excerpt':'Edited draft'
+      const source=[note,ref].filter(Boolean).join(' · ')
+      return `<div><strong>${esc(name)}</strong> ${esc(source||'Source unknown')}
+        <p>${quote?`<q>${esc(quote)}</q>`:'No excerpt available.'}</p></div>`
+    }
+    const inBrief=row=>state.tasks.some(t=>t.ask===row.ask&&t.supplier===row.supplier)
+    function detail(row){
+      const {key,ask,impact,supplier,owner}=row
+      const scope=names.get(supplier)||'Both suppliers'
+      return `<div data-pair-note="${key}" class="pair-detail">
+        <div class="pair-context">
+          <div><h3>${row.kind==='same'?'What matches':'Why it matters'}</h3><p>${esc(impact)}</p></div>
+          <div><h3>Ask ${esc(!supplier?'both suppliers':scope)}</h3><p>${esc(ask)}</p>
+          <div class="pair-take"><span>${esc(owner)}</span>
+            <button class="tr-btn" type="button" data-pair-add="${key}" ${inBrief(row)?'disabled':''}>${inBrief(row)?'Added to brief':'Add to brief'}</button>
+            <a href="${brief}">Open brief →</a></div></div>
+        </div>
+        <div class="pair-sources">${suppliers.map(c=>source(c,key)).join('')}</div>
+        <div class="pair-feedback" role="status"></div>
+      </div>`
+    }
+    function cell(value,key,i){
+      const id=suppliers[i].id
+      const v=state.terms[id]
+      const caption=v[key+'Imported']?'Imported':v[key+'Edited']?'Edited':''
+      const deadline=key==='renewal'&&window.pulseWatch.plan(v.renewal,v)?.by
+      return `<span ${deadline?'data-tr-deadline="'+id+'"':''}><span class="pair-sr">${esc(names.get(id))} · </span>${esc(value)}${caption?'<small>'+caption+'</small>':''}</span>`
+    }
+    function item(row,open){
+      const {key,title,kind,label,a,b}=row
+      const signal=['gap','unknown'].includes(kind)?overlay.label({state:'yellow',label}):esc(label)
+      return `<details class="pair-row" data-pair-topic="${key}" data-kind="${kind}" ${open?'open':''}>
+        <summary class="pair-cols">
+          <span><strong>${esc(title)}</strong><small>${signal}</small></span>
+          ${cell(a,key,0)}${cell(b,key,1)}${arrows}
+        </summary>${detail(row)}</details>`
+    }
+    function refresh(){
+      rows=pair.compare(state)
+      const open=new Set([...body.querySelectorAll('details[open]')].map(el=>el.dataset.pairTopic))
+      const differences=rows.filter(row=>row.kind!=='same')
+      for(const button of root.querySelectorAll('[data-pair-filter]')){
+        const name=button.dataset.pairFilter
+        button.setAttribute('aria-pressed',String(filter===name))
+        button.querySelector('span').textContent=name==='all'?rows.length:differences.length
+      }
+      const display=filter==='all'?rows:differences
+      body.innerHTML=display.map(row=>item(row,open.has(row.key))).join('')||'<p>All listed terms match. Select All terms to review the wording.</p>'
+    }
+    function show(key){
+      if(!find('[data-pair-topic="'+key+'"]')){
+        filter='all'
+        refresh()
+      }
+      const section=find('[data-pair-topic="'+key+'"]')
+      section.open=true
+      section.querySelector('summary').focus({preventScroll:true})
+      section.style.scrollMarginTop=(find('.pair-head').offsetHeight+4)+'px'
+      section.scrollIntoView({block:'start'})
+    }
+    function documentView(id){
+      const text=pair.documents[id]
+      panel(names.get(id)+' · Original draft',`<div class="pair-doc"><div class="tr-heading"><p>Original wording. Your comparison edits stay separate.</p>
+        <button data-pair-download class="tr-btn">Download text</button></div><pre>${esc(text)}</pre></div>`)
+      drawer.querySelector('[data-pair-download]').onclick=()=>{
+        const a=document.createElement('a')
+        a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+        a.download='supplier-'+id.slice(-1)+'-draft.txt'
+        a.click()
+        setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+      }
+    }
+    root.onclick=e=>{
+      const b=e.target.closest('button')
+      if(!b)return
+      const {pairFilter,pairDoc,pairAdd}=b.dataset
+      if(pairFilter){
+        filter=pairFilter
+        refresh()
+      }else if(pairDoc)documentView(pairDoc)
+      else if(pairAdd){
+        const row=rows.find(r=>r.key===pairAdd)
+        if(!row||inBrief(row))return
+        state.tasks.push({supplier:row.supplier,ask:row.ask,owner:row.owner,due:''})
+        b.textContent='Added to brief'
+        b.disabled=true
+        const message=b.closest('.pair-detail').querySelector('.pair-feedback')
+        message.textContent='Question added to this draft. Edit the owner and due date in the decision brief.'
+        b.nextElementSibling.focus({preventScroll:true})
+        if(!chosen)host.querySelector('[data-question-count]').textContent=state.tasks.length+' follow-up questions'
+      }
+    }
+    refresh()
+    return {refresh,show}
+  }
+})()
+
+;
 // Private draft values are never attached to D, the shared brief or the agent view.
 ;(() => {
   'use strict'
@@ -6551,30 +7002,11 @@ Credit ${attribution}.
   const savedWhere=window.pulseSample?.enabled?'until replay or reload':'in this browser'
   let saveFailed=false
   const colors=['#205dda','#008477','#8148c8','#b75017']
-  const example={
-    'sample-a':{
-      days:15,exit:'Read-only access and log export. Rule export is not specified in the draft.',
-      exitRef:'§12',exitQuote:'15 days of read-only access',
-      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §4',
-      deletion:'Deletion schedule unavailable for review.',
-      incident:'Within 24 hours of confirmed unauthorized access.',incidentRef:'§8',incidentQuote:'after confirming unauthorized access',
-      renewal:'2027-09-30',auto:'yes',notice:90,renewalRef:'§6',
-      support:'Existing support lead through September.',supportRef:'April 12 acquisition update'
-    },
-    'sample-b':{
-      days:60,exit:'Log and rule export in JSON. Includes 20 hours of migration help.',
-      exitRef:'§9',exitQuote:'60 days to export logs and rules in JSON',
-      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §§3–5',
-      deletion:'All copies within 30 days after the export window, with written confirmation.',deletionRef:'Data terms §§3–5',
-      incident:'Within 48 hours of suspected unauthorized access.',incidentRef:'§7',incidentQuote:'after first suspecting unauthorized access',
-      renewal:'2027-09-30',auto:'yes',notice:30,renewalRef:'§5',
-      support:'New operations chief. Support contact unconfirmed.',supportRef:'April 14 leadership announcement'
-    }
-  }
+  const example=window.agreementPair.terms
   const tasks=[
     {supplier:'sample-b',owner:'Adviser and Finance',due:'2027-05-07',ask:'Can B document committed financing for the debt coming due?'},
-    {supplier:'sample-a',owner:'Procurement',due:'2027-05-10',ask:'Will A provide access for the full migration, let us export rules and confirm a deletion schedule?'},
-    {supplier:'',owner:'Legal and the CISO',due:'2027-05-12',ask:'Which incident trigger meets our needs? Confirm how and where to send renewal notices.'}
+    {supplier:'sample-a',owner:'Procurement',due:'2027-05-10',ask:'Who at Supplier A can approve changes to the agreement before May 14?'},
+    {supplier:'',owner:'Legal and the CISO',due:'2027-05-12',ask:'Who can sign off on the final notice terms for our team?'}
   ]
   const topics=[
     ['exit','Exit and portability'],['renewal','Auto-renewal'],['incident','Incident notice'],
@@ -6642,8 +7074,14 @@ Credit ${attribution}.
       return 'Renews '+date(p.date)+'. '+(p.by?days(p.notice)+' of notice. Notice by '+date(p.by)+'.':'Notice period unknown.')
     }
     const overlay=window.pulseOverlay
-    const decision=()=>overlay.derive({kind:'contracts',sample,suppliers,terms:state.terms,need:state.need})
-    let review
+    const decision=()=>{
+      const card=overlay.derive({kind:'contracts',sample,suppliers,terms:state.terms,need:state.need})
+      if(pair&&card.command==='exit'&&card.rows.some(r=>r.diff<0))
+        return {...card,action:'Compare exit clauses',command:'matrix'}
+      return card
+    }
+    const pair=sample&&!brief
+    let review,comparison
     const intro=sample?'Fictional review · May 3, 2027':window.pulseSample?.enabled?'Fictional contract terms and decisions · Public supplier records':'Manual review · Use nonconfidential examples only'
     const action=(s,label,cls='')=>`<button type="button" class="tr-btn ${cls}" data-tr-${s}>${label}</button>`
     const label=(c,i)=>`<strong class="tr-company" style="--tr-color:${colors[i]}">${esc(c.name)}</strong>`
@@ -6693,15 +7131,17 @@ Credit ${attribution}.
       host.innerHTML=`<section class="tr">
         <div class="tr-status" role="status">${esc(note)}</div>
         ${brief?briefBody():''}
+        ${pair?'<div class="pair-overview">':''}
         <div class="tr-attention" aria-live="polite">${overlay.render(saveFailed?overlay.derive({stopped:true,download:true}):review)}</div>
         <div class="tr-visual">
-          <div class="tr-heading"><h2>Time to move your data</h2>
+          <div class="tr-heading"><h2>${pair?'Exit access':'Time to move your data'}</h2>
             <label>Days needed <input type="number" min="1" max="9999" step="1" id="tr-need" placeholder="Days" value="${state.need??''}"></label></div>
           <div class="tr-bars">${bars()}</div>
-          <span class="tr-hint">Confirm which data and settings you can export during the access period.</span>
+          ${pair?'':'<span class="tr-hint">Confirm which data and settings you can export during the access period.</span>'}
         </div>
+        ${pair?'</div><div data-pair-view></div>':''}
         <div class="tr-tools">
-          <span>${chosen?'Monitoring '+esc(chosen.name):state.tasks.length+' follow-up question'+(state.tasks.length===1?'':'s')}</span>
+          <span data-question-count>${chosen?'Monitoring '+esc(chosen.name):state.tasks.length+' follow-up question'+(state.tasks.length===1?'':'s')}</span>
           <details class="tr-options room-detail">
             <summary>Drafts</summary><div>
             ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
@@ -6711,7 +7151,7 @@ Credit ${attribution}.
           ${action('save',saveFailed?'Retry save':has?'Update draft':'Save draft')}
           ${journey?`<button type="button" class="tr-btn tr-primary tr-choose" data-tr-decide ${saveFailed?'disabled':''}>${chosen?'Review decision':'Choose supplier'} →</button>`:''}
         </div>
-        ${matrix()}
+        ${pair?'':matrix()}
         <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay ${savedWhere}. No files are uploaded.</span>
         <a href="${journey?journey.href(brief?'decide':'brief'):'#diligence/pro'+(brief?'':'/brief')}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
       </section>`
@@ -6722,12 +7162,14 @@ Credit ${attribution}.
         const observer=new ResizeObserver(()=>{if(grid.isConnected)check();else observer.disconnect()})
         observer.observe(grid)
       }
+      if(pair)comparison=window.pairView(host,{state,esc,panel,drawer,overlay,journey,chosen,label,suppliers})
       const input=host.querySelector('#tr-need')
       input.oninput=()=>{
         state.need=input.validity.valid?parse(input.value):null
         review=decision()
         if(!saveFailed)host.querySelector('.tr-attention').innerHTML=overlay.render(review)
         host.querySelector('.tr-bars').innerHTML=bars()
+        if(pair)comparison.refresh()
         host.querySelector('.tr-status').textContent=input.validity.valid?'':'Enter a whole number from 1 to 9,999.'
       }
     }
@@ -6922,6 +7364,13 @@ Credit ${attribution}.
       const lines=['# Supplier decision brief','',intro,'',chosen?'Monitoring '+md(chosen.name)+'. '+md(choice.rationale||'No reason recorded.'):'No supplier selected for monitoring.','',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
       for(const task of state.tasks)lines.push(`- ${md(taskScope(task))} · ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
       if(!state.tasks.length)lines.push('No questions entered.')
+      if(sample){
+        lines.push('','## Contract differences for review','')
+        for(const row of window.agreementPair.compare(state)){
+          if(row.kind==='same')continue
+          lines.push('### '+md(row.title)+' · '+md(row.label),'', 'Supplier A · '+md(row.a),'Supplier B · '+md(row.b),'',md(row.impact),'')
+        }
+      }
       for(const c of suppliers){
         const v=t(c.id)
         lines.push('','## '+md(c.name),'')
@@ -6944,7 +7393,10 @@ Credit ${attribution}.
       if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
       if(b.dataset.ho==='target')host.querySelector('#tr-need').focus()
       else if(b.dataset.ho==='exit')edit(suppliers.find(c=>c.id===review.id))
-      else if(b.dataset.ho==='matrix')host.querySelector('.tr-grid').focus()
+      else if(b.dataset.ho==='matrix'){
+        if(pair)comparison.show('exit')
+        else host.querySelector('.tr-grid').focus()
+      }
       else if(has('edit'))edit(suppliers.find(c=>c.id===b.dataset.trEdit))
       else if(has('actions'))editTasks()
       else if(has('decide')&&!saveFailed)chooseSupplier()
@@ -7517,11 +7969,11 @@ Credit ${attribution}.
       root.innerHTML=`<div class="dd-page dd-journey">
         <header class="dd-head">
           <div class="dd-top">
-            <h1>Supplier due diligence</h1>
+            <h1>${sample&&pro&&stage==='decide'&&view==='contracts'?'Compare contracts':'Supplier due diligence'}</h1>
             <div class="dd-plan"><span>Plan preview</span>
               <nav aria-label="Plan preview">
                 <a data-dd-free href="${href(stage,false)}" ${pro?'':'aria-current="page"'}>Free</a>
-                <a data-dd-pro href="${href(stage,true)}" ${pro?'aria-current="page"':''}>Pro · $20/mo</a>
+                <a data-dd-pro href="${href(stage,true)}" ${pro?'aria-current="page"':''}>Pro<span> · $20/mo</span></a>
               </nav>
             </div>
           </div>
@@ -7536,6 +7988,7 @@ Credit ${attribution}.
               <a data-dd-tab="contracts" href="${href('decide')}" ${view==='contracts'?'aria-current="page"':''}>Contracts</a>
               <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
             </nav>`:''}
+            ${pro&&(top||stage==='decide')&&window.pulseSample?.mode!=='contracts'?'<a data-pair-entry href="?sample=contracts#diligence/pro/decide/sample-a">Compare sample contracts</a>':''}
             ${pro&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
           </div>
           ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>
@@ -8739,9 +9192,9 @@ SOFTWARE.
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
     ${demo?`<aside class="sample-bar" aria-label="Sample visit"><div>
-      <strong>Sample <time datetime="${D.date}">${date(D.date,false)}<span>, ${D.date.slice(0,4)}</span></time></strong>
+      ${preview==='contracts'?'<strong class="pair-sandbox">Sample contracts</strong><small>Reload to reset both drafts.</small>':`<strong>Sample <time datetime="${D.date}">${date(D.date,false)}<span>, ${D.date.slice(0,4)}</span></time></strong>
       ${previewLinks()}
-      <small>Switching resets this preview.</small>
+      <small>Switching resets this preview.</small>`}
       <button id="sample-replay" aria-label="Replay sample" title="Replay sample">${icon('reset',17)}<span>Replay</span></button>
       <a href="${esc(location.pathname)}#home" id="sample-exit" aria-label="Exit sample" title="Exit sample"><span>Exit</span> ${icon('close',17)}</a>
     </div></aside>`:''}
@@ -8750,7 +9203,7 @@ SOFTWARE.
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(demo)byId('sample-replay').onclick=()=>{
-      history.replaceState(null,'','#home')
+      history.replaceState(null,'',preview==='contracts'?'#diligence/pro/decide/sample-a':'#home')
       location.reload()
     }
     placeBrief()

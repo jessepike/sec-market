@@ -912,9 +912,9 @@ SOFTWARE.
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
     ${demo?`<aside class="sample-bar" aria-label="Sample visit"><div>
-      <strong>Sample <time datetime="${D.date}">${date(D.date,false)}<span>, ${D.date.slice(0,4)}</span></time></strong>
+      ${preview==='contracts'?'<strong class="pair-sandbox">Sample contracts</strong><small>Reload to reset both drafts.</small>':`<strong>Sample <time datetime="${D.date}">${date(D.date,false)}<span>, ${D.date.slice(0,4)}</span></time></strong>
       ${previewLinks()}
-      <small>Switching resets this preview.</small>
+      <small>Switching resets this preview.</small>`}
       <button id="sample-replay" aria-label="Replay sample" title="Replay sample">${icon('reset',17)}<span>Replay</span></button>
       <a href="${esc(location.pathname)}#home" id="sample-exit" aria-label="Exit sample" title="Exit sample"><span>Exit</span> ${icon('close',17)}</a>
     </div></aside>`:''}
@@ -923,7 +923,7 @@ SOFTWARE.
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(demo)byId('sample-replay').onclick=()=>{
-      history.replaceState(null,'','#home')
+      history.replaceState(null,'',preview==='contracts'?'#diligence/pro/decide/sample-a':'#home')
       location.reload()
     }
     placeBrief()
