@@ -22,7 +22,8 @@
   const paths={
     visit:'M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2',
     calendar:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4M16 2v4M3 10h18M9 15l2 2 4-4',
-    chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9'
+    chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9',
+    review:'M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3v5h5M9 14l2 2 4-5'
   }
   function shortcuts(icon) {
     const list=window.pulseWatch.active()
@@ -33,6 +34,7 @@
       ${entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')}
       ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?window.pulseWatch.renewalCount(list)+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
+      ${entry('diligence/free','review','Due diligence','')}
     </nav>`
   }
   function mount(root,{row,esc,date,coverage}) {

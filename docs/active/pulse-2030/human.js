@@ -551,12 +551,13 @@ SOFTWARE.
       selectedDay=''
     }
     if(route!=='agents') handoff = null
-    const active=route==='since'?'home':/^(company|domain|compare)(\/|$)/.test(route)?'companies':route.split('/')[0]
+    const active=route==='since'?'home':/^(company|domain|compare|diligence)(\/|$)/.test(route)?'companies':route.split('/')[0]
+    const onReview=/^diligence(\/|$)/.test(route)
     const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
       <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
-      <button class="hp-brief" data-brief aria-label="Meeting brief">${icon('save',18)}<span>Brief</span><b id="hp-number">${saved.size}</b></button>
+      <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>${onReview?'Meeting brief':'Brief'}</span><b id="hp-number">${saved.size}</b></button>
       <a href="#agents" class="hp-agent" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}For agents</a>
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
@@ -564,6 +565,7 @@ SOFTWARE.
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(route==='home') home(byId('page'))
     else if(route==='since') window.pulseReviews.mount(byId('page'),{row,date,esc,coverage})
+    else if(onReview) window.diligencePage(byId('page'),{esc,date,icon,link,row,coverage,panel,drawer},route)
     else if(/^compare(\/|$)/.test(route)) {
       const ids=route.split('/').slice(1).filter(id=>companies.has(id))
       window.compareSuppliers(byId('page'),{esc,date,icon,link,row,coverage},ids.length?ids:undefined)

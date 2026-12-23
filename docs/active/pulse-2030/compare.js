@@ -192,6 +192,7 @@
           ${watched.length?`<button data-cmp-watched>Use watchlist${watched.length>4?' (first four)':''}</button>`:''}
           ${showExample?'<button data-cmp-example>Try Okta + Zscaler</button>':''}
           ${selected.length?'<button data-cmp-clear>Clear all</button>':''}
+          ${selected.length>=2?`<a class="cmp-review" href="#diligence/free/${selected.map(encodeURIComponent).join('/')}">Review shortlist ${icon('next',15)}</a>`:''}
         </div>
         ${selected.length>=2?plot():'<p class="cmp-empty" role="status">Add '+(selected.length?'one more supplier':'two suppliers')+' to compare their reported figures and events.</p>'}</div>`
       const host=root.querySelector('.cmp-canvas')

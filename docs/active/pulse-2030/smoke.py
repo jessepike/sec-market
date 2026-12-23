@@ -685,10 +685,106 @@ def inspect_deadlines(page, width):
     print(f'{width}px: renewal and notice alerts, date previews, editor sync, read, pause and agent privacy passed.')
 
 
+def inspect_diligence(page, width):
+    page.goto(HTML+'#home')
+    page.locator('.rv-links [href="#diligence/free"]').click()
+    main = page.locator('main')
+    expect(main.locator('h1')).to_contain_text('Supplier due diligence')
+    expect(main).to_contain_text('Supplier A')
+    expect(main).to_contain_text('Supplier B')
+    expect(main.locator('#tr-need')).to_have_count(0)
+    check_width(page)
+    main.locator('[data-dd-cta]').click()
+    need = main.locator('#tr-need')
+    expect(need).to_have_value('45')
+    gap = main.locator('[data-tr-gap="sample-a"]')
+    expect(gap).to_contain_text('30 days short')
+    expect(main.locator('[data-tr-deadline="sample-a"]')).to_contain_text('Jul 2, 2027')
+    need.fill('55')
+    expect(gap).to_contain_text('40 days short')
+    check_width(page)
+
+    # Put a unique test term in a private review, then follow it through the
+    # local save, reset, restore, and explicit decision-brief download.
+    private_term = 'Trial clause 9705 & transfer schedule'
+    main.locator('[data-tr-edit="sample-a"]').click()
+    editor = page.locator('#drawer #tr-editor')
+    expect(editor).to_be_visible()
+    assert page.locator('#drawer').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+    editor.locator('[name="days"]').fill('35')
+    editor.locator('[name="exit"]').fill(private_term)
+    editor.locator('[type=submit]').click()
+    expect(gap).to_contain_text('20 days short')
+    main.locator('[data-tr-save]').click()
+    main.locator('[data-tr-reset]').click()
+    expect(need).to_have_value('45')
+    page.reload()
+    main.locator('[data-tr-saved]').click()
+    page.locator('[data-tr-load]').first.click()
+    expect(need).to_have_value('55')
+    expect(gap).to_contain_text('20 days short')
+    main.locator('[data-dd-tab="brief"]').click()
+    main.locator('[data-tr-actions]').click()
+    question = "Who verifies the handover?"
+    page.locator('#tr-followups [name="ask"]').first.fill(question)
+    page.locator('#tr-followups button[type="submit"]').click()
+    with page.expect_download() as exported:
+        main.locator('[data-tr-download]').click()
+    report = exported.value.path().read_text()
+    assert 'fictional' in report.lower() and 'Supplier A' in report and private_term in report
+    assert question in report
+    check_width(page)
+    main.locator('[data-dd-free]').click()
+    expect(need).to_have_count(0)
+    expect(main.locator('[data-tr-download]')).to_have_count(0)
+    expect(main).not_to_contain_text(private_term)
+
+    # The real catalog and fictional example must stay separate.
+    main.locator('[data-dd-public]').click()
+    for company in ['crwd', 'panw', 'zscaler']:
+        expect(main.locator(f'[data-dd-record="{company}"]').first).to_be_visible()
+    check_width(page)
+    main.locator('[data-dd-pro]').click()
+    expect(main.locator('[data-tr-edit="crwd"]')).to_be_visible()
+    expect(main.locator('[data-tr-edit="sample-a"]')).to_have_count(0)
+    expect(main).not_to_contain_text(private_term)
+    check_width(page)
+    page.goto(HTML+'#compare/okta/zscaler')
+    page.locator('[data-cmp-add]').select_option('7ai')
+    page.evaluate("""pulseWatch.save({name:'Private trial',ids:['okta','zscaler','7ai'],
+        renewals:{okta:'2027-04-01'},contracts:{okta:{auto:'yes',notice:60}}})""")
+    main.locator('.cmp-review').click()
+    for company in ['okta', 'zscaler', '7ai']:
+        expect(main.locator(f'[data-dd-record="{company}"]').first).to_be_visible()
+    main.locator('[data-dd-pro]').click()
+    main.locator('[data-tr-edit="7ai"]').click()
+    expect(editor.locator('[name="days"]')).to_have_value('')
+    expect(editor.locator('[name="exit"]')).to_have_value('')
+    page.keyboard.press("Escape")
+    main.locator('[data-tr-edit="okta"]').click()
+    editor.locator('[data-tr-import]').click()
+    expect(editor.locator('[name="renewal"]')).to_have_value('2027-04-01')
+    expect(editor.locator('[name="notice"]')).to_have_value('60')
+    editor.locator('[type=submit]').click()
+    expect(need).to_have_value('')
+    main.locator('[data-tr-save]').click()
+    main.locator('[data-tr-reset]').click()
+    expect(main.locator('[data-tr-deadline="okta"]')).to_have_count(0)
+    main.locator('[data-tr-saved]').click()
+    expect(page.locator('[data-tr-load]')).to_have_count(2)
+    page.locator('#drawer fieldset').filter(has_text='Okta').locator('[data-tr-load]').click()
+    expect(main.locator('[data-tr-deadline="okta"]')).to_contain_text('Jan 31, 2027')
+    expect(need).to_have_value('')
+    page.locator('.hp-agent').click()
+    payload = json.dumps(packet(page))
+    assert all(value not in payload for value in [private_term, question, 'sample-a','2027-04-01','Private trial'])
+    print(f'{width}px: Free and Pro, editable exit terms, saved draft, brief export, agent privacy and shortlist transfer passed.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:4177")
-    checks = {"pulse":inspect_pulse,"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance,"reviews":inspect_reviews,"deadlines":inspect_deadlines}
+    checks = {"pulse":inspect_pulse,"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance,"reviews":inspect_reviews,"deadlines":inspect_deadlines,"diligence":inspect_diligence}
     parser.add_argument("--section", choices=("all","reader",*checks), default="all")
     args = parser.parse_args()
     if args.section in ("reader","all"):

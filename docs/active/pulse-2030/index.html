@@ -1751,7 +1751,7 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 .pf-card .pf-chart-label { order:0;margin:8px 0 0;font-size:12px;color:#4e697b;font-weight:500 }
 .pf-hiring .pf-note { margin-top:4px }
 
-.rv-links {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:#f5f8fe; border:1px solid #dce7f6; border-radius:13px; margin:12px 0 4px; padding:4px 0}
+.rv-links {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:#f5f8fe; border:1px solid #dce7f6; border-radius:13px; margin:12px 0 4px; padding:4px 0}
 .rv-links a {display:flex; align-items:center; min-height:42px; padding:5px clamp(10px,1.35vw,20px); gap:9px; color:#203e66; font-size:15px; line-height:1.3; text-wrap:balance}
 .rv-links a+a {border-left:1px solid #dce7f6}
 .rv-links svg {color:var(--accent); flex:none}
@@ -1773,14 +1773,20 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 .rv-summary h2 {color:var(--ink); margin:0; font:600 24px/1.2 var(--display); letter-spacing:-.03em}
 .rv-note {font-size:13px; margin-top:26px}
 .xp .xp-crumb .rv-company {margin-left:auto; display:inline-flex; align-items:center; gap:4px; font-size:14px; min-height:34px}
-@media(max-width:940px) {
-  .rv-links a {font-size:14px; gap:6px}
+@media(max-width:1140px) {
+  .rv-links a {font-size:14px; gap:6px; padding-inline:10px}
   .rv-links svg:last-child {display:none}
 }
+@media(max-width:890px) {
+  .rv-links {grid-template-columns:repeat(2,minmax(0,1fr)); padding:0}
+  .rv-links a:nth-child(odd) {border-left:none}
+  .rv-links a:nth-child(n+3) {border-top:1px solid #dce7f6}
+}
 @media(max-width:700px) {
-  .rv-links {margin:8px 0 14px; padding:5px 0}
-  .rv-links a {text-align:center; font-size:13px; flex-direction:column; justify-content:flex-start; padding:4px; gap:3px}
-  .rv-links small {font-size:11px}
+  .rv-links {margin:8px 0 14px}
+  .rv-links a {font-size:13px; display:grid; grid-template-columns:auto 1fr; gap:2px 6px; padding:6px 9px; min-height:44px}
+  .rv-links svg {width:17px; height:17px}
+  .rv-links small {grid-column:2; font-size:11px; justify-self:start}
   .rv-page {padding:18px 0 10px}
   .rv-page .hp-topline {margin-top:12px}
   .rv-controls {padding:10px; gap:9px}
@@ -1822,6 +1828,11 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 .cmp-selectors label select { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
 .cmp-presets { margin-top:7px; gap:0 20px; color:var(--hp-sub); font-size:14px }
 .cmp-presets button { font-weight:500 }
+.cmp-presets a.cmp-review {display:inline-flex; align-items:center; gap:6px; margin-left:auto; min-height:36px; padding:6px 12px; border-radius:9px; background:var(--hp-sky)}
+.cmp-presets a.cmp-review:hover {background:#dbeaff}
+@media(max-width:650px) {
+  .cmp-presets a.cmp-review {margin:4px 0 0; font-size:13px}
+}
 .cmp-plot { margin-top:15px; padding:20px 26px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(#f6faff,white 160px) }
 .cmp-plot [role=group] { gap:2px; padding:3px; background:#edf3fb; border-radius:10px; border:1px solid var(--line) }
 .cmp-plot [role=group] button { padding:0 16px; border-radius:7px; color:var(--hp-sub) }
@@ -1881,6 +1892,190 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 @media(max-width:650px) {
   .cmp-growth { display:block }
   .cmp-growth::before { content:none }
+}
+
+/* The shared light theme supplies all fonts, surfaces and controls. */
+.dd-page { padding:19px 0 32px; color:var(--ink); font:15px/1.45 var(--font); font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.dd-top,.dd-plan,.dd-heading,.dd-tools,.dd-toggle,.dd-tools>div,.dd-picks,.dd-section,.dd-bar>div:first-child,.dd-evidence h3,.dd-cta,.dd-observation {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dd-top,.dd-heading,.dd-tools,.dd-section,.dd-bar>div:first-child,.dd-cta,.dd-observation {justify-content:space-between}
+.dd-head :is(a,button),.dd-evidence a {color:var(--hp-blue);font:600 14px/1.35 var(--font);display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.dd-head button {border:0;background:none;padding:5px 0;cursor:pointer}
+.dd-head .hp-coverage {color:#925507}
+.dd-head :is(a,button):hover,.dd-evidence a:hover {text-decoration:underline;text-underline-offset:3px}
+.dd-head .dd-plan {color:var(--hp-sub);font-size:13px;gap:8px}
+.dd-plan nav,.dd-tabs {display:flex;gap:3px;background:#f0f5fc;border:1px solid var(--line);border-radius:10px;padding:3px}
+.dd-plan a,.dd-tabs a {border-radius:7px;min-height:32px;padding:5px 15px;color:#445878;justify-content:center}
+.dd-plan a[aria-current] {background:var(--hp-blue);color:white}
+.dd-plan a[data-dd-pro][aria-current] {background:#573bc2}
+.dd-tabs a[aria-current] {background:white;color:var(--hp-blue);box-shadow:0 1px 4px #17346424}
+.dd-mobile-note {display:none}
+.dd-heading {margin:12px 0 16px}
+.dd-heading h1 {font:700 clamp(29px,4vw,40px)/1.1 var(--display);letter-spacing:-.04em;margin:0}
+.dd-tools {padding:9px 15px;background:#f4f8fe;border:1px solid #d9e6f8;border-radius:11px;color:var(--hp-sub);font-size:14px}
+.dd-tools b {color:#263f68;font-weight:600}
+.dd-tools .dd-toggle {gap:18px}
+.dd-picks {margin-top:12px;gap:8px}
+.dd-picks :is(div,label) {position:relative;display:flex;align-items:center;border:1px solid #c4d5eb;padding:0 12px;gap:7px;min-height:40px;border-radius:10px;max-width:100%}
+.dd-picks select {font:600 14px var(--font);color:var(--ink);background:white;min-width:0;max-width:192px;flex:1;border:none;min-height:34px;cursor:pointer}
+.dd-picks label {color:var(--hp-blue);border:1px dashed #92b4e7;font:600 14px var(--font)}
+.dd-picks label select {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.dd-picks :is(div,label):focus-within {outline:2px solid var(--accent);outline-offset:2px}
+.dd-section {margin:24px 0 14px;gap:5px}
+.dd-section h2 {font:650 23px/1.25 var(--display);margin:0;letter-spacing:-.03em}
+.dd-section span,.dd-context,.dd-source,.dd-evidence small {font:400 14px/1.4 var(--font);color:var(--hp-sub)}
+.dd-context {margin:10px 0 14px}
+.dd-pair,.dd-profiles {display:grid;grid-template-columns:repeat(var(--dd-count,2),minmax(0,1fr));gap:18px}
+.dd-evidence article {padding:18px 22px;background:linear-gradient(180deg,#fff 55%,#f8fbff);border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 6px #0e326708}
+.dd-evidence h3 {font:600 20px/1.25 var(--display);letter-spacing:-.02em;gap:9px;margin:0 0 12px;flex-wrap:nowrap}
+.dd-evidence h3 a {color:var(--ink);font:inherit}
+.dd-evidence h3 i,.dd-picks i {height:11px;width:11px;border-radius:50%;background:var(--dd-series);flex:none}
+.dd-bar {margin:10px 0;color:#394e6a}
+.dd-bar strong {font:600 17px/1.2 var(--font);color:var(--ink)}
+.dd-track {height:9px;background:#edf2f8;border-radius:3px;margin-top:5px}
+.dd-track>div {background:var(--dd-series);height:100%;border-radius:inherit}
+.dd-source {margin:14px 0}
+.dd-support {padding-top:13px;border-top:1px solid var(--line);font-size:15px}
+.dd-support p {color:#39516e;margin:5px 0 0}
+.dd-cta {border-radius:12px;background:#f5f4fe;border:1px solid #ded9f8;padding:15px 19px;margin-top:17px}
+.dd-cta b {font:600 17px/1.25 var(--display)}
+.dd-cta p {margin:5px 0 0;color:#3b4b6d}
+.dd-cta a,.dd-next a {background:#573bc2;border-radius:9px;color:white;min-height:40px;padding:6px 15px;gap:9px}
+.dd-next {text-align:right;margin-top:15px}
+.dd-profiles {gap:12px;align-items:start}
+.dd-profiles article {padding:18px}
+.dd-fin {padding:11px 0 15px;color:#324664}
+.dd-fin strong {display:block;font:600 24px var(--display);margin:5px 0;color:var(--dd-series)}
+.dd-fin small {display:block}
+.dd-history {display:flex;gap:4px;height:55px;align-items:flex-end;margin:8px 0}
+.dd-history i {background:var(--dd-series);flex:1;border-radius:3px 3px 0 0;opacity:.65}
+.dd-history i:last-child {opacity:1}
+.dd-observation,.dd-none,.dd-profiles details {border-top:1px solid var(--line);padding:10px 0;gap:3px;font-size:14px}
+.dd-observation small,.dd-none small {display:block;width:100%}
+.dd-profiles summary {cursor:pointer;color:var(--hp-blue);font-weight:600}
+.dd-excerpt {margin-top:12px}
+.dd-excerpt p {margin:4px 0 10px}
+@media(max-width:1000px){
+  .dd-profiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dd-heading {gap:10px}
+}
+@media(max-width:700px){
+  .dd-mobile-note {display:block;margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--hp-sub)}
+  .dd-page {padding-top:12px}
+  .dd-heading h1 {font-size:28px}
+  .dd-tools,.dd-tools>div {gap:5px 12px}
+  .dd-tools {padding:9px 12px}
+  .dd-pair,.dd-profiles {grid-template-columns:minmax(0,1fr);gap:12px}
+  .dd-evidence article {padding:16px}
+  .dd-top {gap:6px}
+  .dd-tabs {width:100%}
+  .dd-tabs a {flex:auto;padding:5px;font-size:13px}
+  .dd-heading {margin:10px 0}
+  .dd-section {margin:16px 0 10px}
+  .dd-section h2 {font-size:20px}
+  .dd-plan a {padding:6px 11px}
+  .dd-cta {padding:14px}
+  .dd-cta a {width:100%;justify-content:center}
+  .dd-picks div {width:100%}
+  .dd-picks select {max-width:none}
+  .dd-bar {margin:7px 0}
+  .dd-track {height:7px}
+}
+@media(max-width:364px){
+  .dd-plan span {font-size:12px}
+  .dd-head .dd-plan {gap:4px}
+  .dd-plan a,.dd-tabs a {font-size:12px;padding:4px 7px}
+  .dd-tools .dd-toggle {gap:5px 12px}
+  .dd-bar>div:first-child {font-size:14px;gap:3px}
+}
+
+.tr,.tr-form {color:var(--ink);font:400 15px/1.45 var(--font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tr *,.tr-form * {box-sizing:border-box}
+.tr a,.tr-btn,.tr summary {font:600 14px/1.35 var(--font);color:var(--hp-blue);text-decoration:none;cursor:pointer}
+.tr :is(a,summary):hover,.tr-btn.tr-link:hover {text-decoration:underline;text-underline-offset:3px}
+.tr h2,.tr h3 {margin:0;color:var(--ink);font:600 22px/1.22 var(--display);letter-spacing:-.03em}
+.tr h3 {font-size:19px}
+.tr :is(button,input,a,summary):focus-visible,.tr-form :is(input,textarea,select,button):focus-visible {outline:3px solid #91bff9;outline-offset:2px}
+.tr-tools,.tr-heading,.tr-footer,.tr label {display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.tr-tools {margin:10px 0 13px;gap:6px 14px;color:var(--hp-sub);font-size:14px}
+.tr-tools>span {margin-right:auto}
+.tr-heading {justify-content:space-between;margin:12px 0}
+.tr .tr-btn,.tr-form .tr-btn {min-height:36px;padding:6px 12px;border-radius:9px;border:1px solid #c7d8ec;background:white;font-size:14px;color:var(--hp-blue);cursor:pointer}
+.tr-btn.tr-primary,.tr-form .tr-primary {background:var(--hp-blue);border-color:var(--hp-blue);color:white}
+.tr-btn.tr-link {padding:3px 0;background:none;border:none;min-height:32px}
+.tr-btn.tr-primary:hover {background:#074aab}
+.tr-status:not(:empty) {color:#135567;background:#ecf9f8;border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:14px}
+.tr-visual {padding:16px 24px 14px;border:1px solid #d7e4f5;border-radius:15px;background:linear-gradient(110deg,#f3f8ff,#fbfdff)}
+.tr-visual .tr-heading {margin:0 0 8px}
+.tr label {color:var(--hp-sub);font-weight:500;font-size:14px}
+#tr-need,.tr-form :is(input,textarea,select) {font:500 15px/1.35 var(--font);border:1px solid #c4d5ed;border-radius:8px;background:white;min-height:38px;width:100%;min-width:0;padding:7px 10px;color:var(--ink)}
+#tr-need {width:83px;text-align:center}
+.tr-company {display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.25}
+.tr-company::before {content:"";width:10px;height:10px;border-radius:50%;background:var(--tr-color);flex:none}
+.tr-bar {display:grid;grid-template-columns:minmax(0,18%) 1fr 84px 120px;align-items:center;gap:17px;min-height:39px}
+.tr-bar b {font:600 17px var(--display);color:var(--tr-color);text-align:right}
+.tr-track {height:14px;background:#e1e9f6;border-radius:4px;position:relative;grid-area:1/2}
+.tr-track i {display:block;background:var(--tr-color);height:100%;border-radius:4px}
+.tr-track em {position:absolute;top:-7px;bottom:-7px;width:2px;background:#203856;box-shadow:0 0 0 2px white}
+.tr-gap {text-align:right;font-weight:500;color:var(--hp-sub);font-size:14px}
+.tr-gap.short {color:#994412}.tr-gap.enough {color:#046c61}
+.tr-note,.tr-hint,.tr-cell small,.tr-unknown {color:var(--hp-sub);font-size:13px}
+.tr-note {margin:10px 0}
+.tr-hint {display:block;margin-top:6px}
+.tr-grid {overflow:auto;max-width:100%;margin-top:15px}
+.tr-row {display:grid;grid-template-columns:minmax(148px,18%) repeat(var(--tr-cols),minmax(0,1fr));border-bottom:1px solid #dce6f3}
+.tr-row>* {padding:15px 16px;min-width:0}
+.tr-row>strong,.tr-first h3 {padding-left:0;font-weight:600}
+.tr-row>div {border-left:1px solid #e1eaf5}
+.tr-first {align-items:center;border-color:#c6d7ee}
+.tr-first>div {padding-top:8px;padding-bottom:8px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px}
+.tr-cell :is(details,small) {display:block;margin-top:5px}
+.tr-cell small.tr-entered {color:#6642a4;font-weight:600;margin:0 0 4px}
+.tr-swipe {display:none}
+.tr-cell q {display:block;padding:8px 12px;border-left:2px solid #abc5e9;background:#f6f9ff;margin-top:6px}
+.tr-cell b {font-weight:600}
+.tr-tasks {margin-bottom:22px;border-radius:12px;padding:0 18px;background:#f4f8ff}
+.tr-tasks>div,.tr-source {display:grid;gap:16px;grid-template-columns:20% 110px 1fr;padding:12px 0;align-items:baseline;border-bottom:1px solid var(--line)}
+.tr-tasks>div:last-child {border-bottom:0}
+.tr-tasks span {color:var(--hp-sub);font-size:14px}
+.tr-tasks p,.tr-source p {margin:0}
+.tr-source {grid-template-columns:20% 1fr}
+.tr-source:last-of-type,.tr-source:has(+.tr-visual) {margin-bottom:18px}
+.tr-form label,.tr-form output {display:block;min-width:0;font-size:14px;color:#324563;margin:8px 0;font-weight:500}
+.tr-form fieldset {margin:18px 0 0;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
+.tr-form legend {font-weight:600;font-size:16px;padding:0 6px}
+.tr-form :is(input,select,textarea) {margin-top:4px;font-weight:400;display:block}
+.hp-drawer .tr-form textarea {margin-top:4px;resize:vertical;height:80px}
+.tr-form .tr-pair {display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.tr-form .tr-footer {position:sticky;bottom:-1px;padding:12px 0;margin-top:15px;background:white;border-top:1px solid var(--line)}
+.hp-drawer:has(.tr-form) .hp-cap {z-index:1}
+@media(max-width:850px){
+  .tr-row {grid-template-columns:repeat(var(--tr-cols),minmax(0,1fr))}
+  .tr-row>strong,.tr-first>h3 {grid-column:1/-1;padding:12px 0 2px;font-size:14px;color:var(--hp-sub)}
+  .tr-first>h3 {font-size:19px;color:var(--ink)}
+  .tr-row>div {padding:6px 10px 12px;font-size:14px}
+  .tr-row>div:nth-child(2) {padding-left:0;border-left:0}
+  .tr-row>div:last-child {padding-right:0}
+  .tr-bar {gap:10px;grid-template-columns:minmax(0,25%) 1fr 72px 108px}
+}
+@media(max-width:640px){
+  .tr-visual {padding:14px}
+  .tr-visual h2,.tr h2 {font-size:19px}
+  .tr-tools {gap:4px 10px;margin-bottom:8px;font-size:13px}
+  .tr-tools>span {width:100%}
+  .tr-bar {grid-template-columns:minmax(0,1fr) 98px;gap:6px 12px;padding:8px 0}
+  .tr-track {grid-area:2/1;height:11px}
+  .tr-gap {grid-area:2/2;font-size:13px}
+  .tr-bar b {font-size:15px}
+  .tr-track em {top:-4px;bottom:-4px}
+  .tr-first>div {align-items:flex-start;flex-direction:column;gap:0}
+  .tr-company {font-size:14px;gap:6px}
+  .tr-grid .tr-matrix {min-width:calc(var(--tr-cols)*141px)}
+  .tr-swipe:not([hidden]) {display:block;margin:12px 0 0;color:var(--hp-sub);font-size:13px}
+  .tr-tasks>div,.tr-source {display:flex;gap:5px 10px;flex-wrap:wrap}
+  .tr-tasks p {flex-basis:100%}
+  .tr-form .tr-pair {grid-template-columns:minmax(0,1fr);gap:0}
+  .tr-form fieldset {padding:5px 10px}
+  .tr-form :is(input,textarea,select) {font-size:16px}
 }
 
 </style>
@@ -3404,7 +3599,8 @@ Credit ${attribution}.
   const paths={
     visit:'M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2',
     calendar:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4M16 2v4M3 10h18M9 15l2 2 4-4',
-    chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9'
+    chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9',
+    review:'M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3v5h5M9 14l2 2 4-5'
   }
   function shortcuts(icon) {
     const list=window.pulseWatch.active()
@@ -3415,6 +3611,7 @@ Credit ${attribution}.
       ${entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')}
       ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?window.pulseWatch.renewalCount(list)+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
+      ${entry('diligence/free','review','Due diligence','')}
     </nav>`
   }
   function mount(root,{row,esc,date,coverage}) {
@@ -3667,6 +3864,7 @@ Credit ${attribution}.
           ${watched.length?`<button data-cmp-watched>Use watchlist${watched.length>4?' (first four)':''}</button>`:''}
           ${showExample?'<button data-cmp-example>Try Okta + Zscaler</button>':''}
           ${selected.length?'<button data-cmp-clear>Clear all</button>':''}
+          ${selected.length>=2?`<a class="cmp-review" href="#diligence/free/${selected.map(encodeURIComponent).join('/')}">Review shortlist ${icon('next',15)}</a>`:''}
         </div>
         ${selected.length>=2?plot():'<p class="cmp-empty" role="status">Add '+(selected.length?'one more supplier':'two suppliers')+' to compare their reported figures and events.</p>'}</div>`
       const host=root.querySelector('.cmp-canvas')
@@ -3705,6 +3903,483 @@ Credit ${attribution}.
       render(focus||'[data-cmp-reset]')
     }
     render()
+  }
+})()
+
+;
+// Private draft values are never attached to D, the shared brief or the agent view.
+;(() => {
+  'use strict'
+  const key='pulse-2030-terms-v1', sessions=new Map()
+  const colors=['#205dda','#008477','#8148c8','#b75017']
+  const example={
+    'sample-a':{
+      days:15,exit:'Read-only access and log export. Rule export is not specified in the draft.',
+      exitRef:'§12',exitQuote:'15 days of read-only access',
+      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §4',
+      deletion:'Deletion schedule unavailable for review.',
+      incident:'Within 24 hours of confirmed unauthorized access.',incidentRef:'§8',incidentQuote:'after confirming unauthorized access',
+      renewal:'2027-09-30',auto:'yes',notice:90,renewalRef:'§6',
+      support:'Existing support lead through September.',supportRef:'April 12 acquisition update'
+    },
+    'sample-b':{
+      days:60,exit:'Log and rule export in JSON. Includes 20 hours of migration help.',
+      exitRef:'§9',exitQuote:'60 days to export logs and rules in JSON',
+      data:'Service delivery only. Encryption at rest.',dataRef:'Data terms §§3–5',
+      deletion:'All copies within 30 days after the export window, with written confirmation.',deletionRef:'Data terms §§3–5',
+      incident:'Within 48 hours of suspected unauthorized access.',incidentRef:'§7',incidentQuote:'after first suspecting unauthorized access',
+      renewal:'2027-09-30',auto:'yes',notice:30,renewalRef:'§5',
+      support:'New operations chief. Support contact unconfirmed.',supportRef:'April 14 leadership announcement'
+    }
+  }
+  const tasks=[
+    {owner:'Adviser and Finance',due:'2027-05-07',ask:'Can B document committed financing for the debt coming due?'},
+    {owner:'Procurement',due:'2027-05-10',ask:'Will A provide access for the full migration, let us export rules and confirm a deletion schedule?'},
+    {owner:'Legal and the CISO',due:'2027-05-12',ask:'Which incident trigger meets our needs? Confirm how and where to send renewal notices.'}
+  ]
+  const topics=[
+    ['exit','Exit and portability'],['renewal','Auto-renewal'],['incident','Incident notice'],
+    ['data','Data use and security'],['deletion','Data deletion'],['support','Support continuity']
+  ]
+  const valid=n=>Number.isInteger(n)&&n>=0&&n<=9999
+  const parse=n=>n===''?null:Number(n)
+  const days=n=>n+' day'+(n===1?'':'s')
+  const copy=o=>JSON.parse(JSON.stringify(o))
+  const catalog=new Map(D.companies.map(c=>[c.id,c.name]))
+  const sampleIDs=['sample-a','sample-b']
+  const names=ids=>ids.map(id=>catalog.get(id)||({'sample-a':'Supplier A','sample-b':'Supplier B'})[id]).join(' · ')
+  const listKey=ids=>[...ids].sort().join('/')
+  function library() {
+    try {
+      const stored=JSON.parse(localStorage.getItem(key))
+      return Array.isArray(stored)?stored.filter(r=>Array.isArray(r?.ids)&&r.ids.length>=2&&r.ids.length<=4&&new Set(r.ids).size===r.ids.length &&
+        (listKey(r.ids)===listKey(sampleIDs)||r.ids.every(id=>catalog.has(id)))&&r.ids.every(id=>r.terms?.[id]&&typeof r.terms[id]==='object') &&
+        (r.need===null||valid(r.need))&&Array.isArray(r.tasks)&&r.tasks.every(t=>typeof t?.ask==='string')):[]
+    }catch{return []}
+  }
+  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[]})=>{
+    const ids=suppliers.map(c=>c.id), scope=listKey(ids), brief=view==='brief'
+    const fresh=()=>({ids,need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])})
+    const saved=()=>library().find(r=>listKey(r.ids)===scope)
+    let state=sessions.get(scope)||saved()||fresh()
+    const remember=()=>sessions.set(scope,state)
+    remember()
+    const t=id=>state.terms[id]
+    const plan=c=>window.pulseWatch.plan(c.renewal,c)
+    const summary=(c,topic)=>{
+      if(topic==='exit')return [valid(c.days)?days(c.days)+' of access.':'',c.exit].filter(Boolean).join(' ')
+      if(topic!=='renewal')return c[topic]||''
+      const p=plan(c)
+      if(c.auto==='no')return 'No auto-renewal.'+(p?' Term ends '+date(p.date)+'.':'')
+      if(!p)return c.auto==='yes'?'Auto-renews. Date unknown.':''
+      if(c.auto!=='yes')return date(p.date)+' · Auto-renewal unknown'
+      return 'Renews '+date(p.date)+'. '+(p.by?days(p.notice)+' of notice. Notice by '+date(p.by)+'.':'Notice period unknown.')
+    }
+    const gap=c=>{
+      if(!valid(c.days))return ['No window entered','']
+      if(!valid(state.need))return ['Set a target','']
+      const n=c.days-state.need
+      return [n===0?'Exact match':days(Math.abs(n))+(n<0?' short':' extra'), n<0?'short':'enough']
+    }
+    const intro=sample?'Fictional review · May 3, 2027':'Manual review · Use nonconfidential examples only'
+    const action=(s,label,cls='')=>`<button type="button" class="tr-btn ${cls}" data-tr-${s}>${label}</button>`
+    const label=(c,i)=>`<strong class="tr-company" style="--tr-color:${colors[i]}">${esc(c.name)}</strong>`
+    function bars() {
+      const max=Math.max(1,state.need,...ids.map(id=>t(id).days||0))
+      const scale=n=>100*n/max+'%'
+      return suppliers.map((c,i)=>{
+        const v=t(c.id), known=valid(v.days), [delta,kind]=gap(v)
+        return `<div class="tr-bar" style="--tr-color:${colors[i]}">
+          ${label(c,i)}<b>${known?days(v.days):'Unknown'}</b>
+          <span class="tr-track" aria-hidden="true"><i style="width:${known?scale(v.days):'0'}"></i>${valid(state.need)?`<em style="left:${scale(state.need)}"></em>`:''}</span>
+          <span class="tr-gap ${kind}" data-tr-gap="${c.id}">${delta}</span></div>`
+      }).join('')
+    }
+    function cell(c,id,topic){
+      const p=topic==='renewal'?plan(c):null
+      const quote=c[topic+'Quote'], ref=c[topic+'Ref']
+      return `<div class="tr-cell">
+        ${c[topic+'Edited']?'<small class="tr-entered">Manually entered</small>':''}
+        ${p?.by?`<b data-tr-deadline="${id}">Notice by ${date(p.by)}</b><div>${days(p.notice)} before ${date(p.date)}</div>`:esc(summary(c,topic))||'<span class="tr-unknown">Unconfirmed</span>'}
+        ${quote?`<details><summary>${esc(ref||'Excerpt')}</summary><q>${esc(quote)}</q></details>`:ref?`<small>${esc(ref)}</small>`:''}
+      </div>`
+    }
+    function matrix(){
+      return `${ids.length>2?'<span class="tr-swipe" hidden>Scroll sideways to compare all suppliers →</span>':''}
+        <div class="tr-grid" style="--tr-cols:${ids.length}" role="region" tabindex="0" aria-label="Contract terms by supplier">
+        <div class="tr-matrix">
+          <div class="tr-row tr-first"><h3>Contract terms</h3>
+            ${suppliers.map((c,i)=>`<div>${label(c,i)}${action('edit="'+c.id+'"',sample||Object.keys(t(c.id)).length?'Edit terms':'Add terms','tr-link')}</div>`).join('')}
+          </div>
+          ${topics.map(([k,title])=>`<div class="tr-row"><strong>${title}</strong>${ids.map(id=>cell(t(id),id,k)).join('')}</div>`).join('')}
+        </div></div>
+        <p class="tr-note">Verify calendar days and delivery rules against the contract. A missing reference leaves a term unconfirmed.</p>`
+    }
+    function briefBody(){
+      return `<div class="tr-heading"><h2>Decision brief</h2>${action('download','Download Markdown ↓','tr-primary')}</div>
+        <div class="tr-heading"><h3>Questions to resolve</h3>${action('actions',state.tasks.length?'Edit follow-ups':'Add follow-ups')}</div>
+        <div class="tr-tasks">${state.tasks.map(task=>`<div><strong>${esc(task.owner||'Unassigned')}</strong><span>${task.due?date(task.due):'Date open'}</span><p>${esc(task.ask)}</p></div>`).join('')||'<p>Assign a question to a reviewer before negotiations.</p>'}</div>
+        <h3>Supplier evidence</h3>
+        ${suppliers.map((c,i)=>`<div class="tr-source">${label(c,i)}<div>${evidence.filter(e=>e.id===c.id).map(e=>`<p>${esc(e.text)} ${e.url?link(e.url,'Source'):''}</p>`).join('')||'No evidence available.'}</div></div>`).join('')}`
+    }
+    function draw(note=''){
+      const has=saved()
+      host.innerHTML=`<section class="tr">
+        <div class="tr-tools"><span>${intro}</span>
+          ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
+          ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
+          ${action('save',has?'Update saved review':'Save review',brief?'':'tr-primary')}
+        </div>
+        <div class="tr-status" role="status">${esc(note)}</div>
+        ${brief?briefBody():''}
+        <div class="tr-visual">
+          <div class="tr-heading"><h2>Time to move your data</h2>
+            <label>Days needed <input type="number" min="1" max="9999" step="1" id="tr-need" placeholder="Days" value="${state.need??''}"></label></div>
+          <div class="tr-bars">${bars()}</div>
+          <span class="tr-hint">The line marks your target. Confirm what you can export during access.</span>
+        </div>
+        ${matrix()}
+        <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay in this browser. No files are uploaded.</span>
+        <a href="#diligence/pro${brief?'':'/brief'}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
+      </section>`
+      const grid=host.querySelector('.tr-grid'), hint=host.querySelector('.tr-swipe')
+      if(hint){
+        const check=()=>{hint.hidden=grid.scrollWidth<=grid.clientWidth+1}
+        check()
+        const observer=new ResizeObserver(()=>{if(grid.isConnected)check();else observer.disconnect()})
+        observer.observe(grid)
+      }
+      const input=host.querySelector('#tr-need')
+      input.oninput=()=>{
+        state.need=input.validity.valid?parse(input.value):null
+        host.querySelector('.tr-bars').innerHTML=bars()
+        host.querySelector('.tr-status').textContent=input.validity.valid?'':'Enter a whole number from 1 to 9,999.'
+      }
+    }
+    const field=(name,title,v,type='text')=>`<label>${title}<input name="${name}" type="${type}" value="${esc(v??'')}" ${type==='number'?'min="0" max="9999" step="1"':type==='date'?'min="1000-01-01" max="9999-12-31"':'maxlength="350"'}></label>`
+    const cancel=action('cancel','Cancel','tr-link')
+    function edit(c){
+      const id=c.id, v=t(id), list=sample?null:window.pulseWatch.active()
+      const watchDate=list?.renewals[id]
+      panel('Review contract terms',`<form class="tr-form" id="tr-editor">
+        <h2>${esc(c.name)}</h2><p>Use nonconfidential examples only. Leave unconfirmed terms blank. Check the contract before relying on dates.</p>
+        ${topics.map(([k,title])=>`<fieldset><legend>${title}</legend>
+          ${k==='exit'?field('days','Days of access after exit',v.days,'number'):''}
+          ${k==='renewal'?`${watchDate?action('import','Use active watchlist dates','tr-link'):''}
+            ${field('renewal','Renewal or end date',v.renewal,'date')}
+            <div class="tr-pair"><label>Auto-renews<select name="auto"><option value="unknown">Unknown</option>
+              <option value="yes" ${v.auto==='yes'?'selected':''}>Yes</option>
+              <option value="no" ${v.auto==='no'?'selected':''}>No</option></select></label>
+              ${field('notice','Notice in calendar days',v.notice,'number')}</div>
+            <output></output>`:
+            `<label>${k==='exit'?'Export rights and assistance':'Term or open question'}<textarea name="${k}" maxlength="1000">${esc(v[k]||'')}</textarea></label>`}
+          <div class="tr-pair">${field(k+'Ref','Source or clause',v[k+'Ref'])}${field(k+'Quote','Short excerpt',v[k+'Quote'])}</div>
+        </fieldset>`).join('')}
+        <div class="tr-footer"><button type="submit" class="tr-btn tr-primary">Apply terms</button>${cancel}</div></form>`)
+      const form=drawer.querySelector('#tr-editor'), fields=form.elements
+      const preview=()=>{
+        fields.notice.disabled=fields.auto.value!=='yes'
+        const p=plan({renewal:fields.renewal.value,auto:fields.auto.value,notice:parse(fields.notice.value)})
+        form.querySelector('output').textContent=p?.by?'Notice by '+date(p.by):''
+      }
+      const importBtn=form.querySelector('[data-tr-import]')
+      if(importBtn)importBtn.onclick=()=>{
+        fields.renewal.value=watchDate
+        fields.auto.value=list.contracts[id]?.auto||'unknown'
+        fields.notice.value=list.contracts[id]?.notice??''
+        fields.renewalRef.value='Active watchlist'
+        fields.renewalQuote.value=''
+        preview()
+      }
+      form.oninput=preview
+      preview()
+      form.querySelector('[data-tr-cancel]').onclick=()=>drawer.close()
+      form.onsubmit=e=>{
+        e.preventDefault()
+        const next=Object.fromEntries(new FormData(form))
+        for(const k of ['days','notice'])next[k]=parse(next[k]||'')
+        for(const [k] of topics){
+          const keys=[k,...(k==='renewal'?['notice','auto']:k==='exit'?['days']:[])]
+          const changed=keys.some(key=>(next[key]??(key==='auto'?'unknown':''))!==(v[key]??(key==='auto'?'unknown':'')))
+          if(changed && sample)for(const suffix of ['Quote','Ref']){
+            const field=k+suffix
+            if(next[field]===example[id][field])next[field]=''
+          }
+          next[k+'Edited']=v[k+'Edited']||changed||[k+'Ref',k+'Quote'].some(key=>next[key]!== (v[key]||''))
+        }
+        state.terms[id]=next
+        drawer.close()
+        draw('Applied to this draft. Save the review to keep your changes in this browser.')
+        host.querySelector(`[data-tr-edit="${id}"]`)?.focus({preventScroll:true})
+      }
+    }
+    function editTasks(){
+      panel('Follow-up questions',`<form id="tr-followups" class="tr-form">
+        <h2>Assign the next questions</h2><p>Leave a question blank to remove it. This list sends no notifications.</p>
+        <div class="tr-fields"></div>${action('add','＋ Add question')}
+        <div class="tr-footer"><button type="submit" class="tr-btn tr-primary">Apply follow-ups</button>${cancel}</div></form>`)
+      const form=drawer.querySelector('#tr-followups'), rows=form.querySelector('.tr-fields')
+      const add=task=>rows.insertAdjacentHTML('beforeend',`<fieldset><legend>Follow-up ${rows.children.length+1}</legend>
+          <label>Question<textarea name="ask" maxlength="800">${esc(task.ask||'')}</textarea></label>
+          <div class="tr-pair">${field('owner','Owner',task.owner)}${field('due','Due date',task.due,'date')}</div></fieldset>`)
+      ;(state.tasks.length?state.tasks:[{}]).forEach(add)
+      form.querySelector('[data-tr-add]').onclick=()=>{add({});rows.lastElementChild.querySelector('textarea').focus()}
+      form.querySelector('[data-tr-cancel]').onclick=()=>drawer.close()
+      form.onsubmit=e=>{
+        e.preventDefault()
+        state.tasks=[...rows.children].map(f=>Object.fromEntries([...f.elements].map(i=>[i.name,i.value.trim()]))).filter(t=>t.ask)
+        drawer.close()
+        draw('Follow-ups updated in this draft.')
+      }
+    }
+    function write(records){
+      try{
+        if(records.length)localStorage.setItem(key,JSON.stringify(records))
+        else localStorage.removeItem(key)
+        return true
+      }catch{return false}
+    }
+    function shelf(){
+      const records=library()
+      panel('Saved in this browser',`<div class="tr-form"><h2>Saved reviews</h2>
+        <p>Opening a saved review replaces any unsaved changes for that shortlist. Removing it clears that draft too.</p>
+        ${records.map((r,i)=>`<fieldset><legend>${esc(names(r.ids))}</legend>
+          <p>${r.ids.includes('sample-a')?'Fictional sample':'Manual terms'} · ${esc(r.savedOn||'')}</p>
+          <div class="tr-heading">${action('load="'+i+'"','Open review','tr-primary')}${action('delete="'+i+'"','Remove','tr-link')}</div></fieldset>`).join('')}</div>`)
+      drawer.querySelectorAll('[data-tr-load]').forEach(b=>b.onclick=()=>{
+        const r=records[b.dataset.trLoad]
+        sessions.set(listKey(r.ids),r)
+        drawer.close()
+        if(listKey(r.ids)===scope){state=r;draw('Saved review opened.')}
+        else location.hash='#diligence/pro/contracts/'+r.ids.map(encodeURIComponent).join('/')
+      })
+      drawer.querySelectorAll('[data-tr-delete]').forEach(b=>b.onclick=()=>{
+        if(!b.dataset.confirm){b.dataset.confirm='yes'; b.textContent='Confirm removal'; return}
+        const remove=listKey(records[b.dataset.trDelete].ids)
+        drawer.close()
+        if(!write(library().filter(r=>listKey(r.ids)!==remove)))return draw('Could not remove this review from browser storage.')
+        sessions.delete(remove)
+        if(remove===scope){state=fresh();remember()}
+        draw('Review removed from this browser.')
+      })
+    }
+    function download(){
+      const md=v=>String(v??'').replace(/\s+/g,' ').replace(/[\\\x60*_{}\[\]()<>#+!|]/g,'\\$&')
+      const lines=['# Supplier decision brief','',intro,'',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
+      for(const task of state.tasks)lines.push(`- ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
+      if(!state.tasks.length)lines.push('No questions entered.')
+      for(const c of suppliers){
+        const v=t(c.id)
+        lines.push('','## '+md(c.name),'')
+        for(const e of evidence.filter(e=>e.id===c.id))lines.push(md(e.text),/^https?:\/\//.test(e.url)?e.url:'')
+        lines.push('',gap(v)[0],'')
+        for(const [k,title] of topics){
+          const source=[v[k+'Ref'],v[k+'Quote'],v[k+'Edited']?'Edited manually':''].filter(Boolean).map(md).join(' · ')
+          lines.push(`- **${title}**  ${md(summary(v,k)||'Unconfirmed')}${source?' · '+source:''}`)
+        }
+      }
+      lines.push('','Verify dates, delivery rules and unresolved terms against the signed agreements.','')
+      const href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}))
+      const a=document.createElement('a'); a.href=href; a.download='supplier-decision-brief.md'; a.click()
+      setTimeout(()=>URL.revokeObjectURL(href),1500)
+    }
+    host.onclick=e=>{
+      const b=e.target.closest('button')
+      if(!b)return
+      const has=k=>b.hasAttribute('data-tr-'+k)
+      if((has('save')||has('download'))&&!host.querySelector('#tr-need').reportValidity())return
+      if(has('edit'))edit(suppliers.find(c=>c.id===b.dataset.trEdit))
+      else if(has('actions'))editTasks()
+      else if(has('download'))download()
+      else if(has('saved'))shelf()
+      else if(has('reset')){state=fresh();remember();draw('Draft reset. Saved reviews are unchanged.')}
+      else if(has('save')){
+        const r={...state,savedOn:new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
+        draw(write([r,...library().filter(item=>listKey(item.ids)!==scope)])?'Review saved in this browser only.':'Could not save. Download the brief to keep a copy.')
+      }
+    }
+    draw(saved()?'A saved review is available in this browser.':'')
+  }
+})()
+
+;
+// Only the example uses fixtures from shortlist-review.md. Real selections use the public snapshot.
+;(() => {
+  'use strict'
+  const demo=[
+    {id:'sample-a', name:'Supplier A', flow:42, cash:68, debt:12, pages:'39 and 51',
+      update:'April 12 acquisition update', support:'The existing support lead will stay through September.'},
+    {id:'sample-b', name:'Supplier B', flow:6, cash:9, debt:18, pages:'28 and 40',
+      update:'April 14 leadership announcement', support:'The supplier named a new operations chief. The support contact remains unconfirmed.'}
+  ]
+  const colors=['#205dda','#008477','#8148c8','#b75017']
+  const catalog=[...D.companies].sort((a,b)=>a.name.localeCompare(b.name))
+  const companies=new Map(catalog.map(c=>[c.id,c]))
+  const clean=ids=>[...new Set(ids.filter(id=>companies.has(id)))].slice(0,4)
+  const initial=clean(['crwd','panw','zscaler'])
+  const annual=D.year.map(e=>({...e,parties:window.marketFiles.companyIds(e)})).sort((a,b)=>b.date.localeCompare(a.date))
+  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(n)
+  const jobBoard=h=>h.url.replace('https://boards-api.greenhouse.io/v1/boards/','https://boards.greenhouse.io/').replace(/\/jobs$/, '').replace('https://api.ashbyhq.com/posting-api/job-board/','https://jobs.ashbyhq.com/')
+  let sample=true, selected=initial.slice()
+
+  function evidenceFor(c) {
+    if(sample) return {id:c.id,text:`2026 annual report, pp. ${c.pages}. Operating cash flow $${c.flow}M. At year end, cash $${c.cash}M and debt due within a year $${c.debt}M. ${c.update}. ${c.support}`}
+    const r=c.revenue, f=c.funding
+    const statement=r?`${r.period}. Revenue ${r.value} (${r.growth} year over year).`:
+      f?`Reported funding ${f.amount} (${f.date}).`:'No revenue or funding figure on file.'
+    const update=annual.find(e=>e.parties.includes(c.id)&&['ownership','leadership'].includes(e.group))
+    const note=update?` ${update.group==='ownership'?'Ownership':'Leadership'} record dated ${update.date}. ${update.items[0].url}`:''
+    return {id:c.id,text:statement+note,url:r?.url||f?.url}
+  }
+
+  function examples() {
+    const fields=[['flow','Operating cash flow'],['cash','Cash at year end'],['debt','Debt due within a year']]
+    const max=Math.max(...demo.flatMap(s=>fields.map(([key])=>s[key])))
+    return `<div class="dd-section"><h2>Financial position</h2><span>2026 annual reports · USD</span></div>
+      <div class="dd-pair">${demo.map((s,i)=>`<article data-dd-record="${s.id}" style="--dd-series:${colors[i]}">
+        <h3><i></i>${s.name}</h3>
+        ${fields.map(([key,label])=>`<div class="dd-bar"><div>${label}<strong>$${s[key]}M</strong></div>
+          <div class="dd-track" aria-hidden="true"><div style="width:${100*s[key]/max}%"></div></div></div>`).join('')}
+        <p class="dd-source">Sample annual report, pp. ${s.pages}</p>
+        <div class="dd-support"><b>${s.update}</b><p>${s.support}</p></div>
+      </article>`).join('')}</div>`
+  }
+
+  function historyBars(c,esc,date) {
+    const data=D.performance.companies[c.id]?.quarters
+    if(!data?.length)return ''
+    const peak=Math.max(...data.map(q=>q.value))
+    const label=q=>date(q.date)+' · '+money(q.value)
+    return `<div class="dd-history" role="img" aria-label="${esc('Quarterly revenue. '+data.map(label).join('. '))}">
+        ${data.map(q=>`<i style="height:${100*q.value/peak}%" title="${esc(label(q))}"></i>`).join('')}</div>
+      <small>${money(data[0].value)} to ${money(data.at(-1).value)} over ${data.length} quarters</small>`
+  }
+
+  function profile(c,i,api) {
+    const {esc,date,link}=api
+    const p=D.performance.companies[c.id], r=c.revenue, f=c.funding
+    const last=p?.quarters?.at(-1)
+    const eventList=annual.filter(e=>e.parties.includes(c.id))
+    const st=p?.stock, ret=st?.returns?.['90'], jobs=p?.hiring
+    function records(label,items) {
+      if(!items.length)return `<div class="dd-none">${label}<small>None found</small></div>`
+      return `<details><summary>${label} (${items.length})</summary>
+        ${items.map(e=>`<div class="dd-excerpt"><strong>${date(e.date)}</strong>${e.items.map(item=>`
+          <p>${esc(item.text)} ${link(item.url,item.source)}</p>`).join('')}</div>`).join('')}</details>`
+    }
+    return `<article data-dd-record="${c.id}" style="--dd-series:${colors[i]}">
+      <h3><i></i><a href="#company/${encodeURIComponent(c.id)}">${esc(c.name)}</a></h3>
+      <div class="dd-fin">
+      ${r?`<small>Revenue · ${esc(r.period)}</small>
+        <strong>${last?money(last.value):esc(r.value)}</strong> ${esc(r.growth)} year over year
+        ${historyBars(c,esc,date)}<div>${link(r.url,c.certified?'SEC filing':'Reported figures')}</div>`:
+        f?`<small>Reported funding · ${esc(f.date)}</small><strong>${esc(f.amount)}</strong>
+          ${link(f.url,'Funding source')}<p>No revenue history on file.</p>`:'No revenue or funding figure on file.'}
+      </div>
+      <div class="dd-observation"><b>90-day price return</b>${Number.isFinite(ret)?`<strong>${ret>0?'+':''}${ret}%</strong>
+        <small>${link(st.url,'Price history')} · ${date(st.date)}</small>`:'<small>Unavailable</small>'}</div>
+      <div class="dd-observation"><b>Open jobs</b>${jobs?`<strong>${jobs.count}</strong>
+        <small>${link(jobBoard(jobs),'Listings')} · ${date(jobs.date)}</small>`:'<small>Unavailable</small>'}</div>
+      ${records('Leadership',eventList.filter(e=>e.group==='leadership'))}
+      ${records('Acquisitions & divestitures',eventList.filter(e=>e.group==='ownership'))}
+      ${records('Other changes',eventList.filter(e=>!['ownership','leadership'].includes(e.group)))}
+    </article>`
+  }
+
+  window.diligencePage=(root,api,route)=>{
+    const {esc,icon,date,coverage}=api
+    const [,tier,...parts]=route.split('/')
+    const pro=tier==='pro'
+    const view=pro&&parts[0]==='brief'?'brief':pro&&parts[0]!=='evidence'?'contracts':'evidence'
+    const ids=clean(parts)
+    if(parts.includes('sample-a'))sample=true
+    else if(ids.length){
+      sample=false
+      selected=ids.length===1?clean([...ids,...initial]).slice(0,2):ids
+    }
+    const watched=clean(window.pulseWatch.active()?.ids||[])
+    function choices(current) {
+      return catalog.filter(c=>c.id===current||!selected.includes(c.id))
+        .map(c=>`<option value="${c.id}" ${current===c.id?'selected':''}>${esc(c.name)}${c.kind==='Company'?'':' · '+esc(c.kind)}</option>`).join('')
+    }
+    function picks() {
+      return `<div class="dd-picks" role="group" aria-label="Choose two to four suppliers">
+        ${selected.map((id,i)=>`<div style="--dd-series:${colors[i]}"><i></i>
+          <select data-dd-pick="${i}" aria-label="Supplier ${i+1}">${choices(id)}</select>
+          ${selected.length>2?`<button data-dd-remove="${i}" aria-label="Remove ${esc(companies.get(id).name)}">${icon('close')}</button>`:''}</div>`).join('')}
+        ${selected.length<4?`<label>＋ Add supplier<select data-dd-add aria-label="Add supplier"><option value="">Add supplier</option>${choices()}</select></label>`:''}
+        </div>`
+    }
+    function paint(focus){
+      const suppliers=sample?demo:selected.map(id=>companies.get(id))
+      const tabs=[['evidence','Evidence'],['contracts','Contracts'],['brief','Decision brief']]
+      const cta=`<aside class="dd-cta"><div><b>Contract comparison and decision brief</b>
+        <p>${sample?'Your team needs 45 days to move its logs and detection rules. Which offer covers the move?':'Compare contract terms and bring open questions to procurement.'}</p></div>
+        <a data-dd-cta href="#diligence/pro">Preview Pro ${icon('arrow')}</a></aside>`
+      root.innerHTML=`<div class="dd-page">
+        <header class="dd-head">
+          <div class="dd-top">
+            <a href="#home">← Pulse</a>
+            <div class="dd-plan"><span>Plan preview</span>
+              <nav aria-label="Plan preview">
+                <a data-dd-free href="#diligence/free" ${pro?'':'aria-current="page"'}>Free</a>
+                <a data-dd-pro href="#diligence/pro" ${pro?'aria-current="page"':''}>Pro · $20/mo</a>
+              </nav>
+            </div>
+          </div>
+          <div class="dd-heading"><h1>Supplier due diligence</h1>
+          ${pro?`<nav class="dd-tabs" aria-label="Review steps">${tabs.map(([id,text])=>`<a data-dd-tab="${id}" href="#diligence/pro${id==='contracts'?'':'/'+id}" ${id===view?'aria-current="page"':''}>${text}</a>`).join('')}</nav>`:''}</div>
+          ${pro?'':'<p class="dd-mobile-note">Pro adds contract comparison and a downloadable decision brief.</p>'}
+          <div class="dd-tools">
+            ${sample?`<div><b>Fictional example</b> <span>Two security monitoring products passed technical review.</span></div>`:
+              `<div><b>Public suppliers</b> ${coverage}</div>`}
+            <div class="dd-toggle">
+              ${sample?'<button data-dd-public>Use public suppliers</button>':'<button data-dd-sample>Use fictional example</button>'}
+              ${watched.length>=2?`<button data-dd-watch>Use watchlist${window.pulseWatch.active().ids.length>4?' (first four)':''}</button>`:''}
+            </div>
+          </div>
+          ${sample?'':picks()}
+        </header>
+        ${view==='evidence'?`<div class="dd-evidence">
+          ${sample?examples():`<div class="dd-section"><h2>Supplier evidence</h2><a href="#compare/${selected.join('/')}">Compare trends ${icon('next')}</a></div>
+          <p class="dd-context">Changes cover 12 months through ${date(D.date)}. Expand each category for sources. Each revenue chart uses its own scale.</p>
+          <div class="dd-profiles" style="--dd-count:${selected.length}">${suppliers.map((c,i)=>profile(c,i,api)).join('')}</div>
+          <p class="dd-context">Coverage varies by supplier. The snapshot does not include comparable cash balances, cash flows or debt maturities for public suppliers.</p>`}
+          ${pro?'<div class="dd-next"><a href="#diligence/pro">Review contracts →</a></div>':cta}
+        </div>`:'<div id="dd-terms"></div>'}
+      </div>`
+      if(view!=='evidence') window.termReview(root.querySelector('#dd-terms'),{
+        ...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor)
+      })
+      if(focus)root.querySelector(focus)?.focus({preventScroll:true})
+    }
+    // Keep private shortlist changes in memory. Remove stale ID paths on manual switches.
+    function revise(focus){
+      if(ids.length||parts.includes('sample-a')) {
+        const path=pro?'pro'+(view==='contracts'?'':'/'+view):'free'
+        history.replaceState(null,'','#diligence/'+path)
+      }
+      paint(focus)
+    }
+    root.addEventListener('click',e=>{
+      const b=e.target.closest('.dd-head button')
+      if(!b)return
+      if(b.hasAttribute('data-dd-sample'))sample=true
+      else if(b.hasAttribute('data-dd-public'))sample=false
+      else if(b.hasAttribute('data-dd-watch')){sample=false;selected=watched.slice()}
+      else if(b.hasAttribute('data-dd-remove'))selected.splice(+b.dataset.ddRemove,1)
+      else return
+      revise(sample?'[data-dd-public]':'[data-dd-pick="0"]')
+    })
+    root.addEventListener('change',e=>{
+      const el=e.target
+      if(!el.value||!companies.has(el.value)||selected.includes(el.value))return
+      if(el.hasAttribute('data-dd-add'))selected.push(el.value)
+      else if(el.hasAttribute('data-dd-pick'))selected[+el.dataset.ddPick]=el.value
+      else return
+      revise(el.hasAttribute('data-dd-add')?`[data-dd-pick="${selected.length-1}"]`:`[data-dd-pick="${el.dataset.ddPick}"]`)
+    })
+    paint()
   }
 })()
 
@@ -4262,12 +4937,13 @@ SOFTWARE.
       selectedDay=''
     }
     if(route!=='agents') handoff = null
-    const active=route==='since'?'home':/^(company|domain|compare)(\/|$)/.test(route)?'companies':route.split('/')[0]
+    const active=route==='since'?'home':/^(company|domain|compare|diligence)(\/|$)/.test(route)?'companies':route.split('/')[0]
+    const onReview=/^diligence(\/|$)/.test(route)
     const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
       <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
-      <button class="hp-brief" data-brief aria-label="Meeting brief">${icon('save',18)}<span>Brief</span><b id="hp-number">${saved.size}</b></button>
+      <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>${onReview?'Meeting brief':'Brief'}</span><b id="hp-number">${saved.size}</b></button>
       <a href="#agents" class="hp-agent" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}For agents</a>
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
@@ -4275,6 +4951,7 @@ SOFTWARE.
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(route==='home') home(byId('page'))
     else if(route==='since') window.pulseReviews.mount(byId('page'),{row,date,esc,coverage})
+    else if(onReview) window.diligencePage(byId('page'),{esc,date,icon,link,row,coverage,panel,drawer},route)
     else if(/^compare(\/|$)/.test(route)) {
       const ids=route.split('/').slice(1).filter(id=>companies.has(id))
       window.compareSuppliers(byId('page'),{esc,date,icon,link,row,coverage},ids.length?ids:undefined)
