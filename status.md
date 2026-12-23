@@ -16,6 +16,8 @@ The [second local prototype](docs/active/pulse-2030/index.html) adds an interact
 
 The local Market view compares domains, months and suppliers. The [agent guide](docs/active/pulse-2030/llms.txt) links to a static [market index](docs/active/pulse-2030/market-index.json) with monthly downloads. Readers can open selected events or watchlist alerts in the agent view without sharing list names or thresholds.
 
+The [Okta supplier review](docs/active/pulse-2030/supplier-review.html) is a separate offline proposal using historical disclosures. Breach reporting remains outside the approved scope.
+
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 
