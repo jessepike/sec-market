@@ -1,0 +1,90 @@
+/* A visit is one page load. Changing views never advances the saved comparison. */
+;(() => {
+  'use strict'
+  const key='pulse-2030-visit-v1'
+  const current={at:new Date().toISOString(),through:D.date,ids:D.feed.map(e=>e.id)}
+  let previous=null, saved=false
+  try {
+    const raw=localStorage.getItem(key)
+    const baseline=raw && JSON.parse(raw)
+    if(baseline && Number.isFinite(Date.parse(baseline.at)) && Number.isFinite(Date.parse(baseline.through))
+        && Array.isArray(baseline.ids) && baseline.ids.every(id=>typeof id==='string')) previous=baseline
+  } catch { /* Invalid or unavailable storage can't establish a previous visit. */ }
+  try {
+    localStorage.setItem(key,JSON.stringify(current))
+    saved=true
+  } catch { /* Keep date browsing available without browser storage. */ }
+  const seen=new Set(previous?.ids)
+  const scope=list=>list?window.pulseWatch.events(list):D.feed
+  const changes=list=>previous?scope(list).filter(e=>!seen.has(e.id)):[]
+  const start=days=>new Date(Date.parse(D.date)-(days-1)*86400000).toISOString().slice(0,10)
+  const stamp=iso=>new Date(iso).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})
+  const paths={
+    visit:'M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2',
+    calendar:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4M16 2v4M3 10h18M9 15l2 2 4-4',
+    chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9'
+  }
+  function shortcuts(icon) {
+    const list=window.pulseWatch.active()
+    const available=list&&Object.keys(list.renewals||{}).length
+    const entry=(route,symbol,label,caption)=>`<a href="#${route}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[symbol]}"/></svg><span>${label}</span>${caption?`<small>${caption}</small>`:''}${icon('next',15)}</a>`
+    return `<nav class="rv-links" aria-label="Supplier reviews">
+      ${entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')}
+      ${entry('watchlists/renewals','calendar','Upcoming renewals',available?window.pulseWatch.renewalCount(list)+' in 90 days':'')}
+      ${entry('compare','chart','Compare suppliers','')}
+    </nav>`
+  }
+  function mount(root,{row,esc,date,coverage}) {
+    const list=window.pulseWatch.active()
+    let tracked=!!list, mode=previous?'new':'date'
+    const previousLabel=previous?`Last visit on ${stamp(previous.at)}. Comparing records with the snapshot through ${date(previous.through)}.`:
+      saved?'This is your first visit. On your next visit you’ll see which records were added. Explore recent changes by date below.':'No visit history is available. Explore recent changes by date below.'
+    root.innerHTML=`<div class="hp-home rv-page">
+      <a href="#home">← Pulse</a>
+      <div class="hp-topline"><h1>Since my last visit</h1><div class="hp-context">Snapshot · ${date(D.date)}${coverage}</div></div>
+      <p class="rv-status">${previousLabel} ${saved?'':'This browser could not save this visit.'}</p>
+      <div class="rv-controls">
+        <div class="rv-line">
+          <div role="group" aria-label="Review period" class="rv-modes">
+            ${previous?'<button data-rv="new">New this visit</button>':''}
+            <button data-rv="7">Last 7 days</button><button data-rv="30">Last 30 days</button>
+          </div>
+          <label>From <input type="date" id="rv-date" min="${start(30)}" max="${D.date}" value="${start(7)}"></label>
+        </div>
+        ${list?`<label>Suppliers <select id="rv-scope"><option value="tracked">${esc(list.name)}</option><option value="all">Entire market</option></select></label>`:'<a href="#watchlists">Set up a watchlist →</a>'}
+      </div>
+      <div class="rv-summary" role="status"></div>
+      <div id="rv-results"></div>
+      <p class="rv-note">Only the latest 30 days of the snapshot are available. Visit history stays in this browser.</p>
+    </div>`
+    const input=root.querySelector('#rv-date')
+    function draw() {
+      const active=tracked?list:null
+      const events=mode==='new'?changes(active):scope(active).filter(e=>e.date>=input.value)
+      const count=events.length, windowLabel=mode==='new'?'Added since your last visit':date(input.value,false)+' to '+date(D.date)
+      const source=active?esc(active.name):'Entire market'
+      root.querySelector('.rv-summary').innerHTML=`<h2>${count} ${mode==='new'?'new ':''}${count===1?'change':'changes'}</h2><span>${windowLabel} · ${source}</span>`
+      for(const b of root.querySelectorAll('[data-rv]')) {
+        b.setAttribute('aria-pressed',String(b.dataset.rv==='new'?mode==='new':mode==='date'&&start(+b.dataset.rv)===input.value))
+      }
+      input.value=mode==='date'?input.value:''
+      const empty=mode==='new'?'No new records in this snapshot. Select a date to review earlier changes.':'No changes found for these suppliers and dates in the sources checked.'
+      root.querySelector('#rv-results').innerHTML=events.map(row).join('')||`<p class="rv-none">${empty}</p>`
+    }
+    for(const b of root.querySelectorAll('[data-rv]'))b.onclick=()=>{
+      mode=b.dataset.rv==='new'?'new':'date'
+      if(mode==='date') input.value=start(+b.dataset.rv)
+      draw()
+    }
+    input.onchange=()=>{
+      if(!input.value||!input.validity.valid) {
+        input.value=mode==='date'?start(7):''
+      } else mode='date'
+      draw()
+    }
+    const select=root.querySelector('#rv-scope')
+    if(select)select.onchange=()=>{tracked=select.value==='tracked';draw()}
+    draw()
+  }
+  window.pulseReviews={shortcuts,mount}
+})()

@@ -9,9 +9,17 @@ A security leader can follow suppliers involved in a renewal. An advisor can kee
 3. Preview the matches, save and open a source. Mark alerts as read or pause them without losing the list. Leave all rules off to follow changes without alerts. A zero count means that no matching change was found in the sources checked.
 4. Use a second named list to try different rules. Return to the active list from the homepage. Choose **Open in agent view** to inspect or export only the changes in view. Alerts include a match category and, for growth matches, the reported figure, period and source. The meeting brief stays separate.
 
+## Renewal review
+
+Open **Upcoming renewals** from Pulse or Watchlists. Choose **Add renewal dates**, enter the dates and save. You can also enter or clear dates when creating or editing a watchlist. Each list keeps its own date per supplier. Removing a supplier from a list removes its date from that list.
+
+**Next 90 days** includes today through 90 days from today on your local calendar. Use **Later**, **Past dates** and **No date** for the rest. Select a supplier’s change count to see records from the 30-day snapshot and open the sources. The dates you enter do not trigger reminders or change your alert rules.
+
+**Since my last visit** compares the current feed with the previous page load in this browser. **Compare suppliers** opens the side-by-side view. Neither link includes contract dates.
+
 ## Boundaries
 
-The alert panel previews the rules against existing public facts. It cannot determine account terms, forecast future events or guarantee complete coverage. There is no email delivery, background monitoring, server storage or cross-device sync. Clearing browser storage removes the lists. Private list names, thresholds and read states stay out of machine files and agent exports.
+The alert panel previews the rules against existing public facts. It cannot determine account terms, forecast future events or guarantee complete coverage. There is no email delivery, background monitoring, server storage or cross-device sync. Clearing browser storage removes the lists. Private list names, renewal dates, thresholds and read states stay out of machine files and agent exports.
 
 ## Future test
 

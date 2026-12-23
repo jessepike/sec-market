@@ -8,9 +8,27 @@
   const strings = (value, allowed) => Array.isArray(value) ? [...new Set(value.filter(x => typeof x === 'string' && (!allowed || allowed.has(x))))] : [];
   const metrics = {growth:'Quarterly revenue growth',funding:'Latest funding round',stock30:'Stock return · 30 days',stock90:'Stock return · 90 days',stock365:'Stock return · 365 days',hiringRecent:'Open roles posted · 30 days',hiringTotal:'Total open roles'};
   const cleanRules = rules => Array.isArray(rules) ? rules.filter(r=>r && Object.hasOwn(metrics,r.metric) && ['above','below'].includes(r.op) && typeof r.value==='number' && Number.isFinite(r.value) && (!r.supplier || suppliers.has(r.supplier))).map(r=>({metric:r.metric,op:r.op,value:r.value,supplier:r.supplier||''})) : [];
+  // A date is local to the calendar. Subtract whole days without daylight saving offsets.
+  const validDate = d => typeof d === 'string' && /^[1-9]\d{3}-\d\d-\d\d$/.test(d)
+    && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
+  const localDay = () => {
+    const now = new Date();
+    return new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())).toISOString().slice(0,10);
+  };
+  const renewals = (value, today = localDay()) => {
+    const list = clean(value);
+    return (list?.ids || []).map(id => {
+      const date = list.renewals[id] || '';
+      const days = date ? (Date.parse(date)-Date.parse(today))/86400000 : null;
+      return {id,date,days,bucket:!date?'undated':days<0?'past':days<=90?'upcoming':'later'};
+    }).sort((a,b) => Math.abs(a.days ?? Infinity)-Math.abs(b.days ?? Infinity));
+  };
+  const renewalCount = (list, today) => renewals(list,today).filter(r => r.bucket === 'upcoming').length;
   const clean = value => {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-    return {id:typeof value.id === 'string' ? value.id.slice(0,120) : '', name:typeof value.name === 'string' ? value.name.trim().slice(0,120) || 'My suppliers' : 'My suppliers', ids:strings(value.ids,suppliers), groups:strings(value.groups,groups), below:typeof value.below === 'number' && Number.isFinite(value.below) ? value.below : null, rules:cleanRules(value.rules), paused:value.paused === true, read:strings(value.read)};
+    const ids = strings(value.ids,suppliers);
+    const renewals = Object.fromEntries(ids.filter(id=>validDate(value.renewals?.[id])).map(id=>[id,value.renewals[id]]));
+    return {id:typeof value.id === 'string' ? value.id.slice(0,120) : '', name:typeof value.name === 'string' ? value.name.trim().slice(0,120) || 'My suppliers' : 'My suppliers', ids, renewals, groups:strings(value.groups,groups), below:typeof value.below === 'number' && Number.isFinite(value.below) ? value.below : null, rules:cleanRules(value.rules), paused:value.paused === true, read:strings(value.read)};
   };
   let lists = [], selected = null, storage = null;
   try {
@@ -77,7 +95,7 @@
     }
     return {matches:matches.filter((m,i,a)=>a.findIndex(x=>x.id===m.id)===i),skipped};
   };
-  window.pulseWatch = {metrics, performance, observation,
+  window.pulseWatch = {metrics, performance, observation, localDay, renewals, renewalCount,
     all:() => copy(lists),
     save(value) {
       const list = clean(value); if (!list) throw new TypeError('A supplier list is required');

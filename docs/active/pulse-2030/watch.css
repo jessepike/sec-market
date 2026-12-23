@@ -401,3 +401,47 @@
 .wl-performance-actions{display:flex;gap:16px;justify-content:space-between;align-items:center;margin:24px 0;color:#637794;font-size:14px}@media(max-width:500px){.wl-performance-actions{flex-direction:column;align-items:flex-start}}
 
 @media(max-width:450px){.wl-tabs{flex-wrap:nowrap;gap:0;justify-content:space-between;width:100%}.wl-tabs button{font-size:12px;padding:8px 5px}.wl-tabs .wl-unread{display:none}.wl-all-label>span{display:none}.wl-tabs b{margin-left:3px}}
+
+/* Contract dates are scoped to the selected watchlist. */
+.wl-review-links{display:flex;flex-wrap:wrap;column-gap:22px;margin:12px 0 0}
+.wl-review-links a,.wl-renew-head a,.wl-contract-line h3 a{display:inline-flex;align-items:center;gap:6px;color:var(--hp-blue);font-weight:600;text-decoration:none}
+.wl-review-links a,.wl-renew-head a{font-size:14px;min-height:34px}
+.wl-review-links a:hover,.wl-renew-head a:hover,.wl-contract-line h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.wl-review-links b{background:#e3eeff;border-radius:6px;padding:2px 6px;font-size:12px}
+.wl-review-links+.wl-chips{margin-top:10px}
+.wl-renew-head{padding-top:22px}
+.wl-renew-head a{margin-bottom:10px}
+.wl-renew{padding-bottom:14px}
+.wl-renew .wl-switch{min-width:0}
+.wl-renew .wl-actions{flex-shrink:0}
+.wl-renew .wl-windows{margin:22px 0 14px;padding-top:14px;border-top:1px solid var(--line);gap:5px;justify-content:flex-start;flex-wrap:wrap}
+.wl-contract-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--hp-sub);font-size:13px;padding-bottom:12px}
+.wl-contract-summary .hp-coverage{border:none;background:transparent;font-size:13px;min-height:32px;padding:0}
+.wl-contract{border-top:1px solid var(--line);padding:18px 0}
+.wl-contract-line{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:12px;align-items:center}
+.wl-due{display:grid;gap:4px;color:var(--hp-sub);font-size:13px;font-variant-numeric:tabular-nums}
+.wl-due strong{font:600 18px var(--display);color:var(--hp-violet)}
+.wl-contract-line h3{font:600 20px/1.25 var(--display);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.wl-contract-line h3 a{color:var(--ink)}
+.wl-contract summary,.wl-contract .wl-help{width:fit-content;margin:0 0 0 172px;color:var(--hp-sub);font-size:14px;padding:5px 0}
+.wl-contract summary{color:var(--hp-blue);cursor:pointer;font-weight:500}
+.wl-contract .wl-entry:last-child{border:0}
+.wl-editor .wl-dates{min-width:0}
+.wl-date-row{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 174px auto;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.wl-date-row label{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.wl-date-row input[type=date]{min-width:0;min-height:44px;color-scheme:light}
+.wl-date-row button{border:none;padding:8px}
+.wl-date-row button:disabled{cursor:default;color:#7c8a9e;background:none}
+@media(max-width:650px){
+  .wl-review-links{column-gap:16px}
+  .wl-review-links a{font-size:13px}
+  .wl-renew-head{padding-top:10px}
+  .wl-renew .wl-windows{display:grid;grid-template-columns:1fr 1fr}
+  .wl-renew .wl-windows button{padding:6px 4px;font-size:13px}
+  .wl-contract-line{grid-template-columns:minmax(0,1fr) auto;gap:5px}
+  .wl-contract-line h3{grid-column:1/-1;grid-row:1;font-size:18px}
+  .wl-contract summary,.wl-contract .wl-help{margin:5px 0 0;font-size:13px}
+  .wl-due strong{font-size:16px}
+  .wl-date-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+  .wl-date-row label{grid-column:1/-1}
+}

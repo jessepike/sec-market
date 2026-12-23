@@ -2,6 +2,7 @@
 import argparse
 import json
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -500,10 +501,104 @@ def inspect_performance(page, width):
     print(f'{width}px: deep links, periods, supplier charts, multi-rule preview, scope, persistence, read, pause and hiring rule passed.')
 
 
+def inspect_reviews(page, width):
+    page.goto(HTML+"#home")
+    check_width(page)
+    page.locator('.rv-links [href="#since"]').click()
+    expect(page.locator('.rv-status')).to_contain_text('first visit')
+    expect(page.locator('[data-rv="new"]')).to_have_count(0)
+    rows = page.locator('#rv-results article')
+    expect(rows).to_have_count(2)
+    page.locator('#rv-date').fill('2026-12-17')
+    expect(rows).to_have_count(1)
+    page.locator('[data-rv="30"]').click()
+    expect(rows).to_have_count(len(SNAPSHOT['feed']))
+    check_width(page)
+    # Simulate an earlier snapshot. Only the two previously absent records count.
+    page.evaluate("""() => {
+        const key='pulse-2030-visit-v1', data=JSON.parse(localStorage.getItem(key))
+        data.ids=data.ids.slice(2)
+        localStorage.setItem(key, JSON.stringify(data))
+    }""")
+    page.reload()
+    expect(page.locator('[data-rv="new"]')).to_have_attribute('aria-pressed','true')
+    expect(rows).to_have_count(2)
+    rows.first.locator('[data-save]').click()
+    expect(page.locator('#hp-number')).to_have_text('1')
+    page.locator('.hp-brand').click()
+    expect(page.locator('.rv-links [href="#since"]')).to_contain_text('2 new')
+    page.locator('.rv-links [href="#watchlists/renewals"]').click()
+    page.locator('[data-watch="dates"]').click()
+    today = date.fromisoformat(page.evaluate("pulseWatch.localDay()"))
+    dates = {k:(today + timedelta(days=n)).isoformat()
+             for k,n in [('okta',90),('f5',0),('crwd',91),('zscaler',-1)]}
+    for supplier, day in dates.items():
+        page.locator(f'[data-renewal="{supplier}"]').fill(day)
+    submit = page.locator('#drawer button[type=submit]')
+    submit.click()
+    cards = page.locator('[data-renewal-id]')
+    expect(cards).to_have_count(2)
+    assert cards.evaluate_all("els=>els.map(e=>e.dataset.renewalId)") == ['f5','okta']
+    check_width(page)
+    page.locator('[data-renewal-id="okta"] summary').click()
+    expect(page.locator('[data-renewal-id="okta"] .hp-event')).to_have_count(2)
+    for bucket, supplier in [('past','zscaler'),('later','crwd')]:
+        page.locator(f'[data-bucket="{bucket}"]').click()
+        expect(cards).to_have_attribute('data-renewal-id',supplier)
+    page.locator('.hp-brand').click()
+    expect(page.locator('.rv-links [href="#watchlists/renewals"]')).to_contain_text('2 in 90 days')
+    expect(page.locator('.rv-links [href="#since"]')).to_contain_text('1 new')
+    page.locator('.rv-links [href="#since"]').click()
+    expect(rows).to_have_count(1)
+    page.locator('#rv-scope').select_option('all')
+    expect(rows).to_have_count(2)
+    page.reload()
+    expect(rows).to_have_count(0)
+    assert page.evaluate('pulseWatch.active().renewals') == dates
+    page.goto(HTML+'#watchlists/renewals')
+    page.locator('[data-edit-date="okta"]').click()
+    page.locator('[data-clear-date="okta"]').click()
+    changed=(today+timedelta(days=19)).isoformat()
+    page.locator('[data-renewal="f5"]').fill(changed)
+    submit.click()
+    expect(cards).to_have_count(1)
+    expect(cards.locator('.wl-due time')).to_have_attribute('datetime',changed)
+    page.locator('[data-bucket="undated"]').click()
+    expect(cards).to_have_attribute('data-renewal-id','okta')
+    page.locator('[data-edit-date="okta"]').click()
+    page.locator('[data-renewal="okta"]').fill((today+timedelta(days=120)).isoformat())
+    submit.click()
+    expect(page.locator('[data-bucket="later"]')).to_have_attribute('aria-pressed','true')
+    page.goto(HTML+'#watchlists')
+    page.locator('[data-watch="agents"]').click()
+    exported = json.dumps(packet(page))
+    assert changed not in exported and 'renewals' not in exported.lower()
+    assert page.evaluate("JSON.parse(localStorage.getItem('pulse-2030-visit-v1')).at") not in exported
+    page.goto(HTML+'#company/okta')
+    page.locator('.rv-company').click()
+    expect(page.locator('[data-cmp-pick="0"]')).to_have_value('okta')
+    page.locator('[data-cmp-pick="1"]').select_option('cloudflare')
+    expect(page.locator('[data-cmp-series]')).to_have_count(2)
+    page.locator('[data-cmp-add]').select_option('7ai')
+    expect(page.locator('[data-cmp-summary="7ai"]')).to_be_visible()
+    for mode in ('stock','hiring','events'):
+        page.locator(f'[data-cmp-mode="{mode}"]').click()
+        if mode == 'stock':
+            page.locator('[data-cmp-range="30"]').click()
+            expect(page.locator('[data-cmp-series]')).to_have_count(2)
+        if mode == 'events':
+            expect(page.locator('[data-cmp-event]').first).to_be_visible()
+        check_width(page)
+    page.locator('[data-cmp-remove="2"]').click()
+    page.locator('[data-cmp-reset]').click()
+    expect(page.locator('[data-cmp-pick]')).to_have_count(2)
+    print(f'{width}px: first and later visits, watchlist scope, renewal windows, date changes and supplier comparison passed.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:4177")
-    checks = {"pulse":inspect_pulse,"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance}
+    checks = {"pulse":inspect_pulse,"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance,"reviews":inspect_reviews}
     parser.add_argument("--section", choices=("all","reader",*checks), default="all")
     args = parser.parse_args()
     if args.section in ("reader","all"):

@@ -317,7 +317,8 @@ SOFTWARE.
     const tracked = window.pulseWatch.active()?.ids.includes(company.id)
     const action = tracked ? '<a class="hp-watch" href="#watchlists">View watchlist</a>' :
       `<button class="hp-watch" data-track="${esc(company.id)}">${icon('bell',16)}Track supplier</button>`
-    document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action)
+    document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action+
+      `<a class="rv-company" href="#compare/${encodeURIComponent(company.id)}">Compare suppliers ${icon('next',15)}</a>`)
   }
   function home(root) {
     root.innerHTML=`<div class="hp-home">
@@ -333,6 +334,7 @@ SOFTWARE.
         </form>
         <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink()}</div>
         <div id="hp-help" class="hp-sr">Matches names, domains and event types in this snapshot.</div>
+        ${window.pulseReviews.shortcuts(icon)}
         <div id="hp-answer"></div>
         <span id="hp-status" role="status" class="hp-sr"></span>
       </section>
@@ -548,7 +550,7 @@ SOFTWARE.
       selectedDay=''
     }
     if(route!=='agents') handoff = null
-    const active=/^(company|domain)\//.test(route)?'companies':route.split('/')[0]
+    const active=route==='since'?'home':/^(company|domain|compare)(\/|$)/.test(route)?'companies':route.split('/')[0]
     const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
@@ -560,12 +562,17 @@ SOFTWARE.
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(route==='home') home(byId('page'))
+    else if(route==='since') window.pulseReviews.mount(byId('page'),{row,date,esc,coverage})
+    else if(/^compare(\/|$)/.test(route)) {
+      const ids=route.split('/').slice(1).filter(id=>companies.has(id))
+      window.compareSuppliers(byId('page'),{esc,date,icon,link,row,coverage},ids.length?ids:undefined)
+    }
     else if(route==='agents') agentPage()
     else if(active==='market') window.marketPage(byId('page'),route,{esc,date,icon,coverage,link,panel,drawer})
-    else if(route==='watchlists') {
+    else if(route==='watchlists'||route==='watchlists/renewals') {
       const addId = pendingCompany
       pendingCompany = null
-      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId)
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,route==='watchlists/renewals'?'renewals':undefined)
     } else {
       window.explore(route)
       if(route.startsWith('company/')) {
