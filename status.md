@@ -12,7 +12,9 @@ updated: 2026-12-23
 
 The [second local prototype](docs/active/pulse-2030/index.html) adds an interactive timeline and an agent entry. [Reader research](docs/active/pulse-2030/reader-research.md) proposes testing acquisition news in renewal reviews.
 
-The local prototype applies Human Overlay to supplier decisions. Pulse and watchlists surface the next notice deadline. Free highlights missing financial evidence. Pro compares each exit window with the reader’s migration target. Open Why? for sources and Receipt for record details. The dated snapshot has no live sync or automated reader workflow. No public site changes.
+Pulse leads with new activity or a notice deadline. Search opens in the header or with the slash key. Watchlists prioritize supplier changes, Companies opens supplier profiles, and Market shows event trends. Due diligence starts with a financial question or a contract gap. Open Why? for evidence and Receipt for record details.
+
+The separate [admin map](docs/active/pulse-admin/index.html) is a local file outside the reader build. It illustrates publishing with Nov 2 evidence and labeled simulations. It has no live controls. No public site changes or deployment.
 
 Pulse offers the 30-day wave, daily bars by event type and **Reset view**. The [local prototype](docs/active/pulse-2030/index.html) also compares the records on this page load against the previous visit in this browser. On the first visit, readers can explore by date. The active watchlist limits the results unless the reader chooses the entire market.
 

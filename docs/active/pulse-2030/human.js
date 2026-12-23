@@ -146,10 +146,10 @@ SOFTWARE.
     return `<button data-save="${esc(e.id)}" aria-pressed="${active}" aria-label="${active?'Remove from':'Add to'} brief, ${esc(e.title)}">${icon('save',17)}<span>${active?'Saved':'Save'}</span></button>`
   }
   const category = e => (e.group==='results' && /guidance|expects/.test(e.title)) ? 'Guidance' : categories[e.group]
-  function row(e) {
+  function row(e,hidden=false) {
     const c=companies.get(e.company)
     const title=e.title.startsWith(c.name)?company(c)+esc(e.title.slice(c.name.length)):esc(e.title)
-    return `<article class="hp-event">
+    return `<article class="hp-event"${hidden===true?" hidden":""}>
       <div class="hp-time"><time datetime="${e.date}">${date(e.date,false)}</time><span>${category(e)}</span></div>
       <h3>${title}</h3>
       <div class="hp-tools"><button data-event="${esc(e.id)}" aria-label="Details for ${esc(e.title)} ${date(e.date)}">Details ${icon('next',14)}</button>
@@ -205,9 +205,12 @@ SOFTWARE.
       if(previous?.day===b.dataset.day)b.focus({preventScroll:true})
     }
   }
+  let showAll=false
   function syncReset() {
-    const active=question||byId('ask').value||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
-    byId('hp-reset-view').classList.toggle('hp-active',!!active)
+    if(!byId('hp-reset-view')) return
+    const active=question||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
+    byId('hp-reset-view').hidden=!active
+    byId('arrival-body').classList.toggle('filtered',!!(question||selectedDay||selection.group||selection.people.length||selection.domain))
   }
   function update() {
     const {people,domain,group,unknown}=selection
@@ -225,17 +228,26 @@ SOFTWARE.
     byId('hp-clear').hidden=!byId('ask').value
     syncReset()
     byId('hp-vis').hidden=!plot.length
+    byId('arrival-chart').hidden=!plot.length
+    byId('arrival-body').classList.toggle('without-plot',!plot.length)
+    byId('arrival-body').classList.toggle('by-type',pulseView==='types')
     byId('hp-views').hidden=!plot.length
     for(const button of document.querySelectorAll('[data-pulse-view]'))button.setAttribute('aria-pressed',String(pulseView===button.dataset.pulseView))
     byId('hp-chart-hint').textContent=!plot.length?'':pulseView==='wave'
-      ?'Select a daily count. Color follows the date.'
+      ?'Select a day to filter the list.'
       :'Select a type to filter or a day to see its changes.'
     byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} in 30 days`
-    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Latest changes'
+    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Last 30 days'
     byId('hp-all').hidden=!selectedDay
     byId('type').innerHTML=`<option value="">All event types (${base.length})</option>`+D.groups.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.label)} (${base.filter(e=>e.group===g.id).length})</option>`).join('')
     byId('hp-type-label').textContent=(categories[group]||'All types')+' ('+plot.length+')'
-    byId('events').innerHTML=events.map(row).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
+    const compact=!question && !selectedDay && !group && !domain && !people.length && !showAll
+    const limit=matchMedia('(max-width:820px)').matches?3:5
+    const more=byId('arrival-more')
+    more.hidden=events.length<=limit || (!compact && !showAll) || !!(question || selectedDay || group || domain || people.length)
+    more.textContent=showAll?'Show fewer changes':'Show all '+events.length+' changes'
+    more.setAttribute('aria-expanded',String(showAll))
+    byId('events').innerHTML=events.map((e,i)=>row(e,i>=limit&&compact)).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
     byId('hp-status').textContent=`${events.length} matching changes. ${caption}`
     const host=byId('signal')
     if(plot.length&&pulseView==='wave')window.drawPulse(host,plot,selectedDay,chooseDay)
@@ -249,18 +261,23 @@ SOFTWARE.
     selectedDay=day||''
     update()
     const el=byId('hp-event-head')
-    if(el.getBoundingClientRect().bottom>innerHeight-120) el.scrollIntoView({block:'center'})
+    const rect=el.getBoundingClientRect()
+    if(rect.top<0 || rect.bottom>innerHeight-120) el.scrollIntoView({block:'start'})
   }
   function submit(text, c) {
+    if(byId('hp-search').open)byId('hp-search').close()
+    showAll=false
     question=text.trim()
     selection=match(question,c)
     selectedDay=''
+    if(!byId('hp-results-title')) {location.hash='#home';return}
     byId('ask').value=question
     byId('hp-complete').hidden=true
     byId('hp-complete').replaceChildren()
     byId('ask').removeAttribute('aria-activedescendant')
     byId('ask').setAttribute('aria-expanded','false')
     update()
+    if(question){byId('page').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
   }
   function wireInput() {
     const input=byId('ask'), menu=byId('hp-complete')
@@ -273,7 +290,6 @@ SOFTWARE.
     }
     function suggest() {
       close()
-      syncReset()
       byId('hp-clear').hidden=!input.value
       matches=suggestions(input.value).slice(0,8)
       if(!matches.length) return
@@ -281,6 +297,11 @@ SOFTWARE.
       menu.hidden=false
       input.setAttribute('aria-expanded','true')
     }
+    const dialog=byId('hp-search')
+    byId('search-opener').onclick=()=>{dialog.showModal();input.focus();input.select()}
+    dialog.onclose=()=>{close();input.value=question;byId('hp-clear').hidden=!question}
+    dialog.onclick=e=>{if(e.target===dialog||e.target.closest('[data-search-close],a[href]'))dialog.close()}
+    byId('hp-clear').onclick=()=>{input.value='';suggest();input.focus()}
     byId('hp-form').onsubmit=e=>{e.preventDefault();close();submit(input.value)}
     input.oninput=suggest
     input.onkeydown=e=>{
@@ -317,44 +338,73 @@ SOFTWARE.
     document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action+
       `<a class="rv-company" href="#compare/${encodeURIComponent(company.id)}">Compare suppliers ${icon('next',15)}</a>`)
   }
-  function home(root) {
-    const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
-    root.innerHTML=`<div class="hp-home">
-      <section class="hp-intro">
-        <div class="hp-topline"><h1>What changed for your suppliers?</h1>
-        <div class="hp-context">Snapshot · ${date(D.date)}${coverage}</div></div>
-        ${watch.card?overlay.render(watch.card):''}
-        <form id="hp-form">
-          ${icon('find',23)}
-          <input id="ask" type="text" value="${esc(question)}" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-controls="hp-complete" aria-expanded="false" aria-describedby="hp-help" aria-label="Search by company, domain or event type" placeholder="Ask about a supplier or event">
-          <button type="button" id="hp-clear" data-reset aria-label="Clear search" hidden>${icon('close')}</button>
-          <button id="hp-go" aria-label="Find changes">${icon('arrow',22)}</button>
+  function searchBox() {
+    return `<dialog id="hp-search" class="hp-drawer" aria-label="Search supplier changes"><div class="search-panel">
+        <div class="search-head"><strong>Search supplier changes</strong>
+          <button data-search-close aria-label="Close search">${icon('close',20)}</button></div>
+        <form id="hp-form" role="search">
+          ${icon('find',19)}
+          <input id="ask" type="text" value="${esc(question)}" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-controls="hp-complete" aria-expanded="false" aria-describedby="hp-help" aria-label="Search by company, domain or event type" placeholder="Company, domain or event">
+          <button type="button" id="hp-clear" aria-label="Clear search" ${question?'':'hidden'}>${icon('close')}</button>
+          <button id="hp-go" aria-label="Find changes">${icon('arrow',19)}</button>
           <div id="hp-complete" role="listbox" aria-label="Company matches" hidden></div>
         </form>
-        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink(watch)}</div>
-        <div id="hp-help" class="hp-sr">Matches names, domains and event types in this snapshot.</div>
-        ${window.pulseReviews.shortcuts(icon,watch)}
+        <p id="hp-help">Search the 30 days through ${date(D.date)} or try a question.</p>
+        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}${icon('next')}</button>`).join('')}</div>
+        <a href="#companies">Browse all companies ${icon('next')}</a>
+      </div></dialog>`
+  }
+  function home(root) {
+    const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
+    const firstAction=!watch.list && window.pulseReviews.firstVisit ? watchLink(watch) : ''
+    root.innerHTML=`<div class="hp-home arrival">
+      <section class="hp-intro">
+        <div class="hp-topline"><div>
+          <h1>Supplier changes</h1>
+          <div class="hp-context">Through ${date(D.date)} ${coverage}</div>
+        </div>${window.pulseReviews.shortcuts(icon,watch,firstAction)}</div>
+        ${watch.card?overlay.render(watch.card):''}
         <div id="hp-answer"></div>
+        <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
         <span id="hp-status" role="status" class="hp-sr"></span>
       </section>
-      <div class="hp-line">
-        <div class="hp-chart-title"><strong id="hp-chart-info"></strong><span id="hp-chart-hint"></span></div>
-        <div class="hp-chart-actions">
-          <div id="hp-views" role="group" aria-label="Daily chart view"><button data-pulse-view="wave">Wave</button><button data-pulse-view="types">By type</button></div>
-          <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
+      <div id="arrival-body">
+        <section class="arrival-list" aria-labelledby="hp-results-title">
+          <div id="hp-event-head"><h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
+          <label class="hp-types">${icon('filter')}<span id="hp-type-label" aria-hidden="true"></span><select id="type" aria-label="Filter by event type"></select></label></div>
+          <div id="events"></div>
+          <button id="arrival-more" aria-controls="events"></button>
+        </section>
+        <div class="arrival-side">
+          <section id="arrival-chart" aria-label="Daily changes">
+            <div class="hp-line">
+              <div class="hp-chart-title"><strong id="hp-chart-info"></strong></div>
+              <div class="hp-chart-actions">
+                <div id="hp-views" role="group" aria-label="Daily chart view"><button data-pulse-view="wave">Wave</button><button data-pulse-view="types">By type</button></div>
+              </div>
+            </div>
+            <div id="hp-vis"><div id="signal"></div></div>
+            <span id="hp-chart-hint"></span>
+          </section>
+          ${firstAction?'':`<div class="arrival-actions">${watchLink(watch)}</div>`}
         </div>
       </div>
-      <section id="hp-vis" aria-label="Daily changes"><div id="signal"></div></section>
-      <section aria-labelledby="hp-results-title">
-        <div id="hp-event-head"><h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
-        <label class="hp-types">${icon('filter')}<span id="hp-type-label" aria-hidden="true"></span><select id="type" aria-label="Filter by event type"></select></label></div>
-        <div id="events"></div>
-      </section>
     </div>`
+    byId('arrival-more').onclick=()=>{
+      showAll=!showAll
+      const articles=byId('events').querySelectorAll('article')
+      const limit=matchMedia('(max-width:820px)').matches?3:5
+      articles.forEach((el,i)=>el.hidden=!showAll&&i>=limit)
+      byId('arrival-more').setAttribute('aria-expanded',String(showAll))
+      byId('arrival-more').textContent=showAll?'Show fewer changes':'Show all '+articles.length+' changes'
+      if(showAll) articles[limit]?.querySelector('a,button')?.focus({preventScroll:true})
+      else byId('hp-event-head').scrollIntoView({block:'start'})
+    }
     byId('type').onchange=e=>filterType(e.target.value)
     for(const button of root.querySelectorAll('[data-pulse-view]'))button.onclick=()=>{
       pulseView=button.dataset.pulseView
       update()
+      if(pulseView==='types') byId('arrival-chart').scrollIntoView({block:'start'})
     }
     byId('hp-reset-view').onclick=()=>{
       pulseView='wave'
@@ -363,7 +413,6 @@ SOFTWARE.
       window.scrollTo({top:0,behavior:'instant'})
     }
     byId('hp-all').onclick=()=>chooseDay('')
-    wireInput()
     update()
   }
 
@@ -494,6 +543,8 @@ SOFTWARE.
     const b=e.target.closest('button')
     if(b?.id==='hp-menu') {menu(b.getAttribute('aria-expanded')!=='true');return}
     menu(false)
+    const reviews=document.querySelector('.arrival-more[open]')
+    if(reviews&&!reviews.contains(e.target))reviews.open=false
     if(!b) return
     if(b.dataset.track) {
       pendingCompany=b.dataset.track
@@ -517,10 +568,12 @@ SOFTWARE.
     }
   })
   document.addEventListener('keydown',e=>{
-    if(drawer.open) return
+    if(drawer.open||byId('hp-search').open) return
+    const tools=document.querySelector('.arrival-more[open]')
+    if(e.key==='Escape'&&tools){tools.open=false;tools.querySelector('summary').focus()}
     if(e.key==='Escape'&&byId('hp-menu').getAttribute('aria-expanded')==='true'){menu(false);byId('hp-menu').focus()}
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&byId('ask')){
-      e.preventDefault();byId('ask').focus()
+      e.preventDefault();byId('search-opener').click()
     }
   })
   let handoff = null
@@ -538,6 +591,73 @@ SOFTWARE.
     const {events,label}=scope()
     window.agentEntry(byId('page'), {events,label,saved:brief(),purpose:modes[audience],questions:prompts(brief()),handoff})
   }
+  // The directory has one filter for domain. Profiles keep the comparison
+  // charts available and place the larger evidence lists behind disclosures.
+  function directory(root) {
+    const container=root.querySelector('.xp-dir')
+    if(!container)return
+    const input=container.querySelector('input')
+    const list=container.querySelector('#xp-results')
+    const more=document.createElement('button')
+    more.className='directory-more'
+    more.setAttribute('aria-controls','xp-results')
+    list.after(more)
+    function limit(count) {
+      const rows=list.querySelectorAll('.xp-row')
+      rows.forEach((row,i)=>row.hidden=i>=count)
+      more.hidden=count>=rows.length
+      more.textContent='Show '+Math.min(10,rows.length-count)+' more'
+    }
+    more.onclick=()=>{
+      const shown=list.querySelectorAll('.xp-row:not([hidden])').length
+      limit(shown+10)
+      list.children[shown]?.focus({preventScroll:true})
+    }
+    input.addEventListener('input',()=>limit(10))
+    limit(10)
+  }
+  function profile(root) {
+    const dashboard=root.querySelector('.pf-dashboard')
+    if(!dashboard)return
+    const parts=[['financial','Financials'],['stock','Stock'],['hiring','Open jobs']]
+      .filter(([id])=>dashboard.querySelector('.pf-'+id))
+    if(parts.length>1) {
+      const tabs=document.createElement('div')
+      tabs.className='profile-modes'
+      tabs.setAttribute('role','group')
+      tabs.setAttribute('aria-label','Performance measure')
+      tabs.innerHTML=parts.map(([id,label],i)=>`<button data-measure="${id}" aria-pressed="${i===0}">${label}</button>`).join('')
+      dashboard.before(tabs)
+      const choose=key=>{
+        dashboard.dataset.measure=key
+        for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.measure===key))
+      }
+      tabs.onclick=e=>{if(e.target.dataset.measure)choose(e.target.dataset.measure)}
+      choose(parts[0][0])
+    }
+    const evidence=root.querySelector('.xp-details')
+    const sections=['#xp-events','#xp-peers','#xp-filings'].map(id=>root.querySelector(id)).filter(Boolean)
+    for(const section of sections) {
+      const disclosure=document.createElement('details')
+      disclosure.className='profile-evidence'
+      const title=section.querySelector('h2')
+      const n=section.querySelectorAll('.xp-event,.xp-peer').length
+      disclosure.innerHTML=`<summary>${esc(title.textContent)}${n&&section.id!=='xp-peers'?' · '+n:''}</summary>`
+      title.hidden=true
+      disclosure.append(section)
+      evidence.append(disclosure)
+    }
+    const foot=root.querySelector('.pf-company-foot')
+    if(foot) {
+      const tools=document.createElement('details')
+      tools.className='profile-evidence profile-tools'
+      tools.innerHTML='<summary>Market comparison and downloads</summary>'
+      const note=foot.querySelector('span')
+      if(note) {note.className='profile-note';foot.before(note)}
+      tools.append(foot)
+      evidence.append(tools)
+    }
+  }
   function render() {
     if(drawer.open) drawer.close()
     let route=location.hash.slice(1)||'home'
@@ -551,16 +671,19 @@ SOFTWARE.
     if(route!=='agents') handoff = null
     const active=route==='since'?'home':/^(company|domain|compare|diligence)(\/|$)/.test(route)?'companies':route.split('/')[0]
     const onReview=/^diligence(\/|$)/.test(route)
-    const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
+    const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market'],['diligence/free','Due diligence']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
-      <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+      <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${(onReview?'diligence/free':active)===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+      <button id="search-opener" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search (/)">${icon('find',18)}<span>Search</span><kbd>/</kbd></button>
       <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>${onReview?'Meeting brief':'Brief'}</span><b id="hp-number">${saved.size}</b></button>
-      <a href="#agents" class="hp-agent" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}For agents</a>
+      <a href="#agents" class="hp-agent" title="For agents" aria-label="For agents" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}<span>For agents</span></a>
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
+    ${searchBox()}
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
+    wireInput()
     if(route==='home') home(byId('page'))
     else if(route==='since') window.pulseReviews.mount(byId('page'),{row,date,esc,coverage})
     else if(onReview) window.diligencePage(byId('page'),{esc,date,icon,link,row,coverage,panel,drawer},route)
@@ -576,12 +699,13 @@ SOFTWARE.
       window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,route.split('/')[1])
     } else {
       window.explore(route)
+      directory(byId('page'))
       if(route.startsWith('company/')) {
         companyWatchLink(route)
         let id=route.split('/')[1]
         try {id=decodeURIComponent(id)} catch {}
         const company=companies.get(id)
-        if(company) window.performanceView?.company(byId('page'),company)
+        if(company) {window.performanceView?.company(byId('page'),company);profile(byId('page'))}
       }
     }
     window.scrollTo({top:0,behavior:'instant'})

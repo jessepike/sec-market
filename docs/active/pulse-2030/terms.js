@@ -79,7 +79,7 @@
       return suppliers.map((c,i)=>{
         const v=t(c.id), known=valid(v.days), {delta,kind,state:signal}=review.rows[i]
         return `<div class="tr-bar" style="--tr-color:${colors[i]}">
-          ${label(c,i)}<b>${known?days(v.days):'Unknown'}</b>
+          ${label(c,i)}<b>${known?days(v.days):''}</b>
           <span class="tr-track" aria-hidden="true"><i style="width:${known?scale(v.days):'0'}"></i>${valid(state.need)?`<em style="left:${scale(state.need)}"></em>`:''}</span>
           <span class="tr-gap ${kind}" data-tr-gap="${c.id}">${overlay.label({state:signal,label:delta})}</span></div>`
       }).join('')
@@ -115,19 +115,24 @@
       const has=saved()
       review=decision()
       host.innerHTML=`<section class="tr">
-        <div class="tr-tools"><span>${intro}</span>
-          ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
-          ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
-          ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
-        </div>
         <div class="tr-status" role="status">${esc(note)}</div>
-        <div class="tr-attention" aria-live="polite">${overlay.render(saveFailed?overlay.derive({stopped:true,download:true}):review)}</div>
         ${brief?briefBody():''}
+        <div class="tr-attention" aria-live="polite">${overlay.render(saveFailed?overlay.derive({stopped:true,download:true}):review)}</div>
         <div class="tr-visual">
           <div class="tr-heading"><h2>Time to move your data</h2>
             <label>Days needed <input type="number" min="1" max="9999" step="1" id="tr-need" placeholder="Days" value="${state.need??''}"></label></div>
           <div class="tr-bars">${bars()}</div>
-          <span class="tr-hint">The line marks your target. Confirm what you can export during access.</span>
+          <span class="tr-hint">Confirm which data and settings you can export during the access period.</span>
+        </div>
+        <div class="tr-tools">
+          <span>${intro}</span>
+          <details class="tr-options room-detail">
+            <summary>Drafts</summary><div>
+            ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
+            ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
+            </div>
+          </details>
+          ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
         </div>
         ${matrix()}
         <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay in this browser. No files are uploaded.</span>

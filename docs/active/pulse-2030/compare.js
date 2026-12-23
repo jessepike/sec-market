@@ -178,21 +178,23 @@
         ${mode==='stock'?`<div role="group" aria-label="Stock return period">${['30','90','365'].map(d=>`<button data-cmp-range="${d}" aria-pressed="${range===d}">${d==='365'?'1Y':d+'D'}</button>`).join('')}</div>`:''}</div>
         <h2>${label}</h2><div class="cmp-summary">${lines.map(summary).join('')}</div>
         ${count?`<div class="cmp-canvas"></div><details class="cmp-table"><summary>Chart data</summary></details>`:'<p>No comparable histories for these suppliers in this snapshot.</p>'}
-        <p class="cmp-note">${hint}</p></section>${mode==='events'?timeline():''}`
+        <details class="room-detail"><summary>How to read this chart</summary><p class="cmp-note">${hint}</p></details></section>${mode==='events'?timeline():''}`
     }
     function render(focus){
       cleanup?.()
       const showExample=!example.every(id=>selected.includes(id))
       root.innerHTML=`<div class="cmp">
-        <div class="cmp-flex"><a href="#home">← Pulse</a>${coverage}</div>
-        <div class="cmp-flex"><h1>Compare suppliers</h1><button data-cmp-reset>${icon('reset',16)} Reset view</button></div>
+        <div class="cmp-flex"><h1>Compare suppliers</h1>${coverage}</div>
         <div class="cmp-selectors">${selected.map(selector).join('')}
         ${selected.length<4?`<label>＋ Add supplier<select data-cmp-add aria-label="Add supplier"><option value="">Add supplier</option>${options('')}</select></label>`:''}</div>
-        <div class="cmp-presets"><span>Choose two to four suppliers.</span>
+        <div class="cmp-presets">
+          <button aria-label="Reset view" data-cmp-reset>${icon('reset',16)} Reset</button>
+          <details class="room-detail cmp-actions"><summary>Options</summary><div><span>Choose two to four suppliers</span>
           ${watched.length?`<button data-cmp-watched>Use watchlist${watched.length>4?' (first four)':''}</button>`:''}
           ${showExample?'<button data-cmp-example>Try Okta + Zscaler</button>':''}
           ${selected.length?'<button data-cmp-clear>Clear all</button>':''}
-          ${selected.length>=2?`<a class="cmp-review" href="#diligence/free/${selected.map(encodeURIComponent).join('/')}">Review shortlist ${icon('next',15)}</a>`:''}
+          </div></details>
+          ${selected.length>=2?`<a class="cmp-review" href="#diligence/free/${selected.map(encodeURIComponent).join('/')}">Review shortlist</a>`:''}
         </div>
         ${selected.length>=2?plot():'<p class="cmp-empty" role="status">Add '+(selected.length?'one more supplier':'two suppliers')+' to compare their reported figures and events.</p>'}</div>`
       const host=root.querySelector('.cmp-canvas')

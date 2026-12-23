@@ -31,13 +31,17 @@
     const fields=[['flow','Operating cash flow'],['cash','Cash at year end'],['debt','Debt due within a year']]
     const max=Math.max(...demo.flatMap(s=>fields.map(([key])=>s[key])))
     return `<div class="dd-section"><h2>Financial position</h2><span>2026 annual reports · USD</span></div>
-      <div class="dd-pair">${demo.map((s,i)=>`<article data-dd-record="${s.id}" style="--dd-series:${colors[i]}">
-        <h3><i></i>${s.name}</h3>
-        ${fields.map(([key,label])=>`<div class="dd-bar"><div>${label}<strong>$${s[key]}M</strong></div>
-          <div class="dd-track" aria-hidden="true"><div style="width:${100*s[key]/max}%"></div></div></div>`).join('')}
-        <p class="dd-source">Sample annual report, pp. ${s.pages}</p>
-        <div class="dd-support"><b>${s.update}</b><p>${s.support}</p></div>
-      </article>`).join('')}</div>`
+      <div class="dd-figures">
+        <table aria-label="Sample financial statements in US dollars">
+          <thead><tr><th scope="col">Measure</th>${demo.map((s,i)=>`<th scope="col" data-dd-record="${s.id}"><i style="background:${colors[i]}"></i>${s.name}</th>`).join('')}</tr></thead>
+          <tbody>${fields.map(([key,label])=>`<tr><th scope="row">${label}</th>
+            ${demo.map((s,i)=>`<td><b>$${s[key]}M</b><div class="dd-track" aria-hidden="true"><div style="background:${colors[i]};width:${100*s[key]/max}%"></div></div></td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+        <details class="room-detail"><summary>Support changes and sources</summary>
+          <div class="dd-pair">${demo.map(s=>`<div><b>${s.name} · ${s.update}</b><p>${s.support}</p>
+            <small>Sample annual report, pp. ${s.pages}</small></div>`).join('')}</div>
+        </details>
+      </div>`
   }
 
   function historyBars(c,esc,date) {
@@ -114,7 +118,7 @@
       root.innerHTML=`<div class="dd-page">
         <header class="dd-head">
           <div class="dd-top">
-            <a href="#home">← Pulse</a>
+            <h1>Supplier due diligence</h1>
             <div class="dd-plan"><span>Plan preview</span>
               <nav aria-label="Plan preview">
                 <a data-dd-free href="#diligence/free" ${pro?'':'aria-current="page"'}>Free</a>
@@ -122,23 +126,21 @@
               </nav>
             </div>
           </div>
-          <div class="dd-heading"><h1>Supplier due diligence</h1>
-          ${pro?`<nav class="dd-tabs" aria-label="Review steps">${tabs.map(([id,text])=>`<a data-dd-tab="${id}" href="#diligence/pro${id==='contracts'?'':'/'+id}" ${id===view?'aria-current="page"':''}>${text}</a>`).join('')}</nav>`:''}</div>
-          ${pro?'':'<p class="dd-mobile-note">Pro adds contract comparison and a downloadable decision brief.</p>'}
+          ${pro?`<nav class="dd-tabs" aria-label="Review steps">${tabs.map(([id,text])=>`<a data-dd-tab="${id}" href="#diligence/pro${id==='contracts'?'':'/'+id}" ${id===view?'aria-current="page"':''}>${text}</a>`).join('')}</nav>`:''}
           <div class="dd-tools">
-            ${sample?`<div><b>Fictional example</b> <span>Two security monitoring products passed technical review.</span></div>`:
-              `<div><b>Public suppliers</b> ${coverage}</div>`}
+            ${sample?'<b>Fictional example</b>':coverage}
             <div class="dd-toggle">
               ${sample?'<button data-dd-public>Use public suppliers</button>':'<button data-dd-sample>Use fictional example</button>'}
               ${watched.length>=2?`<button data-dd-watch>Use watchlist${window.pulseWatch.active().ids.length>4?' (first four)':''}</button>`:''}
             </div>
           </div>
-          ${sample?'':picks()}
+          ${sample?'':`<details class="dd-edit room-detail" ${focus?'open':''}>
+            <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
         </header>
         ${view==='evidence'?`<div class="dd-evidence">
           ${overlay.render(overlay.derive({kind:'evidence',sample,suppliers}))}
           ${sample?examples():`<div class="dd-section"><h2>Supplier evidence</h2><a href="#compare/${selected.join('/')}">Compare trends ${icon('next')}</a></div>
-          <p class="dd-context">Changes cover 12 months through ${date(D.date)}. Expand each category for sources. Each revenue chart uses its own scale.</p>
+          <p class="dd-context">12 months through ${date(D.date)} · Each chart has its own scale.</p>
           <div class="dd-profiles" style="--dd-count:${selected.length}">${suppliers.map((c,i)=>profile(c,i,api)).join('')}</div>
           <p class="dd-context">Coverage varies by supplier. The snapshot does not include comparable cash balances, cash flows or debt maturities for public suppliers.</p>`}
           ${pro?'<div class="dd-next"><a href="#diligence/pro">Review contracts →</a></div>':cta}

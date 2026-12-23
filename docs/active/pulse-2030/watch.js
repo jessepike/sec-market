@@ -190,7 +190,7 @@
         </article>`
       }
       root.innerHTML=`<section class="wl-intro wl-renew-head"><div><a href="#watchlists">← Watchlists</a>
-        <h1>Upcoming renewals</h1><p>Review supplier changes before a contract renews.</p></div>
+        <h1>Upcoming renewals</h1></div>
         ${addOnCard?'':button('dates',dated?'Edit renewal dates':'Add renewal dates','wl-primary')}</section>
         ${card?overlay.render(card):''}
         ${other.length?`<section class="wl-deadlines" aria-label="Notice deadlines">
@@ -204,11 +204,11 @@
           <p>Includes deadlines in the next 90 days and past notice dates for contracts still due to renew. Check the dates against your contract.</p>
         </section>`:''}
         <section class="wl-workspace wl-renew" aria-label="Contracts in this watchlist">
-          ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Add dates here or create your own list.</span>${button('new','New watchlist')}</div>`:''}
+          ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong></span>${button('new','New watchlist')}</div>`:''}
           <div class="wl-heading"><div><p class="wl-eyebrow">Today · ${date(today)}</p><h2>${esc(current.name)}</h2></div>
             <div class="wl-actions">${lists.length>1?listSwitch(lists):''}${button('edit','Edit watchlist')}</div></div>
-          <div class="wl-tabs wl-windows" role="group" aria-label="Renewal window">${windows.map(([key,label])=>`<button type="button" data-bucket="${key}" aria-pressed="${bucket===key}">${label} <b>${rows.filter(r=>r.bucket===key).length}</b></button>`).join('')}</div>
-          <div class="wl-contract-summary"><span>${dated?'Changes in the 30 days through '+date(D.date):'Add a date for each contract you want to follow.'}</span><span>${coverage||''}</span></div>
+          <div class="wl-tabs wl-windows" ${!dated?"hidden":""} role="group" aria-label="Renewal window">${windows.filter(([key])=>key===bucket||rows.some(r=>r.bucket===key)).map(([key,label])=>`<button type="button" data-bucket="${key}" aria-pressed="${bucket===key}">${label} <b>${rows.filter(r=>r.bucket===key).length}</b></button>`).join('')}</div>
+          <div class="wl-contract-summary" ${!dated?"hidden":""}><span>${dated?'Changes in the 30 days through '+date(D.date):'No renewal dates saved.'}</span><span>${coverage||''}</span></div>
           ${shown.length?shown.map(supplier).join(''):`<div class="wl-empty"><h3>${bucket==='upcoming'?'No renewal dates in the next 90 days':'No suppliers in this group'}</h3><p>Choose another window or update your dates.</p></div>`}
         </section>
         <p class="wl-feedback" role="status">${esc(note)}</p>
@@ -223,6 +223,10 @@
       root.querySelectorAll('[data-bucket]').forEach(b=>b.onclick=()=>{bucket=b.dataset.bucket;note='';draw(`[data-bucket="${bucket}"]`)})
       if(focus)root.querySelector(focus)?.focus({preventScroll:true})
     }
+    root.addEventListener('click',e=>{
+      const manage=root.querySelector('.wl-manage[open]')
+      if(manage&&!manage.contains(e.target))manage.open=false
+    })
     function draw(focus) {
       root.classList.add('wl-page')
       if(screen==='renewals')return drawRenewals(focus)
@@ -232,14 +236,22 @@
       const shown=chartRows.filter(e=>!day||e.date===day)
       const reasons=new Map(matches.map(m=>[m.event.id,m.reason]))
       const lists=store.all()
-      root.innerHTML=`<section class="wl-intro"><div><h1>Watchlists</h1><p>Alerts use the last known data. No notifications are sent.</p></div>${button('new','＋ New watchlist','wl-primary')}</section>
+      root.innerHTML=`<h1 class="wl-sr">Watchlists</h1>
+      <div class="wl-heading wl-title">
+        <div><h2>${sample?'Sample watchlist':esc(current.name)}</h2>
+        <span>${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}${sample?' · Not saved':current.paused?' · Alerts paused':''}</span></div>
+        <div class="wl-actions">
+          ${lists.length>1?listSwitch(lists):''}
+          ${sample?button('save',store.persistent()?'Save list':'Use for session'):''}
+          <details class="wl-more wl-manage"><summary>Manage</summary><div>
+            ${button('edit','Edit watchlist')}${button('new','New watchlist')}
+            ${sample?'':button('pause',current.paused?overlay.icon('resume')+'Resume alerts':'Pause alerts')+button('remove','Remove watchlist')}
+          </div></details>
+        </div>
+      </div>
       ${card&&!(mode==='alerts'&&card.command==='alerts')?overlay.render(card):''}
-      <section class="wl-workspace" aria-label="Personal watchlist">
-      ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Not saved yet.</span>${button('save',store.persistent()?'Save this watchlist':'Use for this session')}</div>`:''}
-      <div class="wl-heading"><div>${sample?'':`<p class="wl-eyebrow">${current.paused?'Alerts paused':'Your watchlist'}</p>`}<h2>${esc(current.name)}</h2></div><div class="wl-actions">${listSwitch(lists)}${button('edit','Edit watchlist')}${!sample?`<details class="wl-more"><summary aria-label="Watchlist options">•••</summary><div>${button('pause',current.paused?overlay.icon('resume')+'Resume alerts':'Pause alerts')}${button('remove','Remove watchlist')}</div></details>`:''}</div></div>
-      <nav class="wl-review-links" aria-label="Watchlist tools"><a href="#since">Since my last visit</a><a href="#watchlists/renewals">Upcoming renewals${upcoming.length?` <b>${upcoming.length}</b>`:''}</a><a href="#compare">Compare suppliers</a></nav>
-      <div class="wl-chips" aria-label="Suppliers in this watchlist">${names(current).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
-      <p class="wl-rule">${enabled?`Renewal alerts for ${enabled} ${enabled===1?'supplier':'suppliers'}${current.rules?.length||current.groups.length||current.below!==null?' · ':''}`:''}${current.rules?.length?`${current.rules.length} performance rule${current.rules.length===1?'':'s'} · `:''}${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null&&!current.rules?.length&&!enabled?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
+      <nav class="wl-review-links" aria-label="Watchlist tools"><a href="#since">Since last visit</a><a href="#watchlists/renewals">Renewals${upcoming.length?` <b>${upcoming.length}</b>`:''}</a><a href="#compare">Compare</a></nav>
+      <section class="wl-workspace wl-board" aria-label="Personal watchlist">
       <div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-label="All changes, ${events.length}" aria-pressed="${mode==='all'}"><span class="wl-all-label">All<span> changes</span></span> <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-label="Alerts, ${total} ${total===1?'match':'matches'}, ${pending} unread" aria-pressed="${mode==='alerts'}">Alerts <b>${total}</b>${pending?`<span class="wl-unread">${pending} unread</span>`:''}</button><button type="button" data-watch="performance" aria-pressed="${mode==='performance'}">Performance</button></div>${mode==='alerts'&&!sample&&pending?button('read','Mark all read'):''}</div>
       ${mode==='alerts'&&reminders.length?`<section class="wl-metric-results wl-reminders">
         <h3>Renewal alerts · ${reminders.length}</h3>
@@ -252,16 +264,37 @@
           ${current.read.includes(m.id)?'<small>Read</small>':`<button type="button" data-read="${m.id}">Mark read</button>`}
         </article>`).join('')}
       </section>`:''}
-      <div class="wl-chart-head" ${mode==='performance'?'hidden':''}><span><strong>${chartRows.length} ${mode==='alerts'?'event alert':'change'}${chartRows.length===1?'':'s'}</strong> across ${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}</span><span>30-day snapshot through ${date(D.date)}</span></div><div class="wl-chart" id="wl-chart" ${mode==='performance'?'hidden':''}></div>
-      <div class="wl-export" ${mode==='performance'?'hidden':''}><span>${shown.length} ${shown.length===1?'change':'changes'} with sources${mode==='alerts'?' and match categories':''}. Your settings stay private.</span>${button('agents','Open in agent view')}</div>
+      <div class="wl-disclosures">
+      <details class="room-detail wl-setup"><summary>Suppliers and rules</summary>
+      <div class="wl-chips" aria-label="Suppliers in this watchlist">${names(current).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
+      <p class="wl-rule">${enabled?`Renewal alerts for ${enabled} ${enabled===1?'supplier':'suppliers'}${current.rules?.length||current.groups.length||current.below!==null?' · ':''}`:''}${current.rules?.length?`${current.rules.length} performance rule${current.rules.length===1?'':'s'} · `:''}${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null&&!current.rules?.length&&!enabled?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
+        <p class="wl-help">${sample?'This example is unsaved.':store.persistent()?'Dates and rules stay in this browser.':'Changes last only for this session.'} Alerts only appear here. No background checks or notifications. ${coverage||''}</p>
+      </details>
+      <details class="room-detail wl-wave" ${mode==='performance'||!chartRows.length?'hidden':''} ${day?'open':''}>
+        <summary>Activity by day</summary>
+        <div class="wl-chart-head"><span>${chartRows.length} ${mode==='alerts'?'event alert':'change'}${chartRows.length===1?'':'s'}</span><span>Through ${date(D.date)}</span></div>
+        <div class="wl-chart" id="wl-chart"></div>
+      </details>
+      </div>
       </section>
-      <section id="wl-performance" ${mode==='performance'?'':'hidden'}>${mode==='performance'?`<div class="wl-performance-actions"><p>Compare your suppliers, then set thresholds for the figures you follow.</p>${button('edit','Configure performance alerts')}</div><div id="wl-performance-view"></div>`:''}</section><section class="wl-results" aria-label="Watchlist activity" ${mode==='performance'?'hidden':''}>
+      <section id="wl-performance" ${mode==='performance'?'':'hidden'}>${mode==='performance'?`<div class="wl-performance-actions">${button('edit','Configure performance alerts')}</div><div id="wl-performance-view"></div>`:''}</section><section class="wl-results" aria-label="Watchlist activity" ${mode==='performance'?'hidden':''}>
       ${current.paused?'<p class="wl-notice">Alerts are paused. Resume alerts to see matches. Your rules and read history are saved.</p>':''}
-      ${mode==='alerts'?metricCards(perf,current):''}<div class="wl-filter">${day?`<span>Showing ${date(day)} ${button('clear','Clear day filter')}</span>`:`<span>${mode==='alerts'?'Changes matching your alert rules':'Every recorded change for your suppliers'}</span>`}<span>${shown.length} ${shown.length===1?'change':'changes'}</span></div>
+      ${mode==='alerts'?metricCards(perf,current):''}<div class="wl-filter">${day?`<span>Showing ${date(day)} ${button('clear','Clear day filter')}</span>`:`<span>30 days through ${date(D.date)}</span>`}<span>${shown.length} ${shown.length===1?'change':'changes'}</span></div>
       <div class="wl-feed">${shown.length?shown.map(e=>`<div class="wl-entry">${mode==='alerts'?`<div class="wl-match"><span>${!current.read?.includes(e.id)?overlay.label({state:'yellow',label:'Unread'})+' ':''}${esc(reasons.get(e.id)||'Matches your rules')}</span>${sample?'<small>Preview</small>':!current.read?.includes(e.id)?`<button type="button" data-read="${esc(e.id)}">Mark read</button>`:'<small>Read</small>'}</div>`:''}${row(e)}</div>`).join(''):`<div class="wl-empty"><h3>${day?'No changes on this day':mode==='alerts'?'No event alerts match these rules':'No recorded changes for these suppliers'}</h3><p>${day?'Choose another day or clear the filter.':'You can edit your watchlist to preview other suppliers and rules. Missing records do not mean nothing happened.'}</p>${button(day?'clear':'edit',day?'Show all days':'Edit watchlist')}</div>`}</div></section>
-      <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>Saved in this browser${store.persistent()?'':' for this session only. Browser storage is unavailable'}. No email, push notifications or background monitoring.</p><p>Event records end ${date(D.date)}. Performance figures keep their own observation dates. Growth rules use reported quarterly year-over-year revenue growth only. Missing values never trigger a match. Coverage is partial. ${coverage||''}</p></div>`
+      <div class="wl-export" ${mode==='performance'?'hidden':''}><span>Only the records and sources are shared with the agent view.</span>${button('agents','Open in agent view')}</div>
+      <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>${sample?'Sample only':'Saved in this browser'}${store.persistent()?'':' for this session only. Browser storage is unavailable'}. No email, push notifications or background monitoring.</p><p>Event records end ${date(D.date)}. Performance figures keep their own observation dates. Growth rules use reported quarterly year-over-year revenue growth only. Missing values never trigger a match. Coverage is partial. ${coverage||''}</p></div>`
       bindSwitch()
       root.querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>b.dataset.watch==='agents'?api.watchHandoff(shown,mode==='alerts'?matches:null):act(b.dataset.watch)))
+      const manage=root.querySelector('.wl-manage')
+      manage.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){manage.open=false;manage.querySelector('summary').focus()}
+      })
+      manage.addEventListener('click',e=>{
+        if(e.target.closest('button')){
+          manage.open=false
+          manage.querySelector('summary').focus({preventScroll:true})
+        }
+      },true)
       const primary=root.querySelector('[data-ho]')
       if(primary&&!primary.disabled)primary.onclick=()=>act(primary.dataset.ho)
       root.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{current=store.save({...current,read:[...new Set([...(current.read||[]),b.dataset.read])]});note='Marked as read.';draw()}))
@@ -277,7 +310,7 @@
       if(action==='edit')return edit(copy(current))
       if(action==='remove') {
         panel('Remove watchlist',`<div class="wl-editor"><h2>Remove ${esc(current.name)}?</h2><p>This removes the watchlist and its renewal dates and read history from this browser. You can create a new list later.</p><div class="wl-actions">${button('confirm-remove','Remove watchlist','wl-danger')}${button('cancel-remove','Keep watchlist')}</div></div>`)
-        drawer.querySelector('[data-watch="confirm-remove"]').onclick=()=>{store.remove(current.id);current=store.active()||store.all()[0]||store.example();if(current.id)store.select(current.id);sample=!current.id;mode='all';day='';drawer.close();note='Watchlist removed.';draw('[data-watch="new"]')}
+        drawer.querySelector('[data-watch="confirm-remove"]').onclick=()=>{store.remove(current.id);current=store.active()||store.all()[0]||store.example();if(current.id)store.select(current.id);sample=!current.id;mode='all';day='';drawer.close();note='Watchlist removed.';draw('.wl-manage summary')}
         drawer.querySelector('[data-watch="cancel-remove"]').onclick=()=>drawer.close()
         return
       }
@@ -286,7 +319,7 @@
       if(action==='read'){current=store.save({...current,read:[...new Set([...(current.read||[]),...store.matches(current).map(m=>m.event.id),...store.performance(current).matches.map(m=>m.id),...store.renewalAlerts(current).map(m=>m.id)])]});note='All matching alerts marked as read.'}
       if(action==='all'||action==='alerts'||action==='performance'){mode=action;day=''}
       if(action==='clear')day=''
-      draw(`[data-watch="${action}"]`)
+      draw(action==='pause'||action==='save'?'.wl-manage summary':`[data-watch="${action}"]`)
     }
     function metricCards(result,list,preview=false) {
       if(list.paused)return '<section class="wl-metric-results"><h3>Performance alerts paused</h3><p>Resume alerts to see matches. Your rules and read history are saved.</p></section>'

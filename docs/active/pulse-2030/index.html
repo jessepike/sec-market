@@ -2402,6 +2402,409 @@ body :is(.mp-landscape .mp-point,.mk-trend-point,.mk-column,.ho-card .ho-why>sum
   *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; translate:none!important }
 }
 
+/* Show the active review and let the reader open its setup or evidence. */
+.room-detail>summary {
+  color:var(--hp-blue); font:600 14px/1.45 var(--font); cursor:pointer;
+  width:fit-content; padding:9px 1px; text-underline-offset:3px;
+}
+.room-detail>summary:is(:hover,:focus-visible) { text-decoration:underline }
+.room-detail>summary:focus-visible { outline:2px solid var(--hp-blue); outline-offset:2px }
+.dd-page,.cmp,.mk-head { padding-top:26px }
+.dd-top h1,.mk-title h1,.cmp h1,.wl-intro h1 {
+  color:var(--ink); font:700 clamp(28px,3vw,36px)/1.12 var(--display); letter-spacing:-.04em; margin:0;
+}
+.dd-page,.cmp { max-width:1000px; margin-inline:auto }
+.dd-top { gap:8px 20px }
+.dd-page .dd-tools { border:0; background:transparent; padding:0; margin:10px 0 0; gap:0 14px; justify-content:flex-start }
+.dd-page .dd-tools b { font-weight:500; color:var(--hp-sub) }
+.dd-page .dd-tools .dd-toggle button {
+  background:none; padding-inline:2px; border:0; box-shadow:none; text-decoration:underline; text-underline-offset:3px;
+}
+.dd-head .dd-toggle button:hover { color:var(--ink) }
+.dd-head nav.dd-tabs {
+  margin-top:14px; background:none; padding:0; border:0; gap:20px; border-radius:0;
+  border-bottom:1px solid var(--line); width:100%;
+}
+.dd-head nav.dd-tabs a {
+  border-radius:0; box-shadow:none; background:none; padding:7px 1px; min-height:40px; border-bottom:3px solid transparent;
+}
+.dd-head nav.dd-tabs a[aria-current] { color:var(--hp-blue); border-bottom-color:var(--hp-blue); box-shadow:none }
+.dd-edit .dd-picks { margin:4px 0 12px }
+.dd-page .dd-edit summary { padding-block:5px }
+.dd-evidence>.ho-card,.tr-attention>.ho-card { margin-top:8px }
+.dd-figures { padding:2px 22px 6px; background:white; border:1px solid var(--line); border-radius:14px }
+.dd-figures table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; text-align:left }
+.dd-figures :is(td,th) { padding:14px 0; border-bottom:1px solid var(--line); color:var(--ink-2); font-weight:500 }
+.dd-figures thead th { font-weight:600 }
+.dd-figures :is(td,th)+:is(td,th) { padding-left:clamp(12px,3vw,36px) }
+.dd-figures th i { display:inline-block; height:5px; width:14px; border-radius:2px; vertical-align:middle; margin-right:7px }
+.dd-figures td b { color:var(--ink); font:600 18px var(--display) }
+.dd-figures .dd-pair { margin-block:8px 12px }
+.dd-figures .dd-pair p { margin:5px 0 }
+.dd-cta { background:white; border-color:var(--line); font-size:14px }
+.dd-cta>div { flex:1 1 360px }
+.tr-tools { gap:12px }
+.tr-tools .tr-options,.cmp-actions { position:relative }
+:is(.tr-options,.cmp-actions)>div {
+  position:absolute; top:100%; z-index:4; background:white; border:1px solid var(--ho-edge);
+  box-shadow:var(--ho-lift); border-radius:11px; min-width:170px; padding:7px; display:grid; gap:6px;
+}
+.tr-options>div { right:0 }
+.cmp-actions>div { left:0 }
+.tr .tr-options button,.cmp .cmp-actions button { padding:6px 10px; text-align:left; font-weight:500; white-space:nowrap }
+.tr-tools>span { color:var(--hp-sub); font-size:13px }
+.tr .tr-grid { margin-top:0 }
+.tr .tr-tasks { margin-bottom:12px; background:white }
+.cmp-presets { gap:0 16px }
+.cmp .cmp-note { margin:0 }
+.cmp-plot .cmp-table { margin-top:10px }
+.cmp-plot { padding-bottom:12px }
+.cmp-presets [data-cmp-reset] { font-size:13px }
+.cmp-presets .room-detail>summary { font-size:13px }
+.cmp-plot h2 { margin:16px 0 10px }
+.cmp-plot .cmp-summary strong { color:var(--ink) }
+
+/* A list opens on changes. Setup and the daily chart are opt-in. */
+.wl-page .wl-intro:not(.wl-renew-head) { flex-direction:row; align-items:center; gap:8px; padding:24px 0 16px }
+.wl-page .wl-workspace { background:white; padding:16px 22px 0 }
+.wl-page .wl-sample { margin:-16px -22px 10px; padding:6px 22px; align-items:center }
+.wl-page .wl-sample button { max-width:none }
+.wl-page .wl-heading { align-items:center; flex-direction:row; flex-wrap:wrap; gap:6px 14px }
+.wl-heading h2 { font-size:22px }
+.wl-heading .wl-actions { width:auto; flex-wrap:wrap; max-width:100% }
+.wl-heading .wl-actions select { min-width:125px }
+.wl-page .wl-review-links { margin-top:4px; gap:0 20px }
+.wl-page .wl-review-links a,.wl-page .wl-setup>summary { font-size:14px; font-weight:500 }
+.wl-setup>summary,.wl-wave>summary { color:var(--hp-sub); font-size:13px }
+.wl-setup .wl-chips { margin-top:0 }
+.wl-setup .wl-rule { margin:6px 0 10px }
+.wl-results-head { padding:10px 0 8px; border-top:1px solid var(--line-soft); border-bottom:0 }
+.wl-wave { border-top:1px solid var(--line-soft) }
+.wl-wave .wl-chart-head { margin-top:0 }
+.wl-page .wl-results { margin-top:10px }
+.wl-page .wl-filter { margin-top:0; font-size:13px }
+.wl-page .wl-windows { margin:10px 0 4px; padding-top:8px }
+.wl-page .wl-contract-summary { padding-bottom:2px }
+.wl-page .wl-contract { padding-block:12px }
+.wl-page .wl-export { margin-top:12px }
+.wl-page .wl-limits { margin-top:12px }
+.wl-renew .wl-heading { padding-bottom:10px }
+
+/* Put the market chart first. Its evidence follows the selected month. */
+.mk-head .mk-nav { margin-top:12px }
+.mk-scope { display:flex; align-items:center; gap:6px 18px; flex-wrap:wrap; justify-content:space-between; font:400 14px/1.45 var(--font); color:var(--hp-sub); padding:14px 0 }
+.mk-scope strong { font-weight:600; color:var(--ink) }
+.mk-context:empty { display:none }
+.mk-timeline { background:white; border-radius:16px; border:1px solid var(--line); padding:15px 22px; box-shadow:var(--ho-rest) }
+.mk-timeline .mk-section-title,.mk-timeline .mk-trend-top { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:6px; margin:0; flex-wrap:wrap }
+.mk-timeline h2 { margin:0 }
+.mk-timeline .mk-trend-top { margin:5px 0 8px }
+.mk-timeline .mk-trend-top strong { color:var(--hp-sub); font:500 14px var(--font) }
+.mk-timeline .mk-trend-top select { font:500 14px var(--font); color:var(--ink) }
+.mk-timeline .mk-trend-axis { --bg:white }
+.mk-timeline .mk-trend-range { margin-top:4px }
+.mk #mk-month-detail { margin-top:20px }
+.mk-scope .mk-watch { cursor:pointer }
+.mk .room-detail .mk-note { margin:0; padding-top:8px; font-size:14px }
+.pf-workspace .pf-toolbar { margin:16px 0 8px; gap:10px 14px }
+.pf-workspace .pf-toolbar .pf-search input { max-width:216px; font-size:14px }
+.pf-workspace .pf-export { margin-top:8px }
+.wl-performance-actions { justify-content:flex-end }
+@media(max-width:700px) {
+ .room-detail>summary,.mk-scope .mk-watch,.wl-page .wl-review-links a { min-height:44px; padding-block:11px }
+ .dd-page,.cmp,.mk-head { padding-top:16px }
+ .dd-top { gap:7px }
+ .dd-top .dd-plan { width:100%; justify-content:space-between }
+ .dd-head nav.dd-tabs { margin-top:6px; gap:12px; justify-content:space-between }
+ .dd-head nav.dd-tabs a { flex:none }
+ .dd-page .dd-tools { margin-top:3px; gap:0 12px }
+ .dd-page .dd-toggle { width:auto; gap:0 10px }
+ .dd-evidence>.ho-card,.tr-attention>.ho-card { margin-top:2px }
+ .dd-figures { padding:0 12px 4px }
+ .dd-figures :is(td,th) { font-size:14px; padding-block:10px }
+ .dd-figures th i { display:block; margin-bottom:5px }
+ .dd-figures td b { font-size:16px }
+ .dd-section { margin:14px 0 8px }
+ .dd-section span { font-size:13px }
+ .tr-tools { gap:6px 11px }
+ .tr-tools .tr-options>div { right:-35px }
+ .cmp-presets { gap:0 12px }
+ .cmp-presets a.cmp-review { margin-left:auto }
+ .cmp .cmp-selectors { margin-top:8px }
+ .cmp .cmp-actions>div { left:auto; right:-20px }
+ .wl-page .wl-intro:not(.wl-renew-head) { padding-block:16px 10px }
+ .wl-page .wl-intro button { font-size:13px; padding-inline:10px }
+ .wl-page .wl-workspace { padding:10px 13px 0 }
+ .wl-page .wl-sample { margin:-10px -13px 9px; padding:5px 13px; gap:6px }
+ .wl-page .wl-sample button { max-width:150px }
+ .wl-heading h2 { font-size:19px }
+ .wl-page .wl-heading { gap:4px 8px }
+ .wl-heading .wl-actions button { padding-inline:8px; font-size:13px }
+ .wl-page .wl-workspace .wl-review-links { gap:0 12px; margin:2px 0 0 }
+ .wl-page .wl-review-links a,.wl-page .wl-setup>summary { font-size:13px }
+ .wl-results-head { padding:5px 0 }
+ .wl-page .wl-filter { margin:0 }
+ .mk-scope { font-size:13px; padding:10px 0 }
+ .mk-timeline { padding:11px 12px }
+ .mk-timeline h2 { font-size:17px }
+ .mk-timeline .mk-trend-top strong { font-size:13px }
+ .mk-timeline .mk-trend-top select { font-size:13px; padding-inline:5px }
+ .mk-timeline .mk-trend-plot { height:174px }
+ .mk-timeline .mk-trend-top label { align-self:center }
+ .pf-workspace .pf-toolbar .pf-search { width:auto; margin-left:0 }
+}
+
+/* Keep the chosen watchlist and its results together. */
+.wl-title { margin-top:25px }
+.wl-title h2 { font-size:clamp(26px,3vw,35px); margin-bottom:2px }
+.wl-title>div>span { font-size:14px; color:var(--hp-sub) }
+.wl-manage summary { display:list-item; list-style:revert; letter-spacing:normal; font-weight:600; font-size:14px; min-height:40px; color:var(--hp-blue) }
+.wl-manage summary::marker { font-size:11px }
+.wl-page>.wl-review-links { margin:6px 0 10px }
+.wl-page .wl-board { padding:0 14px }
+.wl-board .wl-results-head { border-top:0 }
+.wl-disclosures { border-top:1px solid var(--line-soft); display:flex; gap:0 22px; flex-wrap:wrap }
+.wl-disclosures details[open] { width:100% }
+.wl-disclosures .wl-wave { border-top:none }
+.wl-disclosures .wl-setup .hp-coverage { padding:0; border:0; background:none; margin-left:4px; vertical-align:middle; box-shadow:none }
+.wl-disclosures .wl-setup summary { color:var(--hp-sub); font-weight:600; font-size:13px }
+.wl-disclosures .wl-setup .wl-chips { margin-top:4px }
+.wl-disclosures .wl-setup .wl-rule { margin-bottom:0 }
+.wl-disclosures .wl-setup .wl-help { margin:4px 0; font-size:13px }
+.dd-page .dd-head nav.dd-tabs { background:transparent!important }
+.dd-page .dd-head nav.dd-tabs a[aria-current] { background:transparent!important; box-shadow:none!important }
+.cmp-actions span { font-size:13px; padding:4px; color:var(--hp-sub) }
+@media(max-width:700px) {
+ .wl-title { margin-top:16px }
+ .wl-page .wl-title { gap:5px 8px }
+ .wl-title h2 { font-size:23px }
+ .wl-title .wl-actions { gap:6px }
+ .wl-title .wl-actions :is(summary,button) { min-height:44px; padding:11px 9px; font-size:13px }
+ .wl-page>.wl-review-links { margin:2px 0 5px; justify-content:space-between; gap:0 10px }
+ .wl-page .wl-board { padding:0 10px }
+ .wl-disclosures { justify-content:space-between; gap:0 6px }
+ .cmp-presets { gap:0 9px }
+ .cmp-presets a.cmp-review { margin-top:0; padding:6px 9px }
+ .cmp .cmp-actions>div { left:-55px; right:auto }
+ .mk-timeline .mk-trend-range { display:none }
+}
+
+/* Keep lookup within reach in every room. The search form appears on request. */
+.hp-bar>div { gap:12px }
+#hp-nav { margin-left:12px; gap:20px }
+#hp-nav a { white-space:nowrap }
+.hp-bar .hp-brief { margin-left:0 }
+.hp-bar .hp-brief span { display:none }
+.hp-bar .hp-brief,#search-opener,.hp-bar .hp-agent,#hp-menu { min-width:40px; min-height:38px; justify-content:center; padding:6px 10px; font-size:14px }
+#search-opener { margin-left:auto; display:inline-flex; gap:7px; align-items:center; color:var(--ink-2) }
+#search-opener kbd { font:500 12px var(--mono); padding:0 5px; color:var(--hp-sub); border:1px solid var(--line); border-radius:4px }
+#search-opener,.arrival .arrival-more summary,.arrival-actions .hp-watch,.arrival .hp-types,.arrival-list #arrival-more {
+  border:1px solid var(--ho-edge); background:white; border-radius:10px; box-shadow:var(--ho-rest);
+  transition:translate var(--ho-ease),box-shadow var(--ho-ease); cursor:pointer;
+}
+@media (hover:hover) {
+  :is(#search-opener,.arrival .arrival-more summary,.arrival-actions .hp-watch,.arrival .hp-types,.arrival-list #arrival-more):hover {
+    translate:0 -1px; box-shadow:var(--ho-lift); text-decoration:none
+  }
+}
+body:has(#hp-search[open]) {overflow:hidden}
+#hp-search {
+  margin:clamp(16px,12vh,108px) auto 0; width:min(540px,95vw); max-height:80dvh;
+  border:1px solid var(--line); background:white; border-radius:18px; box-shadow:0 12px 42px #0b204d29;
+  color:var(--ink); padding:0; font:400 16px/1.45 var(--font);
+}
+#hp-search::backdrop {background:#182e5154}
+.search-panel { padding:16px 22px 20px }
+.search-head,.search-panel>a,#hp-search .hp-samples button {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.search-head strong {font:650 20px var(--display);letter-spacing:-.025em}
+.search-head button {width:44px;height:44px;justify-content:center}
+#hp-search #hp-form {flex-wrap:wrap;padding:5px 5px 5px 13px;gap:7px;margin:8px 0 0}
+#hp-search input {font-size:16px}
+#hp-search #hp-go,#hp-search #hp-clear {width:44px;height:44px}
+#hp-search #hp-complete {position:static;flex-basis:100%;max-height:min(265px,36dvh);box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:5px 0 0}
+#hp-search:has(#hp-complete:not([hidden])) :is(.hp-samples,#hp-help) {display:none}
+#hp-search:has(#hp-complete:not([hidden])) .search-panel>a {border:0}
+#hp-search #hp-complete button { min-height:44px; display:flex; padding:9px 10px; gap:6px; font-size:15px }
+#hp-search #hp-help {margin:17px 0 5px;font-size:14px;color:var(--hp-sub)}
+#hp-search .hp-samples {display:block;overflow:visible}
+#hp-search .hp-samples button,.search-panel>a {width:100%;text-align:left;min-height:44px;font:550 15px var(--font);white-space:normal;padding:4px 0}
+#hp-search .hp-samples button svg,.search-panel>a svg {flex:none}
+.search-panel>a {border-top:1px solid var(--line);color:var(--ink-2);margin-top:8px;text-decoration:none;padding-top:10px}
+.arrival .hp-intro {padding:34px 0 18px}
+.arrival .hp-topline {align-items:center;gap:10px}
+.arrival .hp-context {gap:11px;line-height:1.3;margin-top:3px}
+.arrival .hp-intro .ho-card {margin-bottom:0}
+.arrival .rv-links {display:flex;align-items:center;margin:0;gap:16px}
+.arrival .rv-links>a {background:none;box-shadow:none;border:none;min-height:44px;gap:6px;color:var(--hp-blue);padding:0;text-wrap:wrap}
+.arrival .rv-links>a svg:last-child {display:none}
+.arrival .rv-links a {font-size:14px}
+.arrival .rv-links a:hover {text-decoration:underline}
+.arrival-more {position:relative}
+.arrival .arrival-more summary,.arrival-actions a {display:flex;align-items:center;justify-content:center;gap:7px;font:600 14px var(--font);padding:6px 12px;min-height:40px}
+.arrival .arrival-more summary::-webkit-details-marker {display:none}
+.arrival .arrival-more summary svg {transform:rotate(90deg);color:var(--hp-sub)}
+.arrival .arrival-more[open] summary svg {transform:rotate(-90deg)}
+.arrival-more>div {position:absolute;top:calc(100% + 6px);right:0;z-index:6;width:min(290px,88vw);padding:6px;border-radius:13px;border:1px solid var(--line);background:white;box-shadow:var(--ho-lift)}
+.arrival .arrival-more a {border:0;box-shadow:none;min-height:46px;padding:6px 10px;line-height:1.35}
+.arrival .arrival-more a:hover {background:var(--accent-soft)}
+#arrival-body {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(370px,1fr);align-items:start;gap:clamp(22px,3vw,42px)}
+#arrival-body.without-plot,#arrival-body.by-type {grid-template-columns:minmax(0,1fr)}
+#arrival-body.by-type .arrival-side,#arrival-body.without-plot .arrival-side {grid-row:1}
+.arrival-list,.arrival-side {min-width:0}
+#arrival-chart {padding:18px; border-radius:16px; border:1px solid var(--line); background:white}
+#arrival-chart .hp-line {gap:8px}
+#arrival-chart .hp-line strong {font-size:16px;line-height:1.3}
+#arrival-chart .mp-landscape {height:205px}
+#arrival-chart #hp-chart-hint {display:block;font-size:13px;color:var(--hp-sub);margin-top:4px}
+#arrival-chart #hp-views button {font-size:13px;padding-inline:11px}
+.arrival-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+.arrival-actions a,.arrival-actions button {font-size:14px;max-width:100%;overflow-wrap:anywhere}
+.arrival-actions a b {font-weight:550;color:var(--ink-2);white-space:nowrap}
+.arrival #hp-event-head {padding:0 0 10px;gap:9px}
+.arrival #hp-event-head h2 {font-size:21px}
+.arrival #type {font-size:14px;border:0}
+.arrival #hp-all {font-size:14px}
+.arrival .hp-event {display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:15px 0 9px;align-items:start}
+.arrival .hp-event h3 {font-size:18px}
+.arrival .hp-time {font-size:14px;line-height:1.5}
+.arrival .hp-tools {grid-column:2;gap:16px}
+.arrival .hp-tools .hp-ext {width:auto;margin-right:auto;order:-1}
+.arrival .hp-tools button,.arrival .hp-tools .hp-ext {font-size:14px;min-height:35px}
+.arrival .hp-tools button[data-save] {min-width:0}
+.arrival-list #arrival-more {display:block;margin:16px auto 0;min-height:40px;padding:6px 15px;font-size:14px}
+@media(max-width:1090px) {
+  #hp-nav {gap:15px;margin-left:6px;font-size:14px}
+  .hp-bar>div {gap:8px}
+  .hp-bar #search-opener :is(kbd,span) {display:none}
+  #arrival-body {grid-template-columns:minmax(0,1fr) minmax(335px,40%)}
+  .arrival .hp-event {grid-template-columns:minmax(0,1fr);gap:3px}
+  .arrival .hp-time {display:flex;gap:10px}
+  .arrival .hp-tools {grid-column:1;gap:12px}
+  #arrival-chart {padding:14px}
+}
+@media(max-width:960px) {
+  #hp-nav:not(.open) {display:none}
+  #hp-menu {display:inline-flex}
+  #hp-nav.open {display:grid;height:auto;gap:0;margin:auto;width:var(--hp-wide)}
+  #hp-nav a {height:44px;padding:0 12px}
+  .hp-bar #search-opener span {display:block}
+}
+@media(max-width:820px) {
+  #arrival-body {grid-template-columns:minmax(0,1fr);gap:24px}
+  .arrival .hp-intro {padding-top:22px}
+  .arrival .hp-topline {gap:6px}
+  .arrival .rv-links {justify-content:space-between}
+  .arrival .hp-event {padding:13px 0 6px}
+  .arrival .hp-tools :is(a,button),.arrival-list #arrival-more,.arrival .arrival-more summary,.arrival-actions a {min-height:44px}
+  .arrival .hp-tools :is(a,button) {font-size:14px}
+  .arrival #hp-event-head {gap:6px}
+  #arrival-chart .mp-landscape {height:186px}
+}
+@media(max-width:630px) {
+  .hp-bar #search-opener span,.hp-bar .hp-agent span {display:none}
+  .hp-bar .hp-agent svg {display:block}
+  .hp-bar>div {gap:5px}
+  #search-opener,.hp-bar .hp-brief,.hp-bar .hp-agent,#hp-menu {width:44px;min-width:44px;min-height:44px;padding:0}
+  .hp-bar .hp-brief {gap:2px}
+  .hp-brand {font-size:14px;gap:2px}
+  .arrival .hp-intro {padding:21px 0 12px}
+  .arrival .hp-context {margin:0;gap:12px}
+  .arrival .rv-links {width:100%;margin-top:0;gap:6px}
+  .arrival .rv-links a,.arrival .rv-links summary {font-size:13px}
+  .arrival .rv-links small {padding:2px}
+  .arrival .arrival-more summary {padding:6px 9px;gap:4px}
+  .arrival .hp-event h3 {font-size:17px}
+  .arrival #hp-event-head h2 {font-size:19px}
+  .arrival #hp-event-head .hp-types {padding:0}
+  .arrival #hp-type-label {display:flex;align-items:center;font-size:13px;padding-inline:9px}
+  .arrival #hp-chart-info {font-size:15px}
+  #arrival-chart #hp-views button {padding:6px 8px}
+  .search-panel {padding:10px 14px 12px}
+}
+@media(max-width:370px) {
+  .hp-bar>div {gap:3px}
+  .hp-bar .hp-brand {font-size:13px}
+  .arrival .rv-links>a {max-width:50%;flex-wrap:wrap;gap:3px}
+  .arrival .rv-links>a svg {display:none}
+  .arrival .hp-tools {gap:9px;flex-wrap:wrap}
+  .arrival .hp-tools :is(a,button) {font-size:13px}
+}
+.arrival #hp-reset-view {margin:8px 0 0; font-size:14px; background:white}
+.arrival .arrival-more summary svg {display:block}
+.arrival .hp-tools button,.arrival .hp-tools .hp-ext {font-size:13px}
+.arrival .hp-types:focus-within {outline:2px solid var(--hp-blue);outline-offset:3px}
+.arrival .hp-types {overflow:hidden}
+.arrival .hp-event {padding:12px 0 8px}
+.arrival .hp-time {grid-row:span 2}
+.arrival #hp-type-label {padding-left:25px}
+.arrival .hp-tools .hp-ext {color:var(--hp-sub)}
+.arrival #hp-chart-info {text-wrap:balance}
+.arrival #hp-event-head {scroll-margin-top:10px}
+.arrival .hp-topline {row-gap:0}
+.arrival .hp-watch span {overflow-wrap:anywhere}
+.arrival .hp-topline .rv-links {width:auto}
+@media(max-width:630px) { .arrival .hp-topline .rv-links {width:100%} }
+.arrival-actions:empty {display:none}
+#hp-search .hp-samples button {gap:8px}
+#hp-search .hp-samples button:hover {background:var(--accent-soft)}
+.xp:has(.xp-dir) {padding-top:27px;max-width:900px;margin:auto}
+.xp .xp-dir {display:block}
+.xp .xp-dir>aside,.xp:has(.xp-dir)>.xp-crumb:has([href="#home"]) {display:none}
+.xp .xp-dir .xp-tools {display:flex;gap:12px;align-items:center}
+.xp .xp-dir .xp-tools select {display:block;width:auto;max-width:48%;min-width:0}
+.xp .xp-dir .xp-tools input {max-width:340px}
+.xp .xp-dir .xp-tools :is(input,select),.xp button.directory-more {background:white;box-shadow:var(--ho-rest);border:1px solid var(--ho-edge);border-radius:10px}
+.xp button.directory-more {padding:6px 14px;color:var(--hp-blue)}
+.xp .xp-dir .xp-row {padding:12px 6px}
+.xp :is(.xp-sub,.xp-note) {color:var(--hp-sub)}
+.xp .xp-row[hidden],.xp .directory-more[hidden],.xp .profile-evidence h2[hidden],.xp .xp-details>div:empty {display:none}
+.xp.pf-company {padding:22px 0 32px}
+.xp.pf-company .pf-card,.xp.pf-company .pf-three .pf-card {padding:16px;border-width:1px;box-shadow:var(--ho-rest)}
+.xp.pf-company .pf-card-heading {margin-bottom:14px}
+.xp.pf-company .pf-period {margin:6px 0 8px;font-size:13px}
+.xp.pf-company .pf-source,.xp.pf-company .pf-note,.xp.pf-company .pf-badge,.xp.pf-company .pf-company-foot,.xp.pf-company .pf-company-foot a {font-size:13px!important;color:var(--hp-sub)}
+.xp.pf-company .pf-company-foot a,.xp.pf-company .pf-source a {color:var(--hp-blue)}
+.xp.pf-company .pf-company-foot {margin-bottom:8px}
+.xp.pf-company .pf-card .pf-badge {display:none}
+.xp.pf-company .pf-company-details {gap:9px;margin-top:10px}
+.xp .profile-evidence {width:100%;border-radius:12px;background:white;border:1px solid var(--line);padding:0 17px}
+.xp .profile-evidence>summary {font-size:16px;padding:14px 0;color:var(--ink-2);min-height:48px}
+.xp .profile-evidence>section {padding:0 0 14px;border:none}
+.xp .profile-evidence>section .xp-note {margin:0 0 10px}
+.profile-modes {display:none}
+@media(max-width:820px) {
+  #arrival-body.filtered .arrival-side {grid-row:1}
+  .arrival .hp-time {grid-row:auto}
+  .arrival .hp-tools :is(a,button),.arrival #hp-reset-view {min-height:44px}
+  .xp .xp-dir .xp-tools {flex-wrap:wrap;gap:8px}
+  .xp .xp-dir .xp-tools :is(input,select) {max-width:100%;width:100%;flex:1 1 260px}
+  .xp .xp-dir .xp-tools input {margin:0}
+  .xp.pf-company {padding-top:13px}
+  .xp.pf-company .xp-crumb {margin:0;gap:7px}
+  .xp.pf-company .xp-crumb .rv-company {font-size:13px}
+  .profile-modes {display:flex;gap:4px;background:var(--surface);border-radius:11px;border:1px solid var(--line);padding:3px;margin-bottom:10px}
+  .profile-modes button {flex:1;font-size:14px;min-height:44px;border-radius:9px;color:var(--hp-sub)}
+  .profile-modes button[aria-pressed=true] {background:white;color:var(--hp-blue);box-shadow:var(--ho-rest)}
+  .xp.pf-company .pf-dashboard {display:block}
+  .pf-dashboard[data-measure=financial] article:not(.pf-financial),
+  .pf-dashboard[data-measure=stock] article:not(.pf-stock),
+  .pf-dashboard[data-measure=hiring] article:not(.pf-hiring) {display:none}
+  .xp.pf-company .pf-company-foot :is(a,button) {min-height:44px;display:inline-flex;align-items:center;font-size:12px!important}
+  .xp.pf-company .pf-company-foot {gap:5px}
+}
+@media(max-width:560px){
+  .xp .xp-cap {margin-top:15px}
+  .xp.pf-company .pf-company-title {margin-top:5px;flex-wrap:wrap}
+  .xp.pf-company .pf-company-title h1 {font-size:30px}
+  .xp.pf-company .pf-company-title .hp-watch {font-size:13px;min-height:44px}
+  .xp.pf-company .pf-company-head .xp-sub {margin-bottom:10px}
+  .xp.pf-company .pf-company-foot {margin-top:4px}
+}
+
+.arrival .rv-links>a.hp-watch {font-weight:600}
+.profile-note {display:block;color:var(--hp-sub);font-size:13px;line-height:1.5;margin:10px 0}
+.xp.pf-company .profile-tools .pf-company-foot {margin:0 0 10px}
+
 </style>
 </head>
 <body>
@@ -3644,7 +4047,7 @@ Credit ${attribution}.
         </article>`
       }
       root.innerHTML=`<section class="wl-intro wl-renew-head"><div><a href="#watchlists">← Watchlists</a>
-        <h1>Upcoming renewals</h1><p>Review supplier changes before a contract renews.</p></div>
+        <h1>Upcoming renewals</h1></div>
         ${addOnCard?'':button('dates',dated?'Edit renewal dates':'Add renewal dates','wl-primary')}</section>
         ${card?overlay.render(card):''}
         ${other.length?`<section class="wl-deadlines" aria-label="Notice deadlines">
@@ -3658,11 +4061,11 @@ Credit ${attribution}.
           <p>Includes deadlines in the next 90 days and past notice dates for contracts still due to renew. Check the dates against your contract.</p>
         </section>`:''}
         <section class="wl-workspace wl-renew" aria-label="Contracts in this watchlist">
-          ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Add dates here or create your own list.</span>${button('new','New watchlist')}</div>`:''}
+          ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong></span>${button('new','New watchlist')}</div>`:''}
           <div class="wl-heading"><div><p class="wl-eyebrow">Today · ${date(today)}</p><h2>${esc(current.name)}</h2></div>
             <div class="wl-actions">${lists.length>1?listSwitch(lists):''}${button('edit','Edit watchlist')}</div></div>
-          <div class="wl-tabs wl-windows" role="group" aria-label="Renewal window">${windows.map(([key,label])=>`<button type="button" data-bucket="${key}" aria-pressed="${bucket===key}">${label} <b>${rows.filter(r=>r.bucket===key).length}</b></button>`).join('')}</div>
-          <div class="wl-contract-summary"><span>${dated?'Changes in the 30 days through '+date(D.date):'Add a date for each contract you want to follow.'}</span><span>${coverage||''}</span></div>
+          <div class="wl-tabs wl-windows" ${!dated?"hidden":""} role="group" aria-label="Renewal window">${windows.filter(([key])=>key===bucket||rows.some(r=>r.bucket===key)).map(([key,label])=>`<button type="button" data-bucket="${key}" aria-pressed="${bucket===key}">${label} <b>${rows.filter(r=>r.bucket===key).length}</b></button>`).join('')}</div>
+          <div class="wl-contract-summary" ${!dated?"hidden":""}><span>${dated?'Changes in the 30 days through '+date(D.date):'No renewal dates saved.'}</span><span>${coverage||''}</span></div>
           ${shown.length?shown.map(supplier).join(''):`<div class="wl-empty"><h3>${bucket==='upcoming'?'No renewal dates in the next 90 days':'No suppliers in this group'}</h3><p>Choose another window or update your dates.</p></div>`}
         </section>
         <p class="wl-feedback" role="status">${esc(note)}</p>
@@ -3677,6 +4080,10 @@ Credit ${attribution}.
       root.querySelectorAll('[data-bucket]').forEach(b=>b.onclick=()=>{bucket=b.dataset.bucket;note='';draw(`[data-bucket="${bucket}"]`)})
       if(focus)root.querySelector(focus)?.focus({preventScroll:true})
     }
+    root.addEventListener('click',e=>{
+      const manage=root.querySelector('.wl-manage[open]')
+      if(manage&&!manage.contains(e.target))manage.open=false
+    })
     function draw(focus) {
       root.classList.add('wl-page')
       if(screen==='renewals')return drawRenewals(focus)
@@ -3686,14 +4093,22 @@ Credit ${attribution}.
       const shown=chartRows.filter(e=>!day||e.date===day)
       const reasons=new Map(matches.map(m=>[m.event.id,m.reason]))
       const lists=store.all()
-      root.innerHTML=`<section class="wl-intro"><div><h1>Watchlists</h1><p>Alerts use the last known data. No notifications are sent.</p></div>${button('new','＋ New watchlist','wl-primary')}</section>
+      root.innerHTML=`<h1 class="wl-sr">Watchlists</h1>
+      <div class="wl-heading wl-title">
+        <div><h2>${sample?'Sample watchlist':esc(current.name)}</h2>
+        <span>${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}${sample?' · Not saved':current.paused?' · Alerts paused':''}</span></div>
+        <div class="wl-actions">
+          ${lists.length>1?listSwitch(lists):''}
+          ${sample?button('save',store.persistent()?'Save list':'Use for session'):''}
+          <details class="wl-more wl-manage"><summary>Manage</summary><div>
+            ${button('edit','Edit watchlist')}${button('new','New watchlist')}
+            ${sample?'':button('pause',current.paused?overlay.icon('resume')+'Resume alerts':'Pause alerts')+button('remove','Remove watchlist')}
+          </div></details>
+        </div>
+      </div>
       ${card&&!(mode==='alerts'&&card.command==='alerts')?overlay.render(card):''}
-      <section class="wl-workspace" aria-label="Personal watchlist">
-      ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Not saved yet.</span>${button('save',store.persistent()?'Save this watchlist':'Use for this session')}</div>`:''}
-      <div class="wl-heading"><div>${sample?'':`<p class="wl-eyebrow">${current.paused?'Alerts paused':'Your watchlist'}</p>`}<h2>${esc(current.name)}</h2></div><div class="wl-actions">${listSwitch(lists)}${button('edit','Edit watchlist')}${!sample?`<details class="wl-more"><summary aria-label="Watchlist options">•••</summary><div>${button('pause',current.paused?overlay.icon('resume')+'Resume alerts':'Pause alerts')}${button('remove','Remove watchlist')}</div></details>`:''}</div></div>
-      <nav class="wl-review-links" aria-label="Watchlist tools"><a href="#since">Since my last visit</a><a href="#watchlists/renewals">Upcoming renewals${upcoming.length?` <b>${upcoming.length}</b>`:''}</a><a href="#compare">Compare suppliers</a></nav>
-      <div class="wl-chips" aria-label="Suppliers in this watchlist">${names(current).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
-      <p class="wl-rule">${enabled?`Renewal alerts for ${enabled} ${enabled===1?'supplier':'suppliers'}${current.rules?.length||current.groups.length||current.below!==null?' · ':''}`:''}${current.rules?.length?`${current.rules.length} performance rule${current.rules.length===1?'':'s'} · `:''}${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null&&!current.rules?.length&&!enabled?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
+      <nav class="wl-review-links" aria-label="Watchlist tools"><a href="#since">Since last visit</a><a href="#watchlists/renewals">Renewals${upcoming.length?` <b>${upcoming.length}</b>`:''}</a><a href="#compare">Compare</a></nav>
+      <section class="wl-workspace wl-board" aria-label="Personal watchlist">
       <div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-label="All changes, ${events.length}" aria-pressed="${mode==='all'}"><span class="wl-all-label">All<span> changes</span></span> <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-label="Alerts, ${total} ${total===1?'match':'matches'}, ${pending} unread" aria-pressed="${mode==='alerts'}">Alerts <b>${total}</b>${pending?`<span class="wl-unread">${pending} unread</span>`:''}</button><button type="button" data-watch="performance" aria-pressed="${mode==='performance'}">Performance</button></div>${mode==='alerts'&&!sample&&pending?button('read','Mark all read'):''}</div>
       ${mode==='alerts'&&reminders.length?`<section class="wl-metric-results wl-reminders">
         <h3>Renewal alerts · ${reminders.length}</h3>
@@ -3706,16 +4121,37 @@ Credit ${attribution}.
           ${current.read.includes(m.id)?'<small>Read</small>':`<button type="button" data-read="${m.id}">Mark read</button>`}
         </article>`).join('')}
       </section>`:''}
-      <div class="wl-chart-head" ${mode==='performance'?'hidden':''}><span><strong>${chartRows.length} ${mode==='alerts'?'event alert':'change'}${chartRows.length===1?'':'s'}</strong> across ${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}</span><span>30-day snapshot through ${date(D.date)}</span></div><div class="wl-chart" id="wl-chart" ${mode==='performance'?'hidden':''}></div>
-      <div class="wl-export" ${mode==='performance'?'hidden':''}><span>${shown.length} ${shown.length===1?'change':'changes'} with sources${mode==='alerts'?' and match categories':''}. Your settings stay private.</span>${button('agents','Open in agent view')}</div>
+      <div class="wl-disclosures">
+      <details class="room-detail wl-setup"><summary>Suppliers and rules</summary>
+      <div class="wl-chips" aria-label="Suppliers in this watchlist">${names(current).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
+      <p class="wl-rule">${enabled?`Renewal alerts for ${enabled} ${enabled===1?'supplier':'suppliers'}${current.rules?.length||current.groups.length||current.below!==null?' · ':''}`:''}${current.rules?.length?`${current.rules.length} performance rule${current.rules.length===1?'':'s'} · `:''}${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null&&!current.rules?.length&&!enabled?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
+        <p class="wl-help">${sample?'This example is unsaved.':store.persistent()?'Dates and rules stay in this browser.':'Changes last only for this session.'} Alerts only appear here. No background checks or notifications. ${coverage||''}</p>
+      </details>
+      <details class="room-detail wl-wave" ${mode==='performance'||!chartRows.length?'hidden':''} ${day?'open':''}>
+        <summary>Activity by day</summary>
+        <div class="wl-chart-head"><span>${chartRows.length} ${mode==='alerts'?'event alert':'change'}${chartRows.length===1?'':'s'}</span><span>Through ${date(D.date)}</span></div>
+        <div class="wl-chart" id="wl-chart"></div>
+      </details>
+      </div>
       </section>
-      <section id="wl-performance" ${mode==='performance'?'':'hidden'}>${mode==='performance'?`<div class="wl-performance-actions"><p>Compare your suppliers, then set thresholds for the figures you follow.</p>${button('edit','Configure performance alerts')}</div><div id="wl-performance-view"></div>`:''}</section><section class="wl-results" aria-label="Watchlist activity" ${mode==='performance'?'hidden':''}>
+      <section id="wl-performance" ${mode==='performance'?'':'hidden'}>${mode==='performance'?`<div class="wl-performance-actions">${button('edit','Configure performance alerts')}</div><div id="wl-performance-view"></div>`:''}</section><section class="wl-results" aria-label="Watchlist activity" ${mode==='performance'?'hidden':''}>
       ${current.paused?'<p class="wl-notice">Alerts are paused. Resume alerts to see matches. Your rules and read history are saved.</p>':''}
-      ${mode==='alerts'?metricCards(perf,current):''}<div class="wl-filter">${day?`<span>Showing ${date(day)} ${button('clear','Clear day filter')}</span>`:`<span>${mode==='alerts'?'Changes matching your alert rules':'Every recorded change for your suppliers'}</span>`}<span>${shown.length} ${shown.length===1?'change':'changes'}</span></div>
+      ${mode==='alerts'?metricCards(perf,current):''}<div class="wl-filter">${day?`<span>Showing ${date(day)} ${button('clear','Clear day filter')}</span>`:`<span>30 days through ${date(D.date)}</span>`}<span>${shown.length} ${shown.length===1?'change':'changes'}</span></div>
       <div class="wl-feed">${shown.length?shown.map(e=>`<div class="wl-entry">${mode==='alerts'?`<div class="wl-match"><span>${!current.read?.includes(e.id)?overlay.label({state:'yellow',label:'Unread'})+' ':''}${esc(reasons.get(e.id)||'Matches your rules')}</span>${sample?'<small>Preview</small>':!current.read?.includes(e.id)?`<button type="button" data-read="${esc(e.id)}">Mark read</button>`:'<small>Read</small>'}</div>`:''}${row(e)}</div>`).join(''):`<div class="wl-empty"><h3>${day?'No changes on this day':mode==='alerts'?'No event alerts match these rules':'No recorded changes for these suppliers'}</h3><p>${day?'Choose another day or clear the filter.':'You can edit your watchlist to preview other suppliers and rules. Missing records do not mean nothing happened.'}</p>${button(day?'clear':'edit',day?'Show all days':'Edit watchlist')}</div>`}</div></section>
-      <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>Saved in this browser${store.persistent()?'':' for this session only. Browser storage is unavailable'}. No email, push notifications or background monitoring.</p><p>Event records end ${date(D.date)}. Performance figures keep their own observation dates. Growth rules use reported quarterly year-over-year revenue growth only. Missing values never trigger a match. Coverage is partial. ${coverage||''}</p></div>`
+      <div class="wl-export" ${mode==='performance'?'hidden':''}><span>Only the records and sources are shared with the agent view.</span>${button('agents','Open in agent view')}</div>
+      <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>${sample?'Sample only':'Saved in this browser'}${store.persistent()?'':' for this session only. Browser storage is unavailable'}. No email, push notifications or background monitoring.</p><p>Event records end ${date(D.date)}. Performance figures keep their own observation dates. Growth rules use reported quarterly year-over-year revenue growth only. Missing values never trigger a match. Coverage is partial. ${coverage||''}</p></div>`
       bindSwitch()
       root.querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>b.dataset.watch==='agents'?api.watchHandoff(shown,mode==='alerts'?matches:null):act(b.dataset.watch)))
+      const manage=root.querySelector('.wl-manage')
+      manage.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){manage.open=false;manage.querySelector('summary').focus()}
+      })
+      manage.addEventListener('click',e=>{
+        if(e.target.closest('button')){
+          manage.open=false
+          manage.querySelector('summary').focus({preventScroll:true})
+        }
+      },true)
       const primary=root.querySelector('[data-ho]')
       if(primary&&!primary.disabled)primary.onclick=()=>act(primary.dataset.ho)
       root.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{current=store.save({...current,read:[...new Set([...(current.read||[]),b.dataset.read])]});note='Marked as read.';draw()}))
@@ -3731,7 +4167,7 @@ Credit ${attribution}.
       if(action==='edit')return edit(copy(current))
       if(action==='remove') {
         panel('Remove watchlist',`<div class="wl-editor"><h2>Remove ${esc(current.name)}?</h2><p>This removes the watchlist and its renewal dates and read history from this browser. You can create a new list later.</p><div class="wl-actions">${button('confirm-remove','Remove watchlist','wl-danger')}${button('cancel-remove','Keep watchlist')}</div></div>`)
-        drawer.querySelector('[data-watch="confirm-remove"]').onclick=()=>{store.remove(current.id);current=store.active()||store.all()[0]||store.example();if(current.id)store.select(current.id);sample=!current.id;mode='all';day='';drawer.close();note='Watchlist removed.';draw('[data-watch="new"]')}
+        drawer.querySelector('[data-watch="confirm-remove"]').onclick=()=>{store.remove(current.id);current=store.active()||store.all()[0]||store.example();if(current.id)store.select(current.id);sample=!current.id;mode='all';day='';drawer.close();note='Watchlist removed.';draw('.wl-manage summary')}
         drawer.querySelector('[data-watch="cancel-remove"]').onclick=()=>drawer.close()
         return
       }
@@ -3740,7 +4176,7 @@ Credit ${attribution}.
       if(action==='read'){current=store.save({...current,read:[...new Set([...(current.read||[]),...store.matches(current).map(m=>m.event.id),...store.performance(current).matches.map(m=>m.id),...store.renewalAlerts(current).map(m=>m.id)])]});note='All matching alerts marked as read.'}
       if(action==='all'||action==='alerts'||action==='performance'){mode=action;day=''}
       if(action==='clear')day=''
-      draw(`[data-watch="${action}"]`)
+      draw(action==='pause'||action==='save'?'.wl-manage summary':`[data-watch="${action}"]`)
     }
     function metricCards(result,list,preview=false) {
       if(list.paused)return '<section class="wl-metric-results"><h3>Performance alerts paused</h3><p>Resume alerts to see matches. Your rules and read history are saved.</p></section>'
@@ -3876,7 +4312,7 @@ Credit ${attribution}.
     let mode=['financials','stocks','hiring'].includes(options.mode)?options.mode:'financials',period='90',query='',watchOnly=false
     const scoped=Array.isArray(ids),all=D.companies.filter(c=>!scoped||ids.includes(c.id)),watch=window.pulseWatch?.active()
     host.classList.add('pf-workspace')
-    host.innerHTML=`<div class="pf-intro"><div><h2>Supplier performance</h2><p>Reported financials, stock returns and open jobs.</p></div><button class="pf-export" data-pf-export>Download JSON ↓</button></div><div class="pf-toolbar">${segments([['financials','Financials'],['stocks','Stocks'],['hiring','Hiring']],mode,'data-pf-mode')}<label class="pf-search"><span class="hp-sr">Find a supplier</span><input type="search" placeholder="Find a supplier" aria-label="Find a supplier"></label>${!scoped&&watch?'<label class="pf-watch"><input type="checkbox" data-pf-watch> My watchlist</label>':''}</div><div class="pf-results"></div>`
+    host.innerHTML=`<h2 class="hp-sr">Supplier performance</h2><div class="pf-toolbar">${segments([['financials','Financials'],['stocks','Stocks'],['hiring','Hiring']],mode,'data-pf-mode')}<label class="pf-search"><span class="hp-sr">Find a supplier</span><input type="search" placeholder="Find a supplier" aria-label="Find a supplier"></label>${!scoped&&watch?'<label class="pf-watch"><input type="checkbox" data-pf-watch> My watchlist</label>':''}</div><div class="pf-results"></div><button class="pf-export" data-pf-export>Download JSON ↓</button>`
     const results=host.querySelector('.pf-results')
     function draw() {
       const candidates=all.filter(c=>(!watchOnly||watch.ids.includes(c.id))&&`${c.name} ${c.ticker}`.toLowerCase().includes(query.toLowerCase()))
@@ -3938,7 +4374,7 @@ Credit ${attribution}.
     if(!watch)savedOnly=false
     const events=D.year.filter(e=>!savedOnly||parties(e).some(id=>watch.ids.includes(id)))
     const nav=`<nav class="mk-nav" aria-label="Market views">${[['timeline','Timeline'],['performance','Performance'],['domains','Domains'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
-    const header=`<header class="mk-head"><div class="mk-title"><h1>Security market activity</h1>${coverage}</div>${nav}</header>`
+    const header=`<header class="mk-head"><div class="mk-title"><h1>Market</h1>${coverage}</div>${nav}</header>`
     if(view==='performance') {
       root.innerHTML=`<div class="mk">${header}<section id="mk-performance"></section></div>`
       window.performanceView.mount(root.querySelector('#mk-performance'),undefined,{mode:route.split('/')[2]})
@@ -3950,7 +4386,7 @@ Credit ${attribution}.
       return
     }
     const companyIds = new Set(events.flatMap(parties))
-    root.innerHTML=`<div class="mk">${header}<div class="mk-context"><span><strong>${events.length}</strong> grouped events <span class="mk-divider">/</span> <strong>${companyIds.size}</strong> suppliers with events <span class="mk-divider">/</span> ${esc(monthLabel(months[0],true))} to ${esc(date(D.date))}</span>${watch?`<label class="mk-watch"><input type="checkbox" id="mk-watch" ${savedOnly?'checked':''}> My watchlist <span>${esc(watch.name)}</span></label>`:''}</div><section id="mk-view"></section><p class="mk-note">Snapshot through ${esc(date(D.date))}. Coverage is partial. Counts describe the sources checked, not all market activity. First and last months are partial. Each grouped event counts once per month and supplier. An event can appear in multiple domains.</p></div>`
+    root.innerHTML=`<div class="mk">${header}<div class="mk-scope"><span><strong>${events.length}</strong> events · <strong>${companyIds.size}</strong> suppliers · 12 months through ${esc(date(D.date))}</span>${watch?`<label class="mk-watch"><input type="checkbox" id="mk-watch" ${savedOnly?'checked':''}> My watchlist <span>${esc(watch.name)}</span></label>`:''}</div><section id="mk-view"></section><div class="mk-context"></div><details class="room-detail"><summary>What the counts include</summary><p class="mk-note">The first and last months are partial. Each grouped event counts once per month and supplier. An event can appear in multiple domains. Counts cover the sources checked through ${esc(date(D.date))}.</p></details></div>`
     root.querySelector('#mk-watch')?.addEventListener('change',e=>{savedOnly=e.target.checked;window.marketPage(root,route,helpers)})
     const host=root.querySelector('#mk-view')
     let currentEvents=events,currentLabel=savedOnly?'Selected suppliers':'All market events'
@@ -3959,7 +4395,7 @@ Credit ${attribution}.
     const updateHandoff=()=>{handoff.textContent=`Open ${currentEvents.length} events in agent view ↗`;handoff.setAttribute('aria-label',`${currentLabel}: open ${currentEvents.length} events in agent view`)}
     updateHandoff()
     handoff.onclick=()=>window.marketHandoff(currentEvents,currentLabel)
-    root.querySelector('.mk-context').append(handoff)
+    if(view!=='timeline')root.querySelector('.mk-context').append(handoff)
     const eventTitle=e=>parties(e).map(id=>companies.get(id)?.name||id).join(' + ')
     const showEvent=e=>panel(short[e.group]+' · '+date(e.date),`<div class="mk-evidence"><h2>${esc(eventTitle(e))}</h2><p class="mk-note">${esc(date(e.date))} · ${esc(D.groups.find(g=>g.id===e.group)?.label||e.group)}</p>${e.items.map(i=>`<article><p>${esc(i.text)}</p>${link(i.url,i.source||'View source')}</article>`).join('')}<div class="mk-company-links">${parties(e).map(id=>`<a href="#company/${encodeURIComponent(id)}">${esc(companies.get(id)?.name||id)} →</a>`).join('')}</div></div>`)
     function records(target,list,title,description='') {
@@ -4008,16 +4444,16 @@ Credit ${attribution}.
       const peak=Math.max(1,...counts.map(c=>c.list.length))
       const ceil=Math.ceil(peak/10)*10
       let selectedMonth=months.at(-1)
-      host.innerHTML=`<div class="mk-section-title"><div><h2>Monthly market activity</h2><p>Recorded events over the past year. Choose a month to read its sources.</p></div><div class="mk-segments" aria-label="Timeline presentation"><button data-chart-mode="trend" aria-pressed="true">Trend</button><button data-chart-mode="types" aria-pressed="false">By event type</button></div></div><div id="mk-trend"></div><div id="mk-types" hidden><div class="mk-legend">${D.groups.map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(short[g.id])}</span>`).join('')}</div><div class="mk-chart-scroll"><div class="mk-chart"><div class="mk-axis" aria-hidden="true">${[ceil,ceil/2,0].map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-columns">${counts.map(({m,list})=>`<button class="mk-column" data-month="${m}" aria-pressed="false" aria-label="${esc(monthLabel(m,true))}, ${list.length} events"><span class="mk-stack" style="height:${list.length/ceil*100}%"><b>${list.length}</b>${D.groups.map((g,i)=>{const n=list.filter(e=>e.group===g.id).length;return n?`<i style="height:${n/list.length*100}%;background:${colors[i]}" title="${esc(g.label)}: ${n}"></i>`:''}).join('')}</span><span class="mk-month">${monthLabel(m)}${m===months[0]||m===months.at(-1)?'<sup>*</sup>':''}</span></button>`).join('')}</div></div></div></div><p class="mk-chart-caption">Dashed ends and hollow points mark partial months: Dec 22–31, ${months[0].slice(0,4)} and Dec 1–22, ${months.at(-1).slice(0,4)}. Counts reflect events in the sources checked, not financial value or all market activity.</p><div id="mk-month-detail" class="mk-detail"></div>`
+      host.innerHTML=`<section class="mk-timeline"><div class="mk-section-title"><div><h2>Events by month</h2></div><div class="mk-segments" aria-label="Timeline presentation"><button data-chart-mode="trend" aria-pressed="true">Trend</button><button data-chart-mode="types" aria-pressed="false">By event type</button></div></div><div id="mk-trend"></div><div id="mk-types" hidden><div class="mk-legend">${D.groups.map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(short[g.id])}</span>`).join('')}</div><div class="mk-chart-scroll"><div class="mk-chart"><div class="mk-axis" aria-hidden="true">${[ceil,ceil/2,0].map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-columns">${counts.map(({m,list})=>`<button class="mk-column" data-month="${m}" aria-pressed="false" aria-label="${esc(monthLabel(m,true))}, ${list.length} events"><span class="mk-stack" style="height:${list.length/ceil*100}%"><b>${list.length}</b>${D.groups.map((g,i)=>{const n=list.filter(e=>e.group===g.id).length;return n?`<i style="height:${n/list.length*100}%;background:${colors[i]}" title="${esc(g.label)}: ${n}"></i>`:''}).join('')}</span><span class="mk-month">${monthLabel(m)}${m===months[0]||m===months.at(-1)?'<sup>*</sup>':''}</span></button>`).join('')}</div></div></div></div><p class="mk-chart-caption">* Partial months · Dec 22–31, ${months[0].slice(0,4)} and Dec 1–22, ${months.at(-1).slice(0,4)}.</p></section><div id="mk-month-detail" class="mk-detail"></div>`
       const positions=counts.map((c,i)=>({x:i/(counts.length-1)*1000,y:240-c.list.length/ceil*240}))
       const line=points=>points.map((p,i)=>(i?'L':'M')+p.x+','+p.y).join(' ')
-      host.querySelector('#mk-trend').innerHTML=`<div class="mk-trend-top"><div><strong id="mk-trend-readout" aria-live="polite"></strong></div><label>Month <select id="mk-trend-month">${months.map(m=>`<option value="${m}">${esc(monthLabel(m,true))}</option>`).join('')}</select></label></div><div class="mk-trend-chart"><div class="mk-trend-axis" aria-hidden="true">${Array.from({length:ceil/10+1},(_,i)=>ceil-i*10).map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-trend-plot" style="--trend-grid-step:${100/(ceil/10)}%"><svg class="mk-trend-svg" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mk-line-color"><stop stop-color="#1675d8"/><stop offset="1" stop-color="#7954ce"/></linearGradient><linearGradient id="mk-line-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8ea3ef" stop-opacity=".26"/><stop offset="1" stop-color="#b8ccf5" stop-opacity=".03"/></linearGradient></defs><path d="${line(positions)} L1000,240 L0,240 Z" fill="url(#mk-line-area)"/><path d="${line(positions.slice(1,-1))}" class="mk-trend-path"/><path d="${line(positions.slice(0,2))} ${line(positions.slice(-2))}" class="mk-trend-path mk-partial-path"/></svg><div class="mk-trend-guide"></div>${counts.map(({m,list},i)=>`<button class="mk-trend-point ${i===0||i===counts.length-1?'mk-partial-point':''}" data-month="${m}" style="left:${positions[i].x/10}%;top:${positions[i].y/2.4}%" aria-label="${esc(monthLabel(m,true))}: ${list.length} recorded events${i===0||i===counts.length-1?', partial month':''}" aria-pressed="false"><span></span></button>`).join('')}<div class="mk-trend-months" aria-hidden="true">${months.map((m,i)=>`<span style="left:${positions[i].x/10}%" class="${i%3===0?'mk-major-month':''}">${monthLabel(m)}${i===0||i===counts.length-1?'*':''}</span>`).join('')}</div></div></div><div class="mk-trend-range"><span>Dec ${months[0].slice(0,4)}</span><span>Dec ${months.at(-1).slice(0,4)}</span></div>`
+      host.querySelector('#mk-trend').innerHTML=`<div class="mk-trend-top"><div><strong id="mk-trend-readout" aria-live="polite"></strong></div><label><select aria-label="Month" id="mk-trend-month">${months.map(m=>`<option value="${m}">${esc(monthLabel(m,true))}</option>`).join('')}</select></label></div><div class="mk-trend-chart"><div class="mk-trend-axis" aria-hidden="true">${Array.from({length:ceil/10+1},(_,i)=>ceil-i*10).map(n=>`<span>${n}</span>`).join('')}</div><div class="mk-trend-plot" style="--trend-grid-step:${100/(ceil/10)}%"><svg class="mk-trend-svg" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mk-line-color"><stop stop-color="#1675d8"/><stop offset="1" stop-color="#7954ce"/></linearGradient><linearGradient id="mk-line-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8ea3ef" stop-opacity=".26"/><stop offset="1" stop-color="#b8ccf5" stop-opacity=".03"/></linearGradient></defs><path d="${line(positions)} L1000,240 L0,240 Z" fill="url(#mk-line-area)"/><path d="${line(positions.slice(1,-1))}" class="mk-trend-path"/><path d="${line(positions.slice(0,2))} ${line(positions.slice(-2))}" class="mk-trend-path mk-partial-path"/></svg><div class="mk-trend-guide"></div>${counts.map(({m,list},i)=>`<button class="mk-trend-point ${i===0||i===counts.length-1?'mk-partial-point':''}" data-month="${m}" style="left:${positions[i].x/10}%;top:${positions[i].y/2.4}%" aria-label="${esc(monthLabel(m,true))}: ${list.length} recorded events${i===0||i===counts.length-1?', partial month':''}" aria-pressed="false"><span></span></button>`).join('')}<div class="mk-trend-months" aria-hidden="true">${months.map((m,i)=>`<span style="left:${positions[i].x/10}%" class="${i%3===0?'mk-major-month':''}">${monthLabel(m)}${i===0||i===counts.length-1?'*':''}</span>`).join('')}</div></div></div><div class="mk-trend-range"><span>Dec ${months[0].slice(0,4)}</span><span>Dec ${months.at(-1).slice(0,4)}</span></div>`
       const select=m=>{
         selectedMonth=m
         const row=counts.find(c=>c.m===m)
         currentEvents=row.list;currentLabel=monthLabel(m,true);updateHandoff()
         host.querySelectorAll('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.month===m)))
-        host.querySelector('#mk-trend-readout').textContent=`${row.list.length} events · ${monthLabel(m,true)}${m===months[0]||m===months.at(-1)?' (partial)':''}`
+        host.querySelector('#mk-trend-readout').textContent=`${row.list.length} events${m===months[0]||m===months.at(-1)?' · partial month':''}`
         host.querySelector('#mk-trend-month').value=m
         host.querySelector('.mk-trend-guide').style.left=positions[months.indexOf(m)].x/10+'%'
         const plot=host.querySelector('.mk-trend-chart')
@@ -4042,7 +4478,7 @@ Credit ${attribution}.
       chartScroll.scrollLeft=chartScroll.scrollWidth
     } else {
       let query='',onlyActivity=true
-      host.innerHTML=`<div class="mk-section-title"><div><h2>Who appears in the records</h2><p>Compare the timing and types of events for each supplier.</p></div></div><div class="mk-table-tools"><label class="mk-search"><span>Find a supplier</span><input id="mk-search" type="search" placeholder="Company name" autocomplete="off"></label><label><input id="mk-activity" type="checkbox" checked> With recorded events only</label></div><div id="mk-suppliers"></div><div id="mk-supplier-detail" class="mk-detail"></div>`
+      host.innerHTML=`<div class="mk-section-title"><div><h2>Events by supplier</h2></div></div><div class="mk-table-tools"><label class="mk-search"><span>Find a supplier</span><input id="mk-search" type="search" placeholder="Company name" autocomplete="off"></label><label><input id="mk-activity" type="checkbox" checked> With recorded events only</label></div><div id="mk-suppliers"></div><div id="mk-supplier-detail" class="mk-detail"></div>`
       const data=D.companies.filter(c=>!savedOnly||watch.ids.includes(c.id)).map(c=>({...c,list:events.filter(e=>parties(e).includes(c.id))})).sort((a,b)=>a.name.localeCompare(b.name))
       function table() {
         const rows=data.filter(c=>(!onlyActivity||c.list.length)&&c.name.toLowerCase().includes(query.toLowerCase()))
@@ -4090,17 +4526,19 @@ Credit ${attribution}.
     visit:'M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20',
     calendar:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4M16 2v4M3 10h18M9 15l2 2 4-4',
     chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9',
-    review:'M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3v5h5M9 14l2 2 4-5'
   }
-  function shortcuts(icon,{list,due:notices,upcoming}) {
+  function shortcuts(icon,{list,due:notices,upcoming},firstAction) {
     const available=list&&Object.keys(list.renewals||{}).length
     const due=notices.length
     const entry=(route,symbol,label,caption)=>`<a href="#${route}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[symbol]}"/></svg><span>${label}</span>${caption?`<small>${caption}</small>`:''}${icon('next',15)}</a>`
+    const since=entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')
     return `<nav class="rv-links" aria-label="Supplier reviews">
-      ${entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')}
+      ${firstAction || since}
+      <details class="arrival-more"><summary>Review tools ${icon('next',16)}</summary><div>
+      ${firstAction?since:''}
       ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?upcoming.length+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
-      ${entry('diligence/free','review','Due diligence','')}
+      </div></details>
     </nav>`
   }
   function mount(root,{row,esc,date,coverage}) {
@@ -4155,7 +4593,7 @@ Credit ${attribution}.
     if(select)select.onchange=()=>{tracked=select.value==='tracked';draw()}
     draw()
   }
-  window.pulseReviews={shortcuts,mount}
+  window.pulseReviews={shortcuts,mount,firstVisit:!previous}
 })()
 
 ;
@@ -4339,21 +4777,23 @@ Credit ${attribution}.
         ${mode==='stock'?`<div role="group" aria-label="Stock return period">${['30','90','365'].map(d=>`<button data-cmp-range="${d}" aria-pressed="${range===d}">${d==='365'?'1Y':d+'D'}</button>`).join('')}</div>`:''}</div>
         <h2>${label}</h2><div class="cmp-summary">${lines.map(summary).join('')}</div>
         ${count?`<div class="cmp-canvas"></div><details class="cmp-table"><summary>Chart data</summary></details>`:'<p>No comparable histories for these suppliers in this snapshot.</p>'}
-        <p class="cmp-note">${hint}</p></section>${mode==='events'?timeline():''}`
+        <details class="room-detail"><summary>How to read this chart</summary><p class="cmp-note">${hint}</p></details></section>${mode==='events'?timeline():''}`
     }
     function render(focus){
       cleanup?.()
       const showExample=!example.every(id=>selected.includes(id))
       root.innerHTML=`<div class="cmp">
-        <div class="cmp-flex"><a href="#home">← Pulse</a>${coverage}</div>
-        <div class="cmp-flex"><h1>Compare suppliers</h1><button data-cmp-reset>${icon('reset',16)} Reset view</button></div>
+        <div class="cmp-flex"><h1>Compare suppliers</h1>${coverage}</div>
         <div class="cmp-selectors">${selected.map(selector).join('')}
         ${selected.length<4?`<label>＋ Add supplier<select data-cmp-add aria-label="Add supplier"><option value="">Add supplier</option>${options('')}</select></label>`:''}</div>
-        <div class="cmp-presets"><span>Choose two to four suppliers.</span>
+        <div class="cmp-presets">
+          <button aria-label="Reset view" data-cmp-reset>${icon('reset',16)} Reset</button>
+          <details class="room-detail cmp-actions"><summary>Options</summary><div><span>Choose two to four suppliers</span>
           ${watched.length?`<button data-cmp-watched>Use watchlist${watched.length>4?' (first four)':''}</button>`:''}
           ${showExample?'<button data-cmp-example>Try Okta + Zscaler</button>':''}
           ${selected.length?'<button data-cmp-clear>Clear all</button>':''}
-          ${selected.length>=2?`<a class="cmp-review" href="#diligence/free/${selected.map(encodeURIComponent).join('/')}">Review shortlist ${icon('next',15)}</a>`:''}
+          </div></details>
+          ${selected.length>=2?`<a class="cmp-review" href="#diligence/free/${selected.map(encodeURIComponent).join('/')}">Review shortlist</a>`:''}
         </div>
         ${selected.length>=2?plot():'<p class="cmp-empty" role="status">Add '+(selected.length?'one more supplier':'two suppliers')+' to compare their reported figures and events.</p>'}</div>`
       const host=root.querySelector('.cmp-canvas')
@@ -4477,7 +4917,7 @@ Credit ${attribution}.
       return suppliers.map((c,i)=>{
         const v=t(c.id), known=valid(v.days), {delta,kind,state:signal}=review.rows[i]
         return `<div class="tr-bar" style="--tr-color:${colors[i]}">
-          ${label(c,i)}<b>${known?days(v.days):'Unknown'}</b>
+          ${label(c,i)}<b>${known?days(v.days):''}</b>
           <span class="tr-track" aria-hidden="true"><i style="width:${known?scale(v.days):'0'}"></i>${valid(state.need)?`<em style="left:${scale(state.need)}"></em>`:''}</span>
           <span class="tr-gap ${kind}" data-tr-gap="${c.id}">${overlay.label({state:signal,label:delta})}</span></div>`
       }).join('')
@@ -4513,19 +4953,24 @@ Credit ${attribution}.
       const has=saved()
       review=decision()
       host.innerHTML=`<section class="tr">
-        <div class="tr-tools"><span>${intro}</span>
-          ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
-          ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
-          ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
-        </div>
         <div class="tr-status" role="status">${esc(note)}</div>
-        <div class="tr-attention" aria-live="polite">${overlay.render(saveFailed?overlay.derive({stopped:true,download:true}):review)}</div>
         ${brief?briefBody():''}
+        <div class="tr-attention" aria-live="polite">${overlay.render(saveFailed?overlay.derive({stopped:true,download:true}):review)}</div>
         <div class="tr-visual">
           <div class="tr-heading"><h2>Time to move your data</h2>
             <label>Days needed <input type="number" min="1" max="9999" step="1" id="tr-need" placeholder="Days" value="${state.need??''}"></label></div>
           <div class="tr-bars">${bars()}</div>
-          <span class="tr-hint">The line marks your target. Confirm what you can export during access.</span>
+          <span class="tr-hint">Confirm which data and settings you can export during the access period.</span>
+        </div>
+        <div class="tr-tools">
+          <span>${intro}</span>
+          <details class="tr-options room-detail">
+            <summary>Drafts</summary><div>
+            ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
+            ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
+            </div>
+          </details>
+          ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
         </div>
         ${matrix()}
         <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay in this browser. No files are uploaded.</span>
@@ -4731,13 +5176,17 @@ Credit ${attribution}.
     const fields=[['flow','Operating cash flow'],['cash','Cash at year end'],['debt','Debt due within a year']]
     const max=Math.max(...demo.flatMap(s=>fields.map(([key])=>s[key])))
     return `<div class="dd-section"><h2>Financial position</h2><span>2026 annual reports · USD</span></div>
-      <div class="dd-pair">${demo.map((s,i)=>`<article data-dd-record="${s.id}" style="--dd-series:${colors[i]}">
-        <h3><i></i>${s.name}</h3>
-        ${fields.map(([key,label])=>`<div class="dd-bar"><div>${label}<strong>$${s[key]}M</strong></div>
-          <div class="dd-track" aria-hidden="true"><div style="width:${100*s[key]/max}%"></div></div></div>`).join('')}
-        <p class="dd-source">Sample annual report, pp. ${s.pages}</p>
-        <div class="dd-support"><b>${s.update}</b><p>${s.support}</p></div>
-      </article>`).join('')}</div>`
+      <div class="dd-figures">
+        <table aria-label="Sample financial statements in US dollars">
+          <thead><tr><th scope="col">Measure</th>${demo.map((s,i)=>`<th scope="col" data-dd-record="${s.id}"><i style="background:${colors[i]}"></i>${s.name}</th>`).join('')}</tr></thead>
+          <tbody>${fields.map(([key,label])=>`<tr><th scope="row">${label}</th>
+            ${demo.map((s,i)=>`<td><b>$${s[key]}M</b><div class="dd-track" aria-hidden="true"><div style="background:${colors[i]};width:${100*s[key]/max}%"></div></div></td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+        <details class="room-detail"><summary>Support changes and sources</summary>
+          <div class="dd-pair">${demo.map(s=>`<div><b>${s.name} · ${s.update}</b><p>${s.support}</p>
+            <small>Sample annual report, pp. ${s.pages}</small></div>`).join('')}</div>
+        </details>
+      </div>`
   }
 
   function historyBars(c,esc,date) {
@@ -4814,7 +5263,7 @@ Credit ${attribution}.
       root.innerHTML=`<div class="dd-page">
         <header class="dd-head">
           <div class="dd-top">
-            <a href="#home">← Pulse</a>
+            <h1>Supplier due diligence</h1>
             <div class="dd-plan"><span>Plan preview</span>
               <nav aria-label="Plan preview">
                 <a data-dd-free href="#diligence/free" ${pro?'':'aria-current="page"'}>Free</a>
@@ -4822,23 +5271,21 @@ Credit ${attribution}.
               </nav>
             </div>
           </div>
-          <div class="dd-heading"><h1>Supplier due diligence</h1>
-          ${pro?`<nav class="dd-tabs" aria-label="Review steps">${tabs.map(([id,text])=>`<a data-dd-tab="${id}" href="#diligence/pro${id==='contracts'?'':'/'+id}" ${id===view?'aria-current="page"':''}>${text}</a>`).join('')}</nav>`:''}</div>
-          ${pro?'':'<p class="dd-mobile-note">Pro adds contract comparison and a downloadable decision brief.</p>'}
+          ${pro?`<nav class="dd-tabs" aria-label="Review steps">${tabs.map(([id,text])=>`<a data-dd-tab="${id}" href="#diligence/pro${id==='contracts'?'':'/'+id}" ${id===view?'aria-current="page"':''}>${text}</a>`).join('')}</nav>`:''}
           <div class="dd-tools">
-            ${sample?`<div><b>Fictional example</b> <span>Two security monitoring products passed technical review.</span></div>`:
-              `<div><b>Public suppliers</b> ${coverage}</div>`}
+            ${sample?'<b>Fictional example</b>':coverage}
             <div class="dd-toggle">
               ${sample?'<button data-dd-public>Use public suppliers</button>':'<button data-dd-sample>Use fictional example</button>'}
               ${watched.length>=2?`<button data-dd-watch>Use watchlist${window.pulseWatch.active().ids.length>4?' (first four)':''}</button>`:''}
             </div>
           </div>
-          ${sample?'':picks()}
+          ${sample?'':`<details class="dd-edit room-detail" ${focus?'open':''}>
+            <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
         </header>
         ${view==='evidence'?`<div class="dd-evidence">
           ${overlay.render(overlay.derive({kind:'evidence',sample,suppliers}))}
           ${sample?examples():`<div class="dd-section"><h2>Supplier evidence</h2><a href="#compare/${selected.join('/')}">Compare trends ${icon('next')}</a></div>
-          <p class="dd-context">Changes cover 12 months through ${date(D.date)}. Expand each category for sources. Each revenue chart uses its own scale.</p>
+          <p class="dd-context">12 months through ${date(D.date)} · Each chart has its own scale.</p>
           <div class="dd-profiles" style="--dd-count:${selected.length}">${suppliers.map((c,i)=>profile(c,i,api)).join('')}</div>
           <p class="dd-context">Coverage varies by supplier. The snapshot does not include comparable cash balances, cash flows or debt maturities for public suppliers.</p>`}
           ${pro?'<div class="dd-next"><a href="#diligence/pro">Review contracts →</a></div>':cta}
@@ -5033,10 +5480,10 @@ SOFTWARE.
     return `<button data-save="${esc(e.id)}" aria-pressed="${active}" aria-label="${active?'Remove from':'Add to'} brief, ${esc(e.title)}">${icon('save',17)}<span>${active?'Saved':'Save'}</span></button>`
   }
   const category = e => (e.group==='results' && /guidance|expects/.test(e.title)) ? 'Guidance' : categories[e.group]
-  function row(e) {
+  function row(e,hidden=false) {
     const c=companies.get(e.company)
     const title=e.title.startsWith(c.name)?company(c)+esc(e.title.slice(c.name.length)):esc(e.title)
-    return `<article class="hp-event">
+    return `<article class="hp-event"${hidden===true?" hidden":""}>
       <div class="hp-time"><time datetime="${e.date}">${date(e.date,false)}</time><span>${category(e)}</span></div>
       <h3>${title}</h3>
       <div class="hp-tools"><button data-event="${esc(e.id)}" aria-label="Details for ${esc(e.title)} ${date(e.date)}">Details ${icon('next',14)}</button>
@@ -5092,9 +5539,12 @@ SOFTWARE.
       if(previous?.day===b.dataset.day)b.focus({preventScroll:true})
     }
   }
+  let showAll=false
   function syncReset() {
-    const active=question||byId('ask').value||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
-    byId('hp-reset-view').classList.toggle('hp-active',!!active)
+    if(!byId('hp-reset-view')) return
+    const active=question||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
+    byId('hp-reset-view').hidden=!active
+    byId('arrival-body').classList.toggle('filtered',!!(question||selectedDay||selection.group||selection.people.length||selection.domain))
   }
   function update() {
     const {people,domain,group,unknown}=selection
@@ -5112,17 +5562,26 @@ SOFTWARE.
     byId('hp-clear').hidden=!byId('ask').value
     syncReset()
     byId('hp-vis').hidden=!plot.length
+    byId('arrival-chart').hidden=!plot.length
+    byId('arrival-body').classList.toggle('without-plot',!plot.length)
+    byId('arrival-body').classList.toggle('by-type',pulseView==='types')
     byId('hp-views').hidden=!plot.length
     for(const button of document.querySelectorAll('[data-pulse-view]'))button.setAttribute('aria-pressed',String(pulseView===button.dataset.pulseView))
     byId('hp-chart-hint').textContent=!plot.length?'':pulseView==='wave'
-      ?'Select a daily count. Color follows the date.'
+      ?'Select a day to filter the list.'
       :'Select a type to filter or a day to see its changes.'
     byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} in 30 days`
-    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Latest changes'
+    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Last 30 days'
     byId('hp-all').hidden=!selectedDay
     byId('type').innerHTML=`<option value="">All event types (${base.length})</option>`+D.groups.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.label)} (${base.filter(e=>e.group===g.id).length})</option>`).join('')
     byId('hp-type-label').textContent=(categories[group]||'All types')+' ('+plot.length+')'
-    byId('events').innerHTML=events.map(row).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
+    const compact=!question && !selectedDay && !group && !domain && !people.length && !showAll
+    const limit=matchMedia('(max-width:820px)').matches?3:5
+    const more=byId('arrival-more')
+    more.hidden=events.length<=limit || (!compact && !showAll) || !!(question || selectedDay || group || domain || people.length)
+    more.textContent=showAll?'Show fewer changes':'Show all '+events.length+' changes'
+    more.setAttribute('aria-expanded',String(showAll))
+    byId('events').innerHTML=events.map((e,i)=>row(e,i>=limit&&compact)).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
     byId('hp-status').textContent=`${events.length} matching changes. ${caption}`
     const host=byId('signal')
     if(plot.length&&pulseView==='wave')window.drawPulse(host,plot,selectedDay,chooseDay)
@@ -5136,18 +5595,23 @@ SOFTWARE.
     selectedDay=day||''
     update()
     const el=byId('hp-event-head')
-    if(el.getBoundingClientRect().bottom>innerHeight-120) el.scrollIntoView({block:'center'})
+    const rect=el.getBoundingClientRect()
+    if(rect.top<0 || rect.bottom>innerHeight-120) el.scrollIntoView({block:'start'})
   }
   function submit(text, c) {
+    if(byId('hp-search').open)byId('hp-search').close()
+    showAll=false
     question=text.trim()
     selection=match(question,c)
     selectedDay=''
+    if(!byId('hp-results-title')) {location.hash='#home';return}
     byId('ask').value=question
     byId('hp-complete').hidden=true
     byId('hp-complete').replaceChildren()
     byId('ask').removeAttribute('aria-activedescendant')
     byId('ask').setAttribute('aria-expanded','false')
     update()
+    if(question){byId('page').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
   }
   function wireInput() {
     const input=byId('ask'), menu=byId('hp-complete')
@@ -5160,7 +5624,6 @@ SOFTWARE.
     }
     function suggest() {
       close()
-      syncReset()
       byId('hp-clear').hidden=!input.value
       matches=suggestions(input.value).slice(0,8)
       if(!matches.length) return
@@ -5168,6 +5631,11 @@ SOFTWARE.
       menu.hidden=false
       input.setAttribute('aria-expanded','true')
     }
+    const dialog=byId('hp-search')
+    byId('search-opener').onclick=()=>{dialog.showModal();input.focus();input.select()}
+    dialog.onclose=()=>{close();input.value=question;byId('hp-clear').hidden=!question}
+    dialog.onclick=e=>{if(e.target===dialog||e.target.closest('[data-search-close],a[href]'))dialog.close()}
+    byId('hp-clear').onclick=()=>{input.value='';suggest();input.focus()}
     byId('hp-form').onsubmit=e=>{e.preventDefault();close();submit(input.value)}
     input.oninput=suggest
     input.onkeydown=e=>{
@@ -5204,44 +5672,73 @@ SOFTWARE.
     document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action+
       `<a class="rv-company" href="#compare/${encodeURIComponent(company.id)}">Compare suppliers ${icon('next',15)}</a>`)
   }
-  function home(root) {
-    const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
-    root.innerHTML=`<div class="hp-home">
-      <section class="hp-intro">
-        <div class="hp-topline"><h1>What changed for your suppliers?</h1>
-        <div class="hp-context">Snapshot · ${date(D.date)}${coverage}</div></div>
-        ${watch.card?overlay.render(watch.card):''}
-        <form id="hp-form">
-          ${icon('find',23)}
-          <input id="ask" type="text" value="${esc(question)}" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-controls="hp-complete" aria-expanded="false" aria-describedby="hp-help" aria-label="Search by company, domain or event type" placeholder="Ask about a supplier or event">
-          <button type="button" id="hp-clear" data-reset aria-label="Clear search" hidden>${icon('close')}</button>
-          <button id="hp-go" aria-label="Find changes">${icon('arrow',22)}</button>
+  function searchBox() {
+    return `<dialog id="hp-search" class="hp-drawer" aria-label="Search supplier changes"><div class="search-panel">
+        <div class="search-head"><strong>Search supplier changes</strong>
+          <button data-search-close aria-label="Close search">${icon('close',20)}</button></div>
+        <form id="hp-form" role="search">
+          ${icon('find',19)}
+          <input id="ask" type="text" value="${esc(question)}" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-controls="hp-complete" aria-expanded="false" aria-describedby="hp-help" aria-label="Search by company, domain or event type" placeholder="Company, domain or event">
+          <button type="button" id="hp-clear" aria-label="Clear search" ${question?'':'hidden'}>${icon('close')}</button>
+          <button id="hp-go" aria-label="Find changes">${icon('arrow',19)}</button>
           <div id="hp-complete" role="listbox" aria-label="Company matches" hidden></div>
         </form>
-        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink(watch)}</div>
-        <div id="hp-help" class="hp-sr">Matches names, domains and event types in this snapshot.</div>
-        ${window.pulseReviews.shortcuts(icon,watch)}
+        <p id="hp-help">Search the 30 days through ${date(D.date)} or try a question.</p>
+        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}${icon('next')}</button>`).join('')}</div>
+        <a href="#companies">Browse all companies ${icon('next')}</a>
+      </div></dialog>`
+  }
+  function home(root) {
+    const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
+    const firstAction=!watch.list && window.pulseReviews.firstVisit ? watchLink(watch) : ''
+    root.innerHTML=`<div class="hp-home arrival">
+      <section class="hp-intro">
+        <div class="hp-topline"><div>
+          <h1>Supplier changes</h1>
+          <div class="hp-context">Through ${date(D.date)} ${coverage}</div>
+        </div>${window.pulseReviews.shortcuts(icon,watch,firstAction)}</div>
+        ${watch.card?overlay.render(watch.card):''}
         <div id="hp-answer"></div>
+        <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
         <span id="hp-status" role="status" class="hp-sr"></span>
       </section>
-      <div class="hp-line">
-        <div class="hp-chart-title"><strong id="hp-chart-info"></strong><span id="hp-chart-hint"></span></div>
-        <div class="hp-chart-actions">
-          <div id="hp-views" role="group" aria-label="Daily chart view"><button data-pulse-view="wave">Wave</button><button data-pulse-view="types">By type</button></div>
-          <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
+      <div id="arrival-body">
+        <section class="arrival-list" aria-labelledby="hp-results-title">
+          <div id="hp-event-head"><h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
+          <label class="hp-types">${icon('filter')}<span id="hp-type-label" aria-hidden="true"></span><select id="type" aria-label="Filter by event type"></select></label></div>
+          <div id="events"></div>
+          <button id="arrival-more" aria-controls="events"></button>
+        </section>
+        <div class="arrival-side">
+          <section id="arrival-chart" aria-label="Daily changes">
+            <div class="hp-line">
+              <div class="hp-chart-title"><strong id="hp-chart-info"></strong></div>
+              <div class="hp-chart-actions">
+                <div id="hp-views" role="group" aria-label="Daily chart view"><button data-pulse-view="wave">Wave</button><button data-pulse-view="types">By type</button></div>
+              </div>
+            </div>
+            <div id="hp-vis"><div id="signal"></div></div>
+            <span id="hp-chart-hint"></span>
+          </section>
+          ${firstAction?'':`<div class="arrival-actions">${watchLink(watch)}</div>`}
         </div>
       </div>
-      <section id="hp-vis" aria-label="Daily changes"><div id="signal"></div></section>
-      <section aria-labelledby="hp-results-title">
-        <div id="hp-event-head"><h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
-        <label class="hp-types">${icon('filter')}<span id="hp-type-label" aria-hidden="true"></span><select id="type" aria-label="Filter by event type"></select></label></div>
-        <div id="events"></div>
-      </section>
     </div>`
+    byId('arrival-more').onclick=()=>{
+      showAll=!showAll
+      const articles=byId('events').querySelectorAll('article')
+      const limit=matchMedia('(max-width:820px)').matches?3:5
+      articles.forEach((el,i)=>el.hidden=!showAll&&i>=limit)
+      byId('arrival-more').setAttribute('aria-expanded',String(showAll))
+      byId('arrival-more').textContent=showAll?'Show fewer changes':'Show all '+articles.length+' changes'
+      if(showAll) articles[limit]?.querySelector('a,button')?.focus({preventScroll:true})
+      else byId('hp-event-head').scrollIntoView({block:'start'})
+    }
     byId('type').onchange=e=>filterType(e.target.value)
     for(const button of root.querySelectorAll('[data-pulse-view]'))button.onclick=()=>{
       pulseView=button.dataset.pulseView
       update()
+      if(pulseView==='types') byId('arrival-chart').scrollIntoView({block:'start'})
     }
     byId('hp-reset-view').onclick=()=>{
       pulseView='wave'
@@ -5250,7 +5747,6 @@ SOFTWARE.
       window.scrollTo({top:0,behavior:'instant'})
     }
     byId('hp-all').onclick=()=>chooseDay('')
-    wireInput()
     update()
   }
 
@@ -5381,6 +5877,8 @@ SOFTWARE.
     const b=e.target.closest('button')
     if(b?.id==='hp-menu') {menu(b.getAttribute('aria-expanded')!=='true');return}
     menu(false)
+    const reviews=document.querySelector('.arrival-more[open]')
+    if(reviews&&!reviews.contains(e.target))reviews.open=false
     if(!b) return
     if(b.dataset.track) {
       pendingCompany=b.dataset.track
@@ -5404,10 +5902,12 @@ SOFTWARE.
     }
   })
   document.addEventListener('keydown',e=>{
-    if(drawer.open) return
+    if(drawer.open||byId('hp-search').open) return
+    const tools=document.querySelector('.arrival-more[open]')
+    if(e.key==='Escape'&&tools){tools.open=false;tools.querySelector('summary').focus()}
     if(e.key==='Escape'&&byId('hp-menu').getAttribute('aria-expanded')==='true'){menu(false);byId('hp-menu').focus()}
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&byId('ask')){
-      e.preventDefault();byId('ask').focus()
+      e.preventDefault();byId('search-opener').click()
     }
   })
   let handoff = null
@@ -5425,6 +5925,73 @@ SOFTWARE.
     const {events,label}=scope()
     window.agentEntry(byId('page'), {events,label,saved:brief(),purpose:modes[audience],questions:prompts(brief()),handoff})
   }
+  // The directory has one filter for domain. Profiles keep the comparison
+  // charts available and place the larger evidence lists behind disclosures.
+  function directory(root) {
+    const container=root.querySelector('.xp-dir')
+    if(!container)return
+    const input=container.querySelector('input')
+    const list=container.querySelector('#xp-results')
+    const more=document.createElement('button')
+    more.className='directory-more'
+    more.setAttribute('aria-controls','xp-results')
+    list.after(more)
+    function limit(count) {
+      const rows=list.querySelectorAll('.xp-row')
+      rows.forEach((row,i)=>row.hidden=i>=count)
+      more.hidden=count>=rows.length
+      more.textContent='Show '+Math.min(10,rows.length-count)+' more'
+    }
+    more.onclick=()=>{
+      const shown=list.querySelectorAll('.xp-row:not([hidden])').length
+      limit(shown+10)
+      list.children[shown]?.focus({preventScroll:true})
+    }
+    input.addEventListener('input',()=>limit(10))
+    limit(10)
+  }
+  function profile(root) {
+    const dashboard=root.querySelector('.pf-dashboard')
+    if(!dashboard)return
+    const parts=[['financial','Financials'],['stock','Stock'],['hiring','Open jobs']]
+      .filter(([id])=>dashboard.querySelector('.pf-'+id))
+    if(parts.length>1) {
+      const tabs=document.createElement('div')
+      tabs.className='profile-modes'
+      tabs.setAttribute('role','group')
+      tabs.setAttribute('aria-label','Performance measure')
+      tabs.innerHTML=parts.map(([id,label],i)=>`<button data-measure="${id}" aria-pressed="${i===0}">${label}</button>`).join('')
+      dashboard.before(tabs)
+      const choose=key=>{
+        dashboard.dataset.measure=key
+        for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.measure===key))
+      }
+      tabs.onclick=e=>{if(e.target.dataset.measure)choose(e.target.dataset.measure)}
+      choose(parts[0][0])
+    }
+    const evidence=root.querySelector('.xp-details')
+    const sections=['#xp-events','#xp-peers','#xp-filings'].map(id=>root.querySelector(id)).filter(Boolean)
+    for(const section of sections) {
+      const disclosure=document.createElement('details')
+      disclosure.className='profile-evidence'
+      const title=section.querySelector('h2')
+      const n=section.querySelectorAll('.xp-event,.xp-peer').length
+      disclosure.innerHTML=`<summary>${esc(title.textContent)}${n&&section.id!=='xp-peers'?' · '+n:''}</summary>`
+      title.hidden=true
+      disclosure.append(section)
+      evidence.append(disclosure)
+    }
+    const foot=root.querySelector('.pf-company-foot')
+    if(foot) {
+      const tools=document.createElement('details')
+      tools.className='profile-evidence profile-tools'
+      tools.innerHTML='<summary>Market comparison and downloads</summary>'
+      const note=foot.querySelector('span')
+      if(note) {note.className='profile-note';foot.before(note)}
+      tools.append(foot)
+      evidence.append(tools)
+    }
+  }
   function render() {
     if(drawer.open) drawer.close()
     let route=location.hash.slice(1)||'home'
@@ -5438,16 +6005,19 @@ SOFTWARE.
     if(route!=='agents') handoff = null
     const active=route==='since'?'home':/^(company|domain|compare|diligence)(\/|$)/.test(route)?'companies':route.split('/')[0]
     const onReview=/^diligence(\/|$)/.test(route)
-    const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
+    const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market'],['diligence/free','Due diligence']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
-      <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+      <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${(onReview?'diligence/free':active)===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+      <button id="search-opener" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search (/)">${icon('find',18)}<span>Search</span><kbd>/</kbd></button>
       <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>${onReview?'Meeting brief':'Brief'}</span><b id="hp-number">${saved.size}</b></button>
-      <a href="#agents" class="hp-agent" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}For agents</a>
+      <a href="#agents" class="hp-agent" title="For agents" aria-label="For agents" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}<span>For agents</span></a>
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
+    ${searchBox()}
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
+    wireInput()
     if(route==='home') home(byId('page'))
     else if(route==='since') window.pulseReviews.mount(byId('page'),{row,date,esc,coverage})
     else if(onReview) window.diligencePage(byId('page'),{esc,date,icon,link,row,coverage,panel,drawer},route)
@@ -5463,12 +6033,13 @@ SOFTWARE.
       window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,route.split('/')[1])
     } else {
       window.explore(route)
+      directory(byId('page'))
       if(route.startsWith('company/')) {
         companyWatchLink(route)
         let id=route.split('/')[1]
         try {id=decodeURIComponent(id)} catch {}
         const company=companies.get(id)
-        if(company) window.performanceView?.company(byId('page'),company)
+        if(company) {window.performanceView?.company(byId('page'),company);profile(byId('page'))}
       }
     }
     window.scrollTo({top:0,behavior:'instant'})

@@ -1,0 +1,186 @@
+/* Show the active review and let the reader open its setup or evidence. */
+.room-detail>summary {
+  color:var(--hp-blue); font:600 14px/1.45 var(--font); cursor:pointer;
+  width:fit-content; padding:9px 1px; text-underline-offset:3px;
+}
+.room-detail>summary:is(:hover,:focus-visible) { text-decoration:underline }
+.room-detail>summary:focus-visible { outline:2px solid var(--hp-blue); outline-offset:2px }
+.dd-page,.cmp,.mk-head { padding-top:26px }
+.dd-top h1,.mk-title h1,.cmp h1,.wl-intro h1 {
+  color:var(--ink); font:700 clamp(28px,3vw,36px)/1.12 var(--display); letter-spacing:-.04em; margin:0;
+}
+.dd-page,.cmp { max-width:1000px; margin-inline:auto }
+.dd-top { gap:8px 20px }
+.dd-page .dd-tools { border:0; background:transparent; padding:0; margin:10px 0 0; gap:0 14px; justify-content:flex-start }
+.dd-page .dd-tools b { font-weight:500; color:var(--hp-sub) }
+.dd-page .dd-tools .dd-toggle button {
+  background:none; padding-inline:2px; border:0; box-shadow:none; text-decoration:underline; text-underline-offset:3px;
+}
+.dd-head .dd-toggle button:hover { color:var(--ink) }
+.dd-head nav.dd-tabs {
+  margin-top:14px; background:none; padding:0; border:0; gap:20px; border-radius:0;
+  border-bottom:1px solid var(--line); width:100%;
+}
+.dd-head nav.dd-tabs a {
+  border-radius:0; box-shadow:none; background:none; padding:7px 1px; min-height:40px; border-bottom:3px solid transparent;
+}
+.dd-head nav.dd-tabs a[aria-current] { color:var(--hp-blue); border-bottom-color:var(--hp-blue); box-shadow:none }
+.dd-edit .dd-picks { margin:4px 0 12px }
+.dd-page .dd-edit summary { padding-block:5px }
+.dd-evidence>.ho-card,.tr-attention>.ho-card { margin-top:8px }
+.dd-figures { padding:2px 22px 6px; background:white; border:1px solid var(--line); border-radius:14px }
+.dd-figures table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; text-align:left }
+.dd-figures :is(td,th) { padding:14px 0; border-bottom:1px solid var(--line); color:var(--ink-2); font-weight:500 }
+.dd-figures thead th { font-weight:600 }
+.dd-figures :is(td,th)+:is(td,th) { padding-left:clamp(12px,3vw,36px) }
+.dd-figures th i { display:inline-block; height:5px; width:14px; border-radius:2px; vertical-align:middle; margin-right:7px }
+.dd-figures td b { color:var(--ink); font:600 18px var(--display) }
+.dd-figures .dd-pair { margin-block:8px 12px }
+.dd-figures .dd-pair p { margin:5px 0 }
+.dd-cta { background:white; border-color:var(--line); font-size:14px }
+.dd-cta>div { flex:1 1 360px }
+.tr-tools { gap:12px }
+.tr-tools .tr-options,.cmp-actions { position:relative }
+:is(.tr-options,.cmp-actions)>div {
+  position:absolute; top:100%; z-index:4; background:white; border:1px solid var(--ho-edge);
+  box-shadow:var(--ho-lift); border-radius:11px; min-width:170px; padding:7px; display:grid; gap:6px;
+}
+.tr-options>div { right:0 }
+.cmp-actions>div { left:0 }
+.tr .tr-options button,.cmp .cmp-actions button { padding:6px 10px; text-align:left; font-weight:500; white-space:nowrap }
+.tr-tools>span { color:var(--hp-sub); font-size:13px }
+.tr .tr-grid { margin-top:0 }
+.tr .tr-tasks { margin-bottom:12px; background:white }
+.cmp-presets { gap:0 16px }
+.cmp .cmp-note { margin:0 }
+.cmp-plot .cmp-table { margin-top:10px }
+.cmp-plot { padding-bottom:12px }
+.cmp-presets [data-cmp-reset] { font-size:13px }
+.cmp-presets .room-detail>summary { font-size:13px }
+.cmp-plot h2 { margin:16px 0 10px }
+.cmp-plot .cmp-summary strong { color:var(--ink) }
+
+/* A list opens on changes. Setup and the daily chart are opt-in. */
+.wl-page .wl-intro:not(.wl-renew-head) { flex-direction:row; align-items:center; gap:8px; padding:24px 0 16px }
+.wl-page .wl-workspace { background:white; padding:16px 22px 0 }
+.wl-page .wl-sample { margin:-16px -22px 10px; padding:6px 22px; align-items:center }
+.wl-page .wl-sample button { max-width:none }
+.wl-page .wl-heading { align-items:center; flex-direction:row; flex-wrap:wrap; gap:6px 14px }
+.wl-heading h2 { font-size:22px }
+.wl-heading .wl-actions { width:auto; flex-wrap:wrap; max-width:100% }
+.wl-heading .wl-actions select { min-width:125px }
+.wl-page .wl-review-links { margin-top:4px; gap:0 20px }
+.wl-page .wl-review-links a,.wl-page .wl-setup>summary { font-size:14px; font-weight:500 }
+.wl-setup>summary,.wl-wave>summary { color:var(--hp-sub); font-size:13px }
+.wl-setup .wl-chips { margin-top:0 }
+.wl-setup .wl-rule { margin:6px 0 10px }
+.wl-results-head { padding:10px 0 8px; border-top:1px solid var(--line-soft); border-bottom:0 }
+.wl-wave { border-top:1px solid var(--line-soft) }
+.wl-wave .wl-chart-head { margin-top:0 }
+.wl-page .wl-results { margin-top:10px }
+.wl-page .wl-filter { margin-top:0; font-size:13px }
+.wl-page .wl-windows { margin:10px 0 4px; padding-top:8px }
+.wl-page .wl-contract-summary { padding-bottom:2px }
+.wl-page .wl-contract { padding-block:12px }
+.wl-page .wl-export { margin-top:12px }
+.wl-page .wl-limits { margin-top:12px }
+.wl-renew .wl-heading { padding-bottom:10px }
+
+/* Put the market chart first. Its evidence follows the selected month. */
+.mk-head .mk-nav { margin-top:12px }
+.mk-scope { display:flex; align-items:center; gap:6px 18px; flex-wrap:wrap; justify-content:space-between; font:400 14px/1.45 var(--font); color:var(--hp-sub); padding:14px 0 }
+.mk-scope strong { font-weight:600; color:var(--ink) }
+.mk-context:empty { display:none }
+.mk-timeline { background:white; border-radius:16px; border:1px solid var(--line); padding:15px 22px; box-shadow:var(--ho-rest) }
+.mk-timeline .mk-section-title,.mk-timeline .mk-trend-top { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:6px; margin:0; flex-wrap:wrap }
+.mk-timeline h2 { margin:0 }
+.mk-timeline .mk-trend-top { margin:5px 0 8px }
+.mk-timeline .mk-trend-top strong { color:var(--hp-sub); font:500 14px var(--font) }
+.mk-timeline .mk-trend-top select { font:500 14px var(--font); color:var(--ink) }
+.mk-timeline .mk-trend-axis { --bg:white }
+.mk-timeline .mk-trend-range { margin-top:4px }
+.mk #mk-month-detail { margin-top:20px }
+.mk-scope .mk-watch { cursor:pointer }
+.mk .room-detail .mk-note { margin:0; padding-top:8px; font-size:14px }
+.pf-workspace .pf-toolbar { margin:16px 0 8px; gap:10px 14px }
+.pf-workspace .pf-toolbar .pf-search input { max-width:216px; font-size:14px }
+.pf-workspace .pf-export { margin-top:8px }
+.wl-performance-actions { justify-content:flex-end }
+@media(max-width:700px) {
+ .room-detail>summary,.mk-scope .mk-watch,.wl-page .wl-review-links a { min-height:44px; padding-block:11px }
+ .dd-page,.cmp,.mk-head { padding-top:16px }
+ .dd-top { gap:7px }
+ .dd-top .dd-plan { width:100%; justify-content:space-between }
+ .dd-head nav.dd-tabs { margin-top:6px; gap:12px; justify-content:space-between }
+ .dd-head nav.dd-tabs a { flex:none }
+ .dd-page .dd-tools { margin-top:3px; gap:0 12px }
+ .dd-page .dd-toggle { width:auto; gap:0 10px }
+ .dd-evidence>.ho-card,.tr-attention>.ho-card { margin-top:2px }
+ .dd-figures { padding:0 12px 4px }
+ .dd-figures :is(td,th) { font-size:14px; padding-block:10px }
+ .dd-figures th i { display:block; margin-bottom:5px }
+ .dd-figures td b { font-size:16px }
+ .dd-section { margin:14px 0 8px }
+ .dd-section span { font-size:13px }
+ .tr-tools { gap:6px 11px }
+ .tr-tools .tr-options>div { right:-35px }
+ .cmp-presets { gap:0 12px }
+ .cmp-presets a.cmp-review { margin-left:auto }
+ .cmp .cmp-selectors { margin-top:8px }
+ .cmp .cmp-actions>div { left:auto; right:-20px }
+ .wl-page .wl-intro:not(.wl-renew-head) { padding-block:16px 10px }
+ .wl-page .wl-intro button { font-size:13px; padding-inline:10px }
+ .wl-page .wl-workspace { padding:10px 13px 0 }
+ .wl-page .wl-sample { margin:-10px -13px 9px; padding:5px 13px; gap:6px }
+ .wl-page .wl-sample button { max-width:150px }
+ .wl-heading h2 { font-size:19px }
+ .wl-page .wl-heading { gap:4px 8px }
+ .wl-heading .wl-actions button { padding-inline:8px; font-size:13px }
+ .wl-page .wl-workspace .wl-review-links { gap:0 12px; margin:2px 0 0 }
+ .wl-page .wl-review-links a,.wl-page .wl-setup>summary { font-size:13px }
+ .wl-results-head { padding:5px 0 }
+ .wl-page .wl-filter { margin:0 }
+ .mk-scope { font-size:13px; padding:10px 0 }
+ .mk-timeline { padding:11px 12px }
+ .mk-timeline h2 { font-size:17px }
+ .mk-timeline .mk-trend-top strong { font-size:13px }
+ .mk-timeline .mk-trend-top select { font-size:13px; padding-inline:5px }
+ .mk-timeline .mk-trend-plot { height:174px }
+ .mk-timeline .mk-trend-top label { align-self:center }
+ .pf-workspace .pf-toolbar .pf-search { width:auto; margin-left:0 }
+}
+
+/* Keep the chosen watchlist and its results together. */
+.wl-title { margin-top:25px }
+.wl-title h2 { font-size:clamp(26px,3vw,35px); margin-bottom:2px }
+.wl-title>div>span { font-size:14px; color:var(--hp-sub) }
+.wl-manage summary { display:list-item; list-style:revert; letter-spacing:normal; font-weight:600; font-size:14px; min-height:40px; color:var(--hp-blue) }
+.wl-manage summary::marker { font-size:11px }
+.wl-page>.wl-review-links { margin:6px 0 10px }
+.wl-page .wl-board { padding:0 14px }
+.wl-board .wl-results-head { border-top:0 }
+.wl-disclosures { border-top:1px solid var(--line-soft); display:flex; gap:0 22px; flex-wrap:wrap }
+.wl-disclosures details[open] { width:100% }
+.wl-disclosures .wl-wave { border-top:none }
+.wl-disclosures .wl-setup .hp-coverage { padding:0; border:0; background:none; margin-left:4px; vertical-align:middle; box-shadow:none }
+.wl-disclosures .wl-setup summary { color:var(--hp-sub); font-weight:600; font-size:13px }
+.wl-disclosures .wl-setup .wl-chips { margin-top:4px }
+.wl-disclosures .wl-setup .wl-rule { margin-bottom:0 }
+.wl-disclosures .wl-setup .wl-help { margin:4px 0; font-size:13px }
+.dd-page .dd-head nav.dd-tabs { background:transparent!important }
+.dd-page .dd-head nav.dd-tabs a[aria-current] { background:transparent!important; box-shadow:none!important }
+.cmp-actions span { font-size:13px; padding:4px; color:var(--hp-sub) }
+@media(max-width:700px) {
+ .wl-title { margin-top:16px }
+ .wl-page .wl-title { gap:5px 8px }
+ .wl-title h2 { font-size:23px }
+ .wl-title .wl-actions { gap:6px }
+ .wl-title .wl-actions :is(summary,button) { min-height:44px; padding:11px 9px; font-size:13px }
+ .wl-page>.wl-review-links { margin:2px 0 5px; justify-content:space-between; gap:0 10px }
+ .wl-page .wl-board { padding:0 10px }
+ .wl-disclosures { justify-content:space-between; gap:0 6px }
+ .cmp-presets { gap:0 9px }
+ .cmp-presets a.cmp-review { margin-top:0; padding:6px 9px }
+ .cmp .cmp-actions>div { left:-55px; right:auto }
+ .mk-timeline .mk-trend-range { display:none }
+}

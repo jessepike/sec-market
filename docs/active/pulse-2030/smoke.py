@@ -89,6 +89,7 @@ def inspect_watchlists(page, width):
     expect(page.locator(".wl-feed")).to_contain_text("12.4%")
     check_width(page)
     if width != 390:
+        page.locator('.wl-manage > summary').click()
         watch("edit").click()
         expect(page.locator("#wl-name")).to_be_visible()
         assert page.locator("#drawer").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
@@ -147,6 +148,7 @@ def inspect_watchlists(page, width):
     assert [change["summary"] for change in exported["changes"]] == [report["title"]]
     assert "Renewals <b>" not in str(exported) and "watchlist" not in str(exported).lower()
     page.goto(HTML+"#watchlists")
+    page.locator('.wl-manage > summary').click()
     watch("new").click()
     page.locator("#wl-name").fill("Contract review")
     page.locator("#wl-search").fill("Zenity")
@@ -194,8 +196,10 @@ def inspect_pulse(page, width):
         page.wait_for_function("window.scrollY === 0")
         check_width(page)
 
-    expect(reset).to_be_visible()
+    expect(page.locator('#hp-search')).to_be_hidden()
+    expect(reset).to_be_hidden()
     day.click()
+    expect(reset).to_be_visible()
     expect(rows).to_have_count(2)
     rows.first.locator("[data-save]").click()
     check_reset()
@@ -229,6 +233,8 @@ def inspect_pulse(page, width):
     funding.click()
     expect(event_type).to_have_value("")
     expect(rows).to_have_count(len(SNAPSHOT["feed"]))
+    page.keyboard.press('/')
+    expect(search).to_be_focused()
     search.fill("funding")
     search.press("Enter")
     expect(event_type).to_have_value("funding")
@@ -237,6 +243,7 @@ def inspect_pulse(page, width):
     expect(event_type).to_have_value("ownership")
     expect(rows).to_have_count(sum(e["group"] == "ownership" for e in SNAPSHOT["feed"]))
     expect(page.locator(".hp-match")).to_contain_text("Acquisitions")
+    page.locator('#search-opener').click()
     search.fill("F5")
     search.press("Enter")
     event_type.select_option("ownership")
@@ -247,6 +254,7 @@ def inspect_pulse(page, width):
     check_reset()
 
     for query in ("identity", "no match zzqq"):
+        page.keyboard.press('/')
         search.fill(query)
         search.press("Enter")
         if query == "identity":
@@ -271,12 +279,15 @@ def inspect_phone(page):
     expect(drawer).to_contain_text("84 of 130")
     expect(drawer).to_contain_text("80")
     page.keyboard.press("Escape")
+    page.locator('#search-opener').click()
     page.locator('[data-query="0"]').click()
     expect(rows).to_have_count(2)
     for event in FUNDING:
         expect(rows.filter(has_text=event["title"])).to_have_count(1)
+    page.locator('#search-opener').click()
     page.locator('[data-query="2"]').click()
     expect(rows).to_have_count(sum(e["company"] == "f5" for e in SNAPSHOT["feed"]))
+    page.locator('#search-opener').click()
     page.locator('[data-query="1"]').click()
     expect(page.locator(".hp-comp")).to_contain_text("CrowdStrike")
     expect(page.locator(".hp-comp")).to_contain_text("Zscaler")
@@ -321,6 +332,7 @@ def inspect_phone(page):
     page.locator("#ag-scope").select_option(index=2)
     assert [c["summary"] for c in packet(page)["changes"]] == [e["title"] for e in SNAPSHOT["feed"]]
     page.locator(".hp-brand").click()
+    page.locator('#search-opener').click()
     page.locator("#ask").fill("no match zzqq")
     page.locator("#ask").press("Enter")
     expect(rows).to_have_count(0)
@@ -399,6 +411,7 @@ def inspect_market(page, width):
     if width != 390:
         return
 
+    page.locator('.wl-manage > summary').click()
     page.locator('[data-watch="new"]').click()
     expect(page.locator("[name=group]:checked")).to_have_count(0)
     name = "Confidential demo"
@@ -409,6 +422,7 @@ def inspect_market(page, width):
     page.locator("#wl-number").fill("14.347")
     page.locator('#drawer button[type=submit]').click()
     alerts.click()
+    page.locator('.wl-wave > summary').click()
     expect(page.locator(".wl-chart-head")).to_contain_text("1 event alert")
     expect(page.locator(".wl-chart [data-day]")).to_have_count(1)
     page.locator('.wl-chart [data-day="2026-12-02"]').click()
@@ -484,6 +498,7 @@ def inspect_performance(page, width):
     expect(page.locator('.wl-notice')).to_contain_text('paused')
     assert page.evaluate('pulseWatch.performance(pulseWatch.active()).matches')==[]
     assert page.evaluate('pulseWatch.matches(pulseWatch.active())')==[]
+    page.locator('.wl-manage > summary').click()
     page.locator('[data-watch="new"]').click()
     page.locator('#wl-name').fill('Hiring check')
     page.locator('#wl-search').fill('7AI')
@@ -504,6 +519,7 @@ def inspect_performance(page, width):
 def inspect_reviews(page, width):
     page.goto(HTML+"#home")
     check_width(page)
+    page.locator('.arrival-more summary').click()
     page.locator('.rv-links [href="#since"]').click()
     expect(page.locator('.rv-status')).to_contain_text('first visit')
     expect(page.locator('[data-rv="new"]')).to_have_count(0)
@@ -527,6 +543,7 @@ def inspect_reviews(page, width):
     expect(page.locator('#hp-number')).to_have_text('1')
     page.locator('.hp-brand').click()
     expect(page.locator('.rv-links [href="#since"]')).to_contain_text('2 new')
+    page.locator('.arrival-more summary').click()
     page.locator('.rv-links [href="#watchlists/renewals"]').click()
     page.locator('[data-watch="dates"]').click()
     today = date.fromisoformat(page.evaluate("pulseWatch.localDay()"))
@@ -644,6 +661,7 @@ def inspect_deadlines(page, width):
     watch('alerts').click()
     expect(alert).to_be_visible()
     expect(alert).to_contain_text(notice_label)
+    page.locator('.wl-wave > summary').click()
     expect(page.locator('.wl-chart-head')).to_contain_text(f'{event_count} event alerts')
     check_width(page)
     alert.locator('[data-read]').click()
@@ -666,6 +684,7 @@ def inspect_deadlines(page, width):
     # Change the basis from the full watchlist editor, then verify the alert
     # disappears while the derived notice date remains visible.
     page.goto(HTML+'#watchlists')
+    page.locator('.wl-manage > summary').click()
     watch('edit').first.click()
     if not basis.is_visible():
         contract.locator('[data-settings="okta"]').click()
@@ -687,7 +706,9 @@ def inspect_deadlines(page, width):
 
 def inspect_diligence(page, width):
     page.goto(HTML+'#home')
-    page.locator('.rv-links [href="#diligence/free"]').click()
+    if page.locator('#hp-menu').is_visible():
+        page.locator('#hp-menu').click()
+    page.locator('#hp-nav [href="#diligence/free"]').click()
     main = page.locator('main')
     expect(main.locator('h1')).to_contain_text('Supplier due diligence')
     expect(main).to_contain_text('Supplier A')
@@ -716,9 +737,11 @@ def inspect_diligence(page, width):
     editor.locator('[type=submit]').click()
     expect(gap).to_contain_text('20 days short')
     main.locator('[data-tr-save]').click()
+    main.locator('.tr-options > summary').click()
     main.locator('[data-tr-reset]').click()
     expect(need).to_have_value('45')
     page.reload()
+    main.locator('.tr-options > summary').click()
     main.locator('[data-tr-saved]').click()
     page.locator('[data-tr-load]').first.click()
     expect(need).to_have_value('55')
@@ -768,8 +791,10 @@ def inspect_diligence(page, width):
     editor.locator('[type=submit]').click()
     expect(need).to_have_value('')
     main.locator('[data-tr-save]').click()
+    main.locator('.tr-options > summary').click()
     main.locator('[data-tr-reset]').click()
     expect(main.locator('[data-tr-deadline="okta"]')).to_have_count(0)
+    main.locator('.tr-options > summary').click()
     main.locator('[data-tr-saved]').click()
     expect(page.locator('[data-tr-load]')).to_have_count(2)
     page.locator('#drawer fieldset').filter(has_text='Okta').locator('[data-tr-load]').click()

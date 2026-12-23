@@ -79,7 +79,7 @@
     let mode=['financials','stocks','hiring'].includes(options.mode)?options.mode:'financials',period='90',query='',watchOnly=false
     const scoped=Array.isArray(ids),all=D.companies.filter(c=>!scoped||ids.includes(c.id)),watch=window.pulseWatch?.active()
     host.classList.add('pf-workspace')
-    host.innerHTML=`<div class="pf-intro"><div><h2>Supplier performance</h2><p>Reported financials, stock returns and open jobs.</p></div><button class="pf-export" data-pf-export>Download JSON ↓</button></div><div class="pf-toolbar">${segments([['financials','Financials'],['stocks','Stocks'],['hiring','Hiring']],mode,'data-pf-mode')}<label class="pf-search"><span class="hp-sr">Find a supplier</span><input type="search" placeholder="Find a supplier" aria-label="Find a supplier"></label>${!scoped&&watch?'<label class="pf-watch"><input type="checkbox" data-pf-watch> My watchlist</label>':''}</div><div class="pf-results"></div>`
+    host.innerHTML=`<h2 class="hp-sr">Supplier performance</h2><div class="pf-toolbar">${segments([['financials','Financials'],['stocks','Stocks'],['hiring','Hiring']],mode,'data-pf-mode')}<label class="pf-search"><span class="hp-sr">Find a supplier</span><input type="search" placeholder="Find a supplier" aria-label="Find a supplier"></label>${!scoped&&watch?'<label class="pf-watch"><input type="checkbox" data-pf-watch> My watchlist</label>':''}</div><div class="pf-results"></div><button class="pf-export" data-pf-export>Download JSON ↓</button>`
     const results=host.querySelector('.pf-results')
     function draw() {
       const candidates=all.filter(c=>(!watchOnly||watch.ids.includes(c.id))&&`${c.name} ${c.ticker}`.toLowerCase().includes(query.toLowerCase()))
