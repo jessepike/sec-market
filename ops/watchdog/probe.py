@@ -442,6 +442,27 @@ def inspect_corrections(context, read_archive, run_id):
         return ["FACTUAL_CORRECTION_COLLECTION_MISSING_OR_INVALID"]
 
 
+HEARTBEAT_SESSION = re.compile(r"github-(?:publisher-)?([0-9]+)-[0-9]+")
+
+
+def heartbeat_run_active(heartbeat, authority, now):
+    """A heartbeat written mid-run carries phase 2 until its run finishes.
+
+    Dec 23: the 06:33 watchdog read the 05:17 collection's mid-run heartbeat
+    (budget_reserved: 2) and reported WORKER_PHASE_FAILED. A phase is only a
+    failure once the GitHub run that wrote it has stopped, or outlived its limit.
+    """
+    match = HEARTBEAT_SESSION.fullmatch(str(heartbeat.get("sessionId", "")))
+    if not match or authority is None:
+        return False
+    try:
+        run = authority._api(f"actions/runs/{match.group(1)}")
+    except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError):
+        return False
+    return (run.get("status") in ("queued", "in_progress")
+            and 0 <= (instant(now) - instant(run["created_at"])).total_seconds() <= COLLECTION_IN_FLIGHT_SECONDS)
+
+
 def inspect(contract, read_archive, get_live, now, authority=None):
     latest = read_archive("heads/latest-run.json")
     coverage = read_archive(latest["receipt"]["key"], reference=latest["receipt"])
@@ -458,7 +479,8 @@ def inspect(contract, read_archive, get_live, now, authority=None):
     age = (instant(now) - instant(heartbeat["finishedAt"])).total_seconds()/3600
     if not 0 <= age <= contract["schedule"]["overdueHours"]:
         problems.append("WORKER_HEARTBEAT_OVERDUE")
-    if any(value != 0 for value in heartbeat.get("phases", {}).values()) or not heartbeat.get("phases"):
+    if ((any(value != 0 for value in heartbeat.get("phases", {}).values()) or not heartbeat.get("phases"))
+            and not heartbeat_run_active(heartbeat, authority, now)):
         problems.append("WORKER_PHASE_FAILED")
     native = heartbeat.get("executionMode") == "codex_cloud_native"
     if native:

@@ -491,3 +491,44 @@ class PromotionInFlightTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 probe.inspect_settled({}, None, None, None, sleep=waits.append)
         self.assertEqual(waits, [90, 90], "other failures are not retried")
+
+
+class MidRunHeartbeatTests(unittest.TestCase):
+    """Dec 23: the 06:33 watchdog read the 05:17 collection's mid-run heartbeat."""
+    NOW = "2026-12-23T06:33:00Z"
+
+    def authority(self, status, created="2026-12-23T05:17:38Z"):
+        class Authority:
+            calls = []
+            def _api(self, path):
+                self.calls.append(path)
+                return {"status": status, "created_at": created}
+        return Authority()
+
+    def test_running_collection_or_publisher_heartbeat_is_not_a_failure(self):
+        for session in ("github-51254812176-1", "github-publisher-51274123632-1"):
+            authority = self.authority("in_progress")
+            self.assertTrue(probe.heartbeat_run_active({"sessionId": session, "phases": {"budget_reserved": 2}}, authority, self.NOW))
+            self.assertEqual(authority.calls[-1], "actions/runs/" + session.split("-")[-2])
+
+    def test_finished_overrun_unknown_or_unchecked_runs_still_fail(self):
+        heartbeat = {"sessionId": "github-51254812176-1", "phases": {"budget_reserved": 2}}
+        self.assertFalse(probe.heartbeat_run_active(heartbeat, self.authority("completed"), self.NOW))
+        self.assertFalse(probe.heartbeat_run_active(heartbeat, self.authority("in_progress", "2026-12-23T02:00:00Z"), self.NOW))
+        self.assertFalse(probe.heartbeat_run_active({"sessionId": "codex-cloud-1"}, self.authority("in_progress"), self.NOW))
+        self.assertFalse(probe.heartbeat_run_active(heartbeat, None, self.NOW))
+
+    def test_inspect_reports_phase_failure_only_after_the_run_stops(self):
+        contract = {"schedule": {"overdueHours": 30}, "suppliers": [{"id": "fixture"}]}
+        coverage = {"runId": "daily", "checkedAt": "2026-12-23T05:30:00Z", "contractSha256": probe.digest(contract),
+                    "complete": True, "supplierCount": 1, "successfulTasks": 1, "requiredTasks": 1, "gapTaskIds": []}
+        app = {"appRevision": "a" * 40, "certifiedAt": "2026-12-22T04:00:00Z"}
+        entries = {"heads/latest-run.json": {"receipt": {"key": "coverage"}}, "coverage": coverage,
+                   "heads/worker-heartbeat.json": {"finishedAt": "2026-12-23T05:38:42Z", "phases": {"budget_reserved": 2},
+                                                   "sessionId": "github-51254812176-1", "executionMode": "github_subscription"},
+                   "heads/production.json": {"legacyBaseline": True, "releaseId": "legacy", "legacyAppReceipt": app}}
+        def run(status):
+            with patch.object(probe, "plan_run", return_value={"tasks": [{"required": True}]}):
+                return probe.inspect(contract, lambda key, **_: entries[key], lambda url: app, self.NOW, self.authority(status))["reasons"]
+        self.assertNotIn("WORKER_PHASE_FAILED", run("in_progress"))
+        self.assertIn("WORKER_PHASE_FAILED", run("completed"))
