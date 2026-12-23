@@ -37,6 +37,10 @@ Start with Okta’s December 27 notice deadline. The draft gives the team 30 day
 
 Recording a choice updates only the linked supplier’s review. It sends no notice. A later change to an answer can reopen that decision. Use **Replay** to start again. The ordinary homepage can use the same view for a watchlist with at least two linked Pro reviews.
 
+On a [quiet day](index.html?sample=quiet#home), the same 25 suppliers have the same dates. The eight renewals within 90 days have recorded decisions, the seven follow-ups have answers and the alerts have been read. Open **View decisions** for the records. The next renewal is Fortinet on January 7. Rubrik has the next undecided notice deadline on April 1. Neither a recorded decision nor a read alert confirms that a notice was sent.
+
+Select a change to inspect its sources. A quiet watchlist says nothing about events outside the available records. Changing a saved answer can reopen a decision and bring the work list back.
+
 ## What to try
 
 1. Choose **Track suppliers** on the first visit or **Track supplier** on a company page. Name the list and select suppliers. Avoid customer names and sensitive information. The browser stores lists on this device when local storage is available.

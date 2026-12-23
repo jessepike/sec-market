@@ -3,7 +3,7 @@
 ;(() => {
   'use strict'
   const mode=new URLSearchParams(location.search).get('sample')
-  if(!['1','first','free','pro','portfolio'].includes(mode))return
+  if(!['1','first','free','pro','portfolio','quiet'].includes(mode))return
   const through='2026-12-07'
   let list={
     id:'sample-core',name:'Core suppliers',ids:['okta','cyera','sailpoint','s1','fortinet'],
@@ -64,17 +64,38 @@
       f5:['renegotiate','Ask for a shorter extension before committing funds.'],
       sailpoint:['exit','The team has budgeted for a migration.']
     }
+    // The quiet visit changes only the review history, never the terms,
+    // reminder settings, supplier roster or underlying market records.
+    const answers=mode==='quiet'?{
+      okta:['The migration plan allows an early start, so 30 days after expiry is enough.',
+        'The draft lists the registered office for written notice.'],
+      crwd:['The test export includes the full audit history.'],
+      s1:['The migration team has capacity two weeks before the term ends.'],
+      panw:['The draft includes backup copies in the deletion clause.'],
+      f5:['The budget covers the extension at the current price.'],
+      rubrik:['The draft lists exit assistance in schedule B.']
+    }:{}
+    if(mode==='quiet')Object.assign(outcomes,{
+      okta:['renew','The plan starts exports 15 days before the end of the term.'],
+      crwd:['renew','An early export covers the five days outside the access window.'],
+      s1:['renew','The team has time to migrate within the planned window.'],
+      panw:['renew','The plan allows 20 days of migration before the term ends.'],
+      zscaler:['renew','The export window covers the planned migration.'],
+      cyera:['renew','The plan includes ten days of preparation before expiry.'],
+      f5:['renew','The extension fits the budget.'],
+      sailpoint:['renew','The team has budget for another term.']
+    })
     list={id:'sample-portfolio',name:'Security suppliers',ids:[],renewals:{},contracts:{},
       groups:['leadership','funding'],rules:[]}
     return agreements.map(([id,peer,until,notice,days])=>{
       list.ids.push(id)
       list.renewals[id]=after(until)
       list.contracts[id]={auto:notice===null?'no':'yes',notice,leads:[30,60,90],basis:notice===null?'renewal':'notice'}
-      return {id,peer,days,need:45,outcome:outcomes[id],
+      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],
         tasks:(tasks[id]||[]).map(([owner,offset,ask])=>({supplier:id,owner,due:after(offset),ask}))}
     })
   }
-  const drafts=mode==='portfolio'?portfolio():null
+  const drafts=['portfolio','quiet'].includes(mode)?portfolio():null
   const records=new Map(mode==='first'?[]:[
     ['pulse-2030-watch-v1',JSON.stringify({lists:[list],selected:list.id})],
     ['pulse-2030-visit-v1',JSON.stringify({at:through+'T12:00:00Z',through,

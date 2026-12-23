@@ -10,12 +10,50 @@
     ['30','8 to 30 days',n=>n>7&&n<=30],
     ['90','31 to 90 days',n=>n>30&&n<=90]
   ]
-  function mount(root,{list,portfolio,watch,esc,date,icon,overlay}){
+  function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories}){
     const {items,decisions,renewals,followups,today}=portfolio
     const entries=new Map(items.map(i=>[i.id,i]))
     const owners=[...new Set(followups.map(q=>q.owner||'Unassigned'))].sort()
     const stamp=iso=>iso?date(iso,iso.slice(0,4)!==today.slice(0,4)):'Unknown'
     const outcome=i=>({renew:'Renew',renegotiate:'Renegotiate',exit:'Exit'})[i.decision]
+    if(portfolio.quiet){
+      views.delete(list.id)
+      const {changes,previousThrough}=window.pulseReviews
+      const records=changes(list)
+      const next=renewals[0]||items.filter(i=>i.daysLeft>=0&&i.renewal).sort((a,b)=>a.daysLeft-b.daysLeft)[0]
+      const milestone=(i,decision)=>{
+        if(!i)return ''
+        const when=decision?i.target:i.renewal
+        const label=decision?'Next open decision':'Next renewal'
+        const note=decision?(i.noticeBy?'Notice deadline':'Term ends'):outcome(i)?'Decision · '+outcome(i):'Decision ahead'
+        return `<a ${decision?'data-quiet-decision':'data-quiet-renewal'} href="${esc(i.href)}">
+          <time datetime="${esc(when)}">${date(when,false)}<small>${esc(when.slice(0,4))}</small></time>
+          <span>${label}<strong>${esc(i.name)}</strong>${note}</span>${icon('next',16)}</a>`
+      }
+      const recent=records.slice(0,3).map(e=>`<button data-quiet-change data-event="${esc(e.id)}">
+        <time datetime="${e.date}">${stamp(e.date)}</time>
+        <span><strong>${esc(categories[e.group]||'Supplier update')}</strong>${esc(e.title)}</span>${icon('next',16)}</button>`).join('')
+      root.innerHTML=`<div data-portfolio-quiet>
+        <section class="port-rest">
+          <h2>No supplier reviews due today</h2>
+          <p>${renewals.length?plural(renewals.length,'renewal')+' in the next 90 days '+(renewals.length===1?'has a recorded decision.':'have recorded decisions.'):'No renewals in the next 90 days.'} No open follow-ups or unread alerts.</p>
+          ${renewals.length?`<details><summary>View decisions ${icon('next',16)}</summary>
+            ${renewals.map(item=>row({item,date:item.renewal,kind:'renewals'})).join('')}</details>`:''}
+        </section>
+        <div class="port-work">
+          <section class="port-recent">
+            <h3>${previousThrough?'Changes since '+stamp(previousThrough):'Supplier activity'}</h3>
+            ${recent||`<p>${previousThrough?'No new records from the sources checked.':'Visit history is unavailable.'}</p>`}
+            <a href="#since">${records.length>3?'View all '+records.length+' changes':'Explore by date'} ${icon('next',15)}</a>
+          </section>
+          <section class="port-ahead">
+            <h3>Looking ahead</h3>
+            ${milestone(next,false)}${milestone(portfolio.nextDecision,true)}
+            <a href="#watchlists/renewals">Open renewal calendar ${icon('next',15)}</a>
+          </section>
+        </div></div>`
+      return
+    }
     const state=views.get(list.id)||defaults()
     views.set(list.id,state)
     if(!entries.has(state.supplier))state.supplier=''

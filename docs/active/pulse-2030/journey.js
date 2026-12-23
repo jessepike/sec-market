@@ -39,6 +39,7 @@
   const known=n=>Number.isInteger(n)&&n>=0
   const delta=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
   // Use this same snapshot for the home decision, Monitor, Renew and the brief.
+  const questionKey=q=>JSON.stringify([q.ask,q.owner,q.due])
   function model({choice:c,sample,pro,today}){
     const id=c.id
     const change=id==='sample-a'?{
@@ -66,7 +67,7 @@
     const tasks=(c.tasks||[]).filter(q=>q.ask&&(!q.supplier||q.supplier===id))
     if(sample||(!tasks.length&&!c.portfolio))tasks.unshift({ask:sample?change.ask:'Who will confirm ongoing support and the notice process?',owner:'',due:'',suggested:true})
     const questions=tasks.map(q=>{
-      const key=JSON.stringify([q.ask,q.owner,q.due])
+      const key=questionKey(q)
       const saved=c.followups?.[key]
       return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
     })
@@ -116,7 +117,7 @@
     const active=store.active()
     if(!active||list?.id!==active.id)return null
     const index=reviewIndex(active)
-    if(index.size<2&&!(window.pulseSample?.mode==='portfolio'&&active.id==='sample-portfolio'))return null
+    if(index.size<2&&!(window.pulseSample?.drafts&&active.id==='sample-portfolio'))return null
     const today=store.localDay()
     const items=store.renewals(active,today).map(({id,date,days,plan})=>{
       const choice=index.has(id)?current(index.get(id)):null
@@ -137,7 +138,14 @@
     const renewals=items.filter(item=>item.scheduled).sort((a,b)=>a.daysLeft-b.daysLeft)
     const followups=items.flatMap(item=>item.followups.map(task=>({...task,name:item.name})))
       .sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.name.localeCompare(b.name))
-    return {items,today,decisions,renewals,followups}
+    // A recorded decision covers the review, never proof of notice or delivery.
+    // A missing date, a stale answer or an unanswered notice blocks a quiet visit.
+    const caughtUp=!!items.length&&!active.paused&&!decisions.length&&!followups.length&&
+      items.every(i=>i.linked&&!i.stale&&i.renewal&&i.daysLeft>=0&&
+        (i.auto==='no'||(i.noticeBy&&i.noticeLeft>=0&&(i.noticeLeft>90||i.decision==='renew'))))
+    const nextDecision=items.find(i=>i.linked&&i.daysToTarget>90&&
+      (!i.recorded||i.stale||i.decision==='pending'))||null
+    return {items,today,decisions,renewals,followups,caughtUp,nextDecision}
   }
 
   // This exercise shares the existing sample calendar, never a real supplier's terms.
@@ -165,18 +173,26 @@
   const fixtures=window.pulseSample?.drafts
   if(fixtures){
     const list=store.active(),today=store.localDay()
-    for(const {id,peer,days,need,tasks,outcome} of fixtures){
+    const quiet=window.pulseSample.mode==='quiet'
+    if(quiet){
+      // Seed read history once, using exactly the same IDs as the inbox.
+      const {unread}=window.pulseOverlay.derive({kind:'watch',list,screen:'home'})
+      store.save({...list,read:unread.map(alert=>alert.id)})
+    }
+    for(const {id,peer,days,need,tasks,outcome,answers} of fixtures){
       const ids=[id,peer]
       const dates={renewal:list.renewals[id],...list.contracts[id]}
       const draft={id,ids,portfolio:true,watchId:list.id,pro:true,need,tasks,...dates,
         rationale:'Keep export access available throughout the migration.',
         terms:{[id]:{...dates,days,exit:'Read-only access to export records after the term ends.',
           exitRef:'Fictional draft §12',renewalRef:'Fictional draft §6'},[peer]:{}}}
+      if(answers)draft.followups=Object.fromEntries(tasks.map((q,n)=>[questionKey(q),
+        {owner:q.owner,status:'answered',note:answers[n],updated:today}]))
       if(outcome){
         const [decision,reason,status]=outcome
         const choice=status==='stale'?{...draft,need:30}:draft
         const {reviewKey}=model({choice,today,pro:true,sample:false})
-        draft.renewalReview={decision,reason,reviewKey,updated:'2026-12-14'}
+        draft.renewalReview={decision,reason,reviewKey,updated:quiet?today:'2026-12-14'}
       }
       records.set(scope(ids),draft)
     }

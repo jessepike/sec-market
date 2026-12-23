@@ -370,7 +370,8 @@ SOFTWARE.
   }
   function previewLinks() {
     return `<nav class="preview-links" aria-label="Preview a visit">${[
-      ['first','First<span>&nbsp;visit</span>'],['free','Free'],['pro','Pro · 5'],['portfolio','Pro · 25']
+      ['first','First<span>&nbsp;visit</span>'],['free','Free'],['pro','Pro · 5'],
+      ['portfolio','Pro · 25<span>&nbsp;Busy</span>'],['quiet','<span>Pro · 25&nbsp;</span>Quiet']
     ].map(([id,title])=>`<a class="sample-entry" data-preview="${id}" href="${id===preview?'':'?sample='+id}#home" ${id===preview?'aria-current="page"':''}>${title}</a>`).join('')}</nav>`
   }
   function openSettings() {
@@ -509,7 +510,7 @@ SOFTWARE.
     const contract=!portfolio&&review?.pro?window.diligenceState.summary(review):null
     const draftIds=!saved&&preview!=='free'?window.termReview.latestIds():null
     const choice=portfolio?.decisions[0]||portfolio?.items.find(i=>i.href.startsWith('#diligence/'))||contract
-    const route=choice?choice.href.slice(1):['pro','portfolio'].includes(preview)?
+    const route=choice?choice.href.slice(1):['pro','portfolio','quiet'].includes(preview)?
       ['diligence/pro/shortlist',...(list?.ids||[]).slice(0,4).map(encodeURIComponent)].join('/'):'diligence/free'
     return {list,review,contract,draftIds,route,portfolio}
   }
@@ -528,7 +529,7 @@ SOFTWARE.
           ${list?`<span>${count} ${count===1?'supplier':'suppliers'}${pause?' · '+pause:''}</span>`:''}
           ${demo?portfolio?'<span>Fictional terms</span>':'':`<span>Through ${date(D.date)}</span>`} ${coverage}
         </div>
-      </div>${window.pulseReviews.shortcuts(icon,watch,false,watchLink(watch),route==='diligence/free'?undefined:route,portfolio?pending:0)}</div>
+      </div>${window.pulseReviews.shortcuts(icon,watch,false,watchLink(watch),route==='diligence/free'?undefined:route,portfolio?pending:0,portfolio?.quiet)}</div>
       <nav class="arrival-follow" aria-label="Watchlist activity">
         ${!portfolio&&pending&&card?.href!=='#watchlists/alerts'?`<a href="#watchlists/alerts">${icon('bell',18)} ${pending} unread ${pending===1?'alert':'alerts'} ${icon('next',14)}</a>`:''}
         ${!portfolio&&upcoming.length?`<a href="#watchlists/renewals">${upcoming.length} ${upcoming.length===1?'renewal':'renewals'} in 90 days ${icon('next',14)}</a>`:''}
@@ -539,6 +540,7 @@ SOFTWARE.
   function home(root,context) {
     const {list,review,draftIds,contract,portfolio}=context
     const watch=overlay.derive({kind:'watch',list,screen:'home',review:contract})
+    if(portfolio)portfolio.quiet=portfolio.caughtUp && !watch.pending && watch.card?.state!=='red' && watch.today===D.date
     const first=!watch.list&&!review&&!draftIds
     root.innerHTML=`<div class="hp-home arrival" data-front="${first?'first':'return'}">
       <section class="hp-intro">
@@ -581,7 +583,7 @@ SOFTWARE.
       ${portfolio?'</details>':''}
     </div>`
     if(portfolio){
-      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay})
+      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay,categories})
       const activity=root.querySelector('[data-portfolio-activity]')
       activity.ontoggle=()=>{if(activity.open)update()}
     }

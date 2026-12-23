@@ -3403,6 +3403,77 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
   .port-focus .ho-tools [data-featured-task] {font-size:13px;justify-content:flex-end;text-align:right}
 }
 
+/* When no work is due, keep evidence and future dates within reach. */
+.port-rest {position:relative;background:white;border:1px dashed #afbed1;border-radius:15px;box-shadow:inset 4px 0 #e1e7f0;padding:21px 22px;margin-bottom:26px}
+.port-rest h2 {margin:0;font:650 24px/1.24 var(--display);letter-spacing:-.035em}
+.port-rest p {margin:5px 0 0;color:var(--hp-sub)}
+.port-rest:has(details) :is(h2,p) {padding-right:160px}
+.port-rest summary,.port-ahead>a:last-child,.port-recent>a {font:600 14px/1.35 var(--font);color:var(--hp-blue);display:flex;gap:7px;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;text-decoration:none}
+.port-rest summary {position:absolute;top:28px;right:22px;padding:0 13px;border:1px solid var(--ho-edge);box-shadow:var(--ho-rest);border-radius:11px;background:white}
+.port-rest summary::-webkit-details-marker {display:none}
+.port-rest summary svg {transform:rotate(90deg)}
+.port-rest details[open] summary svg {transform:rotate(-90deg)}
+.port-rest details[open] {border-top:1px solid var(--line);margin-top:18px}
+.port-rest summary:hover,.port-recent a:hover,.port-ahead>a:last-child:hover {text-decoration:underline}
+[data-portfolio-quiet] h3 {font:650 19px/1.3 var(--display);letter-spacing:-.025em;margin:0;padding-bottom:14px}
+.port-recent {min-width:0;padding-top:6px}
+.port-recent h3 {border-bottom:1px solid var(--line)}
+.port-recent button,.port-ahead a:has(time) {display:grid;grid-template-columns:68px minmax(0,1fr) 16px;text-align:left;align-items:center;gap:15px;font:400 15px/1.42 var(--font);color:var(--ink-2);width:100%;padding:15px 6px 15px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.port-recent time {font-size:14px;color:var(--hp-sub);align-self:start}
+.port-recent strong {display:block;font-weight:600;color:var(--ink);margin-bottom:3px}
+.port-recent button:hover,.port-ahead a:has(time):hover {background:#eef4fd}
+.port-recent>a {width:max-content;margin-top:5px}
+.port-recent svg,.port-ahead svg {color:var(--hp-blue)}
+.port-ahead {background:white;border:1px solid var(--line);border-radius:16px;padding:18px 20px 5px}
+.port-ahead h3 {padding-bottom:2px}
+.port-ahead a:has(time) {font-size:14px;color:var(--hp-sub);gap:14px;padding:15px 0}
+.port-ahead strong {display:block;font:600 17px/1.35 var(--font);margin:1px 0;color:var(--ink);overflow-wrap:anywhere}
+.port-ahead time {font:600 16px/1.3 var(--font);border-radius:10px;color:#244e87;background:#eef4fd;text-align:center;padding:8px 2px}
+.port-ahead small {display:block;font:500 13px/1.4 var(--font)}
+.port-ahead>a:last-child {min-height:52px}
+.arrival:has([data-portfolio-quiet]) .rv-links {width:auto;display:flex;justify-content:flex-end}
+@media(max-width:960px){
+  .port-rest {margin-bottom:15px}
+  .port-rest h2 {font-size:22px}
+  .port-recent button {padding:12px 0}
+  .port-ahead {padding:15px 18px 3px}
+  .port-ahead a:has(time) {padding:12px 0}
+}
+@media(max-width:730px){
+  #hp-settings .preview-links {flex-wrap:wrap}
+  .preview-links a span {display:none}
+  .port-rest {padding:15px 16px;margin-bottom:11px}
+  .port-rest:has(details) :is(h2,p) {padding:0}
+  .port-rest h2 {font-size:20px;text-wrap:balance}
+  .port-rest p {font-size:14px}
+  .port-rest summary {position:static;width:max-content;margin-top:12px;font-size:13px}
+  .port-rest details[open] {margin:0;border:none}
+  .port-recent button {grid-template-columns:50px 1fr 16px;gap:10px;font-size:14px}
+  .port-recent time {font-size:13px}
+  [data-portfolio-quiet] h3 {font-size:17px}
+  .port-recent h3 {padding-bottom:10px}
+}
+@media(max-width:425px){
+  .sample-bar .preview-links a {padding:0 2px;letter-spacing:-.01em}
+  .sample-bar>div {gap:0;width:calc(100% - 8px)}
+}
+@media(max-width:376px){
+  .sample-bar>div {flex-wrap:wrap}
+  .sample-bar strong {width:100%;display:flex;gap:5px;justify-content:center;padding-top:2px}
+}
+.arrival:has([data-portfolio-quiet]) .hp-topline .rv-links {display:flex;width:auto;justify-content:flex-end;margin-left:auto}
+@media(max-width:425px){
+  .sample-bar>div .preview-links a {padding:0;font-size:12px;letter-spacing:-.02em}
+  .sample-bar>div .preview-links {gap:0;padding:0}
+}
+@media(max-width:376px){
+  .sample-bar>div .preview-links a {width:44px}
+}
+@media(min-width:665px) and (max-width:730px){
+  .port-rest:has(details) :is(h2,p) {padding-right:155px}
+  .port-rest summary {position:absolute;top:19px;right:16px;margin:0}
+}
+
 </style>
 </head>
 <body>
@@ -3416,7 +3487,7 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
 ;(() => {
   'use strict'
   const mode=new URLSearchParams(location.search).get('sample')
-  if(!['1','first','free','pro','portfolio'].includes(mode))return
+  if(!['1','first','free','pro','portfolio','quiet'].includes(mode))return
   const through='2026-12-07'
   let list={
     id:'sample-core',name:'Core suppliers',ids:['okta','cyera','sailpoint','s1','fortinet'],
@@ -3477,17 +3548,38 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
       f5:['renegotiate','Ask for a shorter extension before committing funds.'],
       sailpoint:['exit','The team has budgeted for a migration.']
     }
+    // The quiet visit changes only the review history, never the terms,
+    // reminder settings, supplier roster or underlying market records.
+    const answers=mode==='quiet'?{
+      okta:['The migration plan allows an early start, so 30 days after expiry is enough.',
+        'The draft lists the registered office for written notice.'],
+      crwd:['The test export includes the full audit history.'],
+      s1:['The migration team has capacity two weeks before the term ends.'],
+      panw:['The draft includes backup copies in the deletion clause.'],
+      f5:['The budget covers the extension at the current price.'],
+      rubrik:['The draft lists exit assistance in schedule B.']
+    }:{}
+    if(mode==='quiet')Object.assign(outcomes,{
+      okta:['renew','The plan starts exports 15 days before the end of the term.'],
+      crwd:['renew','An early export covers the five days outside the access window.'],
+      s1:['renew','The team has time to migrate within the planned window.'],
+      panw:['renew','The plan allows 20 days of migration before the term ends.'],
+      zscaler:['renew','The export window covers the planned migration.'],
+      cyera:['renew','The plan includes ten days of preparation before expiry.'],
+      f5:['renew','The extension fits the budget.'],
+      sailpoint:['renew','The team has budget for another term.']
+    })
     list={id:'sample-portfolio',name:'Security suppliers',ids:[],renewals:{},contracts:{},
       groups:['leadership','funding'],rules:[]}
     return agreements.map(([id,peer,until,notice,days])=>{
       list.ids.push(id)
       list.renewals[id]=after(until)
       list.contracts[id]={auto:notice===null?'no':'yes',notice,leads:[30,60,90],basis:notice===null?'renewal':'notice'}
-      return {id,peer,days,need:45,outcome:outcomes[id],
+      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],
         tasks:(tasks[id]||[]).map(([owner,offset,ask])=>({supplier:id,owner,due:after(offset),ask}))}
     })
   }
-  const drafts=mode==='portfolio'?portfolio():null
+  const drafts=['portfolio','quiet'].includes(mode)?portfolio():null
   const records=new Map(mode==='first'?[]:[
     ['pulse-2030-watch-v1',JSON.stringify({lists:[list],selected:list.id})],
     ['pulse-2030-visit-v1',JSON.stringify({at:through+'T12:00:00Z',through,
@@ -5327,7 +5419,7 @@ Credit ${attribution}.
     calendar:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4M16 2v4M3 10h18M9 15l2 2 4-4',
     chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9',
   }
-  function shortcuts(icon,{list,due:notices,upcoming},firstAction,watchLink,route='diligence/free/shortlist',alerts=0) {
+  function shortcuts(icon,{list,due:notices,upcoming},firstAction,watchLink,route='diligence/free/shortlist',alerts=0,quiet=false) {
     const available=list&&Object.keys(list.renewals||{}).length
     const due=notices.length
     const entry=(route,symbol,label,caption)=>`<a href="#${route}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[symbol]}"/></svg><span>${label}</span>${caption?`<small>${caption}</small>`:''}${icon('next',15)}</a>`
@@ -5337,7 +5429,7 @@ Credit ${attribution}.
     const since=entry('since','visit',previous?
       `${n||'No'} new ${n===1?'record':'records'}${subject} since ${period}`:'Since my last visit')
     return `<nav class="rv-links" aria-label="Supplier reviews">
-      ${firstAction?'':since}
+      ${firstAction||quiet?'':since}
       ${alerts?`<a class="port-alerts" href="#watchlists/alerts">${icon('bell',17)}${alerts} unread ${alerts===1?'alert':'alerts'}</a>`:''}
       <details class="arrival-more"><summary>Review tools ${icon('next',16)}</summary><div>
       ${firstAction?since:watchLink}
@@ -5684,6 +5776,7 @@ Credit ${attribution}.
   const known=n=>Number.isInteger(n)&&n>=0
   const delta=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
   // Use this same snapshot for the home decision, Monitor, Renew and the brief.
+  const questionKey=q=>JSON.stringify([q.ask,q.owner,q.due])
   function model({choice:c,sample,pro,today}){
     const id=c.id
     const change=id==='sample-a'?{
@@ -5711,7 +5804,7 @@ Credit ${attribution}.
     const tasks=(c.tasks||[]).filter(q=>q.ask&&(!q.supplier||q.supplier===id))
     if(sample||(!tasks.length&&!c.portfolio))tasks.unshift({ask:sample?change.ask:'Who will confirm ongoing support and the notice process?',owner:'',due:'',suggested:true})
     const questions=tasks.map(q=>{
-      const key=JSON.stringify([q.ask,q.owner,q.due])
+      const key=questionKey(q)
       const saved=c.followups?.[key]
       return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
     })
@@ -5761,7 +5854,7 @@ Credit ${attribution}.
     const active=store.active()
     if(!active||list?.id!==active.id)return null
     const index=reviewIndex(active)
-    if(index.size<2&&!(window.pulseSample?.mode==='portfolio'&&active.id==='sample-portfolio'))return null
+    if(index.size<2&&!(window.pulseSample?.drafts&&active.id==='sample-portfolio'))return null
     const today=store.localDay()
     const items=store.renewals(active,today).map(({id,date,days,plan})=>{
       const choice=index.has(id)?current(index.get(id)):null
@@ -5782,7 +5875,14 @@ Credit ${attribution}.
     const renewals=items.filter(item=>item.scheduled).sort((a,b)=>a.daysLeft-b.daysLeft)
     const followups=items.flatMap(item=>item.followups.map(task=>({...task,name:item.name})))
       .sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.name.localeCompare(b.name))
-    return {items,today,decisions,renewals,followups}
+    // A recorded decision covers the review, never proof of notice or delivery.
+    // A missing date, a stale answer or an unanswered notice blocks a quiet visit.
+    const caughtUp=!!items.length&&!active.paused&&!decisions.length&&!followups.length&&
+      items.every(i=>i.linked&&!i.stale&&i.renewal&&i.daysLeft>=0&&
+        (i.auto==='no'||(i.noticeBy&&i.noticeLeft>=0&&(i.noticeLeft>90||i.decision==='renew'))))
+    const nextDecision=items.find(i=>i.linked&&i.daysToTarget>90&&
+      (!i.recorded||i.stale||i.decision==='pending'))||null
+    return {items,today,decisions,renewals,followups,caughtUp,nextDecision}
   }
 
   // This exercise shares the existing sample calendar, never a real supplier's terms.
@@ -5810,18 +5910,26 @@ Credit ${attribution}.
   const fixtures=window.pulseSample?.drafts
   if(fixtures){
     const list=store.active(),today=store.localDay()
-    for(const {id,peer,days,need,tasks,outcome} of fixtures){
+    const quiet=window.pulseSample.mode==='quiet'
+    if(quiet){
+      // Seed read history once, using exactly the same IDs as the inbox.
+      const {unread}=window.pulseOverlay.derive({kind:'watch',list,screen:'home'})
+      store.save({...list,read:unread.map(alert=>alert.id)})
+    }
+    for(const {id,peer,days,need,tasks,outcome,answers} of fixtures){
       const ids=[id,peer]
       const dates={renewal:list.renewals[id],...list.contracts[id]}
       const draft={id,ids,portfolio:true,watchId:list.id,pro:true,need,tasks,...dates,
         rationale:'Keep export access available throughout the migration.',
         terms:{[id]:{...dates,days,exit:'Read-only access to export records after the term ends.',
           exitRef:'Fictional draft §12',renewalRef:'Fictional draft §6'},[peer]:{}}}
+      if(answers)draft.followups=Object.fromEntries(tasks.map((q,n)=>[questionKey(q),
+        {owner:q.owner,status:'answered',note:answers[n],updated:today}]))
       if(outcome){
         const [decision,reason,status]=outcome
         const choice=status==='stale'?{...draft,need:30}:draft
         const {reviewKey}=model({choice,today,pro:true,sample:false})
-        draft.renewalReview={decision,reason,reviewKey,updated:'2026-12-14'}
+        draft.renewalReview={decision,reason,reviewKey,updated:quiet?today:'2026-12-14'}
       }
       records.set(scope(ids),draft)
     }
@@ -6959,12 +7067,50 @@ Credit ${attribution}.
     ['30','8 to 30 days',n=>n>7&&n<=30],
     ['90','31 to 90 days',n=>n>30&&n<=90]
   ]
-  function mount(root,{list,portfolio,watch,esc,date,icon,overlay}){
+  function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories}){
     const {items,decisions,renewals,followups,today}=portfolio
     const entries=new Map(items.map(i=>[i.id,i]))
     const owners=[...new Set(followups.map(q=>q.owner||'Unassigned'))].sort()
     const stamp=iso=>iso?date(iso,iso.slice(0,4)!==today.slice(0,4)):'Unknown'
     const outcome=i=>({renew:'Renew',renegotiate:'Renegotiate',exit:'Exit'})[i.decision]
+    if(portfolio.quiet){
+      views.delete(list.id)
+      const {changes,previousThrough}=window.pulseReviews
+      const records=changes(list)
+      const next=renewals[0]||items.filter(i=>i.daysLeft>=0&&i.renewal).sort((a,b)=>a.daysLeft-b.daysLeft)[0]
+      const milestone=(i,decision)=>{
+        if(!i)return ''
+        const when=decision?i.target:i.renewal
+        const label=decision?'Next open decision':'Next renewal'
+        const note=decision?(i.noticeBy?'Notice deadline':'Term ends'):outcome(i)?'Decision · '+outcome(i):'Decision ahead'
+        return `<a ${decision?'data-quiet-decision':'data-quiet-renewal'} href="${esc(i.href)}">
+          <time datetime="${esc(when)}">${date(when,false)}<small>${esc(when.slice(0,4))}</small></time>
+          <span>${label}<strong>${esc(i.name)}</strong>${note}</span>${icon('next',16)}</a>`
+      }
+      const recent=records.slice(0,3).map(e=>`<button data-quiet-change data-event="${esc(e.id)}">
+        <time datetime="${e.date}">${stamp(e.date)}</time>
+        <span><strong>${esc(categories[e.group]||'Supplier update')}</strong>${esc(e.title)}</span>${icon('next',16)}</button>`).join('')
+      root.innerHTML=`<div data-portfolio-quiet>
+        <section class="port-rest">
+          <h2>No supplier reviews due today</h2>
+          <p>${renewals.length?plural(renewals.length,'renewal')+' in the next 90 days '+(renewals.length===1?'has a recorded decision.':'have recorded decisions.'):'No renewals in the next 90 days.'} No open follow-ups or unread alerts.</p>
+          ${renewals.length?`<details><summary>View decisions ${icon('next',16)}</summary>
+            ${renewals.map(item=>row({item,date:item.renewal,kind:'renewals'})).join('')}</details>`:''}
+        </section>
+        <div class="port-work">
+          <section class="port-recent">
+            <h3>${previousThrough?'Changes since '+stamp(previousThrough):'Supplier activity'}</h3>
+            ${recent||`<p>${previousThrough?'No new records from the sources checked.':'Visit history is unavailable.'}</p>`}
+            <a href="#since">${records.length>3?'View all '+records.length+' changes':'Explore by date'} ${icon('next',15)}</a>
+          </section>
+          <section class="port-ahead">
+            <h3>Looking ahead</h3>
+            ${milestone(next,false)}${milestone(portfolio.nextDecision,true)}
+            <a href="#watchlists/renewals">Open renewal calendar ${icon('next',15)}</a>
+          </section>
+        </div></div>`
+      return
+    }
     const state=views.get(list.id)||defaults()
     views.set(list.id,state)
     if(!entries.has(state.supplier))state.supplier=''
@@ -7504,7 +7650,8 @@ SOFTWARE.
   }
   function previewLinks() {
     return `<nav class="preview-links" aria-label="Preview a visit">${[
-      ['first','First<span>&nbsp;visit</span>'],['free','Free'],['pro','Pro · 5'],['portfolio','Pro · 25']
+      ['first','First<span>&nbsp;visit</span>'],['free','Free'],['pro','Pro · 5'],
+      ['portfolio','Pro · 25<span>&nbsp;Busy</span>'],['quiet','<span>Pro · 25&nbsp;</span>Quiet']
     ].map(([id,title])=>`<a class="sample-entry" data-preview="${id}" href="${id===preview?'':'?sample='+id}#home" ${id===preview?'aria-current="page"':''}>${title}</a>`).join('')}</nav>`
   }
   function openSettings() {
@@ -7643,7 +7790,7 @@ SOFTWARE.
     const contract=!portfolio&&review?.pro?window.diligenceState.summary(review):null
     const draftIds=!saved&&preview!=='free'?window.termReview.latestIds():null
     const choice=portfolio?.decisions[0]||portfolio?.items.find(i=>i.href.startsWith('#diligence/'))||contract
-    const route=choice?choice.href.slice(1):['pro','portfolio'].includes(preview)?
+    const route=choice?choice.href.slice(1):['pro','portfolio','quiet'].includes(preview)?
       ['diligence/pro/shortlist',...(list?.ids||[]).slice(0,4).map(encodeURIComponent)].join('/'):'diligence/free'
     return {list,review,contract,draftIds,route,portfolio}
   }
@@ -7662,7 +7809,7 @@ SOFTWARE.
           ${list?`<span>${count} ${count===1?'supplier':'suppliers'}${pause?' · '+pause:''}</span>`:''}
           ${demo?portfolio?'<span>Fictional terms</span>':'':`<span>Through ${date(D.date)}</span>`} ${coverage}
         </div>
-      </div>${window.pulseReviews.shortcuts(icon,watch,false,watchLink(watch),route==='diligence/free'?undefined:route,portfolio?pending:0)}</div>
+      </div>${window.pulseReviews.shortcuts(icon,watch,false,watchLink(watch),route==='diligence/free'?undefined:route,portfolio?pending:0,portfolio?.quiet)}</div>
       <nav class="arrival-follow" aria-label="Watchlist activity">
         ${!portfolio&&pending&&card?.href!=='#watchlists/alerts'?`<a href="#watchlists/alerts">${icon('bell',18)} ${pending} unread ${pending===1?'alert':'alerts'} ${icon('next',14)}</a>`:''}
         ${!portfolio&&upcoming.length?`<a href="#watchlists/renewals">${upcoming.length} ${upcoming.length===1?'renewal':'renewals'} in 90 days ${icon('next',14)}</a>`:''}
@@ -7673,6 +7820,7 @@ SOFTWARE.
   function home(root,context) {
     const {list,review,draftIds,contract,portfolio}=context
     const watch=overlay.derive({kind:'watch',list,screen:'home',review:contract})
+    if(portfolio)portfolio.quiet=portfolio.caughtUp && !watch.pending && watch.card?.state!=='red' && watch.today===D.date
     const first=!watch.list&&!review&&!draftIds
     root.innerHTML=`<div class="hp-home arrival" data-front="${first?'first':'return'}">
       <section class="hp-intro">
@@ -7715,7 +7863,7 @@ SOFTWARE.
       ${portfolio?'</details>':''}
     </div>`
     if(portfolio){
-      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay})
+      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay,categories})
       const activity=root.querySelector('[data-portfolio-activity]')
       activity.ontoggle=()=>{if(activity.open)update()}
     }
