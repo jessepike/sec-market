@@ -1988,6 +1988,78 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   .dd-bar>div:first-child {font-size:14px;gap:3px}
 }
 
+/* The four stages are reader-controlled views of a single decision. */
+.dd-journey .dd-docs,.dd-progress,.dd-requirements>div,.dd-preview-link {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.dd-journey .dd-docs {margin-left:auto;gap:14px}
+.dd-docs a {min-height:42px}
+.dd-docs [aria-current] {color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.dd-journey .dd-head {margin-bottom:14px}
+.dd-journey .dd-progress {margin-top:16px;justify-content:space-between}
+.dd-journey .dd-progress p {margin:0;max-width:500px;color:var(--hp-sub)}
+.dd-journey .dd-advance {
+  background:white;color:var(--hp-blue);font:600 15px/1.35 var(--font);display:inline-flex;align-items:center;
+  gap:10px;justify-content:center;min-height:44px;padding:8px 16px;box-shadow:var(--ho-rest);
+  border:1px solid #b4c9e5;border-radius:11px;text-decoration:none;cursor:pointer;margin-left:auto
+}
+.dd-journey .dd-advance:hover:not(:disabled) {box-shadow:var(--ho-lift)}
+.dd-advance:disabled {color:#5c6e86;cursor:default;background:var(--surface);box-shadow:none}
+.dd-choice,.dd-wait {margin-top:18px;padding:24px;background:white;border:1px solid var(--line);border-radius:15px}
+.dd-choice fieldset,.dd-choice legend {border:0;margin:0;padding:0;min-width:0}
+.dd-choice legend,.dd-wait h2,.dd-requirements h2 {font:650 22px/1.25 var(--display);letter-spacing:-.03em;margin:0}
+.dd-candidates {display:grid;grid-template-columns:repeat(var(--dd-count),minmax(0,1fr));gap:12px;margin:16px 0}
+.dd-candidates label {cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:16px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--ho-rest)}
+.dd-candidates label:has(input:checked) {background:#f3f7ff;border-color:#2461bb;box-shadow:inset 0 0 0 1px #2461bb}
+.dd-candidates label:focus-within {outline:2px solid var(--hp-blue);outline-offset:3px}
+.dd-candidates input {flex:none;width:18px;height:18px;accent-color:var(--hp-blue);margin:3px 0 0}
+.dd-candidates strong {font:600 17px/1.3 var(--display)}
+.dd-candidates small {display:block;margin-top:4px;font:400 14px/1.45 var(--font);color:var(--hp-sub)}
+.dd-dates:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 0;border-block:1px solid var(--line)}
+.dd-dates label {font-weight:500;font-size:14px}
+.dd-dates :is(input,select) {display:block;border:1px solid #bdcde2;border-radius:9px;background:white;min-height:44px;margin-top:5px;width:100%;min-width:0;padding:7px 10px;color:var(--ink);font:500 16px var(--font)}
+.dd-dates input:disabled {background:#f2f4f8;color:var(--hp-sub)}
+.dd-notice {grid-column:1/-1;font-size:15px;color:var(--ink);margin:0}
+.dd-preview-link {justify-content:flex-end}
+.dd-preview-link a,.dd-progress [data-dd-cta] {display:inline-flex;gap:6px;align-items:center;min-height:44px;font:600 14px/1.4 var(--font);color:var(--hp-blue);text-decoration:none}
+.dd-preview-link a:hover {text-decoration:underline}
+.dd-requirements {border-left:3px solid #6447be;padding:3px 0 0 16px;margin:20px 0 0}
+.dd-requirements h2 {font-size:19px}
+.dd-requirements>div {margin-top:7px;color:var(--ink-2)}
+.dd-requirements b {font-weight:600;color:var(--ink);margin-right:6px}
+.dd-requirements p {margin:6px 0 10px}
+@media(max-width:850px){
+  .dd-candidates {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dd-choice,.dd-wait {padding:18px}
+}
+@media(max-width:670px){
+  .dd-journey .dd-head {margin-bottom:7px}
+  .dd-journey .dd-head nav.dd-tabs {gap:0;justify-content:space-between}
+  .dd-journey .dd-head nav.dd-tabs a {font-size:14px;min-height:44px}
+  .dd-journey .dd-docs {margin:0}
+  .dd-choice,.dd-wait {padding:14px;margin-top:10px}
+  .dd-choice legend,.dd-wait h2,.dd-requirements h2 {font-size:18px}
+  .dd-candidates {grid-template-columns:minmax(0,1fr);gap:9px;margin:12px 0}
+  .dd-candidates label {padding:11px 12px}
+  .dd-dates:not([hidden]) {grid-template-columns:1fr 1fr;gap:8px;padding:12px 0}
+  .dd-dates label:first-child {grid-column:1/-1}
+  .dd-dates label {display:flex;flex-direction:column;gap:4px;font-size:13px}
+  .dd-dates :is(input,select) {margin-top:auto}
+  .dd-journey .dd-progress {gap:6px;margin-top:12px}
+  .dd-journey .dd-progress p {font-size:14px;margin:0 0 7px}
+  .dd-evidence .dd-progress .dd-advance {order:-1}
+  .dd-journey .dd-advance {width:100%}
+  .dd-progress [data-dd-cta] {margin:auto}
+  .dd-requirements {margin-top:16px;padding-left:12px}
+  .dd-requirements>div {font-size:14px;gap:4px 18px}
+}
+
+.dd-scenario {font-size:15px;margin:0 0 14px;color:var(--ink-2)}
+.dd-comparisons>div>div {display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.dd-requirements .dd-comparisons {justify-content:space-between;gap:12px}
+@media(max-width:670px){
+  .dd-scenario {font-size:14px;margin:4px 0 12px}
+  .dd-requirements .dd-advance {margin-bottom:2px}
+}
+
 .tr,.tr-form {color:var(--ink);font:400 15px/1.45 var(--font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .tr *,.tr-form * {box-sizing:border-box}
 .tr a,.tr-btn,.tr summary {font:600 14px/1.35 var(--font);color:var(--hp-blue);text-decoration:none;cursor:pointer}
@@ -2038,6 +2110,20 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 .tr-tasks>div:last-child {border-bottom:0}
 .tr-tasks span {color:var(--hp-sub);font-size:14px}
 .tr-tasks p,.tr-source p {margin:0}
+.tr-tasks strong small {display:block;color:var(--hp-sub);font-size:13px;font-weight:400}
+.tr-reason,.tr-choice-summary {background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tr-reason p,.tr-choice-summary p {margin:5px 0 0}
+.tr-choice-summary p:first-child {margin:0}
+.tr-choice-summary .ho-label {font-size:14px}
+.tr .tr-tools .tr-choose {color:var(--hp-blue);border-color:#9cbcea}
+.tr .tr-tools .tr-choose:disabled {color:var(--hp-sub);cursor:default;border-color:var(--line)}
+#tr-choice label {font-weight:600}
+#tr-choice .tr-choice-summary {margin:16px 0;background:var(--accent-soft,#f6f8fb)}
+#tr-choice select {min-height:44px}
+#tr-choice .tr-footer {position:static}
+#tr-choice .tr-footer button {min-height:44px}
+#tr-choice p {font-size:14px}
+#tr-choice>p {color:var(--hp-sub);margin:7px 0}
 .tr-source {grid-template-columns:20% 1fr}
 .tr-source:last-of-type,.tr-source:has(+.tr-visual) {margin-bottom:18px}
 .tr-form label,.tr-form output {display:block;min-width:0;font-size:14px;color:#324563;margin:8px 0;font-weight:500}
@@ -2062,6 +2148,9 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   .tr-visual h2,.tr h2 {font-size:19px}
   .tr-tools {gap:4px 10px;margin-bottom:8px;font-size:13px}
   .tr-tools>span {width:100%}
+  .tr .tr-tools:has(.tr-choose)>span {flex-basis:100%}
+  .tr .tr-tools .tr-options>div {left:0;right:auto}
+  .tr .tr-tools .tr-choose {margin-left:auto}
   .tr-bar {grid-template-columns:minmax(0,1fr) 98px;gap:6px 12px;padding:8px 0}
   .tr-track {grid-area:2/1;height:11px}
   .tr-gap {grid-area:2/2;font-size:13px}
@@ -2606,6 +2695,132 @@ body :is(.mp-landscape .mp-point,.mk-trend-point,.mk-column,.ho-card .ho-why>sum
   .wl-direct .wl-event-types label { min-height:44px }
   .wl-direct .wl-event-types { gap:0 }
   .wl-direct .wl-editor-footer span { display:none }
+}
+
+/* A dated contract window and a small set of working documents. */
+.ct {
+  --ct-blue:#265fbf;
+  color:var(--ink);
+  font:400 15px/1.5 var(--font);
+  font-variant-numeric:tabular-nums;
+  margin:18px 0 30px;
+  overflow-wrap:anywhere;
+}
+.ct .ct-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:36px }
+.ct .ct-summary {
+  background:white; border:1px solid var(--line); border-radius:16px;
+  padding:22px 26px; box-shadow:var(--ho-rest)
+}
+.ct .ct-line,.ct .ct-actions,.ct .ct-foot,.ct-scale,.ct-dates li { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.ct .ct-line,.ct .ct-foot,.ct-scale { justify-content:space-between }
+.ct .ct-line,.ct .ct-scale,.ct .ct-dates,.ct .ct-feedback,.ct .ct-tag { font-size:14px }
+.ct .ct-line,.ct small,.ct .ct-scale,.ct p,.ct time { color:var(--hp-sub) }
+.ct h2,.ct h3,.ct h4,.ct p { margin:0; padding:0 }
+.ct h2,.ct h3,.ct h4 { color:var(--ink); letter-spacing:-.025em }
+.ct h2 { font:650 clamp(22px,2.4vw,30px)/1.18 var(--display); margin:10px 0 6px }
+.ct h3 { font:650 19px/1.3 var(--display) }
+.ct h4 { font:600 16px/1.45 var(--font); letter-spacing:0; margin:4px 0 }
+.ct .ct-tag { color:var(--ink); font-weight:600; font-size:16px }
+.ct small,.ct time { display:block; font-size:13px; line-height:1.55 }
+.ct .ct-rail { background:#dae3f0; border-radius:5px; height:8px; margin:22px 0 8px }
+.ct .ct-rail i,.ct .ct-measure i { display:block; height:100%; border-radius:4px; background:var(--ct-blue) }
+.ct .ct-rail i { position:relative }
+.ct .ct-rail i::after {
+  content:""; position:absolute; right:-2px; top:-5px;
+  width:4px; height:18px; border-radius:1px; background:var(--ink); box-shadow:0 0 0 2px white
+}
+.ct .ct-reminders { padding-left:30px; border-left:1px solid var(--line); font-size:14px }
+.ct .ct-reminders h3 { margin-bottom:9px }
+.ct .ct-dates { padding:0; margin:8px 0 0 }
+.ct .ct-dates li { padding:5px 0; gap:10px; border-bottom:1px solid var(--line-soft) }
+.ct .ct-dates b { margin-left:auto; font-weight:600 }
+.ct .ct-feedback:not(:empty) { padding:12px 0; font-weight:600 }
+.ct .ct-body { margin-top:22px }
+.ct .ct-body section+section { margin-top:16px; border-top:1px solid var(--line); padding-top:16px }
+.ct .ct-body section>p,.ct details p { margin:9px 0 }
+.ct .ct-event { margin:14px 0 }
+.ct .ct-event+.ct-event { padding-top:12px; border-top:1px solid var(--line) }
+.ct .ct-event a { min-height:30px }
+.ct .ct-terms h3 { margin:5px 0 }
+.ct .ct-measure { display:grid; grid-template-columns:84px minmax(0,1fr) 72px; align-items:center; gap:10px; margin:12px 0; font-size:14px }
+.ct .ct-measure div { background:#dfe7f2; border-radius:3px; height:10px }
+.ct .ct-measure+.ct-measure i { background:#19788a }
+.ct .ct-measure b { text-align:right; font-weight:600 }
+.ct .ct-free { display:flex; flex-direction:column; align-items:flex-start }
+.ct .ct-free .ct-primary { margin:6px 0 }
+.ct .ct-foot { margin-top:24px; padding-top:12px; border-top:1px solid var(--line) }
+.ct .ct-task { border-bottom:1px solid var(--line) }
+.ct .ct-task summary { color:var(--ink); font-size:15px; padding:13px 0 }
+.ct .ct-task small { font-weight:400; padding:4px 0 0 16px }
+.ct summary,.ct a,.ct button { color:var(--hp-blue); font:600 14px/1.45 var(--font); cursor:pointer; min-height:40px }
+.ct summary { width:fit-content; padding:10px 0 }
+.ct a,.ct button { display:inline-flex; align-items:center; gap:6px; text-decoration:none }
+.ct :is(a:not(.ct-primary),summary):hover { text-decoration:underline; text-underline-offset:3px }
+.ct button,.ct .ct-primary {
+  border:1px solid var(--ho-edge); border-radius:10px; box-shadow:var(--ho-rest);
+  background:white; padding:8px 14px; justify-content:center; max-width:100%
+}
+.ct .ct-primary { background:var(--ct-blue); color:white; border-color:var(--ct-blue); box-shadow:0 2px 5px #0b3f921c }
+.ct :is(button,.ct-primary):hover { box-shadow:var(--ho-lift) }
+.ct :is(a,button,summary,input,select,textarea):focus-visible { outline:3px solid var(--hp-blue); outline-offset:3px }
+.ct form { display:grid; gap:12px; font-size:14px; margin:10px 0 14px }
+.ct form>button { justify-self:start }
+.ct label,.ct legend { font-weight:600; display:grid; gap:4px }
+.ct :is(input:not([type=checkbox]),select,textarea) {
+  appearance:auto; width:100%; min-width:0; min-height:44px; padding:9px 11px;
+  border:1px solid #b6c5d9; border-radius:9px; background:white; color:var(--ink);
+  font:400 16px/1.4 var(--font)
+}
+.ct textarea { resize:vertical; min-height:94px }
+.ct textarea::placeholder { color:var(--hp-sub) }
+.ct label[hidden] { display:none }
+.ct fieldset { border:0; padding:0; margin:0; display:flex; gap:0 16px; flex-wrap:wrap; min-width:0 }
+.ct fieldset label { display:flex; min-height:44px; align-items:center; gap:7px; cursor:pointer; font-weight:500 }
+.ct input[type=checkbox] { width:18px; height:18px; accent-color:var(--ct-blue); margin:0 }
+.ct [data-preview] { color:var(--hp-sub) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .ct :is(button,.ct-primary) { transition:transform .15s ease,box-shadow .15s ease }
+  .ct :is(button,.ct-primary):hover { transform:translateY(-1px) }
+}
+@media(max-width:870px) {
+  .ct .ct-grid { gap:22px }
+  .ct .ct-summary { padding:18px }
+  .ct .ct-reminders { padding-left:17px }
+  .ct .ct-dates li { gap:6px }
+}
+@media(max-width:680px) {
+  .ct { margin-top:10px }
+  .ct .ct-grid { grid-template-columns:minmax(0,1fr); gap:16px }
+  .ct .ct-summary { padding:15px 15px 4px }
+  .ct .ct-reminders { border:0; padding:12px 0 0; border-top:1px solid var(--line) }
+  .ct .ct-rail { margin-top:16px }
+  .ct .ct-body { margin-top:18px }
+  .ct :is(summary,button,a),.ct .ct-event a { min-height:44px }
+  .ct .ct-line h3 { font-size:18px }
+  .ct .ct-line { gap:5px }
+}
+
+.ct .ct-monitor .ct-reminders { border-left:none; margin-top:14px; padding:14px 0 0; border-top:1px solid var(--line) }
+.ct .ct-monitor .ct-summary { padding:18px 20px 8px }
+.ct .ct-monitor .ct-foot { border:none; padding:0; margin-top:14px }
+.ct .ct-monitor .ct-event h4 { font:650 clamp(20px,2.4vw,26px)/1.25 var(--display); margin:5px 0 }
+.ct .ct-monitor .ct-history>p { margin-top:12px }
+.ct .ct-history strong { color:var(--ink) }
+@media(max-width:680px) {
+  .ct .ct-monitor .ct-summary { padding:14px 14px 4px }
+}
+.ct .ct-free small { margin:4px 0 10px }
+.ct .ct-confirm { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer }
+.ct .ct-confirm input { flex:none }
+.ct .ct-followups { margin-top:16px; border-top:1px solid var(--line); padding-top:16px }
+.ct .ct-latest { font-size:14px }
+.ct .ct-latest strong { color:var(--ink) }
+.ct .ct-followups .ct-task summary { width:100% }
+
+.ct .ct-monitor #ct-questions { border-top:1px solid var(--line); padding-top:14px }
+@media(min-width:681px) {
+  .ct .ct-monitor { grid-template-rows:auto 1fr; row-gap:16px }
+  .ct .ct-monitor .ct-side { grid-column:2; grid-row:1 / span 2 }
 }
 
 .wl-title .wl-try-sample {
@@ -4768,6 +4983,7 @@ Credit ${attribution}.
       ${firstAction?since:watchLink}
       ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?upcoming.length+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
+      ${entry('diligence/free/shortlist','chart','Supplier due diligence','')}
       </div></details>
     </nav>`
   }
@@ -5067,6 +5283,132 @@ Credit ${attribution}.
 })()
 
 ;
+// Keep the decision with its shortlist. Only an explicit choice creates a public
+// supplier watchlist. The fictional A/B case never enters the supplier catalog.
+;(() => {
+  'use strict'
+  const key='pulse-2030-diligence-v1'
+  const storage=()=>window.pulseSample?.storage||window.localStorage
+  const copy=value=>JSON.parse(JSON.stringify(value))
+  const store=window.pulseWatch
+  const valid=new Set(D.companies.map(c=>c.id))
+  const scope=ids=>[...ids].sort().join('/')
+  const privateFields=['terms','tasks','need','rationale','reviewedAt','followups','renewalReview']
+  const records=new Map()
+  let recent
+  try {
+    const data=JSON.parse(storage().getItem(key))
+    for(const r of data?.records||[]) {
+      if(!Array.isArray(r.ids)||r.ids.length<2||r.ids.length>4||!r.ids.includes(r.id))continue
+      if(!r.ids.every(id=>valid.has(id))&&scope(r.ids)!=='sample-a/sample-b')continue
+      records.set(scope(r.ids),r)
+    }
+    recent=data?.recent
+  }catch{/* An unavailable browser store still allows a review in this tab. */}
+  const resume=()=>records.get(recent)
+  function open({suppliers,stage,sample,pro,onFailure}){
+    const ids=suppliers.map(c=>c.id)
+    const group=scope(ids)
+    const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
+    const href=(target,paid=pro)=>'#diligence/'+(paid?'pro/':'free/')+target
+    const journey={suppliers,stage,sample,pro,today,href,choice:null,choose,save}
+    const linked=r=>!r.sessionOnly&&r.watchId&&store.all().find(l=>l.id===r.watchId&&l.ids.includes(r.id))
+    function current(){
+      if(!records.has(group))return null
+      const r=copy(records.get(group))
+      const list=linked(r)
+      if(list) {
+        // Watchlist edits take precedence over the saved decision's original dates.
+        Object.assign(r,{renewal:list.renewals[r.id]||'',auto:'unknown',notice:null,leads:[],basis:'notice'},list.contracts[r.id])
+      }else if(!sample&&r.watchId){
+        r.watchId=null
+        r.watchRemoved=true
+      }
+      return r
+    }
+    function visible(record){
+      if(!record)return null
+      const r=copy(record)
+      if(!pro)for(const key of privateFields)delete r[key]
+      return r
+    }
+    journey.choice=visible(current())
+
+    function persist(r){
+      // Commit just this shortlist. Another session-only or failed edit must
+      // never be promoted to storage by saving an unrelated review.
+      if(r.sessionOnly)return false
+      try {
+        const data=JSON.parse(storage().getItem(key))
+        const others=(data?.records||[]).filter(x=>Array.isArray(x.ids)&&scope(x.ids)!==group&&!x.sessionOnly)
+        const content=JSON.stringify({records:[...others,r],recent:group})
+        storage().setItem(key,content)
+        return storage().getItem(key)===content
+      }catch{return false}
+    }
+    function remember(r){
+      records.set(group,copy(r))
+      recent=group
+      journey.choice=visible(r)
+    }
+    function setDates(r,list){
+      const id=r.id
+      const updated=store.save({...list,renewals:{...list.renewals,[id]:r.renewal},
+        contracts:{...list.contracts,[id]:{auto:r.auto,notice:r.notice,leads:r.leads,basis:r.basis}}})
+      r.watchId=updated.id
+      r.watchRemoved=false
+      return store.persistent()
+    }
+    function save(changes){
+      const r=current()
+      if(!r)return false
+      const list=!r.sessionOnly&&linked(r)
+      for(const field of ['auto','notice','renewal','leads','basis',...(pro?['followups','renewalReview']:[])]){
+        if(Object.hasOwn(changes,field))r[field]=changes[field]
+      }
+      const datesChanged=['renewal','auto','notice','leads','basis'].some(k=>Object.hasOwn(changes,k))
+      const listSaved=!datesChanged||!list||setDates(r,list)
+      remember(r)
+      return listSaved&&persist(r)
+    }
+    function choose(id,details,sessionOnly=false){
+      if(!ids.includes(id))return false
+      const previous=current()
+      const same=previous?.id===id
+      const record={...(same?previous:{}),id,ids,pro,sessionOnly,
+        renewal:details.renewal||'',auto:details.auto||'unknown',notice:details.auto==='yes'?details.notice??null:null,
+        basis:same?previous.basis:'notice',leads:same?previous.leads:sample?[30,60,90]:[]}
+      if(pro)for(const field of ['terms','tasks','need','rationale','reviewedAt']){
+        if(Object.hasOwn(details,field))record[field]=details[field]
+      }
+      if(sessionOnly){
+        record.watchId=null
+      }else{
+        const list=linked(record)
+        const active=store.active()
+        const name=suppliers.find(c=>c.id===id).name
+        const listSaved=sample||setDates(record,list||{name:name+' review',ids:[id],groups:[]})
+        if(!listSaved||!persist(record)){
+          // Undo only the list update created by this choice.
+          if(!sample){
+            if(list)store.save(list)
+            else store.remove(record.watchId)
+            store.select(active?.id)
+          }
+          onFailure(()=>choose(id,details,true))
+          return false
+        }
+      }
+      remember(record)
+      location.hash=href('monitor')
+      return true
+    }
+    return journey
+  }
+  window.diligenceState={open,resume}
+})()
+
+;
 // Private draft values are never attached to D, the shared brief or the agent view.
 ;(() => {
   'use strict'
@@ -5096,9 +5438,9 @@ Credit ${attribution}.
     }
   }
   const tasks=[
-    {owner:'Adviser and Finance',due:'2027-05-07',ask:'Can B document committed financing for the debt coming due?'},
-    {owner:'Procurement',due:'2027-05-10',ask:'Will A provide access for the full migration, let us export rules and confirm a deletion schedule?'},
-    {owner:'Legal and the CISO',due:'2027-05-12',ask:'Which incident trigger meets our needs? Confirm how and where to send renewal notices.'}
+    {supplier:'sample-b',owner:'Adviser and Finance',due:'2027-05-07',ask:'Can B document committed financing for the debt coming due?'},
+    {supplier:'sample-a',owner:'Procurement',due:'2027-05-10',ask:'Will A provide access for the full migration, let us export rules and confirm a deletion schedule?'},
+    {supplier:'',owner:'Legal and the CISO',due:'2027-05-12',ask:'Which incident trigger meets our needs? Confirm how and where to send renewal notices.'}
   ]
   const topics=[
     ['exit','Exit and portability'],['renewal','Auto-renewal'],['incident','Incident notice'],
@@ -5120,11 +5462,38 @@ Credit ${attribution}.
         (r.need===null||valid(r.need))&&Array.isArray(r.tasks)&&r.tasks.every(t=>typeof t?.ask==='string')):[]
     }catch{return []}
   }
-  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[]})=>{
+  function freshReview(ids){
+    const sample=listKey(ids)===listKey(sampleIDs)
+    return {ids:ids.slice(),need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])}
+  }
+  const datesDiffer=(a,b)=>(a.renewal||'')!==(b.renewal||'') ||
+    (a.auto||'unknown')!==(b.auto||'unknown') || (a.notice??null)!==(b.notice??null)
+  function withTrackedDates(draft,choice){
+    const current=draft.terms[choice?.id]
+    if(!current || current.renewalEdited || !datesDiffer(choice,current))return draft
+    // A tracked date is useful context but never evidence of a contract clause.
+    Object.assign(current,{renewal:choice.renewal||'',auto:choice.auto||'unknown',
+      notice:choice.notice??null,renewalRef:'Tracked dates · Confirm against the contract',renewalQuote:''})
+    return draft
+  }
+  // The editor owns its draft. Monitoring only receives a snapshot after the reader chooses.
+  function readReview(ids,choice){
+    const scope=listKey(ids)
+    if(sessions.has(scope))return withTrackedDates(copy(sessions.get(scope)),choice)
+    const saved=library().find(r=>listKey(r.ids)===scope)
+    if(choice?.terms && ids.includes(choice.id) && ids.every(id=>choice.terms[id]) &&
+       (!saved || choice.reviewedAt>(saved.savedAt||0))){
+      return withTrackedDates(copy({ids,need:choice.need??null,terms:choice.terms,tasks:choice.tasks||[]}),choice)
+    }
+    return withTrackedDates(saved||freshReview(ids),choice)
+  }
+  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey})=>{
     const ids=suppliers.map(c=>c.id), scope=listKey(ids), brief=view==='brief'
-    const fresh=()=>({ids,need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])})
+    const fresh=()=>freshReview(ids)
     const saved=()=>library().find(r=>listKey(r.ids)===scope)
-    let state=sessions.get(scope)||saved()||fresh()
+    const choice=journey?.choice
+    const chosen=suppliers.find(c=>c.id===choice?.id)
+    let state=readReview(ids,choice)
     const remember=()=>sessions.set(scope,state)
     remember()
     const t=id=>state.terms[id]
@@ -5175,10 +5544,12 @@ Credit ${attribution}.
         </div></div>
         <p class="tr-note">Verify calendar days and delivery rules against the contract. A missing reference leaves a term unconfirmed.</p>`
     }
+    const taskScope=task=>suppliers.find(c=>c.id===task.supplier)?.name||'All suppliers'
     function briefBody(){
       return `<div class="tr-heading"><h2>Decision brief</h2>${action('download','Download Markdown ↓','tr-primary')}</div>
+        ${chosen?`<div class="tr-reason"><strong>Monitoring ${esc(chosen.name)}</strong><p>${esc(choice.rationale||'No reason recorded.')}</p></div>`:'<p>No supplier selected for monitoring.</p>'}
         <div class="tr-heading"><h3>Questions to resolve</h3>${action('actions',state.tasks.length?'Edit follow-ups':'Add follow-ups')}</div>
-        <div class="tr-tasks">${state.tasks.map(task=>`<div><strong>${esc(task.owner||'Unassigned')}</strong><span>${task.due?date(task.due):'Date open'}</span><p>${esc(task.ask)}</p></div>`).join('')||'<p>Assign a question to a reviewer before negotiations.</p>'}</div>
+        <div class="tr-tasks">${state.tasks.map(task=>`<div><strong>${esc(task.owner||'Unassigned')}<small>${esc(taskScope(task))}</small></strong><span>${task.due?date(task.due):'Date open'}</span><p>${esc(task.ask)}</p></div>`).join('')||'<p>Assign a question to a reviewer before negotiations.</p>'}</div>
         <h3>Supplier evidence</h3>
         ${suppliers.map((c,i)=>`<div class="tr-source">${label(c,i)}<div>${evidence.filter(e=>e.id===c.id).map(e=>`<p>${esc(e.text)} ${e.url?link(e.url,'Source'):''}</p>`).join('')||'No evidence available.'}</div></div>`).join('')}`
     }
@@ -5196,18 +5567,19 @@ Credit ${attribution}.
           <span class="tr-hint">Confirm which data and settings you can export during the access period.</span>
         </div>
         <div class="tr-tools">
-          <span>${intro}</span>
+          <span>${chosen?'Monitoring '+esc(chosen.name):state.tasks.length+' follow-up question'+(state.tasks.length===1?'':'s')}</span>
           <details class="tr-options room-detail">
             <summary>Drafts</summary><div>
             ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
             ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
             </div>
           </details>
-          ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
+          ${action('save',saveFailed?'Retry save':has?'Update draft':'Save draft')}
+          ${journey?`<button type="button" class="tr-btn tr-primary tr-choose" data-tr-decide ${saveFailed?'disabled':''}>${chosen?'Review decision':'Choose supplier'} →</button>`:''}
         </div>
         ${matrix()}
         <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay ${savedWhere}. No files are uploaded.</span>
-        <a href="#diligence/pro${brief?'':'/brief'}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
+        <a href="${journey?journey.href(brief?'decide':'brief'):'#diligence/pro'+(brief?'':'/brief')}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
       </section>`
       const grid=host.querySelector('.tr-grid'), hint=host.querySelector('.tr-swipe')
       if(hint){
@@ -5227,6 +5599,55 @@ Credit ${attribution}.
     }
     const field=(name,title,v,type='text')=>`<label>${title}<input name="${name}" type="${type}" value="${esc(v??'')}" ${type==='number'?'min="0" max="9999" step="1"':type==='date'?'min="1000-01-01" max="9999-12-31"':'maxlength="350"'}></label>`
     const cancel=action('cancel','Cancel','tr-link')
+    function chooseSupplier(){
+      panel('Supplier decision',`<form class="tr-form" id="tr-choice">
+        <h2>Which supplier will you monitor?</h2>
+        <label>Supplier<select name="supplier" required>
+          <option value="">Choose a supplier</option>
+          ${suppliers.map(c=>`<option value="${esc(c.id)}" ${c===chosen?'selected':''}>${esc(c.name)}</option>`).join('')}
+        </select></label>
+        <div class="tr-choice-summary" aria-live="polite"></div>
+        <label>Reason for this choice (optional)<textarea name="rationale" maxlength="1000" placeholder="What should your team revisit before renewal?"></textarea></label>
+        <p>Save this review for monitoring. No agreement is signed or sent.</p>
+        <p>Use nonconfidential examples. This decision stays ${savedWhere}.</p>
+        <div class="tr-footer"><button type="submit" class="tr-btn tr-primary">Save and monitor →</button>${cancel}</div></form>`)
+      const form=drawer.querySelector('#tr-choice'), {supplier,rationale}=form.elements
+      const notes=new Map(chosen?[[chosen.id,choice.rationale||'']]:[])
+      rationale.oninput=()=>notes.set(supplier.value,rationale.value)
+      const preview=()=>{
+        const id=supplier.value, row=review.rows.find(r=>r.id===id)
+        const box=form.querySelector('.tr-choice-summary')
+        rationale.value=notes.get(id)||''
+        rationale.disabled=!row
+        box.hidden=!row
+        if(!row)return
+        const n=state.tasks.filter(task=>!task.supplier||task.supplier===id).length
+        const draft=t(id)
+        const conflict=id===choice?.id && datesDiffer(choice,draft)
+        const dates=conflict?`<label>Dates to monitor<select name="dates">
+          <option value="current">Keep tracked dates</option>
+          <option value="draft">Use draft terms</option>
+        </select></label><p>Tracked · ${esc(summary(choice,'renewal')||'Unknown')}</p>`:''
+        box.innerHTML=`<p>${overlay.label({state:row.state,label:'Exit window · '+row.delta})}</p>
+          ${dates}<p>${conflict?'Draft · ':''}${esc(summary(draft,'renewal')||'Renewal date unknown.')}</p>
+          <p>${n} follow-up question${n===1?'':'s'} for ${esc(row.name)}.</p>`
+      }
+      supplier.onchange=preview
+      preview()
+      form.querySelector('[data-tr-cancel]').onclick=()=>drawer.close()
+      form.onsubmit=e=>{
+        e.preventDefault()
+        const id=supplier.value
+        if(!ids.includes(id))return
+        const snapshot=copy({...state,...t(id),choice:id,rationale:rationale.value.trim(),reviewedAt:Date.now()})
+        if(form.elements.dates?.value==='current'){
+          for(const k of ['renewal','auto','notice'])snapshot[k]=choice[k]
+        }
+        drawer.close()
+        journey.choose(id,snapshot)
+      }
+      supplier.focus()
+    }
     function edit(c){
       const id=c.id, v=t(id), list=sample?null:window.pulseWatch.active()
       const watchDate=list?.renewals[id]
@@ -5274,6 +5695,7 @@ Credit ${attribution}.
             const field=k+suffix
             if(next[field]===example[id][field])next[field]=''
           }
+          if(k==='renewal' && changed && next.renewalRef===v.renewalRef && v.renewalRef==='Tracked dates · Confirm against the contract')next.renewalRef=''
           next[k+'Edited']=v[k+'Edited']||changed||[k+'Ref',k+'Quote'].some(key=>next[key]!== (v[key]||''))
         }
         state.terms[id]=next
@@ -5289,6 +5711,7 @@ Credit ${attribution}.
         <div class="tr-footer"><button type="submit" class="tr-btn tr-primary">Apply follow-ups</button>${cancel}</div></form>`)
       const form=drawer.querySelector('#tr-followups'), rows=form.querySelector('.tr-fields')
       const add=task=>rows.insertAdjacentHTML('beforeend',`<fieldset><legend>Follow-up ${rows.children.length+1}</legend>
+          <label>Applies to<select name="supplier"><option value="">All suppliers</option>${suppliers.map(c=>`<option value="${esc(c.id)}" ${task.supplier===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
           <label>Question<textarea name="ask" maxlength="800">${esc(task.ask||'')}</textarea></label>
           <div class="tr-pair">${field('owner','Owner',task.owner)}${field('due','Due date',task.due,'date')}</div></fieldset>`)
       ;(state.tasks.length?state.tasks:[{}]).forEach(add)
@@ -5298,7 +5721,7 @@ Credit ${attribution}.
         e.preventDefault()
         state.tasks=[...rows.children].map(f=>Object.fromEntries([...f.elements].map(i=>[i.name,i.value.trim()]))).filter(t=>t.ask)
         drawer.close()
-        draw('Follow-ups updated in this draft.')
+        draw(chosen?'Draft updated. Review the decision to update monitoring.':'Follow-ups updated in this draft.')
       }
     }
     function write(records){
@@ -5334,8 +5757,8 @@ Credit ${attribution}.
     }
     function download(){
       const md=v=>String(v??'').replace(/\s+/g,' ').replace(/[\\\x60*_{}\[\]()<>#+!|]/g,'\\$&')
-      const lines=['# Supplier decision brief','',intro,'',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
-      for(const task of state.tasks)lines.push(`- ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
+      const lines=['# Supplier decision brief','',intro,'',chosen?'Monitoring '+md(chosen.name)+'. '+md(choice.rationale||'No reason recorded.'):'No supplier selected for monitoring.','',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
+      for(const task of state.tasks)lines.push(`- ${md(taskScope(task))} · ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
       if(!state.tasks.length)lines.push('No questions entered.')
       for(const c of suppliers){
         const v=t(c.id)
@@ -5356,22 +5779,358 @@ Credit ${attribution}.
       const b=e.target.closest('button')
       if(!b)return
       const has=k=>b.hasAttribute('data-tr-'+k)
-      if((has('save')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
+      if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
       if(b.dataset.ho==='target')host.querySelector('#tr-need').focus()
       else if(b.dataset.ho==='exit')edit(suppliers.find(c=>c.id===review.id))
       else if(b.dataset.ho==='matrix')host.querySelector('.tr-grid').focus()
       else if(has('edit'))edit(suppliers.find(c=>c.id===b.dataset.trEdit))
       else if(has('actions'))editTasks()
+      else if(has('decide')&&!saveFailed)chooseSupplier()
       else if(has('download')||b.dataset.ho==='download')download()
       else if(has('saved'))shelf()
       else if(has('reset')){state=fresh();remember();draw('Draft reset. Saved reviews are unchanged.')}
       else if(has('save')){
-        const r={...state,savedOn:window.pulseSample?.enabled?date(window.pulseSample.today):new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
+        const r={...state,savedAt:Date.now(),savedOn:window.pulseSample?.enabled?date(window.pulseSample.today):new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
         saveFailed=!write([r,...library().filter(item=>listKey(item.ids)!==scope)])
         draw(saveFailed?'Could not save. Download the brief to keep a copy.':window.pulseSample?.enabled?'Review saved until replay or reload.':'Review saved in this browser only.')
       }
     }
-    draw(saved()?'A saved review is available in this browser.':'')
+    draw(saved()?'A saved draft is available '+savedWhere+'.':'')
+  }
+  window.termReview.read=readReview
+})()
+
+;
+/* The selected supplier and renewal calendar come from the shared review.
+   Public events stay separate from the local notes and recorded decision. */
+;(() => {
+  'use strict'
+  const count=n=>n+' day'+(n===1?'':'s')
+  const known=n=>Number.isInteger(n)&&n>=0
+  const delta=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
+  const outcomes={pending:'Pending',renew:'Renew',renegotiate:'Renegotiate',exit:'Exit'}
+  const validDate=value=>/^\d{4}-\d\d-\d\d$/.test(value)&&Number.isFinite(Date.parse(value))
+  const store=window.pulseWatch
+  const opt=(value,label,selected)=>`<option value="${value}"${value===selected?' selected':''}>${label}</option>`
+
+  window.continuityPage=(host,{journey:j,date,link,esc})=>{
+    const {sample,pro,today,stage,href,suppliers}=j
+    const supplier=suppliers.find(s=>s.id===j.choice.id)
+    const {id,name}=supplier
+    const renewing=stage==='renew'
+    const stamp=d=>validDate(d)?date(d):'Unknown'
+    const label=(text,state='yellow')=>window.pulseOverlay.label({label:text,state})
+    const change=id==='sample-a'?{
+      title:'The support lead changes July 1.',
+      source:'Fictional customer letter',
+      then:'The April 12 update kept the existing lead through September.',
+      ask:'Who owns escalations during the support handover?',
+    }:{
+      title:'The lender committed $5M toward the $18M debt maturity.',
+      source:'Fictional financing update',
+      then:'The annual report showed $9M cash and $18M due within a year.',
+      ask:'How will the supplier fund the rest of the debt coming due?',
+    }
+    const events=sample?[{...change,date:'2027-06-08'}]:store.events({ids:[id]}).map(e=>{
+      const item=e.items.find(i=>i.company===id)||e.items[0]
+      return {date:e.date,title:e.title,source:item?.source||'Source',url:item?.url||e.url}
+    }).sort((a,b)=>b.date.localeCompare(a.date))
+
+    // Keep one calculation for the chart, reminder preview and saved brief.
+    function model(){
+      const c=j.choice
+      const plan=store.plan(c.renewal,c,today)
+      const list=c.watchId?store.all().find(l=>l.id===c.watchId&&l.ids.includes(id)):null
+      const m={c,plan,list,days:plan?delta(plan.date,today):null}
+      if(!pro)return m
+      const t=c.terms?.[id]||{}
+      const gap=known(t.days)&&known(c.need)?t.days-c.need:null
+      const fit=gap===null?'Exit window unknown':gap<0?count(-gap)+' short':gap?count(gap)+' to spare':'Exact match'
+      const tasks=(c.tasks||[]).filter(q=>q.ask&&(!q.supplier||q.supplier===id))
+      if(sample||!tasks.length)tasks.unshift({ask:sample?change.ask:'Who will confirm ongoing support and the notice process?',owner:'',due:'',suggested:true})
+      const questions=tasks.map(q=>{
+        const key=JSON.stringify([q.ask,q.owner,q.due])
+        const saved=c.followups?.[key]
+        return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
+      })
+      const reviewKey=JSON.stringify([id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events])
+      const review=c.renewalReview
+      return {...m,t,gap,fit,questions,reviewKey,review,stale:review&&review.reviewKey!==reviewKey}
+    }
+
+    function schedule(p,paused=false){
+      if(!p)return '<p>Add a renewal date to schedule reminders.</p>'
+      if(!p.schedule.length)return '<p>No reminders set.</p>'
+      const active=!paused&&p.date>=today?p.lead:null
+      return `<ul class="ct-dates">${p.schedule.map(r=>`<li>
+        <span>${count(r.lead)} before</span><b>${stamp(r.on)}</b>
+        ${active===r.lead?label('Active'):r.on<today?'Past':' '}</li>`).join('')}</ul>
+        ${p.basis==='renewal'&&p.by&&p.schedule.some(r=>r.on>p.by)?'<p>One or more reminders fall after the notice deadline.</p>':''}`
+    }
+
+    function editor({c,plan:p,list}){
+      return `<details class="ct-settings" id="ct-dates">
+        <summary>${p?'Edit dates and reminders':'Add dates and reminders'}</summary>
+        <form id="ct-calendar">
+          <label>Renewal date<input type="date" name="renewal" min="1000-01-01" max="9999-12-31" value="${esc(p?.date)}" required></label>
+          <label>Auto-renews?<select name="auto">${[['unknown','Unknown'],['yes','Yes'],['no','No']].map(([v,l])=>opt(v,l,c.auto)).join('')}</select></label>
+          <label data-notice>Notice in calendar days<input type="number" name="notice" min="0" max="9999" placeholder="Unknown" value="${esc(p?.notice)}"></label>
+          <fieldset><legend>Remind me</legend>${store.leadDays.map(n=>`<label><input type="checkbox" name="lead" value="${n}" ${c.leads?.includes(n)?'checked':''}>${n} days</label>`).join('')}</fieldset>
+          <label>Before<select name="basis">${opt('notice','Notice deadline',c.basis||'notice')}${opt('renewal','Renewal date',c.basis)}</select></label>
+          <div data-preview aria-live="polite"></div>
+          <p>${list?.paused?'This watchlist is paused. ':''}Reminders appear only when you open this prototype. No messages are sent.</p>
+          ${renewing&&!pro?'<label class="ct-confirm"><input type="checkbox" name="confirm" required>I checked these dates and terms against the agreement.</label>':''}
+          <div class="ct-actions"><button class="ct-primary" type="submit">Save reminders</button><button type="button" data-cancel>Cancel</button></div>
+        </form></details>`
+    }
+
+    function timeline({plan:p,days,list,c}){
+      const left=p?.by?p.noticeLeft:days
+      const title=!p?'Renewal date unknown':p.by?'Notice by '+stamp(p.by):(p.auto==='no'?'Term ends ':'Renewal on ')+stamp(p.date)
+      const note=!p?'Add the date from your contract.':p.by?count(p.notice)+' of notice for the '+stamp(p.date)+' renewal.':
+        p.auto==='no'?'Auto-renewal is off.':p.auto==='yes'?'Notice period unknown. Check your agreement.':'Auto-renewal unknown. Check your agreement.'
+      const status=!p?label('No date','grey'):left<0?label(count(-left)+' past'):left===0?label('Due today'):
+        left<=90?label(count(left)+' left'):count(left)+' left'
+      const track=p&&days>0&&left>=0&&p.by?`<div class="ct-rail" aria-hidden="true">
+        <i style="width:${100*left/days}%"></i></div><div class="ct-scale"><span>${stamp(today)}</span><span>${stamp(p.date)}</span></div>`:''
+      const watch=!sample&&list?`<a href="#watchlists" data-open-watch>Open watchlist →</a>`:
+        !sample&&c.watchRemoved?`<a href="${href('decide')}">Reconnect watchlist →</a>`:''
+      return `<section class="ct-window" aria-label="Contract calendar">
+        <div class="ct-line"><span class="ct-tag">${esc(name)}</span><span>${status}</span></div>
+        <h2>${title}</h2><p>${note}</p>${track}
+        ${watch?`<div class="ct-watch">${watch}${list?.paused?' · Alerts paused':''}</div>`:''}
+      </section>`
+    }
+
+    function reminders(m){
+      const p=m.plan
+      return `<section class="ct-reminders">
+        <h3>Reminders${p?.schedule.length?' before '+(p.basis==='notice'?'notice':'renewal'):''}</h3>
+        ${renewing&&p?.leads.length?`<p>${p.leads.join(', ')} days before ${stamp(p.target)}.</p>`:schedule(p,m.list?.paused)}
+        ${editor(m)}</section>`
+    }
+
+    function records({c}){
+      const item=e=>`<article class="ct-event"><time datetime="${esc(e.date)}">${stamp(e.date)}</time>
+        <h4>${esc(e.title)}</h4>${e.url?link(e.url,e.source):`<small>${esc(e.source)}</small>`}</article>`
+      return `<section class="ct-history"><div class="ct-line"><h3>${esc(name)} · ${sample?'Since May 3':'Supplier changes'}</h3>${sample?'':`<a href="#company/${encodeURIComponent(id)}">Company profile →</a>`}</div>
+        ${events.length?events.slice(0,2).map(item).join(''):'<p>No changes found in this snapshot. Coverage is partial.</p>'}
+        ${sample?`<p>${esc(change.then)}</p>`:''}
+        ${pro?`<p><strong>Selection reason</strong> · ${esc(c.rationale||'No reason recorded.')}</p>`:''}
+        ${events.length>2?`<details><summary>${events.length-2} more</summary>${events.slice(2).map(item).join('')}</details>`:''}
+        ${sample?'':`<small>30 days through ${stamp(D.date)} · Partial coverage</small>`}
+      </section>`
+    }
+
+    function questions(m){
+      const open=m.questions.filter(q=>!q.done).length
+      const status=q=>q.done?'Answered':!q.due?'Open':(q.due<today?'Overdue since ':'Due ')+stamp(q.due)
+      return `<section id="ct-questions"><div class="ct-line"><h3>Review questions</h3>${open?label(open+' open'):'All answered'}</div>
+        ${m.questions.map((q,i)=>`<details class="ct-task" data-question="${i}">
+          <summary>${esc(q.ask)}<small>${esc(q.owner||(q.suggested?'Suggested follow-up':'Unassigned'))} · ${status(q)}</small></summary>
+          <form><label>Responsible person or team<input name="owner" required maxlength="100" value="${esc(q.owner)}"></label>
+            <label>Answer or next step<textarea name="note" required maxlength="1200">${esc(q.answer)}</textarea></label>
+            <label>Status<select name="status">${opt('open','Open',q.done?'':'open')}${opt('answered','Answered',q.done?'answered':'')}</select></label>
+            <button type="submit">Save follow-up</button>
+          </form></details>`).join('')}
+      </section>`
+    }
+
+    function terms(m){
+      const {c,t,gap,fit}=m
+      if(!c.terms)return `<section class="ct-terms"><h3>Contract evidence</h3>
+        <p>This selection has no contract review yet.</p>
+        <a href="${href('decide')}">Compare terms in Decide →</a></section>`
+      const max=Math.max(c.need||0,t.days||0,1)
+      const bar=(text,n)=>`<div class="ct-measure"><span>${text}</span>
+        <div>${known(n)?`<i style="width:${100*n/max}%"></i>`:''}</div><b>${known(n)?count(n):'Unknown'}</b></div>`
+      return `<section class="ct-terms"><div class="ct-line"><h3>Time to migrate</h3>${gap===null||gap<0?label(fit):esc(fit)}</div>
+        ${bar('Required',c.need)}${bar('In draft',t.days)}
+        <p>${esc(t.exit||'Export rights unknown.')} ${esc(t.exitRef)}</p>
+        <details><summary>Other terms and original decision</summary>
+          ${[['Incident notice','incident'],['Deletion','deletion'],['Data use','data'],['Support','support']].map(([title,k])=>`<p><strong>${title}</strong> · ${esc(t[k]||'Unknown')} ${esc(t[k+'Ref'])}</p>`).join('')}
+          <p><strong>Selection reason</strong> · ${esc(c.rationale||'No reason recorded.')}</p>
+          <a href="${href('decide')}">Review the comparison →</a>
+        </details></section>`
+    }
+
+    function decision(m){
+      const {review,stale}=m
+      return `<section class="ct-outcome">
+        <h3>Renewal decision</h3>
+        ${events.length?`<p class="ct-latest"><strong>${stamp(events[0].date)}</strong> · ${esc(events[0].title)}</p>`:''}
+        ${stale?label('Review changed since this decision'):''}
+        ${review?`<p>${stale?'Previous decision':'Recorded'} · ${stamp(review.updated)} · ${esc(outcomes[review.decision])}</p>`:''}
+        <form id="ct-review">
+          <label>Outcome<select name="decision">${Object.entries(outcomes).map(([v,l])=>opt(v,l,review?.decision||'pending')).join('')}</select></label>
+          <label>Reason<textarea name="reason" required maxlength="1500" placeholder="What evidence or conditions support this choice?">${esc(review?.reason)}</textarea></label>
+          <div class="ct-actions"><button type="submit" class="ct-primary">${review?'Update decision':'Record decision'}</button>
+          <button type="button" data-download>Download brief</button></div>
+          <small>The brief includes saved entries only. Recording a decision sends no notice and changes no contract.</small>
+        </form>
+      </section>`
+    }
+
+    function brief(m){
+      const {plan:p,c,t,review,questions,fit,stale}=m
+      const lines=[name+' · Renewal review',sample?'Fictional exercise · '+stamp(today):'Private review · '+stamp(today),
+        'Selection reason · '+(c.rationale||'Unknown'),
+        'Renewal · '+stamp(p?.date),'Auto-renews · '+(p?.auto||'Unknown'),
+        'Notice by · '+(p?.auto==='no'?'Not applicable':stamp(p?.by)),
+        'Notice period · '+(known(p?.notice)?count(p.notice):'Unknown'),
+        'Reminders · '+(p?.schedule.map(r=>stamp(r.on)).join(', ')||'Off'),
+        '', 'Time to migrate · '+fit,
+        'Required · '+(known(c.need)?count(c.need):'Unknown'),'Draft · '+(known(t.days)?count(t.days):'Unknown')]
+      for(const k of ['exit','incident','deletion','data','support'])lines.push(k+' · '+(t[k]||'Unknown')+' '+(t[k+'Ref']||''))
+      lines.push('','Supplier changes')
+      if(sample)lines.push(change.then)
+      for(const event of events)lines.push([event.date,event.title,event.source,event.url].filter(Boolean).join(' · '))
+      if(!events.length)lines.push('No changes found in this snapshot. Coverage is partial.')
+      lines.push('','Review questions')
+      for(const q of questions)lines.push(q.ask,[q.owner||'Unassigned',q.due,q.done?'Answered':'Open',q.answer].filter(Boolean).join(' · '))
+      lines.push('',stale?'Previous decision · Review changed':'Renewal decision',review?[outcomes[review.decision],stamp(review.updated),review.reason].join(' · '):'Pending · No decision recorded.',
+        'This review does not send notice or change the contract.')
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}))
+      a.download='renewal-review.txt'
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+    }
+
+    function save(changes,focus){
+      // Saving one form must not discard a draft in another.
+      const drafts=[...host.querySelectorAll('form[data-dirty]')].map(form=>({
+        selector:form.id?'#'+form.id:`[data-question="${form.closest('details').dataset.question}"] form`,
+        fields:[...form.elements].map(f=>f.type==='checkbox'?f.checked:f.value),
+        open:form.closest('details')?.open
+      }))
+      const stored=j.save(changes)
+      draw(window.pulseSample?.enabled?'Saved in this example.':stored?'Saved in this browser.':'Saved for this session only.')
+      for(const draft of drafts){
+        const form=host.querySelector(draft.selector)
+        if(!form)continue
+        if(draft.open)form.closest('details').open=true
+        for(const [i,f] of [...form.elements].entries()){
+          if(!f.name)continue
+          if(f.type==='checkbox')f.checked=draft.fields[i]
+          else f.value=draft.fields[i]
+        }
+        form.dataset.dirty='true'
+        if(form.id==='ct-calendar')form.oninput({target:form.elements.confirm})
+      }
+      const target=host.querySelector(focus)
+      target?.focus({preventScroll:true})
+      target?.scrollIntoView({block:'nearest'})
+    }
+
+    function wireCalendar(){
+      const form=host.querySelector('#ct-calendar'),f=form.elements
+      function read(){
+        const hasNotice=f.auto.value==='yes'
+        f.notice.closest('label').hidden=!hasNotice
+        f.notice.disabled=!hasNotice
+        const notice=hasNotice&&f.notice.value!==''?Number(f.notice.value):null
+        f.basis.options[0].disabled=!known(notice)
+        if(!known(notice))f.basis.value='renewal'
+        return {renewal:f.renewal.value,auto:f.auto.value,notice,basis:f.basis.value,
+          leads:[...form.querySelectorAll('[name=lead]:checked')].map(x=>Number(x.value))}
+      }
+      function preview(){
+        const p=store.plan(f.renewal.value,read(),today)
+        form.querySelector('[data-preview]').innerHTML=(p?.by?'Notice by '+stamp(p.by):'')+schedule(p,model().list?.paused)
+      }
+      form.oninput=e=>{
+        form.dataset.dirty='true'
+        if(f.confirm&&e.target!==f.confirm)f.confirm.checked=false
+        if(e.target===f.notice&&f.notice.value!==''&&f.basis.options[0].disabled)f.basis.value='notice'
+        preview()
+      }
+      form.onsubmit=e=>{e.preventDefault();delete form.dataset.dirty;save(read(),'#ct-dates summary')}
+      form.querySelector('[data-cancel]').onclick=()=>{
+        form.reset()
+        delete form.dataset.dirty
+        preview()
+        form.closest('details').open=false
+        host.querySelector('#ct-dates summary').focus()
+      }
+      preview()
+    }
+
+    function monitor(m){
+      return `<div class="ct-grid ct-body ct-monitor">
+        <div>${records(m)}${pro?'':`<a href="${href(stage,true)}">Assign follow-up questions in Pro →</a>`}</div>
+        <div class="ct-side"><div class="ct-summary">${timeline(m)}${reminders(m)}</div>
+          <div class="ct-foot"><a class="ct-primary" href="${href('renew')}">Review renewal →</a>
+            ${pro?'<button type="button" data-download>Download brief</button>':''}</div>
+        </div>
+        ${pro?questions(m):''}
+      </div>`
+    }
+
+    function prepare({plan:p}){
+      const question=!p?'When does this agreement end?':
+        p.by&&p.noticeLeft<0?'What options remain after the notice deadline?':
+        p.by?'Who must receive notice by '+stamp(p.by)+'?':
+        p.auto==='no'?'Who will handle the end of the term?':'What notice does automatic renewal require?'
+      const next=p?.by&&p.noticeLeft>=0?'Confirm the recipient and delivery method. Keep proof of receipt.':
+        p?.auto==='no'?'Confirm access and export dates with the supplier.':'Check the signed agreement with your contract owner.'
+      return `<section class="ct-free"><h3>${question}</h3>
+        <p>${next}</p>
+        <button class="ct-primary" type="button" data-next-date>${p?'Set next renewal date':'Add renewal date'}</button>
+        <small>Update tracking and reminders only. This does not renew the agreement or send notice.</small>
+        <a href="${href(stage,true)}">Compare terms and decide in Pro →</a>
+      </section>`
+    }
+
+    function renew(m){
+      return `<div class="ct-grid ct-summary">${timeline(m)}${reminders(m)}</div>
+        <div class="ct-grid ct-body">
+          <div>${pro?terms(m):prepare(m)}</div>
+          <div>${pro?decision(m):records(m)}</div>
+        </div>
+        ${pro?`<div class="ct-followups">${questions(m)}</div>
+          <div class="ct-foot"><a href="${href('monitor')}">Review supplier changes →</a></div>`:''}`
+    }
+
+    function draw(message=''){
+      const m=model()
+      host.innerHTML=`<div class="ct"><div class="ct-feedback" role="status">${esc(message)}</div>
+        ${renewing?renew(m):monitor(m)}</div>`
+      wireCalendar()
+      const watchLink=host.querySelector('[data-open-watch]')
+      if(watchLink)watchLink.onclick=()=>store.select(m.list.id)
+      if(!pro){
+        if(renewing)host.querySelector('[data-next-date]').onclick=()=>{
+          host.querySelector('#ct-dates').open=true
+          host.querySelector('#ct-calendar [name=renewal]').focus()
+        }
+        return
+      }
+      for(const form of host.querySelectorAll('form:not(#ct-calendar)')){
+        form.oninput=e=>{form.dataset.dirty='true';e.target.setCustomValidity('')}
+        form.onsubmit=e=>{
+          e.preventDefault()
+          for(const input of form.querySelectorAll('input,textarea')){
+            if(input.value.trim())continue
+            input.setCustomValidity('Enter a value before saving.')
+            input.reportValidity()
+            return
+          }
+          delete form.dataset.dirty
+          const fields=Object.fromEntries(new FormData(form))
+          if(form.id==='ct-review'){
+            const renewalReview={...fields,updated:today,reviewKey:m.reviewKey}
+            save({renewalReview},'#ct-review [name=decision]')
+          }else{
+            const i=form.closest('[data-question]').dataset.question
+            const q=m.questions[i]
+            save({followups:{...m.c.followups,[q.key]:{...fields,updated:today}}},`[data-question="${i}"] summary`)
+          }
+        }
+      }
+      host.querySelector('[data-download]').onclick=()=>brief(m)
+    }
+    draw()
   }
 })()
 
@@ -5463,16 +6222,107 @@ Credit ${attribution}.
     </article>`
   }
 
+  const state=window.diligenceState
+  const saved=state.resume()
+  if(saved&&!saved.ids.includes('sample-a')){sample=false;selected=clean(saved.ids)}
+
+  function decision(host,api,journey){
+    const {esc,date,icon}=api
+    const {choice,suppliers,href,today}=journey
+    const watched=window.pulseWatch.active()
+    const data=new Map()
+    for(const s of suppliers){
+      const known=watched?.contracts[s.id]
+      const terms=choice?.id===s.id?choice:
+        sample?{renewal:'2027-09-30',notice:s.id==='sample-a'?90:30,auto:'yes'}:
+          {renewal:watched?.renewals[s.id]||'',auto:known?.auto||'unknown',notice:known?.notice}
+      data.set(s.id,{renewal:terms.renewal,auto:terms.auto,notice:terms.notice??null})
+    }
+    host.innerHTML=`<form class="dd-choice">
+      <fieldset><legend>Which supplier will you track?</legend>
+        <div class="dd-candidates" style="--dd-count:${suppliers.length}">${suppliers.map(s=>`<label data-dd-record="${s.id}">
+          <input type="radio" value="${s.id}" name="supplier" data-dd-free-choice="${s.id}" required ${s.id===choice?.id?'checked':''}>
+          <span><strong>${esc(s.name)}</strong><small>${sample?
+            `$${s.cash}M cash · $${s.debt}M debt due within a year`:s.revenue?esc(s.revenue.growth)+' revenue growth year over year':
+            s.funding?'Reported funding '+esc(s.funding.amount):'Financial position unknown'}</small></span>
+        </label>`).join('')}</div>
+      </fieldset>
+      <div class="dd-dates" hidden>
+        <label>Renewal date<input type="date" min="1000-01-01" max="9999-12-31" name="renewal" data-dd-free-renewal></label>
+        <label>Auto-renews?<select name="auto" data-dd-free-auto>
+          <option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option>
+        </select></label>
+        <label>Notice period in days<input type="number" min="0" max="9999" name="notice" placeholder="Unknown" data-dd-free-notice></label>
+        <p role="status" class="dd-notice"></p>
+      </div>
+      <div class="dd-progress">
+        <p>${sample?'Try the sample dates or change them to test a different deadline.':'This saves a separate watchlist for your selection. Leave unconfirmed dates blank.'}</p>
+        <button data-dd-free-confirm class="dd-advance" type="submit" disabled>${sample?'Start monitoring':'Save and monitor'} ${icon('arrow')}</button>
+      </div>
+    </form>
+    <div class="dd-preview-link"><a data-dd-cta href="${href('decide',true)}">Compare contract terms in Pro ${icon('next')}</a></div>`
+    const form=host.querySelector('form')
+    const {supplier,renewal,auto,notice}=form.elements
+    function update(){
+      const d=data.get(supplier.value)
+      if(!d)return
+      d.renewal=renewal.value
+      d.auto=auto.value
+      d.notice=auto.value==='yes'&&notice.value!==''?notice.valueAsNumber:null
+      if(auto.value!=='yes')notice.value=''
+      notice.disabled=auto.value!=='yes'
+      const plan=window.pulseWatch.plan(d.renewal,d,today)
+      const label=plan?.by?`Notice by ${date(plan.by)}. Check how the supplier accepts notice.`:
+        plan?.auto==='no'?'Auto-renewal is off. Confirm the term end date.':'Notice deadline unknown. You can add or update the terms later.'
+      form.querySelector('.dd-notice').textContent=label
+    }
+    function choose(){
+      const d=data.get(supplier.value)
+      if(!d)return
+      renewal.value=d.renewal||''
+      auto.value=d.auto||'unknown'
+      notice.value=d.notice??''
+      form.querySelector('.dd-dates').hidden=false
+      form.querySelector('[data-dd-free-confirm]').disabled=false
+      update()
+    }
+    form.addEventListener('input',e=>e.target.name==='supplier'?choose():update())
+    form.onsubmit=e=>{e.preventDefault();update();journey.choose(supplier.value,data.get(supplier.value))}
+    choose()
+  }
+
+  function requirements(j,api,draft,next){
+    const {esc,date}=api
+    const {need,tasks,terms}=draft
+    const missing= !Number.isInteger(need)||need<=0
+    const comparisons=j.suppliers.map(s=>{
+      const n=terms[s.id]?.days
+      const diff=!missing&&Number.isInteger(n)?n-need:null
+      return `<span><b>${esc(s.name)}</b> ${diff==null?'Unknown exit window':diff<0?(-diff)+' days short':diff===0?'Exact fit':diff+' days extra'}</span>`
+    })
+    return `<section class="dd-requirements">
+      <div class="dd-comparisons"><div><h2>${missing?'What exit window does your team need?':`Exit terms for a ${need}-day migration`}</h2>
+      <div>${comparisons.join('')}</div></div>${next}</div>
+      ${tasks.length?`<details class="room-detail"><summary>${tasks.length} review ${tasks.length===1?'question':'questions'}</summary>
+        ${tasks.map(t=>`<p><b>${esc(t.owner||'Unassigned')}</b>${t.due?' · '+date(t.due):''}<br>${esc(t.ask)}</p>`).join('')}</details>`:''}
+    </section>`
+  }
+
   window.diligencePage=(root,api,route)=>{
     const {esc,icon,date,coverage,panel}=api, overlay=window.pulseOverlay
     const [,tier,...parts]=route.split('/')
     const pro=tier==='pro'
-    const view=pro&&parts[0]==='brief'?'brief':pro&&parts[0]!=='evidence'?'contracts':'evidence'
+    const steps={shortlist:'Shortlist',decide:'Decide',monitor:'Monitor',renew:'Renew'}
+    const stage=Object.hasOwn(steps,parts[0])?parts[0]:parts[0]==='evidence'?'shortlist':pro?'decide':'shortlist'
+    const view=pro&&parts[0]==='brief'?'brief':'contracts'
     const ids=clean(parts)
     if(parts.includes('sample-a'))sample=true
     else if(ids.length){
       sample=false
       selected=ids.length===1?clean([...ids,...initial]).slice(0,2):ids
+    }else if(parts.includes('resume')){
+      const r=state.resume()
+      if(r){sample=r.ids.includes('sample-a');if(!sample)selected=clean(r.ids)}
     }
     const watched=clean(window.pulseWatch.active()?.ids||[])
     function choices(current) {
@@ -5487,54 +6337,78 @@ Credit ${attribution}.
         ${selected.length<4?`<label>＋ Add supplier<select data-dd-add aria-label="Add supplier"><option value="">Add supplier</option>${choices()}</select></label>`:''}
         </div>`
     }
+    function onFailure(continueHere){
+      const spot=root.querySelector('#dd-failure')
+      spot.innerHTML=overlay.render({...overlay.derive({stopped:true}),action:'Continue in this tab',command:'session',disabled:false})
+      const button=spot.querySelector('button')
+      if(api.drawer.open)api.drawer.close()
+      button.onclick=continueHere
+      button.focus()
+    }
     function paint(focus){
       const suppliers=sample?demo:selected.map(id=>companies.get(id))
-      const tabs=[['evidence','Evidence'],['contracts','Contracts'],['brief','Decision brief']]
-      const cta=`<aside class="dd-cta"><div><b>Contract comparison and decision brief</b>
-        <p>${sample?'Your team needs 45 days to move its logs and detection rules. Which offer covers the move?':'Compare contract terms and bring open questions to procurement.'}</p></div>
-        <a data-dd-cta href="#diligence/pro">Preview Pro ${icon('arrow')}</a></aside>`
-      root.innerHTML=`<div class="dd-page">
+      const j=state.open({suppliers,stage,pro,sample,onFailure})
+      const {href,choice}=j
+      const top=stage==='shortlist'
+      const context=sample?`Fictional review · ${date(j.today)}`:`Public records · ${date(D.date)}`
+      const caption=sample?'Use public suppliers':'Use fictional example'
+      const next=`<a data-dd-next class="dd-advance" href="${href('decide')}">${pro?'Review contract terms':'Choose a supplier'} ${icon('arrow')}</a>`
+      root.innerHTML=`<div class="dd-page dd-journey">
         <header class="dd-head">
           <div class="dd-top">
             <h1>Supplier due diligence</h1>
             <div class="dd-plan"><span>Plan preview</span>
               <nav aria-label="Plan preview">
-                <a data-dd-free href="#diligence/free" ${pro?'':'aria-current="page"'}>Free</a>
-                <a data-dd-pro href="#diligence/pro" ${pro?'aria-current="page"':''}>Pro · $20/mo</a>
+                <a data-dd-free href="${href(stage,false)}" ${pro?'':'aria-current="page"'}>Free</a>
+                <a data-dd-pro href="${href(stage,true)}" ${pro?'aria-current="page"':''}>Pro · $20/mo</a>
               </nav>
             </div>
           </div>
-          ${pro?`<nav class="dd-tabs" aria-label="Review steps">${tabs.map(([id,text])=>`<a data-dd-tab="${id}" href="#diligence/pro${id==='contracts'?'':'/'+id}" ${id===view?'aria-current="page"':''}>${text}</a>`).join('')}</nav>`:''}
+          <nav class="dd-tabs" aria-label="Supplier review stages">${Object.entries(steps).map(([key,title])=>
+            `<a data-dd-stage="${key}" href="${href(key)}" ${stage===key?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
           <div class="dd-tools">
-            ${sample?'<b>Fictional example</b>':coverage}
-            <div class="dd-toggle">
-              ${sample?'<button data-dd-public>Use public suppliers</button>':'<button data-dd-sample>Use fictional example</button>'}
-              ${watched.length>=2?`<button data-dd-watch>Use watchlist${window.pulseWatch.active().ids.length>4?' (first four)':''}</button>`:''}
-            </div>
+            <b>${context}</b>
+            ${sample?'':coverage}
+            ${top?`<div class="dd-toggle"><button ${sample?'data-dd-public':'data-dd-sample'}>${caption}</button>
+            ${watched.length>=2?`<button data-dd-watch>Use watchlist${window.pulseWatch.active().ids.length>4?' (first four)':''}</button>`:''}</div>`:''}
+            ${stage==='decide'&&pro?`<nav aria-label="Decision documents" class="dd-docs">
+              <a data-dd-tab="contracts" href="${href('decide')}" ${view==='contracts'?'aria-current="page"':''}>Contracts</a>
+              <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
+            </nav>`:''}
           </div>
-          ${sample?'':`<details class="dd-edit room-detail" ${focus?'open':''}>
+          ${sample||!top?'':`<details class="dd-edit room-detail" ${focus?'open':''}>
             <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
         </header>
-        ${view==='evidence'?`<div class="dd-evidence">
+        <div id="dd-failure" role="alert"></div>
+        <div id="dd-stage"></div>
+      </div>`
+      const host=root.querySelector('#dd-stage')
+      if(top) {
+        const draft=pro?window.termReview.read(suppliers.map(s=>s.id),j.choice):null
+        const need=pro?draft.need:45
+        host.innerHTML=`<div class="dd-evidence">
+          ${sample?`<p class="dd-scenario">Both products passed technical review. ${need>0?`Your team needs ${need} days to move its data.`:''}</p>`:''}
           ${overlay.render(overlay.derive({kind:'evidence',sample,suppliers}))}
+          ${pro?requirements(j,api,draft,next):''}
           ${sample?examples():`<div class="dd-section"><h2>Supplier evidence</h2><a href="#compare/${selected.join('/')}">Compare trends ${icon('next')}</a></div>
           <p class="dd-context">12 months through ${date(D.date)} · Each chart has its own scale.</p>
           <div class="dd-profiles" style="--dd-count:${selected.length}">${suppliers.map((c,i)=>profile(c,i,api)).join('')}</div>
           <p class="dd-context">Coverage varies by supplier. The snapshot does not include comparable cash balances, cash flows or debt maturities for public suppliers.</p>`}
-          ${pro?'<div class="dd-next"><a href="#diligence/pro">Review contracts →</a></div>':cta}
-        </div>`:'<div id="dd-terms"></div>'}
-      </div>`
-      if(view!=='evidence') window.termReview(root.querySelector('#dd-terms'),{
-        ...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor)
-      })
+          ${pro?'':`<div class="dd-progress"><a data-dd-cta href="${href('shortlist',true)}">Preview contract review in Pro ${icon('next')}</a>${next}</div>`}
+        </div>`
+      }else if(stage==='decide'){
+        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j})
+        else decision(host,api,j)
+      }else if(choice){
+        window.continuityPage(host,{...api,journey:j})
+      }else {
+        host.innerHTML=`<section class="dd-wait"><h2>Which supplier will you ${stage==='monitor'?'monitor':'review for renewal'}?</h2>
+          <p>Choose from ${esc(suppliers.map(s=>s.name).join(' or '))} to ${stage==='monitor'?'track changes':'check the notice deadline'}.</p>${next}</section>`
+      }
       if(focus)root.querySelector(focus)?.focus({preventScroll:true})
     }
-    // Keep private shortlist changes in memory. Remove stale ID paths on manual switches.
     function revise(focus){
-      if(ids.length||parts.includes('sample-a')) {
-        const path=pro?'pro'+(view==='contracts'?'':'/'+view):'free'
-        history.replaceState(null,'','#diligence/'+path)
-      }
+      if(ids.length||parts.includes('sample-a'))history.replaceState(null,'','#diligence/'+tier+'/shortlist')
       paint(focus)
     }
     root.addEventListener('click',e=>{
@@ -5975,6 +6849,7 @@ SOFTWARE.
   }
   function home(root) {
     const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
+    const review=window.diligenceState.resume()
     const firstAction=!watch.list && window.pulseReviews.firstVisit
     root.innerHTML=`<div class="hp-home arrival">
       <section class="hp-intro">
@@ -6013,7 +6888,9 @@ SOFTWARE.
             <div id="hp-vis"><div id="signal"></div></div>
             <span id="hp-chart-hint"></span>
           </section>
-          <div class="arrival-actions"><a href="#market">Explore market activity ${icon('next',15)}</a></div>
+          <div class="arrival-actions">
+            ${review?`<a href="#diligence/${review.pro?'pro':'free'}/monitor/resume">Resume supplier review ${icon('next',15)}</a>`:''}
+            <a href="#market">Explore market activity ${icon('next',15)}</a></div>
         </div>
       </div>
     </div>`

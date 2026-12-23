@@ -23,6 +23,23 @@ Both security monitoring products passed technical review. The team needs 45 day
 | Procurement | May 10 | Will A commit to at least 45 days of access, exportable rules and a deletion schedule? |
 | Legal and the CISO | May 12 | Which incident trigger meets our needs? Confirm notice recipients and delivery instructions in each draft. |
 
+## Follow the choice into renewal
+
+Try [Free](index.html#diligence/free/shortlist/sample-a) and [Pro](index.html#diligence/pro/shortlist/sample-a) in the local prototype. The plan switch keeps the shortlist and stage in view. A free choice can be monitored without opening Pro. Pro adds an editable contract comparison to the same review. Its $20 monthly price is a preview.
+
+| Stage | Free | Pro adds |
+|---|---|---|
+| Shortlist | Compare evidence for the two fictional suppliers or select two to four public suppliers. | See how much time each offer gives you to leave and who owns the unanswered questions. |
+| Decide | Choose a supplier and enter its renewal date and notice period. | Review the clauses, edit terms, record the reason for choosing a supplier and download a brief. |
+| Monitor | See changes and adjust reminders 30, 60 or 90 days before notice or renewal. | Revisit the original decision and assign or answer follow-up questions. |
+| Renew | Check the notice deadline and set the next term date. | Review the migration gap, record a decision and download the evidence behind it. |
+
+For the fictional example, choose Supplier A on May 3. Monitor advances to June 15. A June 8 letter replaces the April commitment on support. The notice deadline is July 2, only 17 days away. Check who owns escalations and whether to negotiate more than 15 days to migrate. Choosing Supplier B instead shows a June 8 financing update and an August 31 notice deadline. The example does not select a supplier on your behalf.
+
+For a public supplier, the underlying records still end on December 22, 2026. The calendar uses the local date or the labeled sample date. Choosing a public supplier creates a separate watchlist. Editing its dates in Watchlists changes the review calendar too. A Pro draft applies to monitoring when you confirm the choice. Revising the terms or follow-ups marks a previous renewal decision for review.
+
+Use only nonconfidential examples. Decisions and watchlists stay in the browser, apart from briefs you download. The returning-visit sample keeps edits in memory until replay or reload. The prototype checks a snapshot when opened. It sends no alerts or notices, changes no agreement and processes no payments.
+
 ## Pricing experiment
 
 Keep public facts, basic monitoring and renewal dates free. Test a $49 shortlist review first because purchases can be occasional. In a separate trial, offer frequent reviewers a $20 monthly plan for saved comparisons and ongoing monitoring. Keep the two offers separate so a buyer can’t get the same review for less by subscribing for a month. Track whether buyers share the brief with procurement and return for another decision.

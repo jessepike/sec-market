@@ -408,6 +408,7 @@ SOFTWARE.
   }
   function home(root) {
     const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
+    const review=window.diligenceState.resume()
     const firstAction=!watch.list && window.pulseReviews.firstVisit
     root.innerHTML=`<div class="hp-home arrival">
       <section class="hp-intro">
@@ -446,7 +447,9 @@ SOFTWARE.
             <div id="hp-vis"><div id="signal"></div></div>
             <span id="hp-chart-hint"></span>
           </section>
-          <div class="arrival-actions"><a href="#market">Explore market activity ${icon('next',15)}</a></div>
+          <div class="arrival-actions">
+            ${review?`<a href="#diligence/${review.pro?'pro':'free'}/monitor/resume">Resume supplier review ${icon('next',15)}</a>`:''}
+            <a href="#market">Explore market activity ${icon('next',15)}</a></div>
         </div>
       </div>
     </div>`

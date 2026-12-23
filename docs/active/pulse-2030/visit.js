@@ -40,6 +40,7 @@
       ${firstAction?since:watchLink}
       ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?upcoming.length+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
+      ${entry('diligence/free/shortlist','chart','Supplier due diligence','')}
       </div></details>
     </nav>`
   }

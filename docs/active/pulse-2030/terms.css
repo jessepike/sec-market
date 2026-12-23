@@ -48,6 +48,20 @@
 .tr-tasks>div:last-child {border-bottom:0}
 .tr-tasks span {color:var(--hp-sub);font-size:14px}
 .tr-tasks p,.tr-source p {margin:0}
+.tr-tasks strong small {display:block;color:var(--hp-sub);font-size:13px;font-weight:400}
+.tr-reason,.tr-choice-summary {background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tr-reason p,.tr-choice-summary p {margin:5px 0 0}
+.tr-choice-summary p:first-child {margin:0}
+.tr-choice-summary .ho-label {font-size:14px}
+.tr .tr-tools .tr-choose {color:var(--hp-blue);border-color:#9cbcea}
+.tr .tr-tools .tr-choose:disabled {color:var(--hp-sub);cursor:default;border-color:var(--line)}
+#tr-choice label {font-weight:600}
+#tr-choice .tr-choice-summary {margin:16px 0;background:var(--accent-soft,#f6f8fb)}
+#tr-choice select {min-height:44px}
+#tr-choice .tr-footer {position:static}
+#tr-choice .tr-footer button {min-height:44px}
+#tr-choice p {font-size:14px}
+#tr-choice>p {color:var(--hp-sub);margin:7px 0}
 .tr-source {grid-template-columns:20% 1fr}
 .tr-source:last-of-type,.tr-source:has(+.tr-visual) {margin-bottom:18px}
 .tr-form label,.tr-form output {display:block;min-width:0;font-size:14px;color:#324563;margin:8px 0;font-weight:500}
@@ -72,6 +86,9 @@
   .tr-visual h2,.tr h2 {font-size:19px}
   .tr-tools {gap:4px 10px;margin-bottom:8px;font-size:13px}
   .tr-tools>span {width:100%}
+  .tr .tr-tools:has(.tr-choose)>span {flex-basis:100%}
+  .tr .tr-tools .tr-options>div {left:0;right:auto}
+  .tr .tr-tools .tr-choose {margin-left:auto}
   .tr-bar {grid-template-columns:minmax(0,1fr) 98px;gap:6px 12px;padding:8px 0}
   .tr-track {grid-area:2/1;height:11px}
   .tr-gap {grid-area:2/2;font-size:13px}

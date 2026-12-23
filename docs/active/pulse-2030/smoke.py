@@ -716,6 +716,9 @@ def inspect_diligence(page, width):
     expect(main.locator('#tr-need')).to_have_count(0)
     check_width(page)
     main.locator('[data-dd-cta]').click()
+    expect(main.locator('[data-dd-stage="shortlist"]')).to_have_attribute('aria-current','page')
+    expect(main.locator('.dd-requirements')).to_contain_text('30 days short')
+    main.locator('[data-dd-next]').click()
     need = main.locator('#tr-need')
     expect(need).to_have_value('45')
     gap = main.locator('[data-tr-gap="sample-a"]')
@@ -763,11 +766,15 @@ def inspect_diligence(page, width):
     expect(main).not_to_contain_text(private_term)
 
     # The real catalog and fictional example must stay separate.
+    expect(main.locator('[data-dd-stage="decide"]')).to_have_attribute('aria-current','page')
+    main.locator('[data-dd-stage="shortlist"]').click()
     main.locator('[data-dd-public]').click()
     for company in ['crwd', 'panw', 'zscaler']:
         expect(main.locator(f'[data-dd-record="{company}"]').first).to_be_visible()
     check_width(page)
     main.locator('[data-dd-pro]').click()
+    expect(main.locator('.dd-requirements')).to_contain_text('Unknown exit window')
+    main.locator('[data-dd-next]').click()
     expect(main.locator('[data-tr-edit="crwd"]')).to_be_visible()
     expect(main.locator('[data-tr-edit="sample-a"]')).to_have_count(0)
     expect(main).not_to_contain_text(private_term)
@@ -780,6 +787,8 @@ def inspect_diligence(page, width):
     for company in ['okta', 'zscaler', '7ai']:
         expect(main.locator(f'[data-dd-record="{company}"]').first).to_be_visible()
     main.locator('[data-dd-pro]').click()
+    expect(main.locator('.dd-requirements')).to_contain_text('Unknown exit window')
+    main.locator('[data-dd-next]').click()
     main.locator('[data-tr-edit="7ai"]').click()
     expect(editor.locator('[name="days"]')).to_have_value('')
     expect(editor.locator('[name="exit"]')).to_have_value('')

@@ -27,9 +27,9 @@
     }
   }
   const tasks=[
-    {owner:'Adviser and Finance',due:'2027-05-07',ask:'Can B document committed financing for the debt coming due?'},
-    {owner:'Procurement',due:'2027-05-10',ask:'Will A provide access for the full migration, let us export rules and confirm a deletion schedule?'},
-    {owner:'Legal and the CISO',due:'2027-05-12',ask:'Which incident trigger meets our needs? Confirm how and where to send renewal notices.'}
+    {supplier:'sample-b',owner:'Adviser and Finance',due:'2027-05-07',ask:'Can B document committed financing for the debt coming due?'},
+    {supplier:'sample-a',owner:'Procurement',due:'2027-05-10',ask:'Will A provide access for the full migration, let us export rules and confirm a deletion schedule?'},
+    {supplier:'',owner:'Legal and the CISO',due:'2027-05-12',ask:'Which incident trigger meets our needs? Confirm how and where to send renewal notices.'}
   ]
   const topics=[
     ['exit','Exit and portability'],['renewal','Auto-renewal'],['incident','Incident notice'],
@@ -51,11 +51,38 @@
         (r.need===null||valid(r.need))&&Array.isArray(r.tasks)&&r.tasks.every(t=>typeof t?.ask==='string')):[]
     }catch{return []}
   }
-  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[]})=>{
+  function freshReview(ids){
+    const sample=listKey(ids)===listKey(sampleIDs)
+    return {ids:ids.slice(),need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])}
+  }
+  const datesDiffer=(a,b)=>(a.renewal||'')!==(b.renewal||'') ||
+    (a.auto||'unknown')!==(b.auto||'unknown') || (a.notice??null)!==(b.notice??null)
+  function withTrackedDates(draft,choice){
+    const current=draft.terms[choice?.id]
+    if(!current || current.renewalEdited || !datesDiffer(choice,current))return draft
+    // A tracked date is useful context but never evidence of a contract clause.
+    Object.assign(current,{renewal:choice.renewal||'',auto:choice.auto||'unknown',
+      notice:choice.notice??null,renewalRef:'Tracked dates · Confirm against the contract',renewalQuote:''})
+    return draft
+  }
+  // The editor owns its draft. Monitoring only receives a snapshot after the reader chooses.
+  function readReview(ids,choice){
+    const scope=listKey(ids)
+    if(sessions.has(scope))return withTrackedDates(copy(sessions.get(scope)),choice)
+    const saved=library().find(r=>listKey(r.ids)===scope)
+    if(choice?.terms && ids.includes(choice.id) && ids.every(id=>choice.terms[id]) &&
+       (!saved || choice.reviewedAt>(saved.savedAt||0))){
+      return withTrackedDates(copy({ids,need:choice.need??null,terms:choice.terms,tasks:choice.tasks||[]}),choice)
+    }
+    return withTrackedDates(saved||freshReview(ids),choice)
+  }
+  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey})=>{
     const ids=suppliers.map(c=>c.id), scope=listKey(ids), brief=view==='brief'
-    const fresh=()=>({ids,need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])})
+    const fresh=()=>freshReview(ids)
     const saved=()=>library().find(r=>listKey(r.ids)===scope)
-    let state=sessions.get(scope)||saved()||fresh()
+    const choice=journey?.choice
+    const chosen=suppliers.find(c=>c.id===choice?.id)
+    let state=readReview(ids,choice)
     const remember=()=>sessions.set(scope,state)
     remember()
     const t=id=>state.terms[id]
@@ -106,10 +133,12 @@
         </div></div>
         <p class="tr-note">Verify calendar days and delivery rules against the contract. A missing reference leaves a term unconfirmed.</p>`
     }
+    const taskScope=task=>suppliers.find(c=>c.id===task.supplier)?.name||'All suppliers'
     function briefBody(){
       return `<div class="tr-heading"><h2>Decision brief</h2>${action('download','Download Markdown ↓','tr-primary')}</div>
+        ${chosen?`<div class="tr-reason"><strong>Monitoring ${esc(chosen.name)}</strong><p>${esc(choice.rationale||'No reason recorded.')}</p></div>`:'<p>No supplier selected for monitoring.</p>'}
         <div class="tr-heading"><h3>Questions to resolve</h3>${action('actions',state.tasks.length?'Edit follow-ups':'Add follow-ups')}</div>
-        <div class="tr-tasks">${state.tasks.map(task=>`<div><strong>${esc(task.owner||'Unassigned')}</strong><span>${task.due?date(task.due):'Date open'}</span><p>${esc(task.ask)}</p></div>`).join('')||'<p>Assign a question to a reviewer before negotiations.</p>'}</div>
+        <div class="tr-tasks">${state.tasks.map(task=>`<div><strong>${esc(task.owner||'Unassigned')}<small>${esc(taskScope(task))}</small></strong><span>${task.due?date(task.due):'Date open'}</span><p>${esc(task.ask)}</p></div>`).join('')||'<p>Assign a question to a reviewer before negotiations.</p>'}</div>
         <h3>Supplier evidence</h3>
         ${suppliers.map((c,i)=>`<div class="tr-source">${label(c,i)}<div>${evidence.filter(e=>e.id===c.id).map(e=>`<p>${esc(e.text)} ${e.url?link(e.url,'Source'):''}</p>`).join('')||'No evidence available.'}</div></div>`).join('')}`
     }
@@ -127,18 +156,19 @@
           <span class="tr-hint">Confirm which data and settings you can export during the access period.</span>
         </div>
         <div class="tr-tools">
-          <span>${intro}</span>
+          <span>${chosen?'Monitoring '+esc(chosen.name):state.tasks.length+' follow-up question'+(state.tasks.length===1?'':'s')}</span>
           <details class="tr-options room-detail">
             <summary>Drafts</summary><div>
             ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
             ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
             </div>
           </details>
-          ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
+          ${action('save',saveFailed?'Retry save':has?'Update draft':'Save draft')}
+          ${journey?`<button type="button" class="tr-btn tr-primary tr-choose" data-tr-decide ${saveFailed?'disabled':''}>${chosen?'Review decision':'Choose supplier'} →</button>`:''}
         </div>
         ${matrix()}
         <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay ${savedWhere}. No files are uploaded.</span>
-        <a href="#diligence/pro${brief?'':'/brief'}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
+        <a href="${journey?journey.href(brief?'decide':'brief'):'#diligence/pro'+(brief?'':'/brief')}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
       </section>`
       const grid=host.querySelector('.tr-grid'), hint=host.querySelector('.tr-swipe')
       if(hint){
@@ -158,6 +188,55 @@
     }
     const field=(name,title,v,type='text')=>`<label>${title}<input name="${name}" type="${type}" value="${esc(v??'')}" ${type==='number'?'min="0" max="9999" step="1"':type==='date'?'min="1000-01-01" max="9999-12-31"':'maxlength="350"'}></label>`
     const cancel=action('cancel','Cancel','tr-link')
+    function chooseSupplier(){
+      panel('Supplier decision',`<form class="tr-form" id="tr-choice">
+        <h2>Which supplier will you monitor?</h2>
+        <label>Supplier<select name="supplier" required>
+          <option value="">Choose a supplier</option>
+          ${suppliers.map(c=>`<option value="${esc(c.id)}" ${c===chosen?'selected':''}>${esc(c.name)}</option>`).join('')}
+        </select></label>
+        <div class="tr-choice-summary" aria-live="polite"></div>
+        <label>Reason for this choice (optional)<textarea name="rationale" maxlength="1000" placeholder="What should your team revisit before renewal?"></textarea></label>
+        <p>Save this review for monitoring. No agreement is signed or sent.</p>
+        <p>Use nonconfidential examples. This decision stays ${savedWhere}.</p>
+        <div class="tr-footer"><button type="submit" class="tr-btn tr-primary">Save and monitor →</button>${cancel}</div></form>`)
+      const form=drawer.querySelector('#tr-choice'), {supplier,rationale}=form.elements
+      const notes=new Map(chosen?[[chosen.id,choice.rationale||'']]:[])
+      rationale.oninput=()=>notes.set(supplier.value,rationale.value)
+      const preview=()=>{
+        const id=supplier.value, row=review.rows.find(r=>r.id===id)
+        const box=form.querySelector('.tr-choice-summary')
+        rationale.value=notes.get(id)||''
+        rationale.disabled=!row
+        box.hidden=!row
+        if(!row)return
+        const n=state.tasks.filter(task=>!task.supplier||task.supplier===id).length
+        const draft=t(id)
+        const conflict=id===choice?.id && datesDiffer(choice,draft)
+        const dates=conflict?`<label>Dates to monitor<select name="dates">
+          <option value="current">Keep tracked dates</option>
+          <option value="draft">Use draft terms</option>
+        </select></label><p>Tracked · ${esc(summary(choice,'renewal')||'Unknown')}</p>`:''
+        box.innerHTML=`<p>${overlay.label({state:row.state,label:'Exit window · '+row.delta})}</p>
+          ${dates}<p>${conflict?'Draft · ':''}${esc(summary(draft,'renewal')||'Renewal date unknown.')}</p>
+          <p>${n} follow-up question${n===1?'':'s'} for ${esc(row.name)}.</p>`
+      }
+      supplier.onchange=preview
+      preview()
+      form.querySelector('[data-tr-cancel]').onclick=()=>drawer.close()
+      form.onsubmit=e=>{
+        e.preventDefault()
+        const id=supplier.value
+        if(!ids.includes(id))return
+        const snapshot=copy({...state,...t(id),choice:id,rationale:rationale.value.trim(),reviewedAt:Date.now()})
+        if(form.elements.dates?.value==='current'){
+          for(const k of ['renewal','auto','notice'])snapshot[k]=choice[k]
+        }
+        drawer.close()
+        journey.choose(id,snapshot)
+      }
+      supplier.focus()
+    }
     function edit(c){
       const id=c.id, v=t(id), list=sample?null:window.pulseWatch.active()
       const watchDate=list?.renewals[id]
@@ -205,6 +284,7 @@
             const field=k+suffix
             if(next[field]===example[id][field])next[field]=''
           }
+          if(k==='renewal' && changed && next.renewalRef===v.renewalRef && v.renewalRef==='Tracked dates · Confirm against the contract')next.renewalRef=''
           next[k+'Edited']=v[k+'Edited']||changed||[k+'Ref',k+'Quote'].some(key=>next[key]!== (v[key]||''))
         }
         state.terms[id]=next
@@ -220,6 +300,7 @@
         <div class="tr-footer"><button type="submit" class="tr-btn tr-primary">Apply follow-ups</button>${cancel}</div></form>`)
       const form=drawer.querySelector('#tr-followups'), rows=form.querySelector('.tr-fields')
       const add=task=>rows.insertAdjacentHTML('beforeend',`<fieldset><legend>Follow-up ${rows.children.length+1}</legend>
+          <label>Applies to<select name="supplier"><option value="">All suppliers</option>${suppliers.map(c=>`<option value="${esc(c.id)}" ${task.supplier===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
           <label>Question<textarea name="ask" maxlength="800">${esc(task.ask||'')}</textarea></label>
           <div class="tr-pair">${field('owner','Owner',task.owner)}${field('due','Due date',task.due,'date')}</div></fieldset>`)
       ;(state.tasks.length?state.tasks:[{}]).forEach(add)
@@ -229,7 +310,7 @@
         e.preventDefault()
         state.tasks=[...rows.children].map(f=>Object.fromEntries([...f.elements].map(i=>[i.name,i.value.trim()]))).filter(t=>t.ask)
         drawer.close()
-        draw('Follow-ups updated in this draft.')
+        draw(chosen?'Draft updated. Review the decision to update monitoring.':'Follow-ups updated in this draft.')
       }
     }
     function write(records){
@@ -265,8 +346,8 @@
     }
     function download(){
       const md=v=>String(v??'').replace(/\s+/g,' ').replace(/[\\\x60*_{}\[\]()<>#+!|]/g,'\\$&')
-      const lines=['# Supplier decision brief','',intro,'',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
-      for(const task of state.tasks)lines.push(`- ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
+      const lines=['# Supplier decision brief','',intro,'',chosen?'Monitoring '+md(chosen.name)+'. '+md(choice.rationale||'No reason recorded.'):'No supplier selected for monitoring.','',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
+      for(const task of state.tasks)lines.push(`- ${md(taskScope(task))} · ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
       if(!state.tasks.length)lines.push('No questions entered.')
       for(const c of suppliers){
         const v=t(c.id)
@@ -287,21 +368,23 @@
       const b=e.target.closest('button')
       if(!b)return
       const has=k=>b.hasAttribute('data-tr-'+k)
-      if((has('save')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
+      if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
       if(b.dataset.ho==='target')host.querySelector('#tr-need').focus()
       else if(b.dataset.ho==='exit')edit(suppliers.find(c=>c.id===review.id))
       else if(b.dataset.ho==='matrix')host.querySelector('.tr-grid').focus()
       else if(has('edit'))edit(suppliers.find(c=>c.id===b.dataset.trEdit))
       else if(has('actions'))editTasks()
+      else if(has('decide')&&!saveFailed)chooseSupplier()
       else if(has('download')||b.dataset.ho==='download')download()
       else if(has('saved'))shelf()
       else if(has('reset')){state=fresh();remember();draw('Draft reset. Saved reviews are unchanged.')}
       else if(has('save')){
-        const r={...state,savedOn:window.pulseSample?.enabled?date(window.pulseSample.today):new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
+        const r={...state,savedAt:Date.now(),savedOn:window.pulseSample?.enabled?date(window.pulseSample.today):new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
         saveFailed=!write([r,...library().filter(item=>listKey(item.ids)!==scope)])
         draw(saveFailed?'Could not save. Download the brief to keep a copy.':window.pulseSample?.enabled?'Review saved until replay or reload.':'Review saved in this browser only.')
       }
     }
-    draw(saved()?'A saved review is available in this browser.':'')
+    draw(saved()?'A saved draft is available '+savedWhere+'.':'')
   }
+  window.termReview.read=readReview
 })()
