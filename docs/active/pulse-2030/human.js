@@ -45,6 +45,7 @@ SOFTWARE.
 */
 ;(() => {
   'use strict'
+  const demo=window.pulseSample?.enabled
   const app = document.getElementById('app')
   const drawer = document.getElementById('drawer')
   const byId = id => document.getElementById(id)
@@ -121,14 +122,20 @@ SOFTWARE.
   }
   let question='', selection=match(''), selectedDay='', pulseView='wave'
   const concerns=(event,c)=>event.items.some(i=>i.company===c.id)||event.company===c.id||has(normalize(event.title),normalize(c.name))
+  // The listing, daily plot and selection sent to the agent share this scope.
+  let showMarket=false
   function scope() {
     const {people,domain,group,unknown}=selection
-    const base=unknown?[]:D.feed.filter(e=>(!people.length||people.some(c=>concerns(e,c)))
+    const list=window.pulseWatch.active()
+    const recent=list?window.pulseReviews.changes(list):[]
+    const scoped=recent.length>0 && !showMarket && !question
+    const feed=scoped?recent:D.feed
+    const base=unknown?[]:feed.filter(e=>(!people.length||people.some(c=>concerns(e,c)))
       &&(!domain||D.companies.some(c=>c.domains.includes(domain.id)&&concerns(e,c))))
     const plot=base.filter(e=>!group||e.group===group)
     const events=plot.filter(e=>!selectedDay||e.date===selectedDay)
-    const label=[unknown?'No match':'', people.map(c=>c.name).join(', '),domain?.name,labels[group],selectedDay?date(selectedDay):'Last 30 days'].filter(Boolean).join(' · ')
-    return {base,plot,events,label}
+    const label=[unknown?'No match':'', people.map(c=>c.name).join(', '),domain?.name,labels[group],selectedDay?date(selectedDay):scoped?'New records':'Last 30 days'].filter(Boolean).join(' · ')
+    return {base,plot,events,label,scoped,canSwitch:recent.length>0}
   }
   function comparison(people) {
     if (!people.length) return ''
@@ -209,13 +216,16 @@ SOFTWARE.
   let showAll=false
   function syncReset() {
     if(!byId('hp-reset-view')) return
-    const active=question||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
+    const active=(showMarket&&!byId('hp-feed-scope').hidden)||question||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
     byId('hp-reset-view').hidden=!active
     byId('arrival-body').classList.toggle('filtered',!!(question||selectedDay||selection.group||selection.people.length||selection.domain))
   }
   function update() {
     const {people,domain,group,unknown}=selection
-    const {base,events,plot}=scope()
+    const {base,events,plot,scoped,canSwitch}=scope()
+    const picker=byId('hp-feed-scope')
+    picker.hidden=!canSwitch
+    for(const btn of picker.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(scoped===(btn.dataset.feed==='new')))
     const caption=[people.map(c=>c.name).join(', '),domain?.name,labels[group]].filter(Boolean).join(' · ')
     byId('hp-answer').innerHTML=unknown?
       `<p>No match for “${esc(question)}”. Try a company name, a market domain or an event type.</p>`:
@@ -237,8 +247,9 @@ SOFTWARE.
     byId('hp-chart-hint').textContent=!plot.length?'':pulseView==='wave'
       ?'Select a day to filter the list.'
       :'Select a type to filter or a day to see its changes.'
-    byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} in 30 days`
-    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Market · last 30 days'
+    byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} ${scoped?'since last visit':'in 30 days'}`
+    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':scoped?'New watchlist changes':'Market · last 30 days'
+    byId('hp-results-title').classList.toggle('hp-sr',canSwitch&&!selectedDay)
     byId('hp-all').hidden=!selectedDay
     byId('type').innerHTML=`<option value="">All event types (${base.length})</option>`+D.groups.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.label)} (${base.filter(e=>e.group===g.id).length})</option>`).join('')
     byId('hp-type-label').textContent=(categories[group]||'All types')+' ('+plot.length+')'
@@ -251,7 +262,7 @@ SOFTWARE.
     byId('events').innerHTML=events.map((e,i)=>row(e,i>=limit&&compact)).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
     byId('hp-status').textContent=`${events.length} matching changes. ${caption}`
     const host=byId('signal')
-    if(plot.length&&pulseView==='wave')window.drawPulse(host,plot,selectedDay,chooseDay)
+    if(plot.length&&pulseView==='wave')window.drawPulse(host,plot,selectedDay,chooseDay,scoped?window.pulseReviews.previousThrough:null)
     else {
       host._pulseCleanup?.()
       if(plot.length)byType(host,base,plot)
@@ -269,6 +280,7 @@ SOFTWARE.
     if(byId('hp-search').open)byId('hp-search').close()
     showAll=false
     question=text.trim()
+    if(question)showMarket=true
     selection=match(question,c)
     selectedDay=''
     if(!byId('hp-results-title')) {location.hash='#home';return}
@@ -350,7 +362,8 @@ SOFTWARE.
         '<p>Choose suppliers to track their changes, set alerts and add renewal dates.</p>'}
       <div id="settings-actions"></div>
       ${action('new','Create watchlist')}
-      <p>${store.persistent()?'Your watchlists stay in this browser.':'Storage unavailable. Changes last only until you reload.'}</p>
+      ${demo?'':'<a class="sample-entry" href="?sample=1#home">Try a returning visit <span>Sample watchlist →</span></a>'}
+      <p>${demo?'Sample edits reset on replay or reload.':store.persistent()?'Your watchlists stay in this browser.':'Storage unavailable. Changes last only until you reload.'}</p>
     </div>`
     const picker=byId('settings-list')
     const selectedList=()=>picker?lists.find(l=>l.id===picker.value):selected
@@ -403,13 +416,21 @@ SOFTWARE.
           <div class="hp-context">Through ${date(D.date)} ${coverage}</div>
         </div>${window.pulseReviews.shortcuts(icon,watch,firstAction,watchLink(watch),esc)}</div>
         ${watch.card?overlay.render(watch.card):''}
+        ${watch.list&&(watch.pending||watch.upcoming.length)?`<nav class="arrival-follow" aria-label="Watchlist activity">
+          ${watch.pending&&watch.card?.href!=='#watchlists/alerts'?`<a href="#watchlists/alerts">${icon('bell',18)} ${watch.pending} unread ${watch.pending===1?'alert':'alerts'} ${icon('next',14)}</a>`:''}
+          ${watch.upcoming.length?`<a href="#watchlists/renewals">${watch.upcoming.length} ${watch.upcoming.length===1?'renewal':'renewals'} in 90 days ${icon('next',14)}</a>`:''}
+        </nav>`:''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
         <span id="hp-status" role="status" class="hp-sr"></span>
       </section>
       <div id="arrival-body">
         <section class="arrival-list" aria-labelledby="hp-results-title">
-          <div id="hp-event-head"><h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
+          <div id="hp-event-head">
+          <div id="hp-feed-scope" role="group" aria-label="Changes to display" hidden>
+            <button data-feed="new">New for you</button><button data-feed="market">Full market</button>
+          </div>
+          <h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
           <label class="hp-types">${icon('filter')}<span id="hp-type-label" aria-hidden="true"></span><select id="type" aria-label="Filter by event type"></select></label></div>
           <div id="events"></div>
           <button id="arrival-more" aria-controls="events"></button>
@@ -445,7 +466,12 @@ SOFTWARE.
       update()
       if(pulseView==='types') byId('arrival-chart').scrollIntoView({block:'start'})
     }
+    for(const btn of root.querySelectorAll('[data-feed]'))btn.onclick=()=>{
+      showMarket=btn.dataset.feed==='market'
+      submit('')
+    }
     byId('hp-reset-view').onclick=()=>{
+      showMarket=false
       pulseView='wave'
       submit('')
       root.focus({preventScroll:true})
@@ -732,10 +758,20 @@ SOFTWARE.
       <a href="#agents" class="hp-agent" title="For agents" aria-label="For agents" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}<span>For agents</span></a>
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
+    ${demo?`<aside class="sample-bar" aria-label="Sample visit"><div>
+      <strong>Sample visit · ${date(D.date)}</strong>
+      <span>Fictional watchlist and contract dates. Reload to reset.</span>
+      <button id="sample-replay">${icon('reset',16)}Replay</button>
+      <a href="${esc(location.pathname)}#home" id="sample-exit" aria-label="Exit sample">Exit ${icon('close',15)}</a>
+    </div></aside>`:''}
     ${searchBox()}
     <dialog id="hp-settings" class="hp-drawer" aria-labelledby="settings-title"></dialog>
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
+    if(demo)byId('sample-replay').onclick=()=>{
+      history.replaceState(null,'','#home')
+      location.reload()
+    }
     placeBrief()
     wireInput()
     const settings=pendingSettings

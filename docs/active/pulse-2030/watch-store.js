@@ -12,6 +12,7 @@
   const validDate = d => typeof d === 'string' && /^[1-9]\d{3}-\d\d-\d\d$/.test(d)
     && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
   const localDay = () => {
+    if(window.pulseSample?.enabled)return window.pulseSample.today;
     const now = new Date();
     return new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())).toISOString().slice(0,10);
   };
@@ -62,7 +63,7 @@
   };
   let lists = [], selected = null, storage = null;
   try {
-    storage = window.localStorage;
+    storage = window.pulseSample?.storage || window.localStorage;
     const raw = JSON.parse(storage.getItem(key) || 'null');
     if (raw && Array.isArray(raw.lists)) {
       const seen = new Set();

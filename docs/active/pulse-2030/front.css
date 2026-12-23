@@ -232,3 +232,43 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
 .arrival .rv-links>a.hp-watch {font-weight:600}
 .profile-note {display:block;color:var(--hp-sub);font-size:13px;line-height:1.5;margin:10px 0}
 .xp.pf-company .profile-tools .pf-company-foot {margin:0 0 10px}
+
+/* A replay keeps the simulated calendar visible in every room. */
+.sample-bar {background:#eaf0fb;border-bottom:1px solid #d5dfef;color:var(--ink-2)}
+.sample-bar>div,.sample-bar button,.sample-bar a,.arrival-follow,.arrival-follow a {display:flex;align-items:center;gap:6px}
+.sample-bar>div {width:var(--hp-wide);margin:auto;gap:16px;font:400 14px/1.35 var(--font)}
+.sample-bar button,.sample-bar a,.arrival-follow a {background:none;border:none;min-height:40px;min-width:44px;justify-content:center;font:600 14px/1.35 var(--font);color:var(--hp-blue);padding:0;text-decoration:none;cursor:pointer}
+.sample-bar button {margin-left:auto}
+.sample-bar :is(a,button):hover {text-decoration:underline}
+.sample-bar+.hp-drawer~#page .arrival .hp-intro {padding-top:22px}
+.arrival-follow {flex-wrap:wrap;gap:0 24px}
+.arrival-follow:not(:empty) {margin:6px 0 -6px}
+.arrival-follow:empty {display:none}
+#hp-settings .sample-entry span {color:var(--hp-blue);font-size:14px}
+@media(max-width:900px){
+  .sample-bar>div {display:grid;grid-template-columns:1fr auto auto;gap:0 16px;padding:6px 0;font-size:13px}
+  .sample-bar span {grid-row:2;grid-column:1/-1;padding-bottom:4px}
+  .sample-bar :is(a,button),.arrival-follow a {min-height:44px}
+}
+@media(max-width:630px){
+  .sample-bar>div {gap:0 8px;padding-top:0}
+  .sample-bar :is(a,button),.arrival-follow a {font-size:13px;gap:3px}
+  .sample-bar span {font-size:12px}
+  .sample-bar+.hp-drawer~#page .arrival .hp-intro {padding-top:15px}
+  .arrival-follow {justify-content:space-between;gap:0 5px}
+}
+@media(max-width:360px){
+  .sample-bar :is(a,button) svg,.arrival-follow a svg {display:none}
+}
+
+#hp-feed-scope {display:inline-flex;border:1px solid var(--ho-edge);border-radius:11px;background:#e9eff8;padding:3px;gap:2px}
+#hp-feed-scope button {font:600 15px/1.2 var(--font);color:var(--ink-2);padding:0 13px;min-height:34px;border-radius:8px}
+#hp-feed-scope button[aria-pressed=true] {color:var(--hp-blue);background:white;box-shadow:var(--ho-rest)}
+#hp-feed-scope button:hover {text-decoration:underline}
+@media(max-width:630px){
+  #hp-feed-scope {padding:1px}
+  #hp-feed-scope button {min-height:44px;font-size:13px;padding:0 10px}
+}
+@media(max-width:360px){
+  #hp-feed-scope button {padding:0 5px}
+}

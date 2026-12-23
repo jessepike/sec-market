@@ -12,7 +12,7 @@
   }
   const px = x => x+'px'
   const companyNames = new Map(D.companies.map(c=>[c.id,c.name]))
-  const dates = Array.from({length:30},(_,i) => new Date(Date.parse(D.date)-(29-i)*86400000).toISOString().slice(0,10))
+  const month = Array.from({length:30},(_,i) => new Date(Date.parse(D.date)-(29-i)*86400000).toISOString().slice(0,10))
 
   // A spine interpolates the tops of neighboring peaks, with a trough after
   // a gap in activity. Each thread shifts slightly as the surface approaches.
@@ -77,7 +77,10 @@
     ctx.restore()
   }
 
-  window.drawPulse = (host,events,selected,onSelectDate) => {
+  window.drawPulse = (host,events,selected,onSelectDate,from) => {
+    // Keep backfilled records in view, even if their event date predates the visit.
+    const start=from && [from,...events.map(e=>e.date)].sort()[0]
+    const dates=start?month.slice(Math.min(23, Math.max(0,month.indexOf(start)))):month
     host._pulseCleanup?.()
     const focusISO = host.contains(document.activeElement) && document.activeElement.dataset.day
     host.replaceChildren()
@@ -156,7 +159,7 @@
       const ratio=Math.min(devicePixelRatio||1,3)
       canvas.width=w*ratio; canvas.height=h*ratio; ctx.scale(ratio,ratio)
       const inset=Math.max(22,w*.034)
-      const day=(w-2*inset)/29, base=h-49, axis=h-32
+      const day=(w-2*inset)/(dates.length-1), base=h-49, axis=h-32
       const unit=(base-47)/Math.max(2,...peaks.map(p=>p.n))
       const busy=[]
       const collision=(x,y,ww,hh)=>busy.some(([a,b,c,d])=>x<a+c+4&&x+ww+4>a&&y<b+d+3&&y+hh+3>b)
@@ -181,7 +184,7 @@
         const crowded=day<44 && sibling
         const dx=crowded ? (p.i-(lo+hi)/2)*(44-day) : 0
         const bx=p.x+dx, by=p.y-(crowded?9:0)
-        const ink=p.i<8?'#0764b6':p.i<15?'#204fca':'#6634bc'
+        const ink=p.i<dates.length*.26?'#0764b6':p.i<dates.length*.5?'#204fca':'#6634bc'
         ctx.strokeStyle='#27349666';ctx.setLineDash([2,3])
         ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,axis-8);ctx.stroke();ctx.setLineDash([])
         if(crowded){
@@ -214,7 +217,9 @@
         label.hidden=!fits
       }
       for(const el of plot.querySelectorAll('.mp-tick'))el.remove()
-      for(const i of w<450?[0,10,19,29]:w<680?[0,7,14,21,29]:[0,5,10,15,20,25,29]){
+      const intervals=w<450?3:w<680?4:6
+      for(let tick=0;tick<=intervals;tick++){
+        const i=Math.round(tick*(dates.length-1)/intervals)
         const el=make(plot,'span','mp-tick',time(days[i].date))
         el.style.left=px(clamp(days[i].x-el.offsetWidth/2,0,w-el.offsetWidth))
       }

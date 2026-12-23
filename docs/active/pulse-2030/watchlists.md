@@ -2,6 +2,16 @@
 
 A security leader can follow suppliers involved in a renewal. An advisor can keep a separate list for a different conversation. This local prototype uses the December 22, 2026 snapshot. It does not fetch new events or send notifications.
 
+## Return to a sample watchlist
+
+Open [the returning visit](index.html?sample=1#home) or choose **Try a returning visit** in Settings. The simulated calendar is December 22, 2026. The previous visit was December 7. **New for you** shows the three new records for Core suppliers. **Full market** shows all 16 records in the 30-day snapshot. These controls also appear for readers with new records in their active list.
+
+The watchlist and contract dates are fictional. The sample has three renewals in 90 days. The March 1 Okta renewal has a 60-day notice period, so the notice date is December 31. The four unread alerts include a renewal reminder, two events and a quarterly growth threshold. Reading those alerts leaves the visit comparison intact.
+
+Choose **Review renewal**, then **Security questions for renewal**. Flag the question about Okta’s historical disclosure, then open Watchlists to see the same flag. The fictional gateway advisory illustrates a separate question. These examples stay outside the event feed, alert totals and agent exports.
+
+Edits to sample watchlists and reviews last until replay, reload or exit. The sample uses memory only and leaves normal browser storage alone. Choose **Replay** to restore the starting point or **Exit** to return to your own watchlists.
+
 ## What to try
 
 1. Choose **Track suppliers** on the homepage or **Track supplier** on a company page. Name the list and select suppliers. Avoid customer names and sensitive information. The browser stores lists on this device when local storage is available.

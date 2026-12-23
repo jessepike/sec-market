@@ -1,0 +1,23 @@
+.wl-title .wl-try-sample {
+  display:inline-flex; align-items:center; color:var(--hp-blue);
+  font-size:14px; font-weight:600; text-underline-offset:3px;
+}
+.wl-page .security-sample { font:400 14px/1.5 var(--font); color:var(--ink); min-width:0 }
+.wl-page>.security-sample { margin:6px 0 12px }
+.wl-page>.security-sample[open] { background:white; padding:0 14px; border:1px solid var(--line); border-radius:12px }
+.security-sample>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px 36px }
+.security-sample section { border-top:1px solid var(--line); padding-top:14px }
+.security-sample h3 { font:600 16px/1.4 var(--font); margin:0 }
+.security-sample p { margin:6px 0 }
+.security-sample>p { color:var(--hp-sub); margin:2px 0 14px }
+.security-sample>p:last-child { margin-top:14px; padding-top:12px; border-top:1px solid var(--line) }
+.security-sample nav { display:flex; flex-wrap:wrap; gap:0 15px }
+.security-sample a,.security-sample label {
+  display:inline-flex; align-items:center; min-height:44px; font-weight:600; cursor:pointer; gap:8px;
+}
+.security-sample a { color:var(--hp-blue); text-underline-offset:3px }
+.security-sample input { width:18px; height:18px; margin:0; accent-color:var(--hp-blue) }
+.security-sample :is(input,a):focus-visible,.wl-try-sample:focus-visible { outline:2px solid var(--hp-blue); outline-offset:3px }
+@media(max-width:730px){
+  .wl-title .wl-try-sample { min-height:44px }
+}

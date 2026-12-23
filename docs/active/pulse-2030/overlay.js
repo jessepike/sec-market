@@ -44,16 +44,16 @@
     const edit=screen==='renewals'?{command:'dates'}:{href:'#watchlists/renewals'}
     const target=due[0]||(screen==='home'?upcoming.find(r=>r.days===0):upcoming[0])
     const name=id=>D.companies.find(c=>c.id===id)?.name
-    const receipt='Local calendar · '+today+' · '+list.ids.length+' suppliers · '+due.length+' notice dates in scope'
+    const receipt=(window.pulseSample?.enabled?'Sample calendar':'Local calendar')+' · '+today+' · '+list.ids.length+' suppliers · '+due.length+' notice dates in scope'
     if(target) {
       const {id,plan:p}=target, passed=p.by && p.noticeLeft<0
       const dueIn=p.noticeLeft===0?'today':passed?days(-p.noticeLeft)+' ago':'in '+days(p.noticeLeft)
-      const stake=p.by?`Notice ${passed?'was due':'is due'} ${when(p.by)}, ${dueIn}.`:
+      const stake=p.by?`Notice ${passed?'was due':'is due'} ${when(p.by)} (${dueIn}) for the ${when(p.date)} renewal.`:
         `Renewal is ${when(p.date)}. ${p.auto==='no'?'Auto-renewal is off.':'Notice deadline unknown.'}`
       return {state:'yellow',label:passed?'Notice date passed':p.by?'Notice deadline':'Renewal review',
-        question:passed?`What options remain for ${name(id)}?`:p.by?`When must you notify ${name(id)}?`:`When does the ${name(id)} contract renew?`,
+        question:passed?`What options remain for ${name(id)}?`:p.by?`Do you need to give ${name(id)} notice?`:`When does the ${name(id)} contract renew?`,
         stake,next:p.auto==='no'?'Check the term end date.':'Check the notice clause and delivery method.',
-        action:p.by?'Check notice terms':'Check renewal date',...edit,id,notice:!!p.by,
+        action:p.by?(screen==='renewals'?'Check notice terms':'Review renewal'):'Check renewal date',...edit,id,notice:!!p.by,
         why:(p.by?`The saved notice period is ${days(p.notice)} before renewal on ${when(p.date)}. `:'')+
           'These dates use calendar days. Pausing alerts does not change a contract deadline.',
         source:'#company/'+encodeURIComponent(id),sourceName:'View '+name(id),

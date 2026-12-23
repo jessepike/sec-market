@@ -2,16 +2,17 @@
 ;(() => {
   'use strict'
   const key='pulse-2030-visit-v1'
+  const storage=()=>window.pulseSample?.storage||window.localStorage
   const current={at:new Date().toISOString(),through:D.date,ids:D.feed.map(e=>e.id)}
   let previous=null, saved=false
   try {
-    const raw=localStorage.getItem(key)
+    const raw=storage().getItem(key)
     const baseline=raw && JSON.parse(raw)
     if(baseline && Number.isFinite(Date.parse(baseline.at)) && Number.isFinite(Date.parse(baseline.through))
         && Array.isArray(baseline.ids) && baseline.ids.every(id=>typeof id==='string')) previous=baseline
   } catch { /* Invalid or unavailable storage can't establish a previous visit. */ }
   try {
-    localStorage.setItem(key,JSON.stringify(current))
+    storage().setItem(key,JSON.stringify(current))
     saved=true
   } catch { /* Keep date browsing available without browser storage. */ }
   const seen=new Set(previous?.ids)
@@ -30,8 +31,9 @@
     const entry=(route,symbol,label,caption)=>`<a href="#${route}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[symbol]}"/></svg><span>${label}</span>${caption?`<small>${caption}</small>`:''}${icon('next',15)}</a>`
     const n=changes(list).length
     const subject=list?' for '+esc(list.name):' across the market'
+    const period=window.pulseSample?.enabled&&previous?new Date(previous.at).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):'your last visit'
     const since=entry('since','visit',previous?
-      `${n||'No'} new ${n===1?'record':'records'}${subject} since your last visit`:'Since my last visit')
+      `${n||'No'} new ${n===1?'record':'records'}${subject} since ${period}`:'Since my last visit')
     return `<nav class="rv-links" aria-label="Supplier reviews">
       ${firstAction?watchLink:since}
       <details class="arrival-more"><summary>Review tools ${icon('next',16)}</summary><div>
@@ -44,7 +46,8 @@
   function mount(root,{row,esc,date,coverage}) {
     const list=window.pulseWatch.active()
     let tracked=!!list, mode=previous?'new':'date'
-    const previousLabel=previous?`Last visit on ${stamp(previous.at)}. Comparing records with the snapshot through ${date(previous.through)}.`:
+    const previousLabel=window.pulseSample?.enabled&&previous?
+      `Your sample visit was on ${date(previous.through)}. These records were added by ${date(D.date)}.`:previous?`Last visit on ${stamp(previous.at)}. Comparing records with the snapshot through ${date(previous.through)}.`:
       saved?'This is your first visit. On your next visit you’ll see which records were added. Explore recent changes by date below.':'No visit history is available. Explore recent changes by date below.'
     root.innerHTML=`<div class="hp-home rv-page">
       <a href="#home">← Pulse</a>
@@ -62,7 +65,7 @@
       </div>
       <div class="rv-summary" role="status"></div>
       <div id="rv-results"></div>
-      <p class="rv-note">Only the latest 30 days of the snapshot are available. Visit history stays in this browser.</p>
+      <p class="rv-note">Only the latest 30 days of the snapshot are available. ${window.pulseSample?.enabled?'Replay or reload to restore the sample.':'Visit history stays in this browser.'}</p>
     </div>`
     const input=root.querySelector('#rv-date')
     function draw() {
@@ -93,5 +96,5 @@
     if(select)select.onchange=()=>{tracked=select.value==='tracked';draw()}
     draw()
   }
-  window.pulseReviews={shortcuts,mount,firstVisit:!previous}
+  window.pulseReviews={shortcuts,mount,changes,previousThrough:previous?.through,firstVisit:!previous}
 })()

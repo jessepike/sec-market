@@ -14,6 +14,8 @@ The [second local prototype](docs/active/pulse-2030/index.html) adds an interact
 
 Pulse leads with new activity or a notice deadline. Search opens in the header or with the slash key. Settings opens the selected watchlist’s suppliers, thresholds or renewal dates. New lists start empty and edits apply only on Save. Watchlists prioritize supplier changes, Companies opens supplier profiles, and Market shows event trends. Due diligence starts with a financial question or a contract gap. Open Why? for evidence and Receipt for record details.
 
+[Try a returning visit](docs/active/pulse-2030/index.html?sample=1#home) with a fictional watchlist and contract dates. Pulse shows three new supplier records since Dec 7 and a Dec 31 notice deadline. Switch to Full market to see the whole snapshot. Review renewal opens the calendar and a security question you can flag across Watchlists and Renewals. Historical and simulated security examples are separate from alerts. Replay or reload clears sample edits.
+
 The separate [admin map](docs/active/pulse-admin/index.html) is a local file outside the reader build. It illustrates publishing with Nov 2 evidence and labeled simulations. It has no live controls. No public site changes or deployment.
 
 Pulse offers the 30-day wave, daily bars by event type and **Reset view**. The [local prototype](docs/active/pulse-2030/index.html) also compares the records on this page load against the previous visit in this browser. On the first visit, readers can explore by date. The active watchlist limits the results unless the reader chooses the entire market.

@@ -2,6 +2,8 @@
 ;(() => {
   'use strict'
   const key='pulse-2030-terms-v1', sessions=new Map()
+  const storage=()=>window.pulseSample?.storage||window.localStorage
+  const savedWhere=window.pulseSample?.enabled?'until replay or reload':'in this browser'
   let saveFailed=false
   const colors=['#205dda','#008477','#8148c8','#b75017']
   const example={
@@ -43,7 +45,7 @@
   const listKey=ids=>[...ids].sort().join('/')
   function library() {
     try {
-      const stored=JSON.parse(localStorage.getItem(key))
+      const stored=JSON.parse(storage().getItem(key))
       return Array.isArray(stored)?stored.filter(r=>Array.isArray(r?.ids)&&r.ids.length>=2&&r.ids.length<=4&&new Set(r.ids).size===r.ids.length &&
         (listKey(r.ids)===listKey(sampleIDs)||r.ids.every(id=>catalog.has(id)))&&r.ids.every(id=>r.terms?.[id]&&typeof r.terms[id]==='object') &&
         (r.need===null||valid(r.need))&&Array.isArray(r.tasks)&&r.tasks.every(t=>typeof t?.ask==='string')):[]
@@ -135,7 +137,7 @@
           ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
         </div>
         ${matrix()}
-        <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay in this browser. No files are uploaded.</span>
+        <div class="tr-heading"><span class="tr-note">Use nonconfidential examples only. Saved reviews stay ${savedWhere}. No files are uploaded.</span>
         <a href="#diligence/pro${brief?'':'/brief'}">${brief?'Back to contracts':'Open decision brief'} →</a></div>
       </section>`
       const grid=host.querySelector('.tr-grid'), hint=host.querySelector('.tr-swipe')
@@ -207,7 +209,7 @@
         }
         state.terms[id]=next
         drawer.close()
-        draw('Applied to this draft. Save the review to keep your changes in this browser.')
+        draw('Applied to this draft. Save the review to keep your changes '+savedWhere+'.')
         host.querySelector(`[data-tr-edit="${id}"]`)?.focus({preventScroll:true})
       }
     }
@@ -232,14 +234,14 @@
     }
     function write(records){
       try{
-        if(records.length)localStorage.setItem(key,JSON.stringify(records))
-        else localStorage.removeItem(key)
+        if(records.length)storage().setItem(key,JSON.stringify(records))
+        else storage().removeItem(key)
         return true
       }catch{return false}
     }
     function shelf(){
       const records=library()
-      panel('Saved in this browser',`<div class="tr-form"><h2>Saved reviews</h2>
+      panel('Saved '+savedWhere,`<div class="tr-form"><h2>Saved reviews</h2>
         <p>Opening a saved review replaces any unsaved changes for that shortlist. Removing it clears that draft too.</p>
         ${records.map((r,i)=>`<fieldset><legend>${esc(names(r.ids))}</legend>
           <p>${r.ids.includes('sample-a')?'Fictional sample':'Manual terms'} · ${esc(r.savedOn||'')}</p>
@@ -295,9 +297,9 @@
       else if(has('saved'))shelf()
       else if(has('reset')){state=fresh();remember();draw('Draft reset. Saved reviews are unchanged.')}
       else if(has('save')){
-        const r={...state,savedOn:new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
+        const r={...state,savedOn:window.pulseSample?.enabled?date(window.pulseSample.today):new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
         saveFailed=!write([r,...library().filter(item=>listKey(item.ids)!==scope)])
-        draw(saveFailed?'Could not save. Download the brief to keep a copy.':'Review saved in this browser only.')
+        draw(saveFailed?'Could not save. Download the brief to keep a copy.':window.pulseSample?.enabled?'Review saved until replay or reload.':'Review saved in this browser only.')
       }
     }
     draw(saved()?'A saved review is available in this browser.':'')
