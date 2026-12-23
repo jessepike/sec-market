@@ -29,8 +29,13 @@
     const watch=window.pulseWatch?.active()
     if(!watch)savedOnly=false
     const events=D.year.filter(e=>!savedOnly||parties(e).some(id=>watch.ids.includes(id)))
-    const nav=`<nav class="mk-nav" aria-label="Market views">${[['timeline','Timeline'],['domains','Domains'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
+    const nav=`<nav class="mk-nav" aria-label="Market views">${[['timeline','Timeline'],['performance','Performance'],['domains','Domains'],['suppliers','Suppliers'],['calendar','Calendar']].map(([id,label])=>`<a href="#market/${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`
     const header=`<header class="mk-head"><div class="mk-title"><h1>Security market activity</h1>${coverage}</div>${nav}</header>`
+    if(view==='performance') {
+      root.innerHTML=`<div class="mk">${header}<section id="mk-performance"></section></div>`
+      window.performanceView.mount(root.querySelector('#mk-performance'),undefined,{mode:route.split('/')[2]})
+      return
+    }
     if(view==='calendar') {
       window.explore('market')
       root.insertAdjacentHTML('afterbegin',`<div class="mk mk-calendar">${header}</div>`)

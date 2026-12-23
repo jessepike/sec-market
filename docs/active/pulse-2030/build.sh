@@ -8,6 +8,7 @@ const vm = require('node:vm')
 const read = path => fs.readFileSync(path, 'utf8')
 const base = '../reader-prototype/'
 const D = JSON.parse(read(base + 'data.json'))
+D.performance = JSON.parse(read('performance.json'))
 // Local illustration only. Supplement the existing deal, retaining the original filing records.
 const deal = D.feed.find(event => event.group === 'ownership' && event.company === 'crwd')
 if (!deal || deal.date !== '2026-11-23') throw Error('The prototype expects the pinned CrowdStrike deal')
@@ -46,12 +47,13 @@ for (const month of index.months) {
 write('market.json',JSON.stringify(context.window.marketFiles.packet(D.year,'All market events'),null,2))
 const { brief, markdown, guide } = context.window.pulseFiles
 const whole = brief(D.feed, 'All changes')
-write('snapshot.json', JSON.stringify({...D, about:whole.about, limits:whole.limits, window:whole.window},null,2))
+const {performance:performanceData,...snapshotData}=D
+write('snapshot.json', JSON.stringify({...snapshotData, about:whole.about, limits:whole.limits, window:whole.window},null,2))
 write('index.md', markdown(whole))
 write('llms.txt', guide())
 
-const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css','watch.css','market.css'].map(read)].join('\n')
-const script = ['const D = ' + json, ...[base+'explore.js','pulse.js','market-agent.js','agent.js','watch-store.js','watch.js','market.js','human.js'].map(read)].join('\n;\n')
+const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css','watch.css','market.css','performance.css'].map(read)].join('\n')
+const script = ['const D = ' + json, ...[base+'explore.js','pulse.js','market-agent.js','agent.js','watch-store.js','watch.js','performance.js','market.js','human.js'].map(read)].join('\n;\n')
 if (/<\/script/i.test(script) || /<\/style/i.test(styles)) throw Error('Unexpected closing tag')
 new vm.Script(script)
 const document = `<!doctype html>
@@ -64,6 +66,7 @@ const document = `<!doctype html>
 <title>Security Market Pulse</title>
 <link rel="help" type="text/plain" title="Guide for agents" href="./llms.txt">
 <link rel="alternate" type="application/json" title="Snapshot through ${D.date}" href="./snapshot.json">
+<link rel="alternate" type="application/json" title="Performance data" href="./performance.json">
 <link rel="alternate" type="application/json" title="Market index" href="./market-index.json">
 <link rel="alternate" type="application/json" title="12 months of market events" href="./market.json">
 <link rel="alternate" type="text/markdown" title="30 days of supplier changes" href="./index.md">

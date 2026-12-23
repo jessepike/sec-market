@@ -1,7 +1,7 @@
 ---
 project: Security Market Pulse
 stage: Operate
-updated: 2026-12-20
+updated: 2026-12-23
 ---
 
 # Current state
@@ -17,6 +17,8 @@ The market opens on a monthly activity trend, with selectable months and an even
 [Supplier watchlists](docs/active/pulse-2030/watchlists.md) let readers preview alert rules on the same snapshot. Settings stay in this browser. No live monitoring or email.
 
 The local Market view compares domains, months and suppliers. The [agent guide](docs/active/pulse-2030/llms.txt) links to a static [market index](docs/active/pulse-2030/market-index.json) with monthly downloads. Readers can open selected events or watchlist alerts in the agent view without sharing list names or thresholds.
+
+The local prototype now compares financials, 30/90/365-day stock returns and open job listings in Market, company pages and supplier watchlists. It includes 16 quarterly histories, 23 stocks and 13 job boards, with observation dates and sources. Multiple threshold rules support whole lists or individual suppliers; paused lists hide matches and retain rules/read history. Settings stay in this browser. The [performance file](docs/active/pulse-2030/performance.json) is linked from the local agent guide. Threshold, data, export and full offline browser checks passed at 1440, 390 and 320 pixels; the final stock-row and peer changes received focused render checks. Local review only; no push or release.
 
 The [Okta supplier review](docs/active/pulse-2030/supplier-review.html) is a separate offline proposal using historical disclosures. Breach reporting remains outside the approved scope.
 

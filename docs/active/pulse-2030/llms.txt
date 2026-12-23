@@ -5,6 +5,7 @@
 ## Start here
 
 - [Recent changes](./index.md) covers 16 grouped changes from 2026-11-23 to 2026-12-22, including dates, source links and coverage.
+- [Performance data](./performance.json) contains sourced quarterly revenue, stock price history and open job listings where available. Its asOf date and each observation date apply separately. Unavailable fields are unknown, never zero. Returns use the stated 30, 90 or 365 day period. Hiring counts are a snapshot of open roles, not hires or headcount.
 - [Market index](./market-index.json) lists supplier, domain, month and event type IDs with counts. Read this small file first for a market question.
 - [Market events](./market.json) contains 217 grouped events with source evidence and dates.
 - [Complete snapshot](./snapshot.json) includes 98 company, segment and product records, 14 domains and 217 grouped events in the trailing year.

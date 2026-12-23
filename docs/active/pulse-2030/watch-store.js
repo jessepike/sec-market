@@ -6,9 +6,11 @@
   const suppliers = new Set(D.companies.map(c => c.id));
   const groups = new Set(D.groups.map(g => g.id));
   const strings = (value, allowed) => Array.isArray(value) ? [...new Set(value.filter(x => typeof x === 'string' && (!allowed || allowed.has(x))))] : [];
+  const metrics = {growth:'Quarterly revenue growth',funding:'Latest funding round',stock30:'Stock return · 30 days',stock90:'Stock return · 90 days',stock365:'Stock return · 365 days',hiringRecent:'Open roles posted · 30 days',hiringTotal:'Total open roles'};
+  const cleanRules = rules => Array.isArray(rules) ? rules.filter(r=>r && Object.hasOwn(metrics,r.metric) && ['above','below'].includes(r.op) && typeof r.value==='number' && Number.isFinite(r.value) && (!r.supplier || suppliers.has(r.supplier))).map(r=>({metric:r.metric,op:r.op,value:r.value,supplier:r.supplier||''})) : [];
   const clean = value => {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-    return {id:typeof value.id === 'string' ? value.id.slice(0,120) : '', name:typeof value.name === 'string' ? value.name.trim().slice(0,120) || 'My suppliers' : 'My suppliers', ids:strings(value.ids,suppliers), groups:strings(value.groups,groups), below:typeof value.below === 'number' && Number.isFinite(value.below) ? value.below : null, paused:value.paused === true, read:strings(value.read)};
+    return {id:typeof value.id === 'string' ? value.id.slice(0,120) : '', name:typeof value.name === 'string' ? value.name.trim().slice(0,120) || 'My suppliers' : 'My suppliers', ids:strings(value.ids,suppliers), groups:strings(value.groups,groups), below:typeof value.below === 'number' && Number.isFinite(value.below) ? value.below : null, rules:cleanRules(value.rules), paused:value.paused === true, read:strings(value.read)};
   };
   let lists = [], selected = null, storage = null;
   try {
@@ -34,7 +36,7 @@
     });
   };
   const matches = value => {
-    const list = clean(value); if (!list) return [];
+    const list = clean(value); if (!list || list.paused) return [];
     return events(list).flatMap(event => {
       const reasons = [], facts = {matchCategories:[]};
       if (list.groups.includes(event.group)) {
@@ -58,7 +60,24 @@
       return reasons.length ? [{event,reason:reasons.join(' and ') + '.',facts}] : [];
     });
   };
-  window.pulseWatch = {
+  const observation = (c,metric) => {
+    const p=D.performance?.companies?.[c.id]; let value=null,date='',url='',unit='',source='';
+    if(metric==='growth') { const r=c.revenue; if(/^(?:Quarter ended \d{4}-\d{2}-\d{2}|Q[1-4] (?:FY)?\d{4})$/.test(r?.period||'') && /^[+-]?(?:\d+(?:\.\d+)?)%$/.test(r?.growth||'')) {value=Number(r.growth.slice(0,-1));date=/\d{4}-\d{2}-\d{2}$/.test(r.period)?r.period.slice(-10):r.period;url=r.url;unit='% year over year';source='Reported quarter';} }
+    if(metric==='funding') {const r=c.funding;const v=p?.fundingMillions;if(typeof v==='number'&&Number.isFinite(v)&&r){value=v;date=r.date;url=r.url;unit='USD million';source='Funding announcement';}}
+    if(metric.startsWith('stock')) {value=p?.stock?.returns?.[metric.slice(5)];date=p?.stock?.date;url=p?.stock?.url;unit='%';source='Stock price history';}
+    if(metric.startsWith('hiring')) {value=metric==='hiringRecent'?p?.hiring?.recent:p?.hiring?.count;date=p?.hiring?.date;url=p?.hiring?.url;unit='roles';source=p?.hiring?.source||'Open job listings';}
+    return typeof value==='number' && Number.isFinite(value) && date && /^https?:\/\//.test(url||'') ? {value,date,url,unit,source} : null;
+  };
+  const performance = value => {
+    const list=clean(value), matches=[],skipped=[];if(!list||list.paused)return {matches,skipped};
+    for(const [i,r] of list.rules.entries()) for(const id of list.ids.filter(id=>!r.supplier||id===r.supplier)) {
+      const c=D.companies.find(c=>c.id===id),o=observation(c,r.metric);
+      if(!o){skipped.push({company:id,metric:r.metric});continue;}
+      if(r.op==='above'?o.value>r.value:o.value<r.value) matches.push({id:'metric-'+id+'-'+r.metric+'-'+r.op+'-'+r.value+'-'+o.date,company:id,name:c.name,metric:r.metric,label:metrics[r.metric],op:r.op,threshold:r.value,...o});
+    }
+    return {matches:matches.filter((m,i,a)=>a.findIndex(x=>x.id===m.id)===i),skipped};
+  };
+  window.pulseWatch = {metrics, performance, observation,
     all:() => copy(lists),
     save(value) {
       const list = clean(value); if (!list) throw new TypeError('A supplier list is required');

@@ -23,7 +23,7 @@ def discover(origin):
         assert body == (HERE / (filename or "index.html")).read_bytes(), filename
         return body.decode()
 
-    for filename in ("", "llms.txt", "index.md", "snapshot.json", "market-index.json", "market.json"):
+    for filename in ("", "llms.txt", "index.md", "snapshot.json", "market-index.json", "market.json", "performance.json"):
         docs[filename] = readback(filename)
         if filename:
             assert f'href="./{filename}"' in docs[""].split("</head>")[0]
@@ -51,7 +51,7 @@ def discover(origin):
         for item in event["items"]:
             assert item["url"] in docs["index.md"]
     assert "CC BY 4.0" in docs["index.md"] and "CC BY 4.0" in docs["llms.txt"]
-    print("Read back all 19 static files. All 217 market events appeared exactly once across 13 months.")
+    print("Read back all 20 static files. All 217 market events appeared exactly once across 13 months.")
 
 
 def check_width(page):
@@ -128,7 +128,7 @@ def inspect_watchlists(page, width):
     expect(page.locator(".hp-watch")).to_have_attribute("title", name+" · 1 unread")
     check_width(page)
     page.goto(HTML+"#company/okta")
-    page.locator('.xp-crumb a[href="#watchlists"]').click()
+    page.locator('.pf-company-title a[href="#watchlists"]').click()
     expect(page.locator("#drawer")).not_to_be_visible()
     page.locator(".wl-more summary").click()
     watch("pause").click()
@@ -343,10 +343,73 @@ def inspect_market(page, width):
     print("Market views, source links, annual and monthly data, filtered alerts and private settings passed.")
 
 
+def inspect_performance(page, width):
+    for mode in ('stocks','hiring'):
+        page.goto(HTML+'#market/performance/'+mode)
+        expect(page.locator(f'[data-pf-mode="{mode}"]')).to_have_attribute('aria-pressed','true')
+        if mode=='stocks':
+            for period in ('30','365','90'):
+                page.locator(f'[data-pf-range="{period}"]').click()
+                expect(page.locator(f'[data-pf-range="{period}"]')).to_have_attribute('aria-pressed','true')
+        check_width(page)
+    for supplier in ('7ai','okta'):
+        page.goto(HTML+'#company/'+supplier)
+        expect(page.locator('.pf-dashboard')).to_be_visible()
+        check_width(page)
+    page.goto(HTML+"#watchlists")
+    page.locator('[data-watch="performance"]').click()
+    expect(page.locator('#wl-performance-view')).not_to_be_empty()
+    check_width(page)
+    page.get_by_role('button', name='Configure performance alerts').click()
+    page.locator('#wl-name').fill('Private performance rules')
+    page.locator('#wl-add-rule').click()
+    row=page.locator('[data-rule]').last
+    row.locator('[data-field="metric"]').select_option('growth')
+    row.locator('[data-field="op"]').select_option('above')
+    row.locator('[data-field="value"]').fill('-100')
+    expect(page.locator('#wl-metric-preview')).to_contain_text('year over year')
+    page.locator('#wl-add-rule').click()
+    row=page.locator('[data-rule]').last
+    row.locator('[data-field="metric"]').select_option('stock30')
+    row.locator('[data-field="op"]').select_option('below')
+    row.locator('[data-field="value"]').fill('1000')
+    row.locator('[data-field="supplier"]').select_option('okta')
+    page.locator('#drawer button[type=submit]').click()
+    assert len(page.evaluate('pulseWatch.active().rules'))==2
+    page.locator('[data-watch="alerts"]').click()
+    expect(page.locator('.wl-metric-results article').first).to_be_visible()
+    check_width(page)
+    page.reload()
+    page.locator('[data-watch="alerts"]').click()
+    page.locator('[data-watch="read"]').click()
+    assert all(m['id'] in page.evaluate('pulseWatch.active().read') for m in page.evaluate('pulseWatch.performance(pulseWatch.active()).matches'))
+    page.locator('.wl-more summary').click()
+    page.locator('[data-watch="pause"]').click()
+    page.reload()
+    expect(page.locator('.wl-notice')).to_contain_text('paused')
+    assert page.evaluate('pulseWatch.performance(pulseWatch.active()).matches')==[]
+    assert page.evaluate('pulseWatch.matches(pulseWatch.active())')==[]
+    page.locator('[data-watch="new"]').click()
+    page.locator('#wl-name').fill('Hiring check')
+    page.locator('#wl-search').fill('7AI')
+    page.locator('[name=supplier][value="7ai"]').check()
+    page.locator('#wl-add-rule').click()
+    row=page.locator('[data-rule]').last
+    row.locator('[data-field="metric"]').select_option('hiringTotal')
+    row.locator('[data-field="op"]').select_option('above')
+    row.locator('[data-field="value"]').fill('0')
+    expect(page.locator('#wl-metric-preview')).to_contain_text('7AI')
+    page.locator('#drawer button[type=submit]').click()
+    page.locator('[data-watch="alerts"]').click()
+    expect(page.locator('.wl-results .wl-metric-results')).to_contain_text('7AI')
+    check_width(page)
+    print(f'{width}px: deep links, periods, supplier charts, multi-rule preview, scope, persistence, read, pause and hiring rule passed.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:4177")
-    parser.add_argument("--section", choices=("all","watchlists","reader","market"), default="all")
+    parser.add_argument("--section", choices=("all","watchlists","reader","market","performance"), default="all")
     args = parser.parse_args()
     if args.section in ("reader","all"):
         discover(args.origin.rstrip("/"))
@@ -354,7 +417,7 @@ def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         try:
-            sections = ("reader","watchlists","market") if args.section == "all" else (args.section,)
+            sections = ("reader","watchlists","market","performance") if args.section == "all" else (args.section,)
             sizes = ((1440,900), (320,700), (390,844))
             for section, (width,height) in ((s,size) for s in sections for size in sizes):
                 page = browser.new_page(viewport={"width":width, "height":height}, reduced_motion="reduce")
@@ -363,7 +426,7 @@ def main():
                 page.on("request", lambda r: external.append(r.url) if r.url.startswith(("https:", "http:")) else None)
                 page.route("**/*", lambda route: route.abort() if route.request.url.startswith(("http:", "https:")) else route.continue_())
                 if section != "reader":
-                    check = inspect_watchlists if section == "watchlists" else inspect_market
+                    check = {"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance}[section]
                     check(page,width)
                     page.close()
                     continue

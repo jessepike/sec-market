@@ -52,7 +52,7 @@
 ## Start here
 
 - [Recent changes](./index.md) covers ${D.feed.length} grouped changes from ${dateWindow.from} to ${D.date}, including dates, source links and coverage.
-- [Market index](./market-index.json) lists supplier, domain, month and event type IDs with counts. Read this small file first for a market question.
+- [Performance data](./performance.json) contains sourced quarterly revenue, stock price history and open job listings where available. Its asOf date and each observation date apply separately. Unavailable fields are unknown, never zero. Returns use the stated 30, 90 or 365 day period. Hiring counts are a snapshot of open roles, not hires or headcount.\n- [Market index](./market-index.json) lists supplier, domain, month and event type IDs with counts. Read this small file first for a market question.
 - [Market events](./market.json) contains ${D.year.length} grouped events with source evidence and dates.
 - [Complete snapshot](./snapshot.json) includes ${D.companies.length} company, segment and product records, ${D.domains.length} domains and ${D.year.length} grouped events in the trailing year.
 - [Published guide](${guideUrl}) describes the public site. Its data, grouping and schema can differ from the local prototype.
@@ -122,7 +122,7 @@ Credit ${attribution}.
       </div>
       <section class="ag-local">
         <h2>Local files · ${pretty(D.date)}</h2>
-        <nav aria-label="Local snapshot files">${['llms.txt','market-index.json','market.json','index.md','snapshot.json'].map(path=>link('./'+path,`<code>./${path}</code>`)).join('')}</nav>
+        <nav aria-label="Local snapshot files">${['llms.txt','market-index.json','market.json','performance.json','index.md','snapshot.json'].map(path=>link('./'+path,`<code>./${path}</code>`)).join('')}</nav>
         <details><summary>Filter market events without JavaScript</summary>
           <p>Find the supplier ID in market-index.json. This example selects every event involving Okta from a saved copy of market.json.</p>
           <code>${escape(filterExample)}</code>

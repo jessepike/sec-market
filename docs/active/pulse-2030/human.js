@@ -238,8 +238,8 @@ SOFTWARE.
   let pendingCompany = null
   function watchLink() {
     const list = window.pulseWatch.active()
-    const unread = list && window.pulseWatch.matches(list).filter(({event})=>!list.read.includes(event.id)).length
-    const status = list?.paused ? 'Paused' : list && !list.groups.length && list.below===null ? 'Alerts off' : `${unread} unread`
+    const unread = list ? window.pulseWatch.matches(list).filter(({event})=>!list.read.includes(event.id)).length + (window.pulseWatch.performance?.(list).matches||[]).filter(match=>!list.read.includes(match.id)).length : 0
+    const status = list?.paused ? 'Paused' : list && !list.groups.length && list.below===null && !list.rules?.length ? 'Alerts off' : `${unread} unread`
     const title = list ? `${esc(list.name)} · ${status}` : 'Track suppliers'
     const label = list ? `<span>${esc(list.name)}</span><b>${status}</b>` : title
     return `<a class="hp-watch" href="#watchlists" title="${title}" aria-label="${title}">${icon('bell',16)}${label}</a>`
@@ -484,7 +484,13 @@ SOFTWARE.
       window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId)
     } else {
       window.explore(route)
-      if(route.startsWith('company/')) companyWatchLink(route)
+      if(route.startsWith('company/')) {
+        companyWatchLink(route)
+        let id=route.split('/')[1]
+        try {id=decodeURIComponent(id)} catch {}
+        const company=companies.get(id)
+        if(company) window.performanceView?.company(byId('page'),company)
+      }
     }
     window.scrollTo({top:0,behavior:'instant'})
     byId('page').focus({preventScroll:true})
