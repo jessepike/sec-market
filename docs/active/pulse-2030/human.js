@@ -60,6 +60,7 @@ SOFTWARE.
   const companyHref = id => '#company/' + encodeURIComponent(id)
   const mark = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path fill="#7c3aed" d="M14.6 1.5 4.2 13.4c-.5.6-.1 1.5.7 1.5h5.6l-1.3 7.2c-.2.9 1 1.4 1.6.7l10.4-11.9c.5-.6.1-1.5-.7-1.5h-5.6l1.3-7.2c.2-.9-1-1.4-1.6-.7z"/></svg>'
   const paths = {
+    settings:'M10 2h4l.65 2.4 1.8 1.04 2.45-.6 2 3.46-1.77 1.86v3.68l1.77 1.86-2 3.46-2.45-.6-1.8 1.04L14 22h-4l-.65-2.4-1.8-1.04-2.45.6-2-3.46 1.77-1.86v-3.68L3.1 8.3l2-3.46 2.45.6 1.8-1.04L10 2ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
     reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
     find: 'm21 21-4.34-4.34', external:'M7 7h10v10M7 17 17 7', next:'m9 18 6-6-6-6',
     arrow:'M5 12h14m-7-7 7 7-7 7', close:'M18 6 6 18M6 6l12 12', menu:'M4 5h16M4 12h16M4 19h16',
@@ -237,7 +238,7 @@ SOFTWARE.
       ?'Select a day to filter the list.'
       :'Select a type to filter or a day to see its changes.'
     byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} in 30 days`
-    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Last 30 days'
+    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Market · last 30 days'
     byId('hp-all').hidden=!selectedDay
     byId('type').innerHTML=`<option value="">All event types (${base.length})</option>`+D.groups.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.label)} (${base.filter(e=>e.group===g.id).length})</option>`).join('')
     byId('hp-type-label').textContent=(categories[group]||'All types')+' ('+plot.length+')'
@@ -323,7 +324,7 @@ SOFTWARE.
     menu.onmousedown=e=>e.preventDefault()
     byId('hp-form').onfocusout=e=>{if(!byId('hp-form').contains(e.relatedTarget)) close()}
   }
-  let pendingCompany = null
+  let pendingCompany = null, pendingSettings = null
   function watchLink({list,status}) {
     const title = list ? `${esc(list.name)} · ${status}` : 'Track suppliers'
     const label = list ? `<span>${esc(list.name)}</span><b>${status}</b>` : title
@@ -337,6 +338,44 @@ SOFTWARE.
       `<button class="hp-watch" data-track="${esc(company.id)}">${icon('bell',16)}Track supplier</button>`
     document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action+
       `<a class="rv-company" href="#compare/${encodeURIComponent(company.id)}">Compare suppliers ${icon('next',15)}</a>`)
+  }
+  function openSettings() {
+    const dialog=byId('hp-settings'), store=window.pulseWatch
+    const lists=store.all(), selected=store.active()||lists[0]
+    const action=(intent,label,hint='')=>`<button data-settings="${intent}"><span>${label}${hint?`<small>${esc(hint)}</small>`:''}</span>${icon('next',17)}</button>`
+    dialog.innerHTML=`<div class="search-panel">
+      <div class="search-head"><strong id="settings-title">Settings</strong>
+        <button data-settings-close aria-label="Close settings">${icon('close',20)}</button></div>
+      ${selected?lists.length>1?`<label>Watchlist<select id="settings-list">${lists.map(l=>`<option value="${esc(l.id)}" ${l.id===selected.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>`:`<h3>${esc(selected.name)}</h3>`:
+        '<p>Choose suppliers to track their changes, set alerts and add renewal dates.</p>'}
+      <div id="settings-actions"></div>
+      ${action('new','Create watchlist')}
+      <p>${store.persistent()?'Your watchlists stay in this browser.':'Storage unavailable. Changes last only until you reload.'}</p>
+    </div>`
+    const picker=byId('settings-list')
+    const selectedList=()=>picker?lists.find(l=>l.id===picker.value):selected
+    function actions(){
+      const list=selectedList()
+      if(!list)return
+      const state=overlay.derive({kind:'watch',list,screen:'home'})
+      const dated=state.rows.filter(r=>r.date).length
+      byId('settings-actions').innerHTML=action('edit','Suppliers and list name',list.ids.length+' tracked')+
+        action('rules','Alert rules and thresholds',list.paused?'Alerts paused':state.status)+
+        action('dates','Renewal dates and reminders',dated?`${dated} of ${list.ids.length} dates saved`:'No dates saved')
+    }
+    if(picker)picker.onchange=actions
+    actions()
+    dialog.onclick=e=>{
+      if(e.target===dialog||e.target.closest('[data-settings-close]')) dialog.close()
+      const intent=e.target.closest('[data-settings]')?.dataset.settings
+      if(!intent)return
+      dialog.close()
+      // A watchlist is private. Pass its ID in memory and let Save commit any selection.
+      pendingSettings={intent,id:intent==='new'?undefined:selectedList().id}
+      if(location.hash==='#watchlists')render()
+      else location.hash='#watchlists'
+    }
+    dialog.showModal()
   }
   function searchBox() {
     return `<dialog id="hp-search" class="hp-drawer" aria-label="Search supplier changes"><div class="search-panel">
@@ -356,13 +395,13 @@ SOFTWARE.
   }
   function home(root) {
     const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
-    const firstAction=!watch.list && window.pulseReviews.firstVisit ? watchLink(watch) : ''
+    const firstAction=!watch.list && window.pulseReviews.firstVisit
     root.innerHTML=`<div class="hp-home arrival">
       <section class="hp-intro">
         <div class="hp-topline"><div>
           <h1>Supplier changes</h1>
           <div class="hp-context">Through ${date(D.date)} ${coverage}</div>
-        </div>${window.pulseReviews.shortcuts(icon,watch,firstAction)}</div>
+        </div>${window.pulseReviews.shortcuts(icon,watch,firstAction,watchLink(watch),esc)}</div>
         ${watch.card?overlay.render(watch.card):''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
@@ -386,7 +425,7 @@ SOFTWARE.
             <div id="hp-vis"><div id="signal"></div></div>
             <span id="hp-chart-hint"></span>
           </section>
-          ${firstAction?'':`<div class="arrival-actions">${watchLink(watch)}</div>`}
+          <div class="arrival-actions"><a href="#market">Explore market activity ${icon('next',15)}</a></div>
         </div>
       </div>
     </div>`
@@ -535,9 +574,17 @@ SOFTWARE.
       catch { box.innerHTML=`Select and copy the brief below.<textarea readonly aria-label="Meeting brief text">${esc(text)}</textarea>`;box.firstElementChild.select() }
     }
   }
+  const narrow=matchMedia('(max-width:630px)')
+  function placeBrief() {
+    const brief=document.querySelector('.hp-bar .hp-brief')
+    if(narrow.matches) byId('hp-nav').append(brief)
+    else byId('settings-opener').before(brief)
+  }
+  narrow.addEventListener('change',placeBrief)
   function menu(open) {
     byId('hp-nav').classList.toggle('open',open)
     byId('hp-menu').setAttribute('aria-expanded',open)
+    if(open)byId('hp-nav').firstElementChild.focus()
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('button')
@@ -546,12 +593,16 @@ SOFTWARE.
     const reviews=document.querySelector('.arrival-more[open]')
     if(reviews&&!reviews.contains(e.target))reviews.open=false
     if(!b) return
+    if(b.id==='settings-opener') openSettings()
     if(b.dataset.track) {
       pendingCompany=b.dataset.track
       location.hash='#watchlists'
       return
     }
-    if(b.hasAttribute('data-brief')) showBrief()
+    if(b.hasAttribute('data-brief')) {
+      if(b.closest('#hp-nav'))byId('hp-menu').focus()
+      showBrief()
+    }
     if(b.dataset.save) {
       const id=b.dataset.save
       if(saved.has(id)) saved.delete(id)
@@ -568,7 +619,7 @@ SOFTWARE.
     }
   })
   document.addEventListener('keydown',e=>{
-    if(drawer.open||byId('hp-search').open) return
+    if(drawer.open||byId('hp-search').open||byId('hp-settings').open) return
     const tools=document.querySelector('.arrival-more[open]')
     if(e.key==='Escape'&&tools){tools.open=false;tools.querySelector('summary').focus()}
     if(e.key==='Escape'&&byId('hp-menu').getAttribute('aria-expanded')==='true'){menu(false);byId('hp-menu').focus()}
@@ -676,14 +727,19 @@ SOFTWARE.
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
       <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${(onReview?'diligence/free':active)===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
       <button id="search-opener" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search (/)">${icon('find',18)}<span>Search</span><kbd>/</kbd></button>
-      <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>${onReview?'Meeting brief':'Brief'}</span><b id="hp-number">${saved.size}</b></button>
+      <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>Meeting brief</span><b id="hp-number">${saved.size}</b></button>
+      <button id="settings-opener" aria-label="Settings" aria-haspopup="dialog" title="Settings">${icon('settings',19)}</button>
       <a href="#agents" class="hp-agent" title="For agents" aria-label="For agents" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}<span>For agents</span></a>
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
     ${searchBox()}
+    <dialog id="hp-settings" class="hp-drawer" aria-labelledby="settings-title"></dialog>
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
+    placeBrief()
     wireInput()
+    const settings=pendingSettings
+    pendingSettings=null
     if(route==='home') home(byId('page'))
     else if(route==='since') window.pulseReviews.mount(byId('page'),{row,date,esc,coverage})
     else if(onReview) window.diligencePage(byId('page'),{esc,date,icon,link,row,coverage,panel,drawer},route)
@@ -696,7 +752,7 @@ SOFTWARE.
     else if(route==='watchlists'||route==='watchlists/renewals'||route==='watchlists/alerts') {
       const addId = pendingCompany
       pendingCompany = null
-      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,route.split('/')[1])
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,settings?'settings':route.split('/')[1],settings?.intent,settings?.id)
     } else {
       window.explore(route)
       directory(byId('page'))
@@ -709,7 +765,7 @@ SOFTWARE.
       }
     }
     window.scrollTo({top:0,behavior:'instant'})
-    byId('page').focus({preventScroll:true})
+    if(!drawer.open)byId('page').focus({preventScroll:true})
     document.title=(byId('page').querySelector('h1')?.textContent||'Pulse')+' | Security Market Pulse'
   }
   window.addEventListener('hashchange',render)

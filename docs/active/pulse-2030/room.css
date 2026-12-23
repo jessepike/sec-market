@@ -184,3 +184,22 @@
  .cmp .cmp-actions>div { left:-55px; right:auto }
  .mk-timeline .mk-trend-range { display:none }
 }
+
+/* Keep Save reachable without walking through unrelated settings. */
+#drawer.hp-drawer:has(.wl-direct) { padding-bottom:0; scroll-padding-block:76px 94px }
+#drawer:has(.wl-direct) .hp-cap { margin-bottom:0; z-index:2 }
+.wl-direct h2 { overflow-wrap:anywhere }
+.wl-direct .wl-editor-footer {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  padding:12px 0;
+  background:white;
+  border-top:1px solid var(--line)
+}
+.wl-direct .wl-editor-footer span { color:var(--hp-sub) }
+@media (max-width:700px) {
+  .wl-direct .wl-event-types label { min-height:44px }
+  .wl-direct .wl-event-types { gap:0 }
+  .wl-direct .wl-editor-footer span { display:none }
+}

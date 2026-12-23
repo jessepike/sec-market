@@ -12,7 +12,7 @@ updated: 2026-12-23
 
 The [second local prototype](docs/active/pulse-2030/index.html) adds an interactive timeline and an agent entry. [Reader research](docs/active/pulse-2030/reader-research.md) proposes testing acquisition news in renewal reviews.
 
-Pulse leads with new activity or a notice deadline. Search opens in the header or with the slash key. Watchlists prioritize supplier changes, Companies opens supplier profiles, and Market shows event trends. Due diligence starts with a financial question or a contract gap. Open Why? for evidence and Receipt for record details.
+Pulse leads with new activity or a notice deadline. Search opens in the header or with the slash key. Settings opens the selected watchlist’s suppliers, thresholds or renewal dates. New lists start empty and edits apply only on Save. Watchlists prioritize supplier changes, Companies opens supplier profiles, and Market shows event trends. Due diligence starts with a financial question or a contract gap. Open Why? for evidence and Receipt for record details.
 
 The separate [admin map](docs/active/pulse-admin/index.html) is a local file outside the reader build. It illustrates publishing with Nov 2 evidence and labeled simulations. It has no live controls. No public site changes or deployment.
 

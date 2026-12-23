@@ -24,15 +24,18 @@
     calendar:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4M16 2v4M3 10h18M9 15l2 2 4-4',
     chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9',
   }
-  function shortcuts(icon,{list,due:notices,upcoming},firstAction) {
+  function shortcuts(icon,{list,due:notices,upcoming},firstAction,watchLink,esc) {
     const available=list&&Object.keys(list.renewals||{}).length
     const due=notices.length
     const entry=(route,symbol,label,caption)=>`<a href="#${route}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[symbol]}"/></svg><span>${label}</span>${caption?`<small>${caption}</small>`:''}${icon('next',15)}</a>`
-    const since=entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')
+    const n=changes(list).length
+    const subject=list?' for '+esc(list.name):' across the market'
+    const since=entry('since','visit',previous?
+      `${n||'No'} new ${n===1?'record':'records'}${subject} since your last visit`:'Since my last visit')
     return `<nav class="rv-links" aria-label="Supplier reviews">
-      ${firstAction || since}
+      ${firstAction?watchLink:since}
       <details class="arrival-more"><summary>Review tools ${icon('next',16)}</summary><div>
-      ${firstAction?since:''}
+      ${firstAction?since:watchLink}
       ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?upcoming.length+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
       </div></details>

@@ -2589,31 +2589,60 @@ body :is(.mp-landscape .mp-point,.mk-trend-point,.mk-column,.ho-card .ho-why>sum
  .mk-timeline .mk-trend-range { display:none }
 }
 
+/* Keep Save reachable without walking through unrelated settings. */
+#drawer.hp-drawer:has(.wl-direct) { padding-bottom:0; scroll-padding-block:76px 94px }
+#drawer:has(.wl-direct) .hp-cap { margin-bottom:0; z-index:2 }
+.wl-direct h2 { overflow-wrap:anywhere }
+.wl-direct .wl-editor-footer {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  padding:12px 0;
+  background:white;
+  border-top:1px solid var(--line)
+}
+.wl-direct .wl-editor-footer span { color:var(--hp-sub) }
+@media (max-width:700px) {
+  .wl-direct .wl-event-types label { min-height:44px }
+  .wl-direct .wl-event-types { gap:0 }
+  .wl-direct .wl-editor-footer span { display:none }
+}
+
 /* Keep lookup within reach in every room. The search form appears on request. */
 .hp-bar>div { gap:12px }
 #hp-nav { margin-left:12px; gap:20px }
 #hp-nav a { white-space:nowrap }
 .hp-bar .hp-brief { margin-left:0 }
 .hp-bar .hp-brief span { display:none }
-.hp-bar .hp-brief,#search-opener,.hp-bar .hp-agent,#hp-menu { min-width:40px; min-height:38px; justify-content:center; padding:6px 10px; font-size:14px }
+.hp-bar .hp-brief,#settings-opener,#search-opener,.hp-bar .hp-agent,#hp-menu { min-width:40px; min-height:38px; justify-content:center; padding:6px 10px; font-size:14px }
 #search-opener { margin-left:auto; display:inline-flex; gap:7px; align-items:center; color:var(--ink-2) }
 #search-opener kbd { font:500 12px var(--mono); padding:0 5px; color:var(--hp-sub); border:1px solid var(--line); border-radius:4px }
-#search-opener,.arrival .arrival-more summary,.arrival-actions .hp-watch,.arrival .hp-types,.arrival-list #arrival-more {
+#settings-opener,#search-opener,.arrival .arrival-more summary,.arrival .hp-types,.arrival-list #arrival-more {
   border:1px solid var(--ho-edge); background:white; border-radius:10px; box-shadow:var(--ho-rest);
   transition:translate var(--ho-ease),box-shadow var(--ho-ease); cursor:pointer;
 }
 @media (hover:hover) {
-  :is(#search-opener,.arrival .arrival-more summary,.arrival-actions .hp-watch,.arrival .hp-types,.arrival-list #arrival-more):hover {
+  :is(#settings-opener,#search-opener,.arrival .arrival-more summary,.arrival .hp-types,.arrival-list #arrival-more):hover {
     translate:0 -1px; box-shadow:var(--ho-lift); text-decoration:none
   }
 }
-body:has(#hp-search[open]) {overflow:hidden}
-#hp-search {
+body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
+#hp-settings,#hp-search {
   margin:clamp(16px,12vh,108px) auto 0; width:min(540px,95vw); max-height:80dvh;
   border:1px solid var(--line); background:white; border-radius:18px; box-shadow:0 12px 42px #0b204d29;
   color:var(--ink); padding:0; font:400 16px/1.45 var(--font);
 }
-#hp-search::backdrop {background:#182e5154}
+#hp-settings::backdrop,#hp-search::backdrop {background:#182e5154}
+#settings-opener {display:inline-flex;align-items:center;color:var(--ink-2)}
+#hp-settings {width:min(420px,95vw)}
+#hp-settings :is(h3,label,p) {display:block;font:500 15px/1.4 var(--font);margin:12px 0;color:var(--hp-sub);overflow-wrap:anywhere}
+#hp-settings h3 {font-weight:600;color:var(--ink)}
+#hp-settings select {display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);min-height:44px;border-radius:9px;border:1px solid var(--ho-edge);background:white;margin-top:6px;padding:6px}
+#hp-settings [data-settings] {justify-content:space-between;width:100%;min-height:48px;border-top:1px solid var(--line);padding:10px 0;text-align:left;font:600 16px/1.35 var(--font);color:var(--ink)}
+#hp-settings [data-settings]:hover {color:var(--hp-blue)}
+#hp-settings small {font-size:14px;display:block;font-weight:400;color:var(--hp-sub)}
+#hp-settings [data-settings="new"] {color:var(--hp-blue)}
+#hp-settings p:last-child {font-size:14px;margin-bottom:0}
 .search-panel { padding:16px 22px 20px }
 .search-head,.search-panel>a,#hp-search .hp-samples button {display:flex; align-items:center; justify-content:space-between; gap:8px}
 .search-head strong {font:650 20px var(--display);letter-spacing:-.025em}
@@ -2638,8 +2667,11 @@ body:has(#hp-search[open]) {overflow:hidden}
 .arrival .rv-links>a {background:none;box-shadow:none;border:none;min-height:44px;gap:6px;color:var(--hp-blue);padding:0;text-wrap:wrap}
 .arrival .rv-links>a svg:last-child {display:none}
 .arrival .rv-links a {font-size:14px}
+.arrival .rv-links>a[href="#since"] {display:flex;max-width:440px;min-width:0;line-height:1.38;overflow-wrap:anywhere;text-wrap:balance}
+.arrival .hp-topline .rv-links {min-width:0;max-width:100%}
 .arrival .rv-links a:hover {text-decoration:underline}
-.arrival-more {position:relative}
+.arrival-more {position:relative;flex:none;white-space:nowrap}
+.arrival-more a {white-space:normal}
 .arrival .arrival-more summary,.arrival-actions a {display:flex;align-items:center;justify-content:center;gap:7px;font:600 14px var(--font);padding:6px 12px;min-height:40px}
 .arrival .arrival-more summary::-webkit-details-marker {display:none}
 .arrival .arrival-more summary svg {transform:rotate(90deg);color:var(--hp-sub)}
@@ -2659,7 +2691,9 @@ body:has(#hp-search[open]) {overflow:hidden}
 #arrival-chart #hp-views button {font-size:13px;padding-inline:11px}
 .arrival-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
 .arrival-actions a,.arrival-actions button {font-size:14px;max-width:100%;overflow-wrap:anywhere}
-.arrival-actions a b {font-weight:550;color:var(--ink-2);white-space:nowrap}
+.arrival .arrival-more .hp-watch {display:flex}
+.arrival .arrival-more .hp-watch span {display:block;max-width:none}
+.arrival .arrival-more .hp-watch b {font-size:13px;white-space:nowrap;font-weight:500;color:var(--hp-sub)}
 .arrival #hp-event-head {padding:0 0 10px;gap:9px}
 .arrival #hp-event-head h2 {font-size:21px}
 .arrival #type {font-size:14px;border:0}
@@ -2693,6 +2727,7 @@ body:has(#hp-search[open]) {overflow:hidden}
   #arrival-body {grid-template-columns:minmax(0,1fr);gap:24px}
   .arrival .hp-intro {padding-top:22px}
   .arrival .hp-topline {gap:6px}
+  .arrival .hp-topline .rv-links:has(>a[href="#since"]) {width:100%}
   .arrival .rv-links {justify-content:space-between}
   .arrival .hp-event {padding:13px 0 6px}
   .arrival .hp-tools :is(a,button),.arrival-list #arrival-more,.arrival .arrival-more summary,.arrival-actions a {min-height:44px}
@@ -2704,8 +2739,9 @@ body:has(#hp-search[open]) {overflow:hidden}
   .hp-bar #search-opener span,.hp-bar .hp-agent span {display:none}
   .hp-bar .hp-agent svg {display:block}
   .hp-bar>div {gap:5px}
-  #search-opener,.hp-bar .hp-brief,.hp-bar .hp-agent,#hp-menu {width:44px;min-width:44px;min-height:44px;padding:0}
-  .hp-bar .hp-brief {gap:2px}
+  #settings-opener,#search-opener,.hp-bar .hp-brief,.hp-bar .hp-agent,#hp-menu {width:44px;min-width:44px;min-height:44px;padding:0}
+  #hp-nav .hp-brief {justify-content:flex-start;width:100%;padding:0 12px;box-shadow:none;border:none;color:var(--ink-2)}
+  #hp-nav .hp-brief span {display:inline}
   .hp-brand {font-size:14px;gap:2px}
   .arrival .hp-intro {padding:21px 0 12px}
   .arrival .hp-context {margin:0;gap:12px}
@@ -2723,7 +2759,9 @@ body:has(#hp-search[open]) {overflow:hidden}
 }
 @media(max-width:370px) {
   .hp-bar>div {gap:3px}
+  .hp-brand svg {display:none}
   .hp-bar .hp-brand {font-size:13px}
+  .arrival .rv-links>a[href="#since"] {max-width:53%}
   .arrival .rv-links>a {max-width:50%;flex-wrap:wrap;gap:3px}
   .arrival .rv-links>a svg {display:none}
   .arrival .hp-tools {gap:9px;flex-wrap:wrap}
@@ -3596,7 +3634,7 @@ Credit ${attribution}.
   function calendar(w,screen) {
     const {list,due,rows,upcoming,today,pending,unread}=w
     const edit=screen==='renewals'?{command:'dates'}:{href:'#watchlists/renewals'}
-    const target=due[0]||upcoming[0]
+    const target=due[0]||(screen==='home'?upcoming.find(r=>r.days===0):upcoming[0])
     const name=id=>D.companies.find(c=>c.id===id)?.name
     const receipt='Local calendar · '+today+' · '+list.ids.length+' suppliers · '+due.length+' notice dates in scope'
     if(target) {
@@ -3613,19 +3651,31 @@ Credit ${attribution}.
         source:'#company/'+encodeURIComponent(id),sourceName:'View '+name(id),
         receipt:receipt+' · '+id+' · '+p.date+(p.by?' less '+days(p.notice):'')}
     }
-    if(screen!=='renewals' && list.paused) return {state:'grey',label:'Alerts paused',
+    if(screen==='watch' && list.paused) return {state:'grey',label:'Alerts paused',
       question:'Resume supplier alerts?',stake:'Paused rules skip new matches.',next:'Resume to check the saved snapshot.',
       action:screen==='watch'?'Resume alerts':'Open watchlist',icon:screen==='watch'?'resume':'',
       ...(screen==='watch'?{command:'pause'}:{href:'#watchlists'}),
       why:'Your rules and read history stay in this browser. There are no background notifications.',receipt}
-    if(screen!=='renewals' && pending) return {state:'yellow',label:pending+' unread',
-      question:'Which supplier changes need follow-up?',stake:`Your rules matched ${pending} unread ${pending===1?'record':'records'}.`,
-      next:'Check the dates and sources before acting.',action:'Review alerts',icon:'clock',
-      ...(screen==='watch'?{command:'alerts'}:{href:'#watchlists/alerts'}),
-      why:'Last known records through '+when(D.date)+'. Each performance measure uses its own observation date. Missing values are skipped.',
-      receipt:unread.map(m=>m.id).join(' · ')}
     const missing=rows.find(r=>!r.date), past=rows.find(r=>r.bucket==='past')
-    if(!missing&&!past) return null
+    if(screen!=='renewals' && pending && !(screen==='home' && past)) {
+      const a=unread[0], company=name(a.company)
+      const observed=/^\d{4}-\d{2}-\d{2}$/.test(a.date)?when(a.date):a.date
+      const reason=w.matches.find(m=>m.event.id===a.id)?.reason
+      const amount=v=>a.unit==='USD million'?'$'+v+'M':v+(a.unit==='roles'?' roles':'%')
+      const stake=a.title||(a.metric?
+        `${a.label} · ${amount(a.value)}, ${a.op} your ${amount(a.threshold)} threshold.`:
+        `The renewal date is ${when(a.date)}, ${a.daysLeft?'in '+days(a.daysLeft):'today'}.`)
+      return {state:'yellow',label:pending+(pending===1?' unread alert':' unread alerts'),
+        question:`Does ${company} need follow-up?`,stake,
+        next:a.target?'Check the renewal terms.':`Check the source for this ${observed} record.`,
+        action:'Review alerts',icon:'clock',
+        ...(screen==='watch'?{command:'alerts'}:{href:'#watchlists/alerts'}),
+        why:a.target?`You set a reminder ${days(a.lead)} before renewal.`:
+          `${reason||'A saved threshold matched.'} Last known records through ${when(D.date)}.`,
+        source:/^https?:\/\//.test(a.url)?a.url:null,sourceName:a.source||'Source',
+        receipt:unread.map(m=>m.id).join(' · ')}
+    }
+    if(!past&&(!missing||screen==='home'))return null
     return {state:past?'yellow':'grey',label:past?'Last known renewal':'No date saved',
       question:past?`Did ${name(past.id)} renew?`:'When does your next contract renew?',
       stake:past?`The saved date was ${when(past.date)}.`:'A notice deadline can come months before renewal.',
@@ -3858,13 +3908,14 @@ Credit ${attribution}.
 /* Personal watchlists: local snapshot review, no delivery or background service. */
 ;(() => {
   'use strict'
-  window.watchPage = (root, api, addId, screen) => {
+  window.watchPage = (root, api, addId, screen, intent, settingsId) => {
     const {row,panel,drawer,esc,date,coverage}=api
     const store=window.pulseWatch, overlay=window.pulseOverlay
     const companies=new Map(D.companies.map(c=>[c.id,c]))
     let current=store.active() || store.all()[0] || store.example()
     let sample=!current.id, mode=screen==='alerts'?'alerts':'all', day='', note=''
     const copy=v=>JSON.parse(JSON.stringify(v))
+    const editorClass=screen==='settings'?'wl-editor wl-direct':'wl-editor'
     const button=(action,label,cls='')=>`<button type="button" data-watch="${action}" class="${cls}">${label}</button>`
     const names=list=>list.ids.map(id=>companies.get(id)?.name||id)
     let bucket=''
@@ -3978,13 +4029,13 @@ Credit ${attribution}.
         }
       }
     }
-    function editDates(id) {
-      const draft=copy(current)
-      panel('Contract renewal dates',`<form class="wl-editor">
+    function editDates(id, list=current) {
+      const draft=copy(list)
+      panel('Contract renewal dates',`<form class="${editorClass}">
         <h2>${esc(draft.name)}</h2>
-        <p>${sample?'This creates a watchlist with the sample suppliers. ':''}${contractHelp}</p>
+        <p>${!draft.id?'This creates a watchlist with the sample suppliers. ':''}${contractHelp}</p>
         <div class="wl-date-fields"></div>
-        <div class="wl-editor-footer"><button type="submit" class="wl-primary">${!store.persistent()?'Use for this session':sample?'Save watchlist':'Save dates'}</button>${button('cancel-dates','Cancel')}</div></form>`)
+        <div class="wl-editor-footer"><button type="submit" class="wl-primary">${!store.persistent()?'Use for this session':!draft.id?'Save watchlist':'Save dates'}</button>${button('cancel-dates','Cancel')}</div></form>`)
       const form=drawer.querySelector('form')
       bindDates(form,draft)()
       if(id)form.querySelector(`[data-contract="${id}"] details`).open=true
@@ -3994,7 +4045,7 @@ Credit ${attribution}.
         saveDraft(draft)
         note=store.persistent()?'Saved in this browser.':'Saved for this session only.'
         drawer.close()
-        draw('[data-watch="dates"]')
+        draw(screen==='renewals'?'[data-watch="dates"]':'.wl-manage summary')
       }
       form.querySelector(id?`[data-renewal="${id}"]`:'[data-renewal]')?.focus()
     }
@@ -4182,22 +4233,29 @@ Credit ${attribution}.
       if(list.paused)return '<section class="wl-metric-results"><h3>Performance alerts paused</h3><p>Resume alerts to see matches. Your rules and read history are saved.</p></section>'
       return `<section class="wl-metric-results"><h3>Performance thresholds · ${result.matches.length} matches</h3><p class="wl-help">Latest available observations across reporting dates. These are separate from the 30-day event feed. ${result.skipped.length} unavailable observations skipped.</p>${result.matches.map(m=>`<article><div><strong>${esc(m.name)} · ${esc(m.label)}</strong><p>${esc(m.value)} ${esc(m.unit)} is ${m.op} your ${esc(m.threshold)} ${esc(m.unit)} threshold.</p><small>${(/\d{4}-\d{2}-\d{2}/.test(m.date)?date(m.date):esc(m.date))} · <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.source)}</a></small></div>${preview?'<small>Preview</small>':sample?'<small>Not saved</small>':!list.read?.includes(m.id)?`<button type="button" data-metric-read="${esc(m.id)}">Mark read</button>`:'<small>Read</small>'}</article>`).join('')}${!result.matches.length?'<p>No performance thresholds match. Missing values never trigger alerts.</p>':''}</section>`
     }
-    function edit(draft) {
+    function edit(draft, section) {
+      const rulesOnly=section==='rules'
       draft.rules=draft.rules||[]
-      panel(draft.id?'Edit watchlist':'Make it yours',`<form class="wl-editor"><h2>${draft.id?'Fine-tune your watchlist':'Follow your corner of the market'}</h2><p>Choose suppliers, then decide what should appear in Alerts. Leave the rules empty to follow all changes with alerts off.</p><label class="wl-label" for="wl-name">Watchlist name</label><input id="wl-name" name="name" maxlength="70" required placeholder="For example, Renewal shortlist" value="${esc(draft.name)}"><fieldset><legend>1. Choose suppliers <span id="wl-selected-count"></span></legend><label class="wl-sr" for="wl-search">Search suppliers</label><input id="wl-search" type="search" placeholder="Search suppliers or ticker"><div class="wl-selection" id="wl-selection"></div><div class="wl-suppliers">${D.companies.map(c=>`<label data-supplier="${esc((c.name+' '+(c.ticker||'')).toLowerCase())}"><input type="checkbox" name="supplier" value="${esc(c.id)}" ${draft.ids.includes(c.id)?'checked':''}><span>${esc(c.name)}<small>${esc(c.ticker||c.kind||'Supplier')}</small></span></label>`).join('')}</div><p id="wl-search-empty" hidden>No suppliers found. Try another name.</p></fieldset><fieldset class="wl-dates"><legend>2. Contract renewal dates <span>Optional</span></legend><p class="wl-help">Enter a date to set up notice periods and alerts. ${contractHelp}</p><div class="wl-date-fields"></div></fieldset><fieldset><legend>3. Set your alert rules</legend><p class="wl-help">An alert can match an event type or the growth threshold. Choose Results and you will also see results above your threshold. For growth alerts alone, leave all event types unchecked.</p><div class="wl-event-types">${D.groups.map(g=>`<label><input type="checkbox" name="group" value="${esc(g.id)}" ${draft.groups.includes(g.id)?'checked':''}>${esc(g.label)}</label>`).join('')}</div><label class="wl-threshold"><span><input type="checkbox" id="wl-growth" ${draft.below!==null?'checked':''}> Quarterly revenue growth below</span><span><input aria-label="Quarterly year-over-year growth threshold in percent" id="wl-number" type="number" step="any" placeholder="10" value="${draft.below===null?'10':esc(draft.below)}"> % year over year</span></label><p class="wl-help">Only reported quarterly revenue growth is evaluated. Missing values and guidance are excluded.</p></fieldset><fieldset><legend>4. Performance thresholds</legend><p class="wl-help">Evaluate the latest available figure, including reports older than 30 days. Add several rules for the whole list or a single supplier. Each rule can match separately. Missing values are skipped.</p><div id="wl-rules"></div><button type="button" id="wl-add-rule">＋ Add performance rule</button></fieldset><section class="wl-preview" aria-labelledby="wl-preview-title"><p class="wl-eyebrow">Preview before saving</p><h3 id="wl-preview-title" aria-live="polite"></h3><div id="wl-preview-items"></div><div id="wl-metric-preview"></div><p class="wl-help">Event matches in this 30-day snapshot through ${date(D.date)}. Partial coverage.</p></section><p class="wl-error" role="alert" id="wl-error"></p><div class="wl-editor-footer"><button type="submit" class="wl-primary">${!store.persistent()?'Use for this session':draft.id?'Save changes':'Save watchlist'}</button><button type="button" id="wl-cancel">Cancel</button><span>Only in this browser</span></div></form>`)
+      panel(rulesOnly?'Alert settings':draft.id?'Edit watchlist':'New watchlist',`<form class="${editorClass}">
+        ${rulesOnly?`<h2>${esc(draft.name)}</h2><p>${draft.paused?'Alerts are paused. Resume them in Manage to see matches.':'Matches appear in Alerts when you open this page. No email or push notifications.'}</p>`:
+        `<p>Choose at least one supplier. Renewal dates and alerts are optional.</p><label class="wl-label" for="wl-name">Watchlist name</label><input id="wl-name" name="name" maxlength="70" required placeholder="For example, Renewal shortlist" value="${esc(draft.name)}"><fieldset><legend>1. Choose suppliers <span id="wl-selected-count"></span></legend><label class="wl-sr" for="wl-search">Search suppliers</label><input id="wl-search" type="search" placeholder="Search suppliers or ticker"><div class="wl-selection" id="wl-selection"></div><div class="wl-suppliers">${D.companies.map(c=>`<label data-supplier="${esc((c.name+' '+(c.ticker||'')).toLowerCase())}"><input type="checkbox" name="supplier" value="${esc(c.id)}" ${draft.ids.includes(c.id)?'checked':''}><span>${esc(c.name)}<small>${esc(c.ticker||c.kind||'Supplier')}</small></span></label>`).join('')}</div><p id="wl-search-empty" hidden>No suppliers found. Try another name.</p></fieldset><fieldset class="wl-dates"><legend>2. Contract renewal dates <span>Optional</span></legend><p class="wl-help">Enter a date to set up notice periods and alerts. ${contractHelp}</p><div class="wl-date-fields"></div></fieldset>`}
+        <fieldset><legend>${rulesOnly?'Event alerts':'3. Set your alert rules'}</legend><p class="wl-help">Each event type triggers its own alert. To track growth alone, leave event types unchecked.</p><div class="wl-event-types">${D.groups.map(g=>`<label><input type="checkbox" name="group" value="${esc(g.id)}" ${draft.groups.includes(g.id)?'checked':''}>${esc(g.label)}</label>`).join('')}</div><label class="wl-threshold"><span><input type="checkbox" id="wl-growth" ${draft.below!==null?'checked':''}> Quarterly revenue growth below</span><span><input aria-label="Quarterly year-over-year growth threshold in percent" id="wl-number" type="number" step="any" placeholder="10" value="${draft.below===null?'10':esc(draft.below)}"> % year over year</span></label><p class="wl-help">Only reported quarterly revenue growth is evaluated. Missing values and guidance are excluded.</p></fieldset><fieldset><legend>${rulesOnly?'':'4. '}Performance thresholds</legend><p class="wl-help">Evaluate the latest available figure, including reports older than 30 days. Add several rules for the whole list or a single supplier. Each rule can match separately. Missing values are skipped.</p><div id="wl-rules"></div><button type="button" id="wl-add-rule">＋ Add performance rule</button></fieldset><section class="wl-preview" aria-labelledby="wl-preview-title"><p class="wl-eyebrow">Preview before saving</p><h3 id="wl-preview-title" aria-live="polite"></h3><div id="wl-preview-items"></div><div id="wl-metric-preview"></div><p class="wl-help">Event matches in this 30-day snapshot through ${date(D.date)}. Partial coverage.</p></section><p class="wl-error" role="alert" id="wl-error"></p><div class="wl-editor-footer"><button type="submit" class="wl-primary">${!store.persistent()?'Use for this session':draft.id?'Save changes':'Save watchlist'}</button><button type="button" id="wl-cancel">Cancel</button><span>Only in this browser</span></div></form>`)
       const form=drawer.querySelector('form')
-      const updateDates=bindDates(form,draft)
+      const updateDates=rulesOnly?null:bindDates(form,draft)
       function ruleRows() {
         form.querySelector('#wl-rules').innerHTML=draft.rules.map((r,i)=>`<div class="wl-metric-rule" data-rule="${i}"><label>Measure<select data-field="metric">${Object.entries(store.metrics).map(([id,label])=>`<option value="${id}" ${id===r.metric?'selected':''}>${esc(label)}</option>`).join('')}</select></label><label>Apply to<select data-field="supplier"><option value="">All suppliers in this list</option>${D.companies.filter(c=>draft.ids.includes(c.id)).map(c=>`<option value="${esc(c.id)}" ${r.supplier===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label>Direction<select data-field="op"><option value="above" ${r.op==='above'?'selected':''}>Above</option><option value="below" ${r.op==='below'?'selected':''}>Below</option></select></label><label>Threshold<input data-field="value" aria-label="Performance threshold" type="number" step="any" required value="${r.value}"></label><button type="button" data-remove-rule="${i}" aria-label="Remove performance rule ${i+1}">Remove</button><p class="wl-help">${r.metric==='funding'?'USD millions':r.metric.startsWith('hiring')?'Open roles':r.metric==='growth'?'Percent year over year':'Percent price return'} · Strictly ${r.op}; equal values do not match.</p></div>`).join('')
         form.querySelectorAll('[data-remove-rule]').forEach(b=>b.onclick=()=>{draft.rules.splice(Number(b.dataset.removeRule),1);ruleRows();update()})
       }
       form.querySelector('#wl-add-rule').onclick=()=>{draft.rules.push({metric:'growth',supplier:'',op:'below',value:10});ruleRows();update();form.querySelector('#wl-rules .wl-metric-rule:last-child select')?.focus()}
       function update() {
+        form.querySelector('#wl-search')?.setCustomValidity('')
         form.querySelectorAll('[data-rule]').forEach(el=>{const r=draft.rules[Number(el.dataset.rule)];el.querySelectorAll('[data-field]').forEach(input=>{r[input.dataset.field]=input.dataset.field==='value'?(input.value===''?NaN:Number(input.value)):input.value})})
         form.querySelectorAll('[data-rule]').forEach(el=>{const r=draft.rules[Number(el.dataset.rule)];el.querySelector('.wl-help').textContent=(r.metric==='funding'?'USD millions':r.metric.startsWith('hiring')?'Open roles':r.metric==='growth'?'Percent year over year':'Percent price return')+' · Strictly '+r.op+'; equal values do not match.'})
-        draft.name=form.elements.name.value.trim()
-        draft.ids=[...form.querySelectorAll('[name="supplier"]:checked')].map(i=>i.value)
-        updateDates()
+        if(!rulesOnly){
+          draft.name=form.elements.name.value.trim()
+          draft.ids=[...form.querySelectorAll('[name="supplier"]:checked')].map(i=>i.value)
+          updateDates()
+        }
         draft.groups=[...form.querySelectorAll('[name="group"]:checked')].map(i=>i.value)
         draft.below=form.querySelector('#wl-growth').checked&&form.querySelector('#wl-number').value!==''?Number(form.querySelector('#wl-number').value):null
         form.querySelector('#wl-number').disabled=!form.querySelector('#wl-growth').checked
@@ -4206,21 +4264,33 @@ Credit ${attribution}.
         form.querySelectorAll('[data-field="supplier"]').forEach(select=>{const chosen=select.value;select.innerHTML='<option value="">All suppliers in this list</option>'+D.companies.filter(c=>draft.ids.includes(c.id)).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');select.value=draft.ids.includes(chosen)?chosen:''})
         const matches=store.matches(draft)
         form.querySelector('#wl-metric-preview').innerHTML=metricCards(store.performance(draft),draft,true)
-        form.querySelector('#wl-selected-count').textContent=`(${draft.ids.length} selected)`
-        form.querySelector('#wl-selection').innerHTML=names(draft).map((n,i)=>`<button type="button" data-unselect="${esc(draft.ids[i])}" aria-label="Remove ${esc(n)}">${esc(n)} <span aria-hidden="true">×</span></button>`).join('')
-        form.querySelectorAll('[data-unselect]').forEach(b=>b.onclick=()=>{const input=[...form.querySelectorAll('[name="supplier"]')].find(i=>i.value===b.dataset.unselect);if(input)input.checked=false;update();form.querySelector('#wl-search').focus()})
+        if(!rulesOnly){
+          form.querySelector('#wl-selected-count').textContent=`(${draft.ids.length} selected)`
+          form.querySelector('#wl-selection').innerHTML=names(draft).map((n,i)=>`<button type="button" data-unselect="${esc(draft.ids[i])}" aria-label="Remove ${esc(n)}">${esc(n)} <span aria-hidden="true">×</span></button>`).join('')
+          form.querySelectorAll('[data-unselect]').forEach(b=>b.onclick=()=>{const input=[...form.querySelectorAll('[name="supplier"]')].find(i=>i.value===b.dataset.unselect);if(input)input.checked=false;update();form.querySelector('#wl-search').focus()})
+        }
         form.querySelector('#wl-preview-title').textContent=`${matches.length} ${matches.length===1?'alert would have matched':'alerts would have matched'}`
         form.querySelector('#wl-preview-items').innerHTML=matches.length?matches.slice(0,4).map(m=>`<div><strong>${esc(m.event.title)}</strong><small>${date(m.event.date)} · ${esc(m.reason)}</small></div>`).join('')+(matches.length>4?`<p>And ${matches.length-4} more matching changes.</p>`:''):`<p>${draft.ids.length?'No recorded changes match these rules.':'Choose suppliers to see what would have matched.'}</p>`
       }
       form.addEventListener('input',update)
-      form.querySelector('#wl-search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();let count=0;form.querySelectorAll('[data-supplier]').forEach(l=>{l.hidden=!l.dataset.supplier.includes(q);if(!l.hidden)count++});form.querySelector('#wl-search-empty').hidden=count>0})
+      form.querySelector('#wl-search')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();let count=0;form.querySelectorAll('[data-supplier]').forEach(l=>{l.hidden=!l.dataset.supplier.includes(q);if(!l.hidden)count++});form.querySelector('#wl-search-empty').hidden=count>0})
       form.querySelector('#wl-cancel').onclick=()=>drawer.close()
-      form.onsubmit=e=>{e.preventDefault();update();const error=form.querySelector('#wl-error');if(new Set(draft.rules.map(r=>JSON.stringify(r))).size!==draft.rules.length){error.textContent='Remove the duplicate performance rule before saving.';return}if(!draft.name){error.textContent='Give your watchlist a name.';form.querySelector('#wl-name').focus();return}if(!draft.ids.length){error.textContent='Choose at least one supplier.';form.querySelector('#wl-search').focus();return}saveDraft(draft);day='';note=store.persistent()?'Watchlist saved in this browser.':'Saved for this session only.';drawer.close();draw('[data-watch="edit"]')}
+      form.onsubmit=e=>{e.preventDefault();update();const error=form.querySelector('#wl-error');if(new Set(draft.rules.map(r=>JSON.stringify(r))).size!==draft.rules.length){error.textContent='Remove the duplicate performance rule before saving.';error.scrollIntoView({block:'center'});return}if(!draft.name){error.textContent='Give your watchlist a name.';form.querySelector('#wl-name').focus();return}if(!draft.ids.length){error.textContent='Choose at least one supplier.';form.querySelector('#wl-search').focus();form.querySelector('#wl-search').setCustomValidity(error.textContent);form.reportValidity();return}saveDraft(draft);day='';note=store.persistent()?'Watchlist saved in this browser.':'Saved for this session only.';drawer.close();draw(screen==='renewals'?'[data-watch="edit"]':'.wl-manage summary')}
       ruleRows()
       update()
-      form.querySelector('#wl-name').focus()
+      form.querySelector(rulesOnly?'[name="group"]':section==='edit'?'#wl-search':'#wl-name').focus()
     }
     draw()
+    if(screen==='settings'){
+      // Work on a copy. Only Save should change which list is active.
+      const lists=store.all()
+      const target=lists.find(list=>list.id===settingsId)
+      root.querySelector('.wl-manage summary')?.focus({preventScroll:true})
+      if(intent==='new'||!lists.length)return act('new')
+      if(!target)return panel('Watchlist unavailable','<p>Open Settings to choose another watchlist.</p>')
+      if(intent==='dates')return editDates(undefined,target)
+      return edit(target,intent)
+    }
     if(addId && companies.has(addId)) {
       const base=store.active() || store.all()[0]
       const draft=base?copy(base):{name:"My suppliers",ids:[],groups:[],below:null,paused:false,read:[]}
@@ -4527,15 +4597,18 @@ Credit ${attribution}.
     calendar:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4M16 2v4M3 10h18M9 15l2 2 4-4',
     chart:'M3 3v18h18M7 16v-4M12 16V6M17 16V9',
   }
-  function shortcuts(icon,{list,due:notices,upcoming},firstAction) {
+  function shortcuts(icon,{list,due:notices,upcoming},firstAction,watchLink,esc) {
     const available=list&&Object.keys(list.renewals||{}).length
     const due=notices.length
     const entry=(route,symbol,label,caption)=>`<a href="#${route}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[symbol]}"/></svg><span>${label}</span>${caption?`<small>${caption}</small>`:''}${icon('next',15)}</a>`
-    const since=entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')
+    const n=changes(list).length
+    const subject=list?' for '+esc(list.name):' across the market'
+    const since=entry('since','visit',previous?
+      `${n||'No'} new ${n===1?'record':'records'}${subject} since your last visit`:'Since my last visit')
     return `<nav class="rv-links" aria-label="Supplier reviews">
-      ${firstAction || since}
+      ${firstAction?watchLink:since}
       <details class="arrival-more"><summary>Review tools ${icon('next',16)}</summary><div>
-      ${firstAction?since:''}
+      ${firstAction?since:watchLink}
       ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?upcoming.length+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
       </div></details>
@@ -5394,6 +5467,7 @@ SOFTWARE.
   const companyHref = id => '#company/' + encodeURIComponent(id)
   const mark = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path fill="#7c3aed" d="M14.6 1.5 4.2 13.4c-.5.6-.1 1.5.7 1.5h5.6l-1.3 7.2c-.2.9 1 1.4 1.6.7l10.4-11.9c.5-.6.1-1.5-.7-1.5h-5.6l1.3-7.2c.2-.9-1-1.4-1.6-.7z"/></svg>'
   const paths = {
+    settings:'M10 2h4l.65 2.4 1.8 1.04 2.45-.6 2 3.46-1.77 1.86v3.68l1.77 1.86-2 3.46-2.45-.6-1.8 1.04L14 22h-4l-.65-2.4-1.8-1.04-2.45.6-2-3.46 1.77-1.86v-3.68L3.1 8.3l2-3.46 2.45.6 1.8-1.04L10 2ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
     reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
     find: 'm21 21-4.34-4.34', external:'M7 7h10v10M7 17 17 7', next:'m9 18 6-6-6-6',
     arrow:'M5 12h14m-7-7 7 7-7 7', close:'M18 6 6 18M6 6l12 12', menu:'M4 5h16M4 12h16M4 19h16',
@@ -5571,7 +5645,7 @@ SOFTWARE.
       ?'Select a day to filter the list.'
       :'Select a type to filter or a day to see its changes.'
     byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} in 30 days`
-    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Last 30 days'
+    byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Market · last 30 days'
     byId('hp-all').hidden=!selectedDay
     byId('type').innerHTML=`<option value="">All event types (${base.length})</option>`+D.groups.map(g=>`<option value="${g.id}" ${group===g.id?'selected':''}>${esc(g.label)} (${base.filter(e=>e.group===g.id).length})</option>`).join('')
     byId('hp-type-label').textContent=(categories[group]||'All types')+' ('+plot.length+')'
@@ -5657,7 +5731,7 @@ SOFTWARE.
     menu.onmousedown=e=>e.preventDefault()
     byId('hp-form').onfocusout=e=>{if(!byId('hp-form').contains(e.relatedTarget)) close()}
   }
-  let pendingCompany = null
+  let pendingCompany = null, pendingSettings = null
   function watchLink({list,status}) {
     const title = list ? `${esc(list.name)} · ${status}` : 'Track suppliers'
     const label = list ? `<span>${esc(list.name)}</span><b>${status}</b>` : title
@@ -5671,6 +5745,44 @@ SOFTWARE.
       `<button class="hp-watch" data-track="${esc(company.id)}">${icon('bell',16)}Track supplier</button>`
     document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action+
       `<a class="rv-company" href="#compare/${encodeURIComponent(company.id)}">Compare suppliers ${icon('next',15)}</a>`)
+  }
+  function openSettings() {
+    const dialog=byId('hp-settings'), store=window.pulseWatch
+    const lists=store.all(), selected=store.active()||lists[0]
+    const action=(intent,label,hint='')=>`<button data-settings="${intent}"><span>${label}${hint?`<small>${esc(hint)}</small>`:''}</span>${icon('next',17)}</button>`
+    dialog.innerHTML=`<div class="search-panel">
+      <div class="search-head"><strong id="settings-title">Settings</strong>
+        <button data-settings-close aria-label="Close settings">${icon('close',20)}</button></div>
+      ${selected?lists.length>1?`<label>Watchlist<select id="settings-list">${lists.map(l=>`<option value="${esc(l.id)}" ${l.id===selected.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>`:`<h3>${esc(selected.name)}</h3>`:
+        '<p>Choose suppliers to track their changes, set alerts and add renewal dates.</p>'}
+      <div id="settings-actions"></div>
+      ${action('new','Create watchlist')}
+      <p>${store.persistent()?'Your watchlists stay in this browser.':'Storage unavailable. Changes last only until you reload.'}</p>
+    </div>`
+    const picker=byId('settings-list')
+    const selectedList=()=>picker?lists.find(l=>l.id===picker.value):selected
+    function actions(){
+      const list=selectedList()
+      if(!list)return
+      const state=overlay.derive({kind:'watch',list,screen:'home'})
+      const dated=state.rows.filter(r=>r.date).length
+      byId('settings-actions').innerHTML=action('edit','Suppliers and list name',list.ids.length+' tracked')+
+        action('rules','Alert rules and thresholds',list.paused?'Alerts paused':state.status)+
+        action('dates','Renewal dates and reminders',dated?`${dated} of ${list.ids.length} dates saved`:'No dates saved')
+    }
+    if(picker)picker.onchange=actions
+    actions()
+    dialog.onclick=e=>{
+      if(e.target===dialog||e.target.closest('[data-settings-close]')) dialog.close()
+      const intent=e.target.closest('[data-settings]')?.dataset.settings
+      if(!intent)return
+      dialog.close()
+      // A watchlist is private. Pass its ID in memory and let Save commit any selection.
+      pendingSettings={intent,id:intent==='new'?undefined:selectedList().id}
+      if(location.hash==='#watchlists')render()
+      else location.hash='#watchlists'
+    }
+    dialog.showModal()
   }
   function searchBox() {
     return `<dialog id="hp-search" class="hp-drawer" aria-label="Search supplier changes"><div class="search-panel">
@@ -5690,13 +5802,13 @@ SOFTWARE.
   }
   function home(root) {
     const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
-    const firstAction=!watch.list && window.pulseReviews.firstVisit ? watchLink(watch) : ''
+    const firstAction=!watch.list && window.pulseReviews.firstVisit
     root.innerHTML=`<div class="hp-home arrival">
       <section class="hp-intro">
         <div class="hp-topline"><div>
           <h1>Supplier changes</h1>
           <div class="hp-context">Through ${date(D.date)} ${coverage}</div>
-        </div>${window.pulseReviews.shortcuts(icon,watch,firstAction)}</div>
+        </div>${window.pulseReviews.shortcuts(icon,watch,firstAction,watchLink(watch),esc)}</div>
         ${watch.card?overlay.render(watch.card):''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
@@ -5720,7 +5832,7 @@ SOFTWARE.
             <div id="hp-vis"><div id="signal"></div></div>
             <span id="hp-chart-hint"></span>
           </section>
-          ${firstAction?'':`<div class="arrival-actions">${watchLink(watch)}</div>`}
+          <div class="arrival-actions"><a href="#market">Explore market activity ${icon('next',15)}</a></div>
         </div>
       </div>
     </div>`
@@ -5869,9 +5981,17 @@ SOFTWARE.
       catch { box.innerHTML=`Select and copy the brief below.<textarea readonly aria-label="Meeting brief text">${esc(text)}</textarea>`;box.firstElementChild.select() }
     }
   }
+  const narrow=matchMedia('(max-width:630px)')
+  function placeBrief() {
+    const brief=document.querySelector('.hp-bar .hp-brief')
+    if(narrow.matches) byId('hp-nav').append(brief)
+    else byId('settings-opener').before(brief)
+  }
+  narrow.addEventListener('change',placeBrief)
   function menu(open) {
     byId('hp-nav').classList.toggle('open',open)
     byId('hp-menu').setAttribute('aria-expanded',open)
+    if(open)byId('hp-nav').firstElementChild.focus()
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('button')
@@ -5880,12 +6000,16 @@ SOFTWARE.
     const reviews=document.querySelector('.arrival-more[open]')
     if(reviews&&!reviews.contains(e.target))reviews.open=false
     if(!b) return
+    if(b.id==='settings-opener') openSettings()
     if(b.dataset.track) {
       pendingCompany=b.dataset.track
       location.hash='#watchlists'
       return
     }
-    if(b.hasAttribute('data-brief')) showBrief()
+    if(b.hasAttribute('data-brief')) {
+      if(b.closest('#hp-nav'))byId('hp-menu').focus()
+      showBrief()
+    }
     if(b.dataset.save) {
       const id=b.dataset.save
       if(saved.has(id)) saved.delete(id)
@@ -5902,7 +6026,7 @@ SOFTWARE.
     }
   })
   document.addEventListener('keydown',e=>{
-    if(drawer.open||byId('hp-search').open) return
+    if(drawer.open||byId('hp-search').open||byId('hp-settings').open) return
     const tools=document.querySelector('.arrival-more[open]')
     if(e.key==='Escape'&&tools){tools.open=false;tools.querySelector('summary').focus()}
     if(e.key==='Escape'&&byId('hp-menu').getAttribute('aria-expanded')==='true'){menu(false);byId('hp-menu').focus()}
@@ -6010,14 +6134,19 @@ SOFTWARE.
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
       <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${(onReview?'diligence/free':active)===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
       <button id="search-opener" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search (/)">${icon('find',18)}<span>Search</span><kbd>/</kbd></button>
-      <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>${onReview?'Meeting brief':'Brief'}</span><b id="hp-number">${saved.size}</b></button>
+      <button class="hp-brief" data-brief aria-label="Meeting brief" title="Meeting brief">${icon('save',18)}<span>Meeting brief</span><b id="hp-number">${saved.size}</b></button>
+      <button id="settings-opener" aria-label="Settings" aria-haspopup="dialog" title="Settings">${icon('settings',19)}</button>
       <a href="#agents" class="hp-agent" title="For agents" aria-label="For agents" ${active==='agents'?'aria-current="page"':''}>${icon('code',18)}<span>For agents</span></a>
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
     ${searchBox()}
+    <dialog id="hp-settings" class="hp-drawer" aria-labelledby="settings-title"></dialog>
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
+    placeBrief()
     wireInput()
+    const settings=pendingSettings
+    pendingSettings=null
     if(route==='home') home(byId('page'))
     else if(route==='since') window.pulseReviews.mount(byId('page'),{row,date,esc,coverage})
     else if(onReview) window.diligencePage(byId('page'),{esc,date,icon,link,row,coverage,panel,drawer},route)
@@ -6030,7 +6159,7 @@ SOFTWARE.
     else if(route==='watchlists'||route==='watchlists/renewals'||route==='watchlists/alerts') {
       const addId = pendingCompany
       pendingCompany = null
-      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,route.split('/')[1])
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,settings?'settings':route.split('/')[1],settings?.intent,settings?.id)
     } else {
       window.explore(route)
       directory(byId('page'))
@@ -6043,7 +6172,7 @@ SOFTWARE.
       }
     }
     window.scrollTo({top:0,behavior:'instant'})
-    byId('page').focus({preventScroll:true})
+    if(!drawer.open)byId('page').focus({preventScroll:true})
     document.title=(byId('page').querySelector('h1')?.textContent||'Pulse')+' | Security Market Pulse'
   }
   window.addEventListener('hashchange',render)

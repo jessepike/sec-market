@@ -4,25 +4,35 @@
 #hp-nav a { white-space:nowrap }
 .hp-bar .hp-brief { margin-left:0 }
 .hp-bar .hp-brief span { display:none }
-.hp-bar .hp-brief,#search-opener,.hp-bar .hp-agent,#hp-menu { min-width:40px; min-height:38px; justify-content:center; padding:6px 10px; font-size:14px }
+.hp-bar .hp-brief,#settings-opener,#search-opener,.hp-bar .hp-agent,#hp-menu { min-width:40px; min-height:38px; justify-content:center; padding:6px 10px; font-size:14px }
 #search-opener { margin-left:auto; display:inline-flex; gap:7px; align-items:center; color:var(--ink-2) }
 #search-opener kbd { font:500 12px var(--mono); padding:0 5px; color:var(--hp-sub); border:1px solid var(--line); border-radius:4px }
-#search-opener,.arrival .arrival-more summary,.arrival-actions .hp-watch,.arrival .hp-types,.arrival-list #arrival-more {
+#settings-opener,#search-opener,.arrival .arrival-more summary,.arrival .hp-types,.arrival-list #arrival-more {
   border:1px solid var(--ho-edge); background:white; border-radius:10px; box-shadow:var(--ho-rest);
   transition:translate var(--ho-ease),box-shadow var(--ho-ease); cursor:pointer;
 }
 @media (hover:hover) {
-  :is(#search-opener,.arrival .arrival-more summary,.arrival-actions .hp-watch,.arrival .hp-types,.arrival-list #arrival-more):hover {
+  :is(#settings-opener,#search-opener,.arrival .arrival-more summary,.arrival .hp-types,.arrival-list #arrival-more):hover {
     translate:0 -1px; box-shadow:var(--ho-lift); text-decoration:none
   }
 }
-body:has(#hp-search[open]) {overflow:hidden}
-#hp-search {
+body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
+#hp-settings,#hp-search {
   margin:clamp(16px,12vh,108px) auto 0; width:min(540px,95vw); max-height:80dvh;
   border:1px solid var(--line); background:white; border-radius:18px; box-shadow:0 12px 42px #0b204d29;
   color:var(--ink); padding:0; font:400 16px/1.45 var(--font);
 }
-#hp-search::backdrop {background:#182e5154}
+#hp-settings::backdrop,#hp-search::backdrop {background:#182e5154}
+#settings-opener {display:inline-flex;align-items:center;color:var(--ink-2)}
+#hp-settings {width:min(420px,95vw)}
+#hp-settings :is(h3,label,p) {display:block;font:500 15px/1.4 var(--font);margin:12px 0;color:var(--hp-sub);overflow-wrap:anywhere}
+#hp-settings h3 {font-weight:600;color:var(--ink)}
+#hp-settings select {display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);min-height:44px;border-radius:9px;border:1px solid var(--ho-edge);background:white;margin-top:6px;padding:6px}
+#hp-settings [data-settings] {justify-content:space-between;width:100%;min-height:48px;border-top:1px solid var(--line);padding:10px 0;text-align:left;font:600 16px/1.35 var(--font);color:var(--ink)}
+#hp-settings [data-settings]:hover {color:var(--hp-blue)}
+#hp-settings small {font-size:14px;display:block;font-weight:400;color:var(--hp-sub)}
+#hp-settings [data-settings="new"] {color:var(--hp-blue)}
+#hp-settings p:last-child {font-size:14px;margin-bottom:0}
 .search-panel { padding:16px 22px 20px }
 .search-head,.search-panel>a,#hp-search .hp-samples button {display:flex; align-items:center; justify-content:space-between; gap:8px}
 .search-head strong {font:650 20px var(--display);letter-spacing:-.025em}
@@ -47,8 +57,11 @@ body:has(#hp-search[open]) {overflow:hidden}
 .arrival .rv-links>a {background:none;box-shadow:none;border:none;min-height:44px;gap:6px;color:var(--hp-blue);padding:0;text-wrap:wrap}
 .arrival .rv-links>a svg:last-child {display:none}
 .arrival .rv-links a {font-size:14px}
+.arrival .rv-links>a[href="#since"] {display:flex;max-width:440px;min-width:0;line-height:1.38;overflow-wrap:anywhere;text-wrap:balance}
+.arrival .hp-topline .rv-links {min-width:0;max-width:100%}
 .arrival .rv-links a:hover {text-decoration:underline}
-.arrival-more {position:relative}
+.arrival-more {position:relative;flex:none;white-space:nowrap}
+.arrival-more a {white-space:normal}
 .arrival .arrival-more summary,.arrival-actions a {display:flex;align-items:center;justify-content:center;gap:7px;font:600 14px var(--font);padding:6px 12px;min-height:40px}
 .arrival .arrival-more summary::-webkit-details-marker {display:none}
 .arrival .arrival-more summary svg {transform:rotate(90deg);color:var(--hp-sub)}
@@ -68,7 +81,9 @@ body:has(#hp-search[open]) {overflow:hidden}
 #arrival-chart #hp-views button {font-size:13px;padding-inline:11px}
 .arrival-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
 .arrival-actions a,.arrival-actions button {font-size:14px;max-width:100%;overflow-wrap:anywhere}
-.arrival-actions a b {font-weight:550;color:var(--ink-2);white-space:nowrap}
+.arrival .arrival-more .hp-watch {display:flex}
+.arrival .arrival-more .hp-watch span {display:block;max-width:none}
+.arrival .arrival-more .hp-watch b {font-size:13px;white-space:nowrap;font-weight:500;color:var(--hp-sub)}
 .arrival #hp-event-head {padding:0 0 10px;gap:9px}
 .arrival #hp-event-head h2 {font-size:21px}
 .arrival #type {font-size:14px;border:0}
@@ -102,6 +117,7 @@ body:has(#hp-search[open]) {overflow:hidden}
   #arrival-body {grid-template-columns:minmax(0,1fr);gap:24px}
   .arrival .hp-intro {padding-top:22px}
   .arrival .hp-topline {gap:6px}
+  .arrival .hp-topline .rv-links:has(>a[href="#since"]) {width:100%}
   .arrival .rv-links {justify-content:space-between}
   .arrival .hp-event {padding:13px 0 6px}
   .arrival .hp-tools :is(a,button),.arrival-list #arrival-more,.arrival .arrival-more summary,.arrival-actions a {min-height:44px}
@@ -113,8 +129,9 @@ body:has(#hp-search[open]) {overflow:hidden}
   .hp-bar #search-opener span,.hp-bar .hp-agent span {display:none}
   .hp-bar .hp-agent svg {display:block}
   .hp-bar>div {gap:5px}
-  #search-opener,.hp-bar .hp-brief,.hp-bar .hp-agent,#hp-menu {width:44px;min-width:44px;min-height:44px;padding:0}
-  .hp-bar .hp-brief {gap:2px}
+  #settings-opener,#search-opener,.hp-bar .hp-brief,.hp-bar .hp-agent,#hp-menu {width:44px;min-width:44px;min-height:44px;padding:0}
+  #hp-nav .hp-brief {justify-content:flex-start;width:100%;padding:0 12px;box-shadow:none;border:none;color:var(--ink-2)}
+  #hp-nav .hp-brief span {display:inline}
   .hp-brand {font-size:14px;gap:2px}
   .arrival .hp-intro {padding:21px 0 12px}
   .arrival .hp-context {margin:0;gap:12px}
@@ -132,7 +149,9 @@ body:has(#hp-search[open]) {overflow:hidden}
 }
 @media(max-width:370px) {
   .hp-bar>div {gap:3px}
+  .hp-brand svg {display:none}
   .hp-bar .hp-brand {font-size:13px}
+  .arrival .rv-links>a[href="#since"] {max-width:53%}
   .arrival .rv-links>a {max-width:50%;flex-wrap:wrap;gap:3px}
   .arrival .rv-links>a svg {display:none}
   .arrival .hp-tools {gap:9px;flex-wrap:wrap}

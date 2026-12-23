@@ -33,7 +33,7 @@ AUDIT = """() => {
   }
   const small=[], faint=[], moving=[]
   let min=21, controls=0
-  const parts = '.hp-bar,.hp-intro,.hp-chart-actions,.hp-coverage,.ho-card,.dd-head,.dd-cta,.tr-tools,.tr-heading,.tr-btn,.tr-matrix,.mp-point,.mk-trend-point,.mk-trend-top,.mk-nav,.mk-segments,.wl-intro,.wl-renew,.wl-tabs,.wl-actions'
+  const parts = '#hp-settings,.hp-bar,.hp-intro,.hp-chart-actions,.hp-coverage,.ho-card,.dd-head,.dd-cta,.tr-tools,.tr-heading,.tr-btn,.tr-matrix,.mp-point,.mk-trend-point,.mk-trend-top,.mk-nav,.mk-segments,.wl-intro,.wl-renew,.wl-tabs,.wl-actions'
   for(let e of document.querySelectorAll('button,a[href],input,select,summary')){
     if(!visible(e) || !e.closest(parts) || e.disabled)continue
     if(e.matches('a') && e.closest('p'))continue
@@ -245,6 +245,111 @@ def check(page, shots, width):
     return problems
 
 
+def settings_check(page, width):
+    """A baseline, unread rule matches and approaching notices are independent."""
+    page.goto(HTML+'#home')
+    page.evaluate('document.fonts.ready')
+    card = page.locator('main .ho-card')
+    dialog = page.locator('#hp-settings')
+    gear = page.locator('#settings-opener')
+    since = page.locator('.rv-links [href="#since"]')
+    drawer = page.locator('#drawer')
+    submit = drawer.locator('button[type=submit]')
+    expect(card).to_have_count(0)
+    expect(since).to_have_text('Since my last visit')
+    check_width(page)
+    if width<=390:
+        if width==390:
+            assert page.locator('.hp-brand').evaluate("e=>{const r=document.createRange();r.selectNodeContents(e.lastChild);return r.getClientRects().length===1}")
+        page.locator('#hp-menu').tap()
+        expect(page.locator('#hp-nav .hp-brief')).to_be_visible()
+        page.locator('#hp-nav .hp-brief').tap()
+        expect(drawer).to_contain_text('Meeting brief')
+        page.keyboard.press('Escape')
+        expect(page.locator('#hp-menu')).to_be_focused()
+        gear.tap()
+    else:
+        gear.press('Enter')
+    expect(dialog.locator('[data-settings]')).to_have_count(1)
+    page.keyboard.press('/')
+    expect(page.locator('#hp-search')).to_be_hidden()
+    page.keyboard.press('Escape')
+    expect(gear).to_be_focused()
+
+    def open_editor(intent, focus, list_id=None):
+        gear.click()
+        if list_id:
+            dialog.locator('#settings-list').select_option(list_id)
+        audit=page.evaluate(AUDIT)
+        assert all(not audit[k] for k in ['faint','moving','small']),audit
+        dialog.locator(f'[data-settings="{intent}"]').click()
+        expect(drawer.locator(focus).first).to_be_focused()
+        assert page.url.endswith('#watchlists')
+        check_width(page)
+
+    open_editor('new','#wl-name')
+    expect(drawer.locator('[name="supplier"]:checked')).to_have_count(0)
+    drawer.locator('#wl-name').fill('Core suppliers')
+    drawer.locator('#wl-search').fill('Okta')
+    drawer.locator('[name="supplier"][value="okta"]').check()
+    submit.click()
+    expect(drawer).to_be_hidden()
+    page.locator('.hp-brand').click()
+    page.reload()
+    expect(since).to_have_text('No new records for Core suppliers since your last visit')
+    expect(card).to_have_count(0)
+    page.evaluate("""() => {
+        const key='pulse-2030-visit-v1', data=JSON.parse(localStorage.getItem(key))
+        data.ids=data.ids.slice(2)
+        localStorage.setItem(key, JSON.stringify(data))
+    }""")
+    page.reload()
+    expect(since).to_have_text('1 new record for Core suppliers since your last visit')
+    since.click()
+    expect(page.locator('#rv-results article')).to_have_count(1)
+    expect(page.locator('#rv-results article')).to_contain_text('Okta')
+    open_editor('rules','[name=group]')
+    drawer.locator('#wl-add-rule').click()
+    drawer.locator('[data-field=value]').fill('15')
+    submit.click()
+    page.locator('.hp-brand').click()
+    expect(card).to_contain_text('12.4%, below your 15% threshold')
+    expect(card).to_contain_text('1 unread alert')
+    page.reload()
+    expect(since).to_contain_text('No new records')
+    expect(card).to_contain_text('1 unread alert')
+    original=page.evaluate('pulseWatch.active()')
+    other=page.evaluate("pulseWatch.save({name:'Second',ids:['f5'],groups:[]})")
+    open_editor('edit','#wl-search',original['id'])
+    expect(drawer.locator('#wl-name')).to_have_value('Core suppliers')
+    drawer.locator('#wl-name').fill('Unsaved')
+    drawer.locator('#wl-cancel').click()
+    expect(page.locator('.wl-manage > summary')).to_be_focused()
+    assert page.evaluate('pulseWatch.active()')==other
+    open_editor('dates','[data-renewal]',original['id'])
+    today=date.fromisoformat(page.evaluate('pulseWatch.localDay()'))
+    drawer.locator('[data-renewal=okta]').fill((today+timedelta(days=120)).isoformat())
+    expect(drawer.locator('[data-auto=okta]')).to_be_visible()
+    drawer.locator('[data-auto=okta]').select_option('yes')
+    drawer.locator('[data-notice=okta]').fill('60')
+    submit.click()
+    page.locator('.hp-brand').click()
+    expect(card).to_contain_text('Notice deadline')
+    expect(card).to_contain_text('60 days')
+    assert page.evaluate('pulseWatch.active().name')=='Core suppliers'
+    page.evaluate("pulseWatch.save({...pulseWatch.active(),paused:true,renewals:{}})")
+    page.reload()
+    expect(card).to_have_count(0)
+    gear.click()
+    expect(dialog).to_contain_text('Alerts paused')
+    expect(dialog).to_contain_text('No dates saved')
+    page.keyboard.press('Escape')
+    page.evaluate("day=>pulseWatch.save({...pulseWatch.active(),renewals:{okta:day}})",(today-timedelta(days=2)).isoformat())
+    page.reload()
+    expect(card).to_contain_text('Did Okta renew?')
+    print(f'{width}px settings, private draft, scoped visit, unread threshold, paused and due dates passed.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shots', type=Path)
@@ -261,6 +366,13 @@ def main():
             page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
             page.route('**://**/*',lambda r:r.abort() if r.request.url.startswith(('http:', 'https:')) else r.continue_())
             errors.extend(check(page,args.shots,width))
+            page.close()
+        for width,height in ((1280,800),(728,800),(390,844),(320,720)):
+            page=browser.new_page(viewport={'width':width,'height':height}, reduced_motion='reduce', has_touch=width<=390)
+            page.set_default_timeout(2500)
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
+            settings_check(page,width)
             page.close()
         browser.close()
     assert not errors,errors

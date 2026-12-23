@@ -42,7 +42,7 @@
   function calendar(w,screen) {
     const {list,due,rows,upcoming,today,pending,unread}=w
     const edit=screen==='renewals'?{command:'dates'}:{href:'#watchlists/renewals'}
-    const target=due[0]||upcoming[0]
+    const target=due[0]||(screen==='home'?upcoming.find(r=>r.days===0):upcoming[0])
     const name=id=>D.companies.find(c=>c.id===id)?.name
     const receipt='Local calendar · '+today+' · '+list.ids.length+' suppliers · '+due.length+' notice dates in scope'
     if(target) {
@@ -59,19 +59,31 @@
         source:'#company/'+encodeURIComponent(id),sourceName:'View '+name(id),
         receipt:receipt+' · '+id+' · '+p.date+(p.by?' less '+days(p.notice):'')}
     }
-    if(screen!=='renewals' && list.paused) return {state:'grey',label:'Alerts paused',
+    if(screen==='watch' && list.paused) return {state:'grey',label:'Alerts paused',
       question:'Resume supplier alerts?',stake:'Paused rules skip new matches.',next:'Resume to check the saved snapshot.',
       action:screen==='watch'?'Resume alerts':'Open watchlist',icon:screen==='watch'?'resume':'',
       ...(screen==='watch'?{command:'pause'}:{href:'#watchlists'}),
       why:'Your rules and read history stay in this browser. There are no background notifications.',receipt}
-    if(screen!=='renewals' && pending) return {state:'yellow',label:pending+' unread',
-      question:'Which supplier changes need follow-up?',stake:`Your rules matched ${pending} unread ${pending===1?'record':'records'}.`,
-      next:'Check the dates and sources before acting.',action:'Review alerts',icon:'clock',
-      ...(screen==='watch'?{command:'alerts'}:{href:'#watchlists/alerts'}),
-      why:'Last known records through '+when(D.date)+'. Each performance measure uses its own observation date. Missing values are skipped.',
-      receipt:unread.map(m=>m.id).join(' · ')}
     const missing=rows.find(r=>!r.date), past=rows.find(r=>r.bucket==='past')
-    if(!missing&&!past) return null
+    if(screen!=='renewals' && pending && !(screen==='home' && past)) {
+      const a=unread[0], company=name(a.company)
+      const observed=/^\d{4}-\d{2}-\d{2}$/.test(a.date)?when(a.date):a.date
+      const reason=w.matches.find(m=>m.event.id===a.id)?.reason
+      const amount=v=>a.unit==='USD million'?'$'+v+'M':v+(a.unit==='roles'?' roles':'%')
+      const stake=a.title||(a.metric?
+        `${a.label} · ${amount(a.value)}, ${a.op} your ${amount(a.threshold)} threshold.`:
+        `The renewal date is ${when(a.date)}, ${a.daysLeft?'in '+days(a.daysLeft):'today'}.`)
+      return {state:'yellow',label:pending+(pending===1?' unread alert':' unread alerts'),
+        question:`Does ${company} need follow-up?`,stake,
+        next:a.target?'Check the renewal terms.':`Check the source for this ${observed} record.`,
+        action:'Review alerts',icon:'clock',
+        ...(screen==='watch'?{command:'alerts'}:{href:'#watchlists/alerts'}),
+        why:a.target?`You set a reminder ${days(a.lead)} before renewal.`:
+          `${reason||'A saved threshold matched.'} Last known records through ${when(D.date)}.`,
+        source:/^https?:\/\//.test(a.url)?a.url:null,sourceName:a.source||'Source',
+        receipt:unread.map(m=>m.id).join(' · ')}
+    }
+    if(!past&&(!missing||screen==='home'))return null
     return {state:past?'yellow':'grey',label:past?'Last known renewal':'No date saved',
       question:past?`Did ${name(past.id)} renew?`:'When does your next contract renew?',
       stake:past?`The saved date was ${when(past.date)}.`:'A notice deadline can come months before renewal.',
