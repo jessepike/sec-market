@@ -12,6 +12,8 @@ updated: 2026-12-23
 
 The [second local prototype](docs/active/pulse-2030/index.html) adds an interactive timeline and an agent entry. [Reader research](docs/active/pulse-2030/reader-research.md) proposes testing acquisition news in renewal reviews.
 
+On Pulse, **Reset view** restores the full 30-day wave and clears temporary filters. Saved briefs and watchlists stay intact. **By type** groups the same changes into daily bars. Choose an event type to filter, or select a day for the breakdown and source records. Local prototype only.
+
 The market opens on a monthly activity trend, with selectable months and an event-type column view. Both partial Decembers are marked. Local review only.
 
 [Supplier watchlists](docs/active/pulse-2030/watchlists.md) let readers preview alert rules on the same snapshot. Settings stay in this browser. No live monitoring or email.

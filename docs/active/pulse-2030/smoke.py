@@ -1,6 +1,7 @@
 """Check public file discovery locally and exercise the standalone prototype offline."""
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -161,6 +162,99 @@ def inspect_watchlists(page, width):
     expect(page.locator(".wl-heading h2")).to_have_text(name)
     assert len(page.evaluate("pulseWatch.all()")) == 1
     print("Watchlist drafts, strict growth threshold, alert reasons, sources, saved state, pause, read, brief privacy, list switching and deletion passed.")
+
+
+def inspect_pulse(page, width):
+    page.goto(HTML+"#watchlists")
+    page.locator('[data-watch="save"]').click()
+    watchlist = page.evaluate("pulseWatch.active()")
+    assert watchlist and watchlist["ids"]
+    page.locator(".hp-brand").click()
+    rows = page.locator("#events article")
+    reset = page.get_by_role("button", name="Reset view", exact=True)
+    wave = page.get_by_role("button", name="Wave", exact=True)
+    by_type = page.get_by_role("button", name="By type", exact=True)
+    day = page.locator('#signal [data-day="2026-12-09"]')
+    search = page.locator("#ask")
+    event_type = page.locator("#type")
+    expected = Counter((e["date"], e["group"]) for e in SNAPSHOT["feed"])
+
+    def check_reset():
+        reset.click()
+        expect(rows).to_have_count(len(SNAPSHOT["feed"]))
+        expect(search).to_have_value("")
+        expect(search).to_have_attribute("aria-expanded", "false")
+        expect(event_type).to_have_value("")
+        expect(wave).to_have_attribute("aria-pressed", "true")
+        expect(page.locator('#signal [aria-pressed="true"], .mp-tracing, .hp-comp')).to_have_count(0)
+        expect(page.locator("#hp-number")).to_have_text("1")
+        expect(page.locator('#events [data-save][aria-pressed="true"]')).to_have_count(1)
+        assert page.evaluate("pulseWatch.active()") == watchlist
+        page.wait_for_function("window.scrollY === 0")
+        check_width(page)
+
+    expect(reset).to_be_visible()
+    day.click()
+    expect(rows).to_have_count(2)
+    rows.first.locator("[data-save]").click()
+    check_reset()
+    by_type.click()
+    check_width(page)
+    bars = page.locator("#signal [data-day]")
+    expect(bars).to_have_count(len({date for date, group in expected}))
+    segments = bars.locator("[data-group][data-count]").evaluate_all("""nodes => nodes.map(node =>
+        [node.closest('[data-day]').dataset.day, node.dataset.group, +node.dataset.count])""")
+    assert sorted(segments) == sorted([date, group, count] for (date, group), count in expected.items())
+    day.click()
+    expect(rows).to_have_count(2)
+    expect(day).to_have_attribute("aria-pressed", "true")
+    breakdown = day.locator(".hp-breakdown")
+    expect(breakdown).to_be_visible()
+    expect(breakdown).to_contain_text("Funding 1")
+    expect(breakdown).to_contain_text("Results & guidance 1")
+    check_width(page)
+    wave.click()
+    expect(day).to_have_attribute("aria-pressed", "true")
+    assert rows.locator("time").evaluate_all("nodes=>nodes.map(n=>n.dateTime)") == ["2026-12-09"]*2
+    check_reset()
+
+    by_type.click()
+    funding = page.locator('[data-pulse-group="funding"]')
+    funding.click()
+    expect(event_type).to_have_value("funding")
+    expect(rows).to_have_count(len(FUNDING))
+    day.click()
+    expect(rows).to_have_count(1)
+    funding.click()
+    expect(event_type).to_have_value("")
+    expect(rows).to_have_count(len(SNAPSHOT["feed"]))
+    search.fill("funding")
+    search.press("Enter")
+    expect(event_type).to_have_value("funding")
+    page.locator('[data-pulse-group="ownership"]').click()
+    expect(search).to_have_value("")
+    expect(event_type).to_have_value("ownership")
+    expect(rows).to_have_count(sum(e["group"] == "ownership" for e in SNAPSHOT["feed"]))
+    expect(page.locator(".hp-match")).to_contain_text("Acquisitions")
+    search.fill("F5")
+    search.press("Enter")
+    event_type.select_option("ownership")
+    page.locator('#signal [data-day="2026-12-03"]').click()
+    expect(rows).to_have_count(1)
+    expect(rows).to_contain_text("Zenity")
+    check_width(page)
+    check_reset()
+
+    for query in ("identity", "no match zzqq"):
+        search.fill(query)
+        search.press("Enter")
+        if query == "identity":
+            assert 0 < rows.count() < len(SNAPSHOT["feed"])
+        else:
+            expect(rows).to_have_count(0)
+        expect(reset).to_be_visible()
+        check_reset()
+    print(f"{width}px: daily segment counts, view switching, filters and reset with saved brief and watchlist passed.")
 
 
 def inspect_phone(page):
@@ -409,7 +503,8 @@ def inspect_performance(page, width):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:4177")
-    parser.add_argument("--section", choices=("all","watchlists","reader","market","performance"), default="all")
+    checks = {"pulse":inspect_pulse,"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance}
+    parser.add_argument("--section", choices=("all","reader",*checks), default="all")
     args = parser.parse_args()
     if args.section in ("reader","all"):
         discover(args.origin.rstrip("/"))
@@ -417,7 +512,7 @@ def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         try:
-            sections = ("reader","watchlists","market","performance") if args.section == "all" else (args.section,)
+            sections = ("reader",*checks) if args.section == "all" else (args.section,)
             sizes = ((1440,900), (320,700), (390,844))
             for section, (width,height) in ((s,size) for s in sections for size in sizes):
                 page = browser.new_page(viewport={"width":width, "height":height}, reduced_motion="reduce")
@@ -426,8 +521,7 @@ def main():
                 page.on("request", lambda r: external.append(r.url) if r.url.startswith(("https:", "http:")) else None)
                 page.route("**/*", lambda route: route.abort() if route.request.url.startswith(("http:", "https:")) else route.continue_())
                 if section != "reader":
-                    check = {"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance}[section]
-                    check(page,width)
+                    checks[section](page,width)
                     page.close()
                     continue
                 page.goto(HTML, wait_until="networkidle")

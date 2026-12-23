@@ -69,7 +69,44 @@ body:has(#drawer[open]) { overflow:hidden }
 .hp-deal { padding:16px 19px; background:#eef5ff; border-radius:13px; display:flex; gap:22px; align-items:center; justify-content:space-between }
 .hp-deal button { flex:none }
 .hp-line { font-size:14px; color:var(--hp-sub) }
-.hp-line strong { font-weight:600; color:var(--ink) }
+.hp-line strong { font-size:16px; font-weight:600; color:var(--ink) }
+.hp-chart-title { display:grid; gap:2px }
+#hp-chart-hint { font-size:13px }
+.hp-chart-actions,#hp-views,#hp-reset-view,.hp-key,.hp-key button { display:flex; align-items:center }
+.hp-chart-actions { gap:12px; margin-left:auto }
+#hp-views { padding:3px; border:1px solid var(--line); border-radius:10px; background:#f4f7fb }
+#hp-views button { padding:0 14px; min-height:32px; border-radius:7px; color:var(--hp-sub); font-weight:500 }
+#hp-views [aria-pressed=true] { color:var(--hp-blue); background:white; box-shadow:0 1px 4px #18376427; font-weight:600 }
+#hp-reset-view { gap:6px; color:var(--hp-sub); min-height:40px; padding:0 11px; border:1px solid var(--line); border-radius:10px }
+#hp-reset-view.hp-active,#hp-reset-view:hover { color:var(--hp-blue); border-color:#b9d5f8; background:var(--hp-sky) }
+#hp-complete { right:128px }
+.hp-key { flex-wrap:wrap; gap:6px; margin:6px 0 10px }
+.hp-key button { color:#304869; font-weight:500; min-height:34px; padding:0 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; gap:7px }
+.hp-key b { font-weight:600; color:var(--ink) }
+.hp-key i { width:10px; height:10px; border-radius:3px; background:var(--hp-key) }
+.hp-key button[aria-pressed=true] { border-color:var(--hp-key); background:#f3f8ff; box-shadow:inset 0 0 0 1px var(--hp-key) }
+.hp-day-list { font-variant-numeric:tabular-nums }
+.hp-day-row { display:grid; align-items:center; gap:15px; grid-template-columns:60px minmax(155px,23%) 1fr 20px 14px; text-align:left; width:100%; padding:6px 10px; min-height:38px; font-size:14px; color:var(--ink); border-radius:7px }
+.hp-day-row time,.hp-day-row svg { color:var(--hp-sub); font-weight:500 }
+.hp-day-row b { text-align:right; font-size:15px }
+.hp-day-track { display:flex; border-radius:4px; background:#eff4fa; overflow:hidden; height:14px }
+.hp-day-track i+i { border-left:2px solid white }
+.hp-day-row[aria-pressed=true] { color:var(--hp-blue); background:var(--hp-sky); box-shadow:inset 3px 0 0 var(--accent) }
+.hp-day-row:has(.hp-breakdown) { row-gap:2px }
+.hp-breakdown { grid-column:3/-1; font-size:13px; font-weight:500; color:#234269 }
+.hp-day-list:has([aria-pressed=true]) [aria-pressed=false]:not(:hover,:focus-visible) .hp-day-track i { opacity:.45 }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+}
+@media(hover:hover) {
+  #hp-views button:hover {color:var(--hp-blue)}
+  .hp-day-row[aria-pressed=false]:hover,.hp-key button:hover { background:#f2f7fe }
+}
+@media(max-width:760px) {
+  .hp-chart-title { order:1; width:100%; gap:0 }
+  .hp-chart-actions { width:100%; justify-content:space-between }
+  #hp-reset-view { margin-left:auto }
+}
 #hp-vis { padding:8px 0 18px }
 #hp-event-head { gap:20px; flex-wrap:wrap; border-bottom:1px solid #bfd0e2; padding:8px 0 12px }
 #hp-event-head h2,.hp-drawer h2 { font:600 25px/1.24 var(--display); letter-spacing:-.03em; margin:0 }
@@ -150,6 +187,15 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   .hp-samples {flex-wrap:nowrap; overflow:auto; scrollbar-width:none; gap:17px}
   .hp-samples button {font-size:13px; white-space:nowrap}
   .hp-line {font-size:13px}
+  #hp-complete {right:0; max-height:96px}
+  #hp-views button {padding:0 12px}
+  .hp-line strong {font-size:15px}
+  .hp-key {gap:5px}
+  .hp-key button {font-size:13px; padding:0 8px; gap:5px}
+  .hp-day-row {padding:6px; min-height:42px; grid-template-columns:45px 31% 1fr 13px; gap:8px; font-size:13px; line-height:1.25}
+  .hp-day-row svg {display:none}
+  .hp-breakdown {grid-column:1/-1; padding:4px 0 2px}
+  .hp-day-track {height:12px}
   #hp-vis {padding:7px 0 9px}
   #hp-event-head {gap:6px; padding:4px 0 9px}
   #hp-event-head h2 {font-size:20px}
@@ -183,8 +229,6 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   #hp-event-head h2 {font-size:18px}
 }
 #hp-type-label { display:none }
-#hp-help { color:var(--hp-sub); font-size:13px; margin:0; display:none }
-#hp-form:focus-within ~ #hp-help { display:block }
 @media(max-width:650px) {
   .hp-samples { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; overflow:visible }
   .hp-samples button { min-height:32px }

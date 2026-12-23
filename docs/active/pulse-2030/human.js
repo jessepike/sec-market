@@ -60,6 +60,7 @@ SOFTWARE.
   const companyHref = id => '#company/' + encodeURIComponent(id)
   const mark = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path fill="#7c3aed" d="M14.6 1.5 4.2 13.4c-.5.6-.1 1.5.7 1.5h5.6l-1.3 7.2c-.2.9 1 1.4 1.6.7l10.4-11.9c.5-.6.1-1.5-.7-1.5h-5.6l1.3-7.2c.2-.9-1-1.4-1.6-.7z"/></svg>'
   const paths = {
+    reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
     find: 'm21 21-4.34-4.34', external:'M7 7h10v10M7 17 17 7', next:'m9 18 6-6-6-6',
     arrow:'M5 12h14m-7-7 7 7-7 7', close:'M18 6 6 18M6 6l12 12', menu:'M4 5h16M4 12h16M4 19h16',
     save:'M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z',
@@ -115,9 +116,9 @@ SOFTWARE.
       if(first && q.length>=3) people.push(first)
     }
     const unknown = text.trim() && !people.length && !domain && !group && !/^(what changed|recent changes|all|all changes|all events|latest changes|market|show all)$/.test(q)
-    return {people,domain,group,unknown}
+    return {people,domain,group,questionGroup:group,unknown}
   }
-  let question='', selection=match(''), selectedDay=''
+  let question='', selection=match(''), selectedDay='', pulseView='wave'
   const concerns=(event,c)=>event.items.some(i=>i.company===c.id)||event.company===c.id||has(normalize(event.title),normalize(c.name))
   function scope() {
     const {people,domain,group,unknown}=selection
@@ -155,6 +156,59 @@ SOFTWARE.
       ${link(e.url,e.source,'Source · '+e.source+' for '+e.title)}
       ${save(e)}</div></article>`
   }
+  // The key matches the Market timeline. A bar counts the same records as its day in the feed.
+  const typeColors={ownership:'#225cdb',funding:'#8965d3',results:'#12a4b7',restructuring:'#d99124',debt:'#b35b88',leadership:'#647fa2'}
+  const typeLabel=id=>id==='results'?labels[id]:categories[id]
+  function filterType(group) {
+    if(selection.questionGroup&&selection.questionGroup!==group) {
+      // Keep the resolved suppliers and domain visible in the caption.
+      selection.questionGroup=''
+      question=''
+      byId('ask').value=''
+    }
+    selection.group=group
+    selectedDay=''
+    update()
+  }
+  function byType(host,base,plot) {
+    const previous=host.contains(document.activeElement)?document.activeElement.dataset:null
+    const groups=D.groups.map(({id})=>({id,count:base.filter(e=>e.group===id).length})).filter(g=>g.count)
+    const days=new Map()
+    for(const event of plot) {
+      if(!days.has(event.date))days.set(event.date,[])
+      days.get(event.date).push(event)
+    }
+    const max=Math.max(...Array.from(days.values(),items=>items.length))
+    const key=groups.map(({id,count})=>`<button data-pulse-group="${id}" aria-pressed="${selection.group===id}" style="--hp-key:${typeColors[id]}"><i></i>${esc(typeLabel(id))} <b>${count}</b></button>`).join('')
+    const rows=Array.from(days,([iso,items])=>{
+      const names=[...new Set(items.map(e=>companies.get(e.company).name))]
+      const label=names.length>2?names.length+' companies':names.join(' + ')
+      const sizes=groups.map(({id})=>({id,n:items.filter(e=>e.group===id).length})).filter(g=>g.n)
+      const breakdown=sizes.map(({id,n})=>labels[id]+' '+n).join(', ')
+      const detail=selectedDay===iso?`<span class="hp-breakdown">${esc(sizes.map(({id,n})=>typeLabel(id)+' '+n).join(' · '))}</span>`:''
+      const description=`${date(iso,false)}, ${items.length} ${items.length===1?'change':'changes'}, ${names.join(', ')}, ${breakdown}`
+      const segments=sizes.map(({id,n})=>`<i data-group="${id}" data-count="${n}" style="width:${100*n/max}%;background:${typeColors[id]}"></i>`).join('')
+      return `<button class="hp-day-row" data-day="${iso}" aria-pressed="${selectedDay===iso}" aria-label="${esc(description)}" title="${esc(breakdown)}">
+        <time datetime="${iso}">${date(iso,false)}</time><span>${esc(label)}</span>
+        <span class="hp-day-track" aria-hidden="true">${segments}</span>
+        <b>${items.length}</b>${icon('next',14)}${detail}</button>`
+    }).join('')
+    host.innerHTML=`<div class="hp-key" role="group" aria-label="Filter by event type">${key}</div><div class="hp-day-list" role="group" aria-label="Days with matching changes">${rows}</div>`
+    for(const b of host.querySelectorAll('[data-pulse-group]')) {
+      const id=b.dataset.pulseGroup
+      b.onclick=()=>filterType(selection.group===id?'':id)
+      if(previous?.pulseGroup===id)b.focus({preventScroll:true})
+    }
+    for(const b of host.querySelectorAll('[data-day]')) {
+      b.onclick=()=>chooseDay(selectedDay===b.dataset.day?'':b.dataset.day)
+      b.onkeydown=e=>{if(e.key==='Escape'&&selectedDay)chooseDay('')}
+      if(previous?.day===b.dataset.day)b.focus({preventScroll:true})
+    }
+  }
+  function syncReset() {
+    const active=question||byId('ask').value||selectedDay||selection.group||selection.people.length||selection.domain||pulseView!=='wave'
+    byId('hp-reset-view').classList.toggle('hp-active',!!active)
+  }
   function update() {
     const {people,domain,group,unknown}=selection
     const {base,events,plot}=scope()
@@ -169,7 +223,13 @@ SOFTWARE.
       byId('hp-answer').insertAdjacentHTML('beforeend', `<div class="hp-deal"><span>CrowdStrike described a single Falcon Flex contract as an option <strong>after closing</strong>. ${link(announcement.url,'Announcement')}</span><button data-event="${agreement.id}">Review the agreement ${icon('next')}</button></div>`)
     }
     byId('hp-clear').hidden=!byId('ask').value
+    syncReset()
     byId('hp-vis').hidden=!plot.length
+    byId('hp-views').hidden=!plot.length
+    for(const button of document.querySelectorAll('[data-pulse-view]'))button.setAttribute('aria-pressed',String(pulseView===button.dataset.pulseView))
+    byId('hp-chart-hint').textContent=!plot.length?'':pulseView==='wave'
+      ?'Select a daily count. Color follows the date.'
+      :'Select a type to filter or a day to see its changes.'
     byId('hp-chart-info').textContent=`${plot.length} ${plot.length===1?'change':'changes'} in 30 days`
     byId('hp-results-title').textContent=selectedDay?`${date(selectedDay)} · ${events.length} ${events.length===1?'change':'changes'}`:caption?'Matching changes':'Latest changes'
     byId('hp-all').hidden=!selectedDay
@@ -178,8 +238,12 @@ SOFTWARE.
     byId('events').innerHTML=events.map(row).join('')||`<p>${unknown?'Search matches only the terms in this snapshot.':'No matching changes found in the sources checked over the last 30 days.'} <button data-reset>Show all changes</button></p>`
     byId('hp-status').textContent=`${events.length} matching changes. ${caption}`
     const host=byId('signal')
-    if(plot.length) window.drawPulse(host,plot,selectedDay,chooseDay)
-    else host.replaceChildren()
+    if(plot.length&&pulseView==='wave')window.drawPulse(host,plot,selectedDay,chooseDay)
+    else {
+      host._pulseCleanup?.()
+      if(plot.length)byType(host,base,plot)
+      else host.replaceChildren()
+    }
   }
   function chooseDay(day) {
     selectedDay=day||''
@@ -193,6 +257,8 @@ SOFTWARE.
     selectedDay=''
     byId('ask').value=question
     byId('hp-complete').hidden=true
+    byId('hp-complete').replaceChildren()
+    byId('ask').removeAttribute('aria-activedescendant')
     byId('ask').setAttribute('aria-expanded','false')
     update()
   }
@@ -207,6 +273,7 @@ SOFTWARE.
     }
     function suggest() {
       close()
+      syncReset()
       byId('hp-clear').hidden=!input.value
       matches=suggestions(input.value).slice(0,8)
       if(!matches.length) return
@@ -265,18 +332,35 @@ SOFTWARE.
           <div id="hp-complete" role="listbox" aria-label="Company matches" hidden></div>
         </form>
         <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink()}</div>
-        <div id="hp-help">Matches names, domains and event types in this snapshot.</div>
+        <div id="hp-help" class="hp-sr">Matches names, domains and event types in this snapshot.</div>
         <div id="hp-answer"></div>
         <span id="hp-status" role="status" class="hp-sr"></span>
       </section>
-      <section id="hp-vis" aria-label="Daily changes"><div class="hp-line"><strong id="hp-chart-info"></strong><span>Select a day to filter</span></div><div id="signal"></div></section>
+      <div class="hp-line">
+        <div class="hp-chart-title"><strong id="hp-chart-info"></strong><span id="hp-chart-hint"></span></div>
+        <div class="hp-chart-actions">
+          <div id="hp-views" role="group" aria-label="Daily chart view"><button data-pulse-view="wave">Wave</button><button data-pulse-view="types">By type</button></div>
+          <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
+        </div>
+      </div>
+      <section id="hp-vis" aria-label="Daily changes"><div id="signal"></div></section>
       <section aria-labelledby="hp-results-title">
         <div id="hp-event-head"><h2 id="hp-results-title"></h2><button id="hp-all" hidden>All days ${icon('close',14)}</button>
         <label class="hp-types">${icon('filter')}<span id="hp-type-label" aria-hidden="true"></span><select id="type" aria-label="Filter by event type"></select></label></div>
         <div id="events"></div>
       </section>
     </div>`
-    byId('type').onchange=e=>{selection.group=e.target.value;selectedDay='';update()}
+    byId('type').onchange=e=>filterType(e.target.value)
+    for(const button of root.querySelectorAll('[data-pulse-view]'))button.onclick=()=>{
+      pulseView=button.dataset.pulseView
+      update()
+    }
+    byId('hp-reset-view').onclick=()=>{
+      pulseView='wave'
+      submit('')
+      root.focus({preventScroll:true})
+      window.scrollTo({top:0,behavior:'instant'})
+    }
     byId('hp-all').onclick=()=>chooseDay('')
     wireInput()
     update()
