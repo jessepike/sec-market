@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Publishing pipeline · Security Market Pulse admin preview</title>
+<style>
+/* ==========================================================================
+ * Attention-First UI/UX Base Stylesheet (80% Portable Core, light theme only)
+ * Override --accent, --accent-hover, --accent-soft, --accent-border, and
+ * --hero-bg for the 20% domain-specific identity.
+ * No dark theme in the shared base. Add one inside a project only when asked.
+ * ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f7faff;
+  --surface-2: #f1f5f9;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-soft: #eef2f7;
+  --grid-dot: rgba(15, 23, 42, 0.042);
+
+  /* Default 20% Domain Accent (overridden per project): Midnight Navy + Slate */
+  --accent: #172554;
+  --accent-hover: #0f1c3f;
+  --accent-signal: #1d4ed8;
+  --accent-soft: #eef4fc;
+  --accent-border: #c7d7ef;
+  --accent-ring: rgba(23, 37, 84, 0.16);
+  --accent-ink: #ffffff;
+  --hero-bg: linear-gradient(135deg, #f8fafc 0%, #eef4fc 58%, #f4f7fb 100%);
+  --hero-border: #d4dfee;
+
+  /* Semantic Status Tokens */
+  --ok: #047857;
+  --ok-soft: #ecfdf5;
+  --ok-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --navy: #0f172a;
+
+  /* Radii, Typography & Elevation */
+  --radius-hero: 18px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-focus: 0 14px 34px -12px rgba(15, 23, 42, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14.5px;
+  line-height: 1.54;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* Static replay. The admin canvas is independent of the reader bundle. */
+:root {
+  --bg:#f6f8fb;--surface:#f2f5fa;--muted:#475569;--line:#dbe3ee;
+  --red:#dc2626;--yellow:#c26507;--green:#059669;--grey:#64748b;
+  --rest:inset 0 1px 0 #fff,0 1px 2px #0f172a0d,0 4px 10px -6px #0f172a24;
+  --lift:inset 0 1px 0 #fff,0 3px 8px -2px #0f172a17,0 14px 26px -12px #17255438;
+  --ease:cubic-bezier(.22,1,.36,1)
+}
+html{scroll-behavior:auto}
+body{font-variant-numeric:tabular-nums;line-height:1.45}
+h1,h2,p{margin:0}
+svg{display:block;flex:none}
+button,select,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{border:1px solid #d4dfed;border-radius:11px;background:white;color:var(--accent);font-size:14px;font-weight:600;padding:9px 13px;box-shadow:var(--rest);transition:box-shadow .16s var(--ease),border-color .16s,translate .16s}
+button:hover,button:focus-visible,select:hover,select:focus-visible{translate:0 -1.5px;box-shadow:var(--lift);border-color:#97b5dc}
+button:active{translate:0 0}
+:focus-visible{outline:3px solid var(--accent-signal);outline-offset:3px}
+button,.line,.brand,.badge,.status,.key span{display:inline-flex;align-items:center;gap:8px}
+a,summary{color:var(--accent-signal);font-weight:600}
+a{text-underline-offset:3px}
+[hidden]{display:none!important}
+.shell{width:min(1120px,94%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .shell,.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .shell{height:56px}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.035em}
+.admin{border-left:1px solid var(--line);margin-left:6px;padding-left:14px;font:550 13px var(--font);letter-spacing:0;color:var(--muted)}
+#reset{font-size:13px;padding:7px 11px}
+.heading{margin:clamp(26px,4vw,54px) 0 22px;flex-wrap:wrap}
+h1{font-size:clamp(26px,3vw,37px);letter-spacing:-.045em;line-height:1.15}
+.picker{font-size:13px;color:var(--muted);font-weight:500;gap:12px}
+select{appearance:none;padding-right:38px;max-width:100%}
+.picker svg{pointer-events:none;margin-left:-42px;margin-right:11px}
+[data-tone=red]{--mark:var(--red);--text:var(--danger);--tint:var(--danger-soft);--rail:var(--red)}
+[data-tone=yellow]{--mark:var(--yellow);--text:var(--amber);--tint:var(--amber-soft);--rail:var(--yellow)}
+[data-tone=green]{--mark:var(--green);--text:var(--ink-2);--tint:#fff;--rail:#aebcd0}
+[data-tone=grey]{--mark:var(--grey);--text:var(--muted);--tint:#fff;--rail:#c4cfde}
+i{display:inline-block;flex:none;width:11px;height:11px;border-radius:1px;background:var(--mark)}
+[data-tone=yellow] i{width:12px;height:10.4px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+[data-tone=green] i{width:10px;height:10px;border-radius:50%}
+[data-tone=grey] i{border-radius:50%;border:2px solid var(--grey);background:transparent}
+.strip,#inspector{border-radius:16px;background:white;border:1px solid var(--line);box-shadow:var(--rest)}
+.strip{padding:17px 19px;gap:16px}
+#message{flex:1}
+.badge{font-size:13px;font-weight:650;color:var(--text);border-radius:18px;padding:5px 10px;background:var(--tint);flex:none}
+.badge[data-tone=red]{background:var(--red);color:white}
+.badge[data-tone=red] i{background:white}
+.badge[data-tone=yellow]{box-shadow:inset 0 0 0 1px #ecd3ae}
+h2{font-size:17px;line-height:1.25;letter-spacing:-.02em}
+p{color:var(--muted);margin-top:4px}
+#inspect{color:var(--accent-signal);border-color:#b5cbe9;flex-shrink:0}
+.board{margin-top:16px;background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+#flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr) 9%) minmax(0,1fr);align-items:center;padding:clamp(32px,5vw,65px) 3.7%}
+.node{position:relative;flex-direction:column;justify-content:center;min-height:174px;padding:18px 6px;gap:6px;color:var(--accent);border-radius:17px}
+.node .glyph{width:60px;height:60px;color:var(--glyph,#233f69);margin-bottom:6px}
+.node strong{font-size:clamp(16px,1.5vw,18px);letter-spacing:-.025em;line-height:1.25}
+.status{color:var(--text);font-size:13px;font-weight:550;line-height:1.3;gap:6px}
+.node[data-tone=red],.node[data-tone=yellow]{border:1.5px solid var(--rail);background:linear-gradient(150deg,white 18%,var(--tint))}
+.node[data-tone=red]{border-width:2px;box-shadow:inset 0 1px white,0 0 0 4px #dc262617,0 14px 28px -12px #b91c1c4d}
+.node[data-tone=grey]{border-style:dashed;border-color:#acbcd0;box-shadow:none;color:var(--muted)}
+.node[aria-expanded=true]{outline:2px solid var(--accent-signal);outline-offset:4px}
+.node[aria-expanded=true]:focus-visible{outline-width:3px}
+/* Let the selected stage stand out without muting status marks or text. */
+#flow:has(.node[aria-expanded=true]) .node:is([data-tone=green],[data-tone=grey])[aria-expanded=false]:not(:hover,:focus-visible){
+  box-shadow:none;background:#f8fafc;--glyph:#52657f
+}
+.wire{display:block;width:100%;height:32px;color:var(--rail);overflow:visible}
+.wire path{fill:none;stroke:currentColor;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.wire .glow{stroke-width:8;opacity:.08}
+.wire[data-tone=red] path.rail{stroke-width:2.8}
+.wire[data-tone=yellow] path.rail{stroke-width:2.2}
+.wire[data-tone=grey] .glow{display:none}
+.wire[data-tone=grey] path.rail{stroke-dasharray:4 5}
+.wire.lit:not([data-tone=grey]) path.rail{stroke-width:2.7}
+.wire.lit[data-tone=green]{color:var(--accent-signal)}
+.wire .glide{opacity:0;stroke-width:3;stroke-dasharray:.22 1.2;stroke-linecap:round}
+.wire.run .glide{animation:glide 680ms var(--ease) 1}
+@keyframes glide{0%{opacity:0;stroke-dashoffset:.22}20%,80%{opacity:1}100%{opacity:0;stroke-dashoffset:-1.02}}
+.mapfoot{border-top:1px solid var(--line);background:white;color:var(--muted);font-size:13px;padding:10px 20px;min-height:54px}
+.key{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.key span{gap:6px}
+#sync{padding:6px 10px;font-size:13px}
+#sync[data-tone=green] i{animation:breathe 3.6s infinite ease-in-out}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 #05966922}50%{box-shadow:0 0 0 4px #05966926}}
+#inspector{margin-top:16px;padding:20px 22px;scroll-margin-top:10px}
+#inspector h2{font-size:20px}
+#inspector .status{margin-bottom:8px}
+#inspector .between{align-items:flex-start}
+#close{padding:8px;flex-shrink:0;justify-content:center}
+#inspector p{max-width:74ch}
+#inspector .action{color:var(--accent);font-weight:600}
+#why{margin-top:12px}
+summary{width:fit-content;line-height:1.6}
+details[open]>summary{margin-bottom:8px}
+#why>div{border-top:1px solid var(--line);padding-top:7px}
+#receipt{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+#receipt summary{color:var(--muted);font-size:13px}
+#record{font:12px/1.65 var(--mono);overflow-wrap:anywhere}
+#record a{display:block}
+footer{color:var(--muted);font-size:13px;margin:17px 2px 28px}
+#snooze{font-size:13px;margin-bottom:8px}
+#examples{padding:0;margin:12px 0 4px;list-style:none;max-width:72ch}
+#examples li{display:grid;grid-template-columns:156px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+#examples b{color:var(--ink);font-weight:600}
+.wire .arrow{stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wire[data-tone=grey] .arrow{display:none}
+@media(max-width:700px){#examples li{grid-template-columns:1fr;gap:2px}}
+@media(min-width:701px) and (max-width:812px){.node .status{gap:4px}}
+
+@media(max-width:910px){
+  .shell{width:95%}
+  #flow{grid-template-columns:repeat(3,minmax(0,1fr) 6%) minmax(0,1fr);padding:36px 2%}
+  .node{min-height:155px;padding-inline:3px}
+  .status{font-size:12px}
+  .node .glyph{width:50px;height:50px}
+  .strip{gap:10px;padding:15px}
+  .key{gap:13px}
+  .mapfoot{padding-inline:14px}
+}
+@media(max-width:700px){
+  .shell{width:calc(100% - 32px)}
+  .brand{font-size:15px;gap:4px}
+  .brand svg{width:18px}
+  .admin{padding-left:7px;margin-left:3px;font-size:12px;gap:3px}
+  #reset{padding:7px}
+  #reset span{display:none}
+  button,summary,select,a{min-width:44px;min-height:44px}
+  summary{line-height:44px}
+  #why a{display:flex;align-items:center}
+  .heading{margin:20px 0 12px;gap:10px}
+  .picker{width:100%}
+  select{flex:1;padding-left:11px;font-size:14px}
+  .strip{display:grid;grid-template-columns:auto 1fr;gap:9px;padding:13px 14px}
+  .badge{justify-self:start;font-size:12px}
+  #message{grid-row:2;grid-column:1/-1}
+  #message h2{font-size:16px}
+  p{font-size:14px}
+  #inspect{grid-area:1/2;justify-self:end;font-size:13px;padding:6px 8px;gap:5px}
+  .board{margin-top:12px}
+  #flow{grid-template-columns:100%;padding:16px 17px}
+  .node{flex-direction:row;display:grid;grid-template-columns:48px 1fr auto;min-height:68px;gap:9px;padding:9px 12px;text-align:left;border-radius:13px}
+  .node strong{font-size:16px}
+  .node .glyph{width:42px;height:42px;margin:0}
+  .wire{width:32px;height:28px;justify-self:center}
+  .wire g{transform:rotate(90deg);transform-origin:center;transform-box:view-box}
+  .mapfoot{flex-wrap:wrap;gap:8px;padding:12px}
+  .key{justify-content:space-between;width:100%;gap:4px;font-size:12px}
+  #inspector{padding:14px}
+  #close{padding:8px}
+  footer{font-size:12px}
+}
+@media(max-width:370px){
+  .admin svg{display:none}
+  .badge{padding:4px 7px}
+  .node{padding:7px;grid-template-columns:36px 1fr auto;gap:6px}
+  .node .glyph{width:34px;height:34px}
+  .node strong{font-size:14px}
+  .status{font-size:11.5px}
+  .key{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;translate:none!important}
+}
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><svg width="23" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#7c3aed" d="M14.6 1.5 4.2 13.4c-.5.6-.1 1.5.7 1.5h5.6l-1.3 7.2c-.2.9 1 1.4 1.6.7l10.4-11.9c.5-.6.1-1.5-.7-1.5h-5.6l1.3-7.2c.2-.9-1-1.4-1.6-.7z"/></svg>Security Market Pulse
+    <span class="admin line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Admin preview</span>
+  </div>
+  <button id="reset" aria-label="Reset view" title="Reset view"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Reset view</span></button>
+</div></header>
+<main class="shell">
+  <div class="heading between"><h1>Publishing pipeline</h1>
+    <label class="line picker">Replay
+      <select id="replay">
+        <optgroup label="Recorded runs">
+          <option value="nov">Nov 2, 2026 · Published</option>
+          <option value="oct">Oct 24, 2026 · Stopped</option>
+        </optgroup>
+        <optgroup label="Simulated conditions">
+          <option value="mismatch">Demo · File mismatch</option>
+          <option value="sync">Demo · Sync lost</option>
+          <option value="stale">Demo · Stale records</option>
+          <option value="clear">Demo · All clear</option>
+        </optgroup>
+      </select>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+  </div>
+  <section class="between strip" aria-live="polite" aria-atomic="true">
+    <span class="badge" id="flag"></span>
+    <div id="message"><h2></h2><p></p></div>
+    <button id="inspect" aria-controls="inspector"></button>
+  </section>
+  <section class="board" aria-label="Publishing stages">
+    <div id="flow"></div>
+    <div class="mapfoot between">
+      <span id="guide">Select a stage to inspect its evidence.</span>
+      <button id="sync" aria-controls="inspector" hidden></button>
+      <div class="key" aria-label="Status key">
+        <span data-tone="red"><i></i>Stopped</span><span data-tone="yellow"><i></i>Review</span>
+        <span data-tone="green"><i></i>Passed</span><span data-tone="grey"><i></i>Idle</span>
+      </div>
+    </div>
+  </section>
+  <section id="inspector" tabindex="-1" aria-labelledby="question" hidden>
+    <div class="between">
+      <div>
+        <div id="stage" class="status"></div>
+        <h2 id="question"></h2>
+      </div>
+      <button id="close" aria-label="Close details"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <p id="stakes"></p><p class="action" id="next"></p>
+    <details id="why"><summary>Why?</summary><div>
+      <p id="whyText"></p>
+      <ul id="examples" hidden></ul>
+      <details id="receipt"><summary>Receipt</summary><p id="record"></p></details>
+    </div></details>
+  </section>
+  <footer class="between"><span id="context"></span><button id="snooze" hidden></button></footer>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const archive='../daily-pipeline/evaluations/2026-11-02/'
+const receipts='../daily-pipeline/receipts/'
+const hold=receipts+'publisher-40122602778-2026-10-24/verification.json'
+const glyphs=[
+  '<path d="M8 34h48v18H8z" fill="#e7effb"/><path fill="#fff" d="M19 7h19l8 8v25H19z"/><path d="M38 7v9h8M25 22h14m-14 6h10"/><path fill="#edf4fc" d="M7 34h14l4 8h14l4-8h14v20H7z"/>',
+  '<path fill="#edf4fc" d="M32 6c7 5 15 8 22 9v14c0 13-7 21-22 29C17 50 10 42 10 29V15c7-1 15-4 22-9Z"/><path stroke="#234f99" stroke-width="3.3" d="m22 31 7 7 14-15"/>',
+  '<path fill="#edf4fc" d="M32 6 55 18v28L32 58 9 46V18z"/><path fill="#dbe8fa" d="M32 30v28L9 46V18z"/><path d="m9 18 23 12 23-12M21 12l23 12v10M15 40l8 4"/>',
+  '<rect x="5" y="10" width="50" height="40" rx="5" fill="#edf4fc"/><path d="M6 21h48m-42-5h1m5 0h1m5 0h1m-11 14h17m-17 7h10"/><circle fill="#fff" cx="44" cy="41" r="12"/><path d="m53 50 7 7"/>'
+]
+const names=['Collect','Validate','Publish','Verify live site','Record sync']
+const svg=(body,cls='')=>'<svg aria-hidden="true" class="'+cls+'" width="19" height="19" viewBox="0 0 '+(cls?'64 64':'24 24')+'" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(cls?'2.2':'1.8')+'">'+body+'</svg>'
+const clock=svg('<path d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20"/>')
+const inspectIcon=svg('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>')
+const stage=(tone,label,question,stake,next,why,record,source)=>({tone,label,question,stake,next,why,record,source})
+// These are pinned excerpts, checked against the local receipts by check.py.
+// A date is an observation time in a replay, never a claim about today's site.
+const recorded={
+  intake:262,required:557,qualify:277,connections:16,format:2,checks:4,tests:538,build:53,files:52
+}
+const state={run:'nov',selected:null,snoozed:false}
+const unavailable=(label,why,source)=>stage('grey',label,'What is known about this stage?',why,'Check the original record before relying on this step.','An empty or unavailable record cannot confirm a successful result.',label,source)
+function derive({run,selected,snoozed}){
+  const demo=!['nov','oct'].includes(run)
+  const r=recorded, gaps=r.required-r.intake
+  let stages,headline,summary,action,sync=null,context
+  if(run==='nov'){
+    context='Recorded on Nov 2, 2026 · Read-only replay'
+    headline='The update went live with partial source coverage.'
+    summary=gaps+' of '+r.required+' source checks were incomplete.'
+    action='Review gaps'
+    stages=[
+      stage('yellow',r.intake+' of '+r.required+' checks','What accounts for the missing checks?',
+        r.qualify+' checks needed source review. Connection problems affected '+r.connections+' checks and format errors affected '+r.format+'.',
+        'Check the source list first.',
+        'Collection finished at 13:54 UTC. All 48 SEC source checks passed. The release could proceed with checked material while other checks remained open.',
+        'Collector 41453903198 · completed_intake_with_gaps',archive+'gap-action-queue.json'),
+      stage('green',r.checks+' checks passed','Did the release pass validation?',
+        'The independent gate passed all '+r.checks+' checks and ran '+r.tests+' tests.',
+        'Keep the coverage gap visible.',
+        'Validation finished at 14:13 UTC. The gate checked the filings, corrections and application. Passing the gate does not establish coverage for uncollected sources.',
+        'Gate 41458664767 · Artifact 13148825605',archive+'inputs/gate.json'),
+      stage('green','Promoted','Did the publisher change the public site?',
+        'The publisher acknowledged the release after promotion.',
+        'Check the live files separately.',
+        'The publisher finished at 14:15 UTC. It stages the accepted build before assigning the production address. The saved publication record confirms promotion. The public check compares what readers actually received.',
+        'Publisher 41457061782 · Release sequence 8',archive+'inputs/publication.json'),
+      stage('green',r.files+' files matched','Did the public files match the release?',
+        'All '+r.files+' public files matched the accepted build at 16:40 UTC.',
+        'Use this check only for the recorded run.',
+        'The audit compared '+r.build+' files in the build and '+r.files+' files on the public site. The build also contains a configuration file.',
+        'Public audit · 2026-11-02T16:40:05Z',receipts+'scheduled-2026-11-02/static-byte-verification.json')
+    ]
+    stages[0].examples=[
+      ['Check Point','The tracker had no registered source for filing documents.'],
+      ['Axonius','A source limited requests during a citation check.'],
+      ['JFrog','The collector could not read the format of the announcement list.']
+    ]
+  }else if(run==='oct'){
+    context='Recorded on Oct 24, 2026 · Read-only replay'
+    headline='Validation ran out of daily attempts.'
+    summary='The previous release stayed on the site.'
+    action='Check limits'
+    stages=[
+      unavailable('Unknown','This publisher record cannot establish which collection it would have used.',hold),
+      stage('red','Stopped','When could validation run again?',
+        'The next allowance was due at midnight UTC on Oct 25.',
+        'Check the next run for a completed validation.',
+        'The scheduled publisher started at 18:51 UTC on Oct 24. It had no attempts left. The next scheduled time alone could not prove another run happened.',
+        'Publisher 40122602778 · DAILY_GATE_BUDGET_EXHAUSTED',hold),
+      unavailable('Skipped','The publisher reported that it did not release this update.',hold),
+      unavailable('Skipped','There was no new release to check. The publisher observed the previous revision.',hold)
+    ]
+  }else{
+    context='Simulation · No connection to production'
+    const lost=run==='sync', stale=run==='stale', mismatch=run==='mismatch'
+    sync=lost||stale?
+      stage(lost?'red':'yellow',lost?'Sync stopped':'Last known','Can you rely on these readings?',
+        lost?'The last read failed. Current results are unknown.':'The last successful read is out of date.',
+        'Check the source before acting.','A missing read cannot prove a publishing failure or a recovery.','Simulated read · Current run unknown'):
+      stage('green','Sync connected','Where do these results come from?',
+        'This demo models a successful read of the publishing records.',
+        'Use a recorded run for historical evidence.','Only the simulated connection has an activity cue. No request leaves this page.','Simulated read')
+    if(lost||stale){
+      headline=lost?'The connection to publishing records stopped.':'Publishing records need a fresh check.'
+      summary='Last known results only. Current release status is unknown.'
+      action=lost?'Inspect sync':'Catch up'
+      stages=glyphs.map(()=>unavailable('Unknown','The latest record is unavailable.'))
+    }else{
+      headline=mismatch?'A public file differs from the accepted build.':'The release reached readers.'
+      summary=mismatch?'The public check stopped. Recovery is unconfirmed.':'All four stages passed. No action needed.'
+      action=mismatch?'Inspect file':'View result'
+      stages=[
+        stage('green','Complete','Were sources checked?','The collector completed all scheduled checks.','Review changes during validation.','This example assumes full intake coverage.','Simulated collection'),
+        stage('green','Checks passed','Did validation pass?','The independent release checks passed.','Confirm the staged build matches.','Passing validation permits staging the accepted build.','Simulated validation'),
+        stage('green','Promoted','Was the release promoted?','The staged build passed its checks and was promoted.','Check the public response.','Promotion alone cannot prove which files the public host returned.','Simulated promotion'),
+        mismatch?
+          stage('red','Stopped','Did recovery restore the previous release?',
+            'One file differed after promotion. Recovery status is unknown.',
+            'Check the rollback record and verify the public files again.',
+            'A failed public check calls for automatic recovery. A rollback request alone cannot confirm which version readers see.','Simulated mismatch · index.html'):
+          stage('green','Files matched','What did readers receive?','The public files matched the accepted build.','No action needed.','The public check ran after promotion.','Simulated public check')
+      ]
+    }
+  }
+  const items=sync?[...stages,sync]:stages
+  const stop=items.findIndex(s=>s.tone==='red'),review=items.findIndex(s=>s.tone==='yellow')
+  const lead=stop>=0?stop:review>=0?review:3
+  const tone=items[lead].tone
+  if(stop>=0&&snoozed)items[stop].label='Stopped, snoozed'
+  const flag=stop>=0?snoozed?'Stopped, snoozed':'1 stopped':review>=0?'Review':'Passed'
+  const rails=stages.slice(1).map((s,i)=>s.tone==='grey'?'grey':s.tone==='red'?'red':stages[i].tone==='yellow'?'yellow':s.tone)
+  return {stages,sync,headline,summary,action,flag,context,tone,lead,rails,selected,
+    detail:items[selected],canDefer:stop>=0&&selected===stop,snoozed}
+}
+const nodes=[],wires=[]
+for(let n=0;n<4;n++){
+  const b=document.createElement('button')
+  b.className='node'
+  b.setAttribute('aria-controls','inspector')
+  b.innerHTML=svg(glyphs[n],'glyph')+'<strong>'+names[n]+'</strong><span class="status"></span>'
+  b.onclick=()=>openStage(n,b)
+  for(const event of ['pointerenter','focus']) b.addEventListener(event,()=>light(n))
+  for(const event of ['pointerleave','blur']) b.addEventListener(event,()=>light(state.selected))
+  nodes.push(b)
+  el('flow').append(b)
+  if(n===3)break
+  el('flow').insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="wire" viewBox="0 0 100 100" preserveAspectRatio="none"><g><path class="glow" d="M0 50H100"/><path class="rail" d="M0 50H100"/><path class="arrow" d="M45 35 54 50 45 65"/><path class="glide" d="M0 50H100" pathLength="1"/></g></svg>')
+  wires.push(el('flow').lastElementChild)
+}
+function light(index){
+  wires.forEach((w,i)=>w.classList.toggle('lit',index===i||index===i+1))
+}
+const setStatus=(node,tone,label)=>{
+  node.dataset.tone=tone
+  node.innerHTML='<i aria-hidden="true"></i><span>'+label+'</span>'
+}
+function render(){
+  const d=derive(state)
+  setStatus(el('flag'),d.tone,d.flag)
+  el('message').children[0].textContent=d.headline
+  el('message').children[1].textContent=d.summary
+  el('context').textContent=d.context
+  el('inspect').innerHTML=(d.action==='Catch up'?clock:inspectIcon)+d.action
+  nodes.forEach((b,n)=>{
+    const s=d.stages[n]
+    b.dataset.tone=s.tone
+    b.setAttribute('aria-expanded',String(d.selected===n))
+    setStatus(b.querySelector('.status'),s.tone,s.label)
+  })
+  wires.forEach((w,n)=>w.dataset.tone=d.rails[n])
+  light(d.selected)
+  el('sync').hidden=!d.sync
+  el('guide').hidden=!!d.sync
+  if(d.sync){
+    setStatus(el('sync'),d.sync.tone,d.sync.label)
+    el('sync').setAttribute('aria-expanded',String(d.selected===4))
+  }
+  el('inspector').hidden=!d.detail
+  el('snooze').hidden=!d.canDefer
+  el('snooze').innerHTML=d.snoozed?'Undo snooze':clock+'Snooze in replay'
+  if(!d.detail)return
+  const s=d.detail
+  setStatus(el('stage'),s.tone,names[d.selected]+' · '+s.label)
+  for(const [id,key] of [['question','question'],['stakes','stake'],['next','next'],['whyText','why'],['record','record']])el(id).textContent=s[key]
+  const examples=el('examples')
+  examples.replaceChildren()
+  examples.hidden=!s.examples
+  for(const [supplier,gap] of s.examples||[]){
+    const row=document.createElement('li')
+    const name=document.createElement('b')
+    name.textContent=supplier
+    row.append(name,gap)
+    examples.append(row)
+  }
+  if(s.source){
+    const a=document.createElement('a')
+    a.href=s.source
+    a.target='_blank'
+    a.rel='noopener'
+    a.textContent='Open recorded evidence ↗'
+    el('record').append(a)
+    el('record').append(' · '+s.source)
+  }
+}
+let returnTo
+function clearSelection(){
+  state.selected=null
+  el('why').open=el('receipt').open=false
+  wires.forEach(w=>w.classList.remove('run'))
+}
+function close(){
+  clearSelection()
+  render()
+  returnTo?.focus()
+}
+function openStage(n,from){
+  if(n===state.selected&&from!==el('inspect')){close();return}
+  returnTo=from
+  clearSelection()
+  state.selected=n
+  render()
+  // Animate only a selected connection, only on demand.
+  const wire=wires[n===0?0:n-1]
+  if(wire&&wire.dataset.tone!=='grey'){
+    wire.getBoundingClientRect()
+    wire.classList.add('run')
+  }
+  el('inspector').focus({preventScroll:true})
+  el('inspector').scrollIntoView({block:'nearest'})
+}
+function change(run){
+  clearSelection()
+  state.run=run
+  state.snoozed=false
+  el('replay').value=run
+  render()
+}
+el('replay').onchange=e=>change(e.target.value)
+el('reset').onclick=()=>change('nov')
+el('inspect').onclick=e=>openStage(derive(state).lead,e.currentTarget)
+el('sync').onclick=e=>openStage(4,e.currentTarget)
+el('close').onclick=close
+el('snooze').onclick=()=>{state.snoozed=!state.snoozed;render()}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&state.selected!==null)close()
+})
+change('nov')
+</script>
+</body>
+</html>
