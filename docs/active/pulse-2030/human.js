@@ -64,6 +64,7 @@ SOFTWARE.
     arrow:'M5 12h14m-7-7 7 7-7 7', close:'M18 6 6 18M6 6l12 12', menu:'M4 5h16M4 12h16M4 19h16',
     save:'M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z',
     code:'m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16', filter:'M2 5h20M6 12h12M9 19h6',
+    bell:'M6 8a6 6 0 0 1 12 0c0 5.5 2.5 7 2.5 9h-17C3.5 15 6 13.5 6 8M10 20a2.25 2.25 0 0 0 4 0',
   }
   const icon = (name, size=17) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/>${name==='find'?'<circle cx="11" cy="11" r="8"/>':''}</svg>`
   const link = (url,text,desc=text) => /^https?:\/\//i.test(url) ? `<a class="hp-ext" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(desc)} (opens in a new tab)">${esc(text)}${icon('external',15)}</a>` : ''
@@ -234,6 +235,23 @@ SOFTWARE.
     menu.onmousedown=e=>e.preventDefault()
     byId('hp-form').onfocusout=e=>{if(!byId('hp-form').contains(e.relatedTarget)) close()}
   }
+  let pendingCompany = null
+  function watchLink() {
+    const list = window.pulseWatch.active()
+    const unread = list && window.pulseWatch.matches(list).filter(({event})=>!list.read.includes(event.id)).length
+    const status = list?.paused ? 'Paused' : list && !list.groups.length && list.below===null ? 'Alerts off' : `${unread} unread`
+    const title = list ? `${esc(list.name)} · ${status}` : 'Track suppliers'
+    const label = list ? `<span>${esc(list.name)}</span><b>${status}</b>` : title
+    return `<a class="hp-watch" href="#watchlists" title="${title}" aria-label="${title}">${icon('bell',16)}${label}</a>`
+  }
+  function companyWatchLink(route) {
+    const company = D.companies.find(c=>companyHref(c.id)==='#'+route)
+    if(!company) return
+    const tracked = window.pulseWatch.active()?.ids.includes(company.id)
+    const action = tracked ? '<a class="hp-watch" href="#watchlists">View watchlist</a>' :
+      `<button class="hp-watch" data-track="${esc(company.id)}">${icon('bell',16)}Track supplier</button>`
+    document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action)
+  }
   function home(root) {
     root.innerHTML=`<div class="hp-home">
       <section class="hp-intro">
@@ -246,7 +264,7 @@ SOFTWARE.
           <button id="hp-go" aria-label="Find changes">${icon('arrow',22)}</button>
           <div id="hp-complete" role="listbox" aria-label="Company matches" hidden></div>
         </form>
-        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}</div>
+        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink()}</div>
         <div id="hp-help">Matches names, domains and event types in this snapshot.</div>
         <div id="hp-answer"></div>
         <span id="hp-status" role="status" class="hp-sr"></span>
@@ -392,6 +410,11 @@ SOFTWARE.
     if(b?.id==='hp-menu') {menu(b.getAttribute('aria-expanded')!=='true');return}
     menu(false)
     if(!b) return
+    if(b.dataset.track) {
+      pendingCompany=b.dataset.track
+      location.hash='#watchlists'
+      return
+    }
     if(b.hasAttribute('data-brief')) showBrief()
     if(b.dataset.save) {
       const id=b.dataset.save
@@ -430,7 +453,7 @@ SOFTWARE.
       selectedDay=''
     }
     const active=/^(company|domain)\//.test(route)?'companies':route
-    const nav=[['home','Pulse'],['companies','Companies'],['market','Market']]
+    const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
       <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
@@ -442,7 +465,14 @@ SOFTWARE.
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(route==='home') home(byId('page'))
     else if(route==='agents') agentPage()
-    else window.explore(route)
+    else if(route==='watchlists') {
+      const addId = pendingCompany
+      pendingCompany = null
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage},addId)
+    } else {
+      window.explore(route)
+      if(route.startsWith('company/')) companyWatchLink(route)
+    }
     window.scrollTo({top:0,behavior:'instant'})
     byId('page').focus({preventScroll:true})
     document.title=(byId('page').querySelector('h1')?.textContent||'Pulse')+' | Security Market Pulse'

@@ -882,6 +882,14 @@ body:has(#drawer[open]) { overflow:hidden }
 .hp-samples { gap:22px; flex-wrap:wrap; margin-top:7px }
 .hp-samples button { font-size:14px; font-weight:500; color:var(--hp-blue); min-height:36px; text-align:left }
 .hp-samples button:hover,.hp-tools button:hover,.hp-coverage:hover { text-decoration:underline; text-underline-offset:3px }
+.hp-samples .hp-watch,.xp .xp-crumb .hp-watch {
+  display:inline-flex; align-items:center; gap:6px; margin-left:auto; min-height:34px; padding:0 11px;
+  border-radius:10px; color:var(--hp-blue); background:var(--hp-sky); font-size:14px; font-weight:600; white-space:nowrap
+}
+.hp-watch span { max-width:180px; overflow:hidden; text-overflow:ellipsis }
+.hp-watch b { font-weight:600 }
+.hp-watch span+b { border-left:1px solid #adcff2; padding-left:7px }
+.hp-samples .hp-watch:hover,.xp .xp-crumb .hp-watch:hover { background:#d7ebff; text-decoration:none }
 .hp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .hp-match { margin:15px 0; font-size:16px; font-weight:600; gap:16px }
 .hp-match button,#hp-all { font-size:14px; min-height:36px }
@@ -942,7 +950,11 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   #hp-form {margin-top:10px}
   .hp-samples {gap:0 15px}
 }
-@media(max-width:800px) {
+@media(max-width:920px) {
+  .hp-watch span {display:none}
+  .hp-watch span+b {border:none; padding:0}
+}
+@media(max-width:900px) {
   :root {--hp-wide:calc(100% - 36px)}
   #hp-nav {display:none}
   #hp-nav.open {display:grid; height:auto; gap:0; margin:auto; width:var(--hp-wide)}
@@ -1005,9 +1017,10 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 #hp-help { color:var(--hp-sub); font-size:13px; margin:0; display:none }
 #hp-form:focus-within ~ #hp-help { display:block }
 @media(max-width:650px) {
-  .hp-samples { display:grid; grid-template-columns:auto auto; justify-content:start; gap:0 14px; overflow:visible }
+  .hp-samples { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; overflow:visible }
   .hp-samples button { min-height:32px }
-  .hp-samples button[data-query="1"] { order:-1; grid-column:1/-1 }
+  .hp-samples button[data-query="1"] { white-space:normal }
+  .hp-samples .hp-watch { grid-area:1/2; min-height:32px; font-size:13px; padding:0 8px; gap:4px }
   #hp-type-label { display:block; padding:8px 7px 8px 26px; font-size:13px; line-height:20px; border:1px solid var(--line); border-radius:9px }
   .hp-types:focus-within { outline:2px solid var(--accent); border-radius:9px }
   #type { position:absolute; inset:0; opacity:0; width:100%; height:100%; padding:0 }
@@ -1019,9 +1032,404 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 }
 @media(max-width:365px) {
   #hp-form>svg {display:none}
-  .hp-samples {gap:0 10px}
+  .hp-samples {gap:0 4px}
+  .hp-samples .hp-watch {font-size:12.5px; padding:0 5px}
   .hp-samples button {font-size:12.5px}
 }
+
+.wl-page{padding-bottom:36px}
+.wl-page button,.wl-editor button{font:600 14px var(--font);
+  cursor:pointer;
+  color:var(--hp-blue);
+  background:white;
+  border:1px solid #cedded;
+  border-radius:9px;
+  padding:9px 13px;
+  min-height:40px}
+.wl-page button:hover,.wl-editor button:hover{background:#edf5ff}
+.wl-page button:focus-visible,.wl-editor :is(input,button):focus-visible,.wl-page :is(select,summary):focus-visible{outline:3px solid #8ec3ff;
+  outline-offset:3px}
+.wl-page .wl-primary,.wl-editor .wl-primary{background:#145cce;
+  color:white;
+  border-color:#145cce;
+  box-shadow:0 3px 9px #145cce16}
+.wl-page .wl-primary:hover,.wl-editor .wl-primary:hover{background:#0f4daf}
+.wl-intro{display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  padding:38px 0 28px}
+.wl-eyebrow{text-transform:uppercase;
+  letter-spacing:.11em;
+  font-size:11px;
+  font-weight:650;
+  color:#657b9a;
+  margin:0 0 8px}
+.wl-intro h1{font:700 clamp(32px,4vw,44px)/1.12 var(--display);
+  letter-spacing:-.045em;
+  margin:0 0 12px}
+.wl-intro p:not(.wl-eyebrow){color:var(--hp-sub);
+  margin:0;
+  max-width:560px}
+.wl-workspace{border:1px solid #dce5f1;
+  border-radius:18px;
+  background:linear-gradient(135deg,#f1f8ff 0%,#fff 60%,#f7f5ff 100%);
+  box-shadow:0 8px 30px #233f7006;
+  overflow:visible;
+  padding:28px 30px 0}
+.wl-sample{display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  background:#e8f1ff;
+  border-bottom:1px solid #d4e4ff;
+  margin:-28px -30px 24px;
+  padding:12px 30px;
+  color:#3c5980;
+  font-size:13px}
+.wl-sample strong{color:#1a4a90}
+.wl-heading{display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px}
+.wl-heading h2{font:650 28px/1.15 var(--display);
+  letter-spacing:-.035em;
+  margin:0}
+.wl-actions{display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap}
+.wl-switch select{font:500 13px var(--font);
+  max-width:200px;
+  color:#334f76;
+  background:white;
+  border:1px solid #cedded;
+  padding:10px;
+  border-radius:8px;
+  min-height:40px}
+.wl-chips{display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:20px}
+.wl-chips span{font-size:13px;
+  color:#294f83;
+  border:1px solid #d5e3f5;
+  border-radius:7px;
+  padding:5px 10px;
+  background:#ffffffa8}
+.wl-rule{font-size:13px;
+  color:#5d7190;
+  line-height:1.8;
+  margin:14px 0 24px}
+.wl-rule-sep{margin:0 8px;
+  color:#8797ad}
+.wl-chart-head{display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12px;
+  color:#677e9c}
+.wl-chart-head strong{color:#284d7f}
+.wl-chart{margin-top:12px}
+.wl-more{position:relative}
+.wl-more summary{list-style:none;
+  cursor:pointer;
+  border:1px solid #cedded;
+  border-radius:8px;
+  padding:10px;
+  background:white;
+  color:#57708e;
+  letter-spacing:2px}
+.wl-more summary::-webkit-details-marker{display:none}
+.wl-more>div{position:absolute;
+  right:0;
+  top:48px;
+  z-index:5;
+  background:white;
+  padding:6px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 8px 25px #233f7020;
+  min-width:180px;
+  display:grid;
+  gap:4px}
+.wl-more>div button{white-space:nowrap;
+  text-align:left;
+  border:0}
+.wl-results{margin-top:30px}
+.wl-results-head{display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px}
+.wl-tabs{display:flex;
+  gap:5px;
+  flex-wrap:wrap}
+.wl-tabs button{border-color:transparent;
+  color:#64758f;
+  background:transparent}
+.wl-tabs button[aria-pressed=true]{color:#174e9d;
+  background:#edf4ff;
+  border-color:#d1e2fc}
+.wl-tabs b{font-size:12px;
+  margin-left:5px}
+.wl-unread{font-size:10px;
+  color:#4b3ba0;
+  background:#ebe7ff;
+  padding:3px 5px;
+  margin-left:7px;
+  border-radius:5px}
+.wl-filter{display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin:20px 0 6px;
+  font-size:12px;
+  color:#647995}
+.wl-filter button{font-size:12px;
+  margin-left:7px;
+  padding:4px 8px;
+  min-height:30px}
+.wl-entry{border-bottom:1px solid #e5ecf5}
+.wl-entry .hp-event{border-bottom:0}
+.wl-match{display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  padding:15px 0 0;
+  color:#5b4a98}
+.wl-match>span{display:flex;
+  gap:7px;
+  align-items:center}
+.wl-match i{width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#7155cc;
+  flex-shrink:0}
+.wl-match button{font-size:12px;
+  padding:3px 7px;
+  min-height:32px}
+.wl-match small{color:#74849b}
+.wl-empty{padding:45px 20px;
+  text-align:center;
+  background:#f8fbff;
+  border-radius:12px;
+  margin-top:16px}
+.wl-empty h3{font:600 19px var(--display);
+  margin:0 0 8px}
+.wl-empty p{font-size:14px;
+  color:#607593;
+  margin:0 auto 20px;
+  max-width:440px}
+.wl-notice{background:#fff7e5;
+  border:1px solid #efdfb7;
+  color:#80631c;
+  padding:12px 15px;
+  font-size:13px;
+  border-radius:8px}
+.wl-feedback{font-size:13px;
+  color:#286444;
+  min-height:18px}
+.wl-limits{border-top:1px solid var(--line);
+  padding-top:14px;
+  color:#70809a;
+  font-size:12px;
+  line-height:1.7}
+.wl-limits p{margin:0 0 5px}
+.wl-limits .hp-coverage{display:inline-flex;
+  font-size:12px}
+.wl-sr{position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0}
+.wl-editor{padding-top:18px}
+.wl-editor h2{font:650 26px/1.2 var(--display);
+  letter-spacing:-.03em;
+  margin:0 0 10px}
+.wl-editor>p{color:#637794;
+  font-size:14px}
+.wl-label{display:block;
+  font-size:13px;
+  font-weight:600;
+  margin:24px 0 8px}
+.wl-editor input:not([type=checkbox]){box-sizing:border-box;
+  width:100%;
+  background:white;
+  border:1px solid #cddaea;
+  border-radius:8px;
+  padding:11px 12px;
+  font:400 15px var(--font);
+  color:#173657}
+.wl-editor fieldset{border:0;
+  padding:0;
+  margin:28px 0}
+.wl-editor legend{font-size:15px;
+  font-weight:600;
+  color:#243d60;
+  margin-bottom:12px}
+.wl-editor legend span{font-size:12px;
+  color:#7889a2;
+  font-weight:400}
+.wl-selection{display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin:10px 0}
+.wl-selection button{font-size:11px;
+  padding:5px 8px;
+  min-height:30px;
+  background:#eef5ff}
+.wl-suppliers{max-height:205px;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:9px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:5px;
+  background:#fbfdff}
+.wl-suppliers label{display:flex;
+  gap:8px;
+  align-items:center;
+  padding:8px;
+  font-size:13px;
+  cursor:pointer;
+  border-radius:5px}
+.wl-suppliers label:hover{background:#eef4ff}
+.wl-suppliers label:has(:checked){background:#edf4ff}
+.wl-suppliers small{display:block;
+  color:#8391a6;
+  font-size:10px;
+  margin-top:2px}
+.wl-editor input[type=checkbox]{accent-color:#2368cb;
+  min-width:16px;
+  width:16px;
+  height:16px;
+  flex-shrink:0}
+.wl-event-types{display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 14px}
+.wl-event-types label{display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:13px;
+  padding:4px 0;
+  cursor:pointer}
+.wl-help{font-size:12px;
+  color:#74859e;
+  line-height:1.6;
+  margin:8px 0 14px}
+.wl-threshold{display:grid;
+  gap:8px;
+  margin-top:20px;
+  background:#f7f9fd;
+  border:1px solid #e2e9f3;
+  border-radius:9px;
+  padding:14px;
+  font-size:13px;
+  color:#3a5275}
+.wl-threshold span{display:flex;
+  align-items:center;
+  gap:7px}
+.wl-threshold #wl-number{width:90px;
+  font-size:14px;
+  padding:7px}
+.wl-threshold #wl-number:disabled{background:#eef1f5;
+  color:#8b97a8}
+.wl-preview{background:linear-gradient(135deg,#eff6ff,#f8f5ff);
+  border:1px solid #dce5f7;
+  border-radius:12px;
+  padding:18px}
+.wl-preview h3{font:600 20px var(--display);
+  margin:0 0 12px;
+  color:#294f84}
+.wl-preview p{font-size:13px;
+  color:#647b9b}
+.wl-preview #wl-preview-items>div{padding:10px 0;
+  border-bottom:1px solid #dce5f3}
+.wl-preview strong{display:block;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.5}
+.wl-preview small{display:block;
+  font-size:11px;
+  color:#697d9a;
+  margin-top:4px}
+.wl-preview .wl-help{margin-bottom:0}
+.wl-editor-footer{display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:15px 0 5px}
+.wl-editor-footer span{font-size:11px;
+  color:#8492a7;
+  margin-left:auto}
+.wl-error{font-size:13px;
+  color:#ad3341}
+.wl-editor .wl-danger{background:#b53b46;
+  color:white;
+  border-color:#b53b46}
+.wl-page [hidden],.wl-editor [hidden]{display:none!important}
+
+@media(max-width:650px){.wl-intro{padding:27px 0 20px;
+  align-items:flex-start;
+  flex-direction:column;
+  gap:17px}
+.wl-intro p:not(.wl-eyebrow){font-size:14px}
+.wl-intro .wl-primary{align-self:flex-start}
+.wl-workspace{padding:21px 17px 0;
+  border-radius:13px}
+.wl-sample{margin:-21px -17px 20px;
+  padding:12px 17px;
+  align-items:flex-start;
+  font-size:12px}
+.wl-sample button{flex-shrink:0;
+  max-width:115px;
+  font-size:12px;
+  padding:6px 8px}
+.wl-heading{align-items:flex-start;
+  flex-direction:column;
+  gap:15px}
+.wl-heading h2{font-size:26px}
+.wl-actions{width:100%}
+.wl-switch{flex:1}
+.wl-switch select{max-width:100%;
+  width:100%}
+.wl-chart-head{flex-direction:column;
+  gap:5px}
+.wl-chips{margin-top:16px}
+.wl-rule{font-size:12px;
+  margin-bottom:19px}
+.wl-results-head{align-items:flex-start;
+  flex-wrap:wrap}
+.wl-tabs button{font-size:13px;
+  padding:8px}
+.wl-unread{font-size:9px;
+  margin-left:4px}
+.wl-filter{font-size:11px;
+  align-items:flex-start}
+.wl-match{font-size:11px}
+.wl-match button{flex-shrink:0;
+  font-size:11px}
+.wl-suppliers{grid-template-columns:1fr;
+  max-height:220px}
+.wl-event-types{grid-template-columns:1fr;
+  gap:2px}
+.wl-editor-footer span{margin-left:0;
+  width:100%}
+.wl-threshold span{flex-wrap:wrap}
+.wl-limits{font-size:11px}
+}
+
+
+.wl-heading h2 { overflow-wrap:anywhere; min-width:0 }
+.wl-heading > div:first-child { min-width:0 }
+.wl-entry .hp-tools button { border:0; padding:0; background:transparent; min-height:36px; font-size:12px }
+.wl-sample { border-radius:17px 17px 0 0 }
 
 </style>
 </head>
@@ -1710,6 +2118,167 @@ Credit ${attribution}.
 })()
 
 ;
+/* Browser-local preferences for the local prototype. No network requests. */
+(() => {
+  'use strict';
+  const key = 'pulse-2030-watch-v1';
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const suppliers = new Set(D.companies.map(c => c.id));
+  const groups = new Set(D.groups.map(g => g.id));
+  const strings = (value, allowed) => Array.isArray(value) ? [...new Set(value.filter(x => typeof x === 'string' && (!allowed || allowed.has(x))))] : [];
+  const clean = value => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    return {id:typeof value.id === 'string' ? value.id.slice(0,120) : '', name:typeof value.name === 'string' ? value.name.trim().slice(0,120) || 'My suppliers' : 'My suppliers', ids:strings(value.ids,suppliers), groups:strings(value.groups,groups), below:typeof value.below === 'number' && Number.isFinite(value.below) ? value.below : null, paused:value.paused === true, read:strings(value.read)};
+  };
+  let lists = [], selected = null, storage = null;
+  try {
+    storage = window.localStorage;
+    const raw = JSON.parse(storage.getItem(key) || 'null');
+    if (raw && Array.isArray(raw.lists)) {
+      const seen = new Set();
+      lists = raw.lists.map(clean).filter(x => x && x.id && !seen.has(x.id) && seen.add(x.id));
+      selected = lists.some(x => x.id === raw.selected) ? raw.selected : null;
+    }
+    storage.setItem(key, JSON.stringify({lists,selected}));
+  } catch (_) { storage = null; }
+  const persist = () => { if (storage) try { storage.setItem(key,JSON.stringify({lists,selected})); } catch (_) { storage = null; } };
+  const events = value => {
+    const list = clean(value); if (!list) return [];
+    const seen = new Set();
+    return D.feed.filter(event => {
+      // The pinned F5 deal names Zenity in its title but has only F5 evidence items.
+      const otherParties = event.id === '9cd4407a' ? ['zenity'] : [];
+      const relevant = [...otherParties,event.company,...(event.items || []).map(item => item.company)].some(id => list.ids.includes(id));
+      if (!relevant || seen.has(event.id)) return false;
+      seen.add(event.id); return true;
+    });
+  };
+  const matches = value => {
+    const list = clean(value); if (!list) return [];
+    return events(list).flatMap(event => {
+      const reasons = [];
+      if (list.groups.includes(event.group)) reasons.push((D.groups.find(g => g.id === event.group)?.label || event.group) + ' alert');
+      // Bind structured growth to this exact reported quarter and source URL.
+      if (list.below !== null && event.group === 'results') {
+        const revenue = D.companies.find(c => c.id === event.company)?.revenue;
+        const period = revenue?.period?.match(/^Quarter ended (\d{4}-\d{2}-\d{2})$/);
+        const numeric = typeof revenue?.growth === 'string' && /^[+-]?(?:\d+(?:\.\d+)?)%$/.test(revenue.growth);
+        if (period && numeric && revenue.url === event.url && event.id === 'filing-' + event.company + '-' + period[1]) {
+          const growth = Number(revenue.growth.slice(0,-1));
+          if (growth < list.below) reasons.push('Reported quarterly revenue growth of ' + growth + '% year over year is below your ' + list.below + '% threshold');
+        }
+      }
+      return reasons.length ? [{event,reason:reasons.join(' and ') + '.'}] : [];
+    });
+  };
+  window.pulseWatch = {
+    all:() => copy(lists),
+    save(value) {
+      const list = clean(value); if (!list) throw new TypeError('A supplier list is required');
+      if (!list.id) { do { list.id = 'watch-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10); } while (lists.some(x => x.id === list.id)); }
+      const index = lists.findIndex(x => x.id === list.id);
+      if (index < 0) lists.push(list); else lists[index] = list;
+      selected = list.id; persist(); return copy(list);
+    },
+    remove(id) { lists = lists.filter(x => x.id !== id); if (selected === id) selected = null; persist(); },
+    active:() => copy(lists.find(x => x.id === selected) || null),
+    select(id) { selected = lists.some(x => x.id === id) ? id : null; persist(); return this.active(); },
+    persistent:() => Boolean(storage), events, matches,
+    example:() => ({id:'',name:'My security suppliers',ids:['okta','f5','crwd','zscaler'].filter(id => suppliers.has(id)),groups:['ownership'],below:15,paused:false,read:[]})
+  };
+})();
+
+;
+/* Personal watchlists: local snapshot review, no delivery or background service. */
+;(() => {
+  'use strict'
+  window.watchPage = (root, api, addId) => {
+    const {row,panel,drawer,esc,date,coverage}=api
+    const store=window.pulseWatch
+    const companies=new Map(D.companies.map(c=>[c.id,c]))
+    let current=store.active() || store.all()[0] || store.example()
+    let sample=!current.id, mode='all', day='', note=''
+    const copy=v=>JSON.parse(JSON.stringify(v))
+    const button=(action,label,cls='')=>`<button type="button" data-watch="${action}" class="${cls}">${label}</button>`
+    const names=list=>list.ids.map(id=>companies.get(id)?.name||id)
+    function draw(focus) {
+      const events=store.events(current), matches=store.matches(current)
+      const unread=matches.filter(m=>!current.read?.includes(m.event.id))
+      const shown=(mode==='alerts'?matches.map(m=>m.event):events).filter(e=>!day||e.date===day)
+      const reasons=new Map(matches.map(m=>[m.event.id,m.reason]))
+      const lists=store.all()
+      root.classList.add('wl-page')
+      root.innerHTML=`<section class="wl-intro"><div><h1>Watchlists</h1><p>Alerts use the ${date(D.date,false)} snapshot. No notifications are sent.</p></div>${button('new','＋ New watchlist','wl-primary')}</section>
+      <section class="wl-workspace" aria-label="Personal watchlist">
+      ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Not saved yet.</span>${button('save','Save this watchlist')}</div>`:''}
+      <div class="wl-heading"><div><p class="wl-eyebrow">${sample?'Sample watchlist':current.paused?'Alerts paused':'Your watchlist'}</p><h2>${esc(current.name)}</h2></div><div class="wl-actions">${lists.length?`<label class="wl-switch"><span class="wl-sr">Switch watchlist</span><select data-switch><option value="" ${sample?'selected':''} ${sample?'':'disabled'}>${sample?'Sample: '+esc(current.name):'Choose watchlist'}</option>${lists.map(l=>`<option value="${esc(l.id)}" ${l.id===current.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>`:''}${button('edit','Edit watchlist')}${!sample?`<details class="wl-more"><summary aria-label="Watchlist options">•••</summary><div>${button('pause',current.paused?'Resume alerts':'Pause alerts')}${button('remove','Remove watchlist')}</div></details>`:''}</div></div>
+      <div class="wl-chips" aria-label="Suppliers in this watchlist">${names(current).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
+      <p class="wl-rule">${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
+      <div class="wl-chart-head"><span><strong>${events.length} ${events.length===1?'change':'changes'}</strong> across ${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}</span><span>30-day snapshot through ${date(D.date)}</span></div><div class="wl-chart" id="wl-chart"></div>
+      </section>
+      <section class="wl-results" aria-label="Watchlist activity"><div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-pressed="${mode==='all'}">All changes <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-pressed="${mode==='alerts'}">Alerts <b>${matches.length}</b>${unread.length?`<span class="wl-unread">${unread.length} unread</span>`:''}</button></div>${mode==='alerts'&&!sample&&unread.length?button('read','Mark all read'):''}</div>
+      ${current.paused?'<p class="wl-notice">Alerts are paused. Existing matches stay visible for review. Resume alerts whenever you are ready.</p>':''}
+      <div class="wl-filter">${day?`<span>Showing ${date(day)} ${button('clear','Clear day filter')}</span>`:`<span>${mode==='alerts'?'Changes matching your alert rules':'Every recorded change for your suppliers'}</span>`}<span>${shown.length} ${shown.length===1?'change':'changes'}</span></div>
+      <div class="wl-feed">${shown.length?shown.map(e=>`<div class="wl-entry">${mode==='alerts'?`<div class="wl-match"><span>${!current.read?.includes(e.id)?'<i aria-label="Unread"></i>':''}${esc(reasons.get(e.id)||'Matches your rules')}</span>${sample?'<small>Preview</small>':!current.read?.includes(e.id)?`<button type="button" data-read="${esc(e.id)}">Mark read</button>`:'<small>Read</small>'}</div>`:''}${row(e)}</div>`).join(''):`<div class="wl-empty"><h3>${day?'No changes on this day':mode==='alerts'?'No alerts match these rules':'No recorded changes for these suppliers'}</h3><p>${day?'Choose another day or clear the filter.':'You can edit your watchlist to preview other suppliers and rules. Missing records do not mean nothing happened.'}</p>${button(day?'clear':'edit',day?'Show all days':'Edit watchlist')}</div>`}</div></section>
+      <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>Saved in this browser${store.persistent()?'':' for this session only. Browser storage is unavailable'}. No email, push notifications or background monitoring.</p><p>This fixed snapshot ends ${date(D.date)}. Growth rules use reported quarterly year-over-year revenue growth only. Missing growth never triggers a match. Coverage is partial. ${coverage||''}</p></div>`
+      root.querySelector('[data-switch]')?.addEventListener('change',e=>{if(!e.target.value)return;store.select(e.target.value);current=store.active();sample=false;day='';mode='all';draw('[data-switch]')})
+      root.querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.watch)))
+      root.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{current=store.save({...current,read:[...new Set([...(current.read||[]),b.dataset.read])]});note='Marked as read.';draw()}))
+      if(window.drawPulse)window.drawPulse(root.querySelector('#wl-chart'),events,day,d=>{day=day===d?'':d;draw('[data-watch="clear"]')})
+      if(focus)root.querySelector(focus)?.focus({preventScroll:true})
+    }
+    function act(action) {
+      note=''
+      if(action==='new')return edit({name:'',ids:[],groups:D.groups.map(g=>g.id),below:null,paused:false,read:[]})
+      if(action==='edit')return edit(copy(current))
+      if(action==='remove') {
+        panel('Remove watchlist',`<div class="wl-editor"><h2>Remove ${esc(current.name)}?</h2><p>This removes the watchlist and its read history from this browser. You can create a new list later.</p><div class="wl-actions">${button('confirm-remove','Remove watchlist','wl-danger')}${button('cancel-remove','Keep watchlist')}</div></div>`)
+        drawer.querySelector('[data-watch="confirm-remove"]').onclick=()=>{store.remove(current.id);current=store.active()||store.all()[0]||store.example();if(current.id)store.select(current.id);sample=!current.id;mode='all';day='';drawer.close();note='Watchlist removed.';draw('[data-watch="new"]')}
+        drawer.querySelector('[data-watch="cancel-remove"]').onclick=()=>drawer.close()
+        return
+      }
+      if(action==='save'){current=store.save(current);store.select(current.id);sample=false;note='Watchlist saved in this browser.'}
+      if(action==='pause'){current=store.save({...current,paused:!current.paused});note=current.paused?'Alerts paused.':'Alerts resumed.'}
+      if(action==='read'){current=store.save({...current,read:[...new Set([...(current.read||[]),...store.matches(current).map(m=>m.event.id)])]});note='All matching alerts marked as read.'}
+      if(action==='all'||action==='alerts'){mode=action;day=''}
+      if(action==='clear')day=''
+      draw(`[data-watch="${action}"]`)
+    }
+    function edit(draft) {
+      panel(draft.id?'Edit watchlist':'Make it yours',`<form class="wl-editor"><h2>${draft.id?'Fine-tune your watchlist':'Follow your corner of the market'}</h2><p>Choose suppliers, then decide what should appear in Alerts. Leave the rules empty to follow all changes with alerts off.</p><label class="wl-label" for="wl-name">Watchlist name</label><input id="wl-name" name="name" maxlength="70" required placeholder="For example, Renewal shortlist" value="${esc(draft.name)}"><fieldset><legend>1. Choose suppliers <span id="wl-selected-count"></span></legend><label class="wl-sr" for="wl-search">Search suppliers</label><input id="wl-search" type="search" placeholder="Search suppliers or ticker"><div class="wl-selection" id="wl-selection"></div><div class="wl-suppliers">${D.companies.map(c=>`<label data-supplier="${esc((c.name+' '+(c.ticker||'')).toLowerCase())}"><input type="checkbox" name="supplier" value="${esc(c.id)}" ${draft.ids.includes(c.id)?'checked':''}><span>${esc(c.name)}<small>${esc(c.ticker||c.kind||'Supplier')}</small></span></label>`).join('')}</div><p id="wl-search-empty" hidden>No suppliers found. Try another name.</p></fieldset><fieldset><legend>2. Set your alert rules</legend><p class="wl-help">A change triggers an alert if it matches an event type or the growth threshold.</p><div class="wl-event-types">${D.groups.map(g=>`<label><input type="checkbox" name="group" value="${esc(g.id)}" ${draft.groups.includes(g.id)?'checked':''}>${esc(g.label)}</label>`).join('')}</div><label class="wl-threshold"><span><input type="checkbox" id="wl-growth" ${draft.below!==null?'checked':''}> Quarterly revenue growth below</span><span><input aria-label="Quarterly year-over-year growth threshold in percent" id="wl-number" type="number" step="any" placeholder="10" value="${draft.below===null?'10':esc(draft.below)}"> % year over year</span></label><p class="wl-help">Only reported quarterly revenue growth is evaluated. Missing values and guidance are excluded.</p></fieldset><section class="wl-preview" aria-labelledby="wl-preview-title"><p class="wl-eyebrow">Preview before saving</p><h3 id="wl-preview-title" aria-live="polite"></h3><div id="wl-preview-items"></div><p class="wl-help">In this 30-day snapshot through ${date(D.date)}. Partial coverage.</p></section><p class="wl-error" role="alert" id="wl-error"></p><div class="wl-editor-footer"><button type="submit" class="wl-primary">${draft.id?'Save changes':'Save watchlist'}</button><button type="button" id="wl-cancel">Cancel</button><span>Only in this browser</span></div></form>`)
+      const form=drawer.querySelector('form')
+      function update() {
+        draft.name=form.elements.name.value.trim()
+        draft.ids=[...form.querySelectorAll('[name="supplier"]:checked')].map(i=>i.value)
+        draft.groups=[...form.querySelectorAll('[name="group"]:checked')].map(i=>i.value)
+        draft.below=form.querySelector('#wl-growth').checked&&form.querySelector('#wl-number').value!==''?Number(form.querySelector('#wl-number').value):null
+        form.querySelector('#wl-number').disabled=!form.querySelector('#wl-growth').checked
+        form.querySelector('#wl-number').required=form.querySelector('#wl-growth').checked
+        const matches=store.matches(draft)
+        form.querySelector('#wl-selected-count').textContent=`(${draft.ids.length} selected)`
+        form.querySelector('#wl-selection').innerHTML=names(draft).map((n,i)=>`<button type="button" data-unselect="${esc(draft.ids[i])}" aria-label="Remove ${esc(n)}">${esc(n)} <span aria-hidden="true">×</span></button>`).join('')
+        form.querySelectorAll('[data-unselect]').forEach(b=>b.onclick=()=>{const input=[...form.querySelectorAll('[name="supplier"]')].find(i=>i.value===b.dataset.unselect);if(input)input.checked=false;update();form.querySelector('#wl-search').focus()})
+        form.querySelector('#wl-preview-title').textContent=`${matches.length} ${matches.length===1?'alert would have matched':'alerts would have matched'}`
+        form.querySelector('#wl-preview-items').innerHTML=matches.length?matches.slice(0,4).map(m=>`<div><strong>${esc(m.event.title)}</strong><small>${date(m.event.date)} · ${esc(m.reason)}</small></div>`).join('')+(matches.length>4?`<p>And ${matches.length-4} more matching changes.</p>`:''):`<p>${draft.ids.length?'No recorded changes match these rules.':'Choose suppliers to see what would have matched.'}</p>`
+      }
+      form.addEventListener('input',update)
+      form.querySelector('#wl-search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();let count=0;form.querySelectorAll('[data-supplier]').forEach(l=>{l.hidden=!l.dataset.supplier.includes(q);if(!l.hidden)count++});form.querySelector('#wl-search-empty').hidden=count>0})
+      form.querySelector('#wl-cancel').onclick=()=>drawer.close()
+      form.onsubmit=e=>{e.preventDefault();update();const error=form.querySelector('#wl-error');if(!draft.name){error.textContent='Give your watchlist a name.';form.querySelector('#wl-name').focus();return}if(!draft.ids.length){error.textContent='Choose at least one supplier.';form.querySelector('#wl-search').focus();return}current=store.save(draft);store.select(current.id);sample=false;day='';note='Watchlist saved in this browser.';drawer.close();draw('[data-watch="edit"]')}
+      update()
+      form.querySelector('#wl-name').focus()
+    }
+    draw()
+    if(addId && companies.has(addId)) {
+      const base=store.active() || store.all()[0]
+      const draft=base?copy(base):{name:"My suppliers",ids:[],groups:D.groups.map(g=>g.id),below:null,paused:false,read:[]}
+      if(!draft.ids.includes(addId))draft.ids.push(addId)
+      edit(draft)
+    }
+  }
+})()
+
+;
 /* Interface icons from lucide-react, bundled with their license.
 ISC License
 
@@ -1776,6 +2345,7 @@ SOFTWARE.
     arrow:'M5 12h14m-7-7 7 7-7 7', close:'M18 6 6 18M6 6l12 12', menu:'M4 5h16M4 12h16M4 19h16',
     save:'M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z',
     code:'m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16', filter:'M2 5h20M6 12h12M9 19h6',
+    bell:'M6 8a6 6 0 0 1 12 0c0 5.5 2.5 7 2.5 9h-17C3.5 15 6 13.5 6 8M10 20a2.25 2.25 0 0 0 4 0',
   }
   const icon = (name, size=17) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/>${name==='find'?'<circle cx="11" cy="11" r="8"/>':''}</svg>`
   const link = (url,text,desc=text) => /^https?:\/\//i.test(url) ? `<a class="hp-ext" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(desc)} (opens in a new tab)">${esc(text)}${icon('external',15)}</a>` : ''
@@ -1946,6 +2516,23 @@ SOFTWARE.
     menu.onmousedown=e=>e.preventDefault()
     byId('hp-form').onfocusout=e=>{if(!byId('hp-form').contains(e.relatedTarget)) close()}
   }
+  let pendingCompany = null
+  function watchLink() {
+    const list = window.pulseWatch.active()
+    const unread = list && window.pulseWatch.matches(list).filter(({event})=>!list.read.includes(event.id)).length
+    const status = list?.paused ? 'Paused' : list && !list.groups.length && list.below===null ? 'Alerts off' : `${unread} unread`
+    const title = list ? `${esc(list.name)} · ${status}` : 'Track suppliers'
+    const label = list ? `<span>${esc(list.name)}</span><b>${status}</b>` : title
+    return `<a class="hp-watch" href="#watchlists" title="${title}" aria-label="${title}">${icon('bell',16)}${label}</a>`
+  }
+  function companyWatchLink(route) {
+    const company = D.companies.find(c=>companyHref(c.id)==='#'+route)
+    if(!company) return
+    const tracked = window.pulseWatch.active()?.ids.includes(company.id)
+    const action = tracked ? '<a class="hp-watch" href="#watchlists">View watchlist</a>' :
+      `<button class="hp-watch" data-track="${esc(company.id)}">${icon('bell',16)}Track supplier</button>`
+    document.querySelector('#page .xp-crumb')?.insertAdjacentHTML('beforeend',action)
+  }
   function home(root) {
     root.innerHTML=`<div class="hp-home">
       <section class="hp-intro">
@@ -1958,7 +2545,7 @@ SOFTWARE.
           <button id="hp-go" aria-label="Find changes">${icon('arrow',22)}</button>
           <div id="hp-complete" role="listbox" aria-label="Company matches" hidden></div>
         </form>
-        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}</div>
+        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink()}</div>
         <div id="hp-help">Matches names, domains and event types in this snapshot.</div>
         <div id="hp-answer"></div>
         <span id="hp-status" role="status" class="hp-sr"></span>
@@ -2104,6 +2691,11 @@ SOFTWARE.
     if(b?.id==='hp-menu') {menu(b.getAttribute('aria-expanded')!=='true');return}
     menu(false)
     if(!b) return
+    if(b.dataset.track) {
+      pendingCompany=b.dataset.track
+      location.hash='#watchlists'
+      return
+    }
     if(b.hasAttribute('data-brief')) showBrief()
     if(b.dataset.save) {
       const id=b.dataset.save
@@ -2142,7 +2734,7 @@ SOFTWARE.
       selectedDay=''
     }
     const active=/^(company|domain)\//.test(route)?'companies':route
-    const nav=[['home','Pulse'],['companies','Companies'],['market','Market']]
+    const nav=[['home','Pulse'],['watchlists','Watchlists'],['companies','Companies'],['market','Market']]
     app.innerHTML=`<header class="hp-bar"><div>
       <a class="hp-brand" href="#home">${mark}Security Market Pulse</a>
       <nav aria-label="Primary" id="hp-nav">${nav.map(([id,title])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
@@ -2154,7 +2746,14 @@ SOFTWARE.
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(route==='home') home(byId('page'))
     else if(route==='agents') agentPage()
-    else window.explore(route)
+    else if(route==='watchlists') {
+      const addId = pendingCompany
+      pendingCompany = null
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage},addId)
+    } else {
+      window.explore(route)
+      if(route.startsWith('company/')) companyWatchLink(route)
+    }
     window.scrollTo({top:0,behavior:'instant'})
     byId('page').focus({preventScroll:true})
     document.title=(byId('page').querySelector('h1')?.textContent||'Pulse')+' | Security Market Pulse'

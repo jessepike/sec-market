@@ -41,8 +41,8 @@ write('snapshot.json', JSON.stringify({...D, about:whole.about, limits:whole.lim
 write('index.md', markdown(whole))
 write('llms.txt', guide())
 
-const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css'].map(read)].join('\n')
-const script = ['const D = ' + json, ...[base+'explore.js','pulse.js','agent.js','human.js'].map(read)].join('\n;\n')
+const styles = [fonts, ...[base+'base.css', base+'explore.css', 'pulse.css','agent.css','human.css','watch.css'].map(read)].join('\n')
+const script = ['const D = ' + json, ...[base+'explore.js','pulse.js','agent.js','watch-store.js','watch.js','human.js'].map(read)].join('\n;\n')
 if (/<\/script/i.test(script) || /<\/style/i.test(styles)) throw Error('Unexpected closing tag')
 new vm.Script(script)
 const document = `<!doctype html>

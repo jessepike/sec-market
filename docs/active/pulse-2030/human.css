@@ -51,6 +51,14 @@ body:has(#drawer[open]) { overflow:hidden }
 .hp-samples { gap:22px; flex-wrap:wrap; margin-top:7px }
 .hp-samples button { font-size:14px; font-weight:500; color:var(--hp-blue); min-height:36px; text-align:left }
 .hp-samples button:hover,.hp-tools button:hover,.hp-coverage:hover { text-decoration:underline; text-underline-offset:3px }
+.hp-samples .hp-watch,.xp .xp-crumb .hp-watch {
+  display:inline-flex; align-items:center; gap:6px; margin-left:auto; min-height:34px; padding:0 11px;
+  border-radius:10px; color:var(--hp-blue); background:var(--hp-sky); font-size:14px; font-weight:600; white-space:nowrap
+}
+.hp-watch span { max-width:180px; overflow:hidden; text-overflow:ellipsis }
+.hp-watch b { font-weight:600 }
+.hp-watch span+b { border-left:1px solid #adcff2; padding-left:7px }
+.hp-samples .hp-watch:hover,.xp .xp-crumb .hp-watch:hover { background:#d7ebff; text-decoration:none }
 .hp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .hp-match { margin:15px 0; font-size:16px; font-weight:600; gap:16px }
 .hp-match button,#hp-all { font-size:14px; min-height:36px }
@@ -111,7 +119,11 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
   #hp-form {margin-top:10px}
   .hp-samples {gap:0 15px}
 }
-@media(max-width:800px) {
+@media(max-width:920px) {
+  .hp-watch span {display:none}
+  .hp-watch span+b {border:none; padding:0}
+}
+@media(max-width:900px) {
   :root {--hp-wide:calc(100% - 36px)}
   #hp-nav {display:none}
   #hp-nav.open {display:grid; height:auto; gap:0; margin:auto; width:var(--hp-wide)}
@@ -174,9 +186,10 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 #hp-help { color:var(--hp-sub); font-size:13px; margin:0; display:none }
 #hp-form:focus-within ~ #hp-help { display:block }
 @media(max-width:650px) {
-  .hp-samples { display:grid; grid-template-columns:auto auto; justify-content:start; gap:0 14px; overflow:visible }
+  .hp-samples { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; overflow:visible }
   .hp-samples button { min-height:32px }
-  .hp-samples button[data-query="1"] { order:-1; grid-column:1/-1 }
+  .hp-samples button[data-query="1"] { white-space:normal }
+  .hp-samples .hp-watch { grid-area:1/2; min-height:32px; font-size:13px; padding:0 8px; gap:4px }
   #hp-type-label { display:block; padding:8px 7px 8px 26px; font-size:13px; line-height:20px; border:1px solid var(--line); border-radius:9px }
   .hp-types:focus-within { outline:2px solid var(--accent); border-radius:9px }
   #type { position:absolute; inset:0; opacity:0; width:100%; height:100%; padding:0 }
@@ -188,6 +201,7 @@ button[data-save][aria-pressed=true] svg { fill:currentColor }
 }
 @media(max-width:365px) {
   #hp-form>svg {display:none}
-  .hp-samples {gap:0 10px}
+  .hp-samples {gap:0 4px}
+  .hp-samples .hp-watch {font-size:12.5px; padding:0 5px}
   .hp-samples button {font-size:12.5px}
 }

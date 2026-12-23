@@ -12,6 +12,8 @@ updated: 2026-12-20
 
 The [second local prototype](docs/active/pulse-2030/index.html) adds an interactive timeline and an agent entry. [Reader research](docs/active/pulse-2030/reader-research.md) proposes testing acquisition news in renewal reviews.
 
+[Supplier watchlists](docs/active/pulse-2030/watchlists.md) let readers preview alert rules on the same snapshot. Settings stay in this browser. No live monitoring or email.
+
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 

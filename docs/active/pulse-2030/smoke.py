@@ -54,6 +54,100 @@ def download(page):
     return request.value.path().read_text()
 
 
+def inspect_watchlists(page, width):
+    page.goto(HTML+"#home")
+    expect(page.locator(".hp-watch")).to_have_text("Track suppliers")
+    if width == 320:
+        page.locator("#hp-menu").click()
+        page.locator('#hp-nav a[href="#watchlists"]').click()
+    else:
+        page.locator(".hp-watch").click()
+    watch = lambda action: page.locator(f'[data-watch="{action}"]').first
+    expect(watch("save")).to_be_visible()
+    check_width(page)
+    assert page.evaluate("pulseWatch.all()") == []
+    watch("alerts").click()
+    expect(page.locator(".wl-match")).to_have_count(3)
+    expect(page.locator(".wl-feed")).to_contain_text("12.4%")
+    check_width(page)
+    if width != 390:
+        watch("edit").click()
+        expect(page.locator("#wl-name")).to_be_visible()
+        assert page.locator("#drawer").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        page.locator("#wl-cancel").click()
+        return
+
+    # Opening a company starts a draft. It must not alter stored suppliers on its own.
+    page.goto(HTML+"#company/okta")
+    page.locator('[data-track="okta"]').click()
+    expect(page.locator('[name=supplier]:checked')).to_have_count(1)
+    expect(page.locator('[name=supplier][value=okta]')).to_be_checked()
+    assert page.evaluate("pulseWatch.active()") is None
+    name = 'Renewals <b>Q1</b> & "Q2"'
+    page.locator("#wl-name").fill(name)
+    page.locator("#wl-search").fill("F5")
+    page.locator('[name=supplier][value=f5]').check()
+    for box in page.locator('[name=group]:checked').all()[::-1]:
+        box.uncheck()
+    page.locator("#wl-growth").check()
+    threshold = page.locator("#wl-number")
+    preview = page.locator("#wl-preview-title")
+    threshold.fill("12.4")
+    expect(preview).to_contain_text("0 alerts")
+    threshold.fill("15")
+    expect(preview).to_contain_text("1 alert")
+    expect(page.locator("#wl-preview-items")).to_contain_text("Okta")
+    page.locator('[name=group][value=ownership]').check()
+    expect(preview).to_contain_text("2 alerts")
+    submit = page.locator('#drawer button[type=submit]')
+    submit.click()
+    expect(page.locator(".wl-heading h2")).to_have_text(name)
+    watch("alerts").click()
+    expect(page.locator(".wl-match")).to_have_count(2)
+    report = next(e for e in SNAPSHOT["feed"] if e["company"] == "okta" and e["group"] == "results")
+    expect(page.locator('.wl-feed a.hp-ext').last).to_have_attribute("href",report["url"])
+    page.locator(f'[data-read="{report["id"]}"]').click()
+    page.reload()
+    expect(page.locator(".wl-unread")).to_contain_text("1 unread")
+    page.locator(".hp-brand").click()
+    expect(page.locator(".hp-watch")).to_have_attribute("title", name+" · 1 unread")
+    check_width(page)
+    page.goto(HTML+"#company/okta")
+    page.locator('.xp-crumb a[href="#watchlists"]').click()
+    expect(page.locator("#drawer")).not_to_be_visible()
+    page.locator(".wl-more summary").click()
+    watch("pause").click()
+    page.reload()
+    expect(page.locator(".wl-notice")).to_contain_text("paused")
+    page.locator(".wl-more summary").click()
+    watch("pause").click()
+    watch("alerts").click()
+    watch("read").click()
+    expect(page.locator(".wl-unread")).to_have_count(0)
+    page.locator(f'.wl-feed [data-save="{report["id"]}"]').click()
+    page.locator(".hp-agent").click()
+    exported = packet(page)
+    assert [change["summary"] for change in exported["changes"]] == [report["title"]]
+    assert "Renewals <b>" not in str(exported) and "watchlist" not in str(exported).lower()
+    page.goto(HTML+"#watchlists")
+    watch("new").click()
+    page.locator("#wl-name").fill("Contract review")
+    page.locator("#wl-search").fill("Zenity")
+    page.locator('[name=supplier][value=zenity]').check()
+    submit.click()
+    expect(page.locator(".wl-feed")).to_contain_text("F5 agreed to buy Zenity")
+    switch = page.locator("[data-switch]")
+    switch.select_option(label=name)
+    expect(page.locator(".wl-unread")).to_have_count(0)
+    switch.select_option(label="Contract review")
+    page.locator(".wl-more summary").click()
+    watch("remove").click()
+    watch("confirm-remove").click()
+    expect(page.locator(".wl-heading h2")).to_have_text(name)
+    assert len(page.evaluate("pulseWatch.all()")) == 1
+    print("Watchlist drafts, strict growth threshold, alert reasons, sources, saved state, pause, read, brief privacy, list switching and deletion passed.")
+
+
 def inspect_phone(page):
     rows = page.locator("#events article")
     drawer = page.locator("#drawer")
@@ -129,8 +223,10 @@ def inspect_phone(page):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:4177")
+    parser.add_argument("--section", choices=("all","watchlists","reader"), default="all")
     args = parser.parse_args()
-    discover(args.origin.rstrip("/"))
+    if args.section != "watchlists":
+        discover(args.origin.rstrip("/"))
     errors, external = [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -141,6 +237,11 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on("request", lambda r: external.append(r.url) if r.url.startswith(("https:", "http:")) else None)
                 page.route("**/*", lambda route: route.abort() if route.request.url.startswith(("http:", "https:")) else route.continue_())
+                if args.section != "reader":
+                    inspect_watchlists(page,width)
+                if args.section == "watchlists":
+                    page.close()
+                    continue
                 page.goto(HTML, wait_until="networkidle")
                 expect(page.locator("#events article")).to_have_count(len(SNAPSHOT["feed"]))
                 expect(page.locator(".hp-agent")).to_be_visible()
