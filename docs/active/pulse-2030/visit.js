@@ -27,10 +27,11 @@
   function shortcuts(icon) {
     const list=window.pulseWatch.active()
     const available=list&&Object.keys(list.renewals||{}).length
+    const due=window.pulseWatch.noticesDue(list).length
     const entry=(route,symbol,label,caption)=>`<a href="#${route}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[symbol]}"/></svg><span>${label}</span>${caption?`<small>${caption}</small>`:''}${icon('next',15)}</a>`
     return `<nav class="rv-links" aria-label="Supplier reviews">
       ${entry('since','visit','Since my last visit',previous?changes(list).length+' new':'')}
-      ${entry('watchlists/renewals','calendar','Upcoming renewals',available?window.pulseWatch.renewalCount(list)+' in 90 days':'')}
+      ${entry('watchlists/renewals','calendar','Upcoming renewals',due?due+(due===1?' notice':' notices'):available?window.pulseWatch.renewalCount(list)+' in 90 days':'')}
       ${entry('compare','chart','Compare suppliers','')}
     </nav>`
   }

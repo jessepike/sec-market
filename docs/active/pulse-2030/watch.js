@@ -11,20 +11,97 @@
     const button=(action,label,cls='')=>`<button type="button" data-watch="${action}" class="${cls}">${label}</button>`
     const names=list=>list.ids.map(id=>companies.get(id)?.name||id)
     let bucket=''
+    const remaining = days => days===0?'Today':days===1?'Tomorrow':days<0?(-days)+' '+(days===-1?'day':'days')+' ago':'In '+days+' days'
+    const alertTitle = p => {
+      const subject=p.basis==='notice'?'Notice':'Renewal'
+      if(p.daysLeft<0)return subject+' date passed'
+      if(p.daysLeft===0)return subject+' due today'
+      return subject+' due '+remaining(p.daysLeft).toLowerCase()
+    }
+    const deadline = p => p.by
+      ? `Notice by <strong>${date(p.by)}</strong> · ${remaining(p.noticeLeft)}`
+      : p.auto==='yes'?'Notice period unknown. Check the contract.':p.auto==='no'?'No auto-renewal':'Auto-renewal unknown'
+    const alertBasis = p => p.basis==='notice'?'notice deadline':'renewal date'
+    const warning = p => {
+      if(p.date<store.localDay())return 'This renewal date has passed.'
+      if(p.by && p.noticeLeft<0)return 'The calculated notice deadline has passed. Check your options.'
+      if(p.by && p.noticeLeft===0)return 'The calculated notice deadline is today.'
+      if(p.by && p.basis==='renewal' && p.leads.some(n=>n<=p.notice))return 'One or more alerts fall on or after the notice deadline.'
+      return ''
+    }
+    const contractHelp='Use calendar days and check the notice deadline against your contract. Alerts appear only in this browser when you open the prototype.'
     const renewalInputs = list => list.ids.map(id=>{
       const name=esc(companies.get(id).name), value=list.renewals?.[id]||''
-      return `<div class="wl-date-row"><label for="wl-date-${esc(id)}">${name}</label>
-        <input id="wl-date-${esc(id)}" data-renewal="${esc(id)}" type="date" min="1000-01-01" max="9999-12-31" aria-label="Renewal date for ${name}" value="${value}">
-        <button type="button" data-clear-date="${esc(id)}" aria-label="Clear renewal date for ${name}" ${value?'':'disabled'}>Clear</button></div>`
+      const t=list.contracts[id]||{}
+      return `<div class="wl-settings" data-contract="${id}">
+        <div class="wl-date-row"><label for="wl-date-${id}">${name}</label>
+          <input id="wl-date-${id}" data-renewal="${id}" type="date" min="1000-01-01" max="9999-12-31" aria-label="Renewal date for ${name}" value="${value}">
+          <button type="button" data-clear-date="${id}" aria-label="Clear renewal date for ${name}" ${value?'':'disabled'}>Clear</button>
+        </div>
+        <details ${value?'':'hidden'}>
+          <summary data-settings="${id}">Notice period and alerts</summary>
+          <div class="wl-settings-body">
+            <div class="wl-term-fields">
+              <label>Auto-renews?
+                <select data-auto="${id}"><option value="unknown">Unknown</option><option value="yes" ${t.auto==='yes'?'selected':''}>Yes</option><option value="no" ${t.auto==='no'?'selected':''}>No</option></select>
+              </label>
+              <label>Notice in calendar days
+                <input type="number" min="0" max="9999" step="1" placeholder="Unknown" data-notice="${id}" value="${t.notice??''}">
+              </label>
+            </div>
+            <div class="wl-lead-options" role="group" aria-label="Alert lead times for ${name}">
+              <span>Alert me</span>
+              ${store.leadDays.map(n=>`<label><input type="checkbox" data-lead="${n}" ${t.leads?.includes(n)?'checked':''}> ${n} days</label>`).join('')}
+            </div>
+            <label class="wl-alert-basis">Before
+              <select data-basis="${id}"><option value="notice">Notice deadline</option><option value="renewal" ${t.basis==='renewal'?'selected':''}>Renewal date</option></select>
+            </label>
+            <div class="wl-plan" data-preview="${id}" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>`
     }).join('') || '<p class="wl-help">Select a supplier to enter a date.</p>'
     function bindDates(form,draft) {
       draft.renewals ||= {}
+      draft.contracts ||= {}
       const holder=form.querySelector('.wl-date-fields')
       let rendered
+      function preview(block,expand=false) {
+        const id=block.dataset.contract
+        const dateInput=block.querySelector('[data-renewal]'), value=dateInput.value
+        const auto=block.querySelector('[data-auto]').value
+        const notice=block.querySelector('[data-notice]'), basis=block.querySelector('[data-basis]')
+        const options=block.querySelector('details')
+        dateInput.nextElementSibling.disabled=!value&&!dateInput.validity.badInput
+        draft.renewals[id]=value
+        const canEnter=auto==='yes'&&!!value
+        notice.disabled=!canEnter
+        notice.parentElement.hidden=!canEnter
+        const count=canEnter && notice.validity.valid && notice.value!==''?notice.valueAsNumber:null
+        const leads=[...block.querySelectorAll('[data-lead]:checked')].map(i=>Number(i.dataset.lead))
+        const t=draft.contracts[id]={auto,notice:count,basis:basis.value,leads}
+        const p=store.plan(value,t)
+        options.hidden=!p
+        if(!p)return
+        if(expand)options.open=true
+        basis.parentElement.hidden=!p.by
+        const hint=warning(p)
+        const today=store.localDay()
+        const schedule=p.schedule.map(s=>{
+          const elapsed=s.on<today
+          const current=!draft.paused && p.lead===s.lead && value>=today
+          const state=draft.paused?'Paused':s.on===today?'Today':elapsed?'Passed':'Upcoming'
+          return `<div${current?' class="wl-active-window"':''}><span>${s.lead} days</span><time datetime="${s.on}">${date(s.on)}</time><span>${state}</span></div>`
+        }).join('')
+        options.querySelector('summary').textContent='Notice and alerts'+(p.by?' · '+date(p.by):p.leads.length?' · '+p.leads.join(', ')+' days before renewal':' · Alerts off')
+        block.querySelector('[data-preview]').innerHTML=`${deadline(p)}
+          <div>Renewal <strong>${date(value)}</strong> · ${remaining((Date.parse(value)-Date.parse(store.localDay()))/86400000)}</div>
+          ${hint?`<div class="wl-caution">${hint}</div>`:''}
+          ${schedule?`<div class="wl-schedule">Alert dates before the ${alertBasis(p)}${schedule}</div>`:'<div>Alerts off</div>'}`
+      }
       holder.oninput=e=>{
         const input=e.target
-        draft.renewals[input.dataset.renewal]=input.value
-        input.nextElementSibling.disabled=!input.value&&!input.validity.badInput
+        preview(input.closest('[data-contract]'),input.hasAttribute('data-renewal'))
         e.stopPropagation()
       }
       holder.onclick=e=>{
@@ -37,18 +114,23 @@
       }
       return ()=>{
         const key=JSON.stringify(draft.ids)
-        if(rendered!==key){holder.innerHTML=renewalInputs(draft);rendered=key}
+        if(rendered!==key){
+          holder.innerHTML=renewalInputs(draft)
+          holder.querySelectorAll('[data-contract]').forEach(block=>preview(block))
+          rendered=key
+        }
       }
     }
     function editDates(id) {
       const draft=copy(current)
       panel('Contract renewal dates',`<form class="wl-editor">
         <h2>${esc(draft.name)}</h2>
-        <p>${sample?'Saving creates a watchlist with these sample suppliers. ':''}Dates are optional and stay in this browser. No reminders are sent.</p>
+        <p>${sample?'Saving creates a watchlist with these sample suppliers. ':''}${contractHelp}</p>
         <div class="wl-date-fields"></div>
         <div class="wl-editor-footer"><button type="submit" class="wl-primary">${sample?'Save watchlist':'Save dates'}</button>${button('cancel-dates','Cancel')}</div></form>`)
       const form=drawer.querySelector('form')
       bindDates(form,draft)()
+      if(id)form.querySelector(`[data-contract="${id}"] details`).open=true
       form.querySelector('[data-watch="cancel-dates"]').onclick=()=>drawer.close()
       form.onsubmit=e=>{
         e.preventDefault()
@@ -77,13 +159,22 @@
       const changed=store.renewals(current).filter(r=>r.date!==(before[r.id]||''))
       bucket=changed.length===1?changed[0].bucket:''
     }
+    function noticeSummary(p){
+      const hint=warning(p)
+      return `<div class="wl-saved-terms">
+        <div>${deadline(p)}${p.by?` · ${p.notice} days’ notice`:''}</div>
+        ${hint?`<div class="wl-caution">${hint}</div>`:''}
+        <span>${p.leads.length?`Alerts ${current.paused?'paused · ':''}${p.leads.join(', ')} days before the ${alertBasis(p)}`:'Renewal alerts off'}</span>
+      </div>`
+    }
     function drawRenewals(focus) {
       const today=store.localDay(), rows=store.renewals(current,today), lists=store.all()
       const windows=[['upcoming','Next 90 days'],['later','Later'],['past','Past dates'],['undated','No date']]
       const dated=rows.some(r=>r.date)
       if(!bucket)bucket=windows.find(([key])=>rows.some(r=>r.bucket===key))?.[0]||'undated'
       const shown=rows.filter(r=>r.bucket===bucket)
-      function supplier({id,date:iso,days}) {
+      const due=store.noticesDue(current,today)
+      function supplier({id,date:iso,days,plan}) {
         const events=store.events({ids:[id]})
         const name=esc(companies.get(id).name)
         const left=days===null?'No date':days===0?'Today':days===1?'Tomorrow':days===-1?'Yesterday':days<0?`${-days} days ago`:`In ${days} days`
@@ -93,12 +184,23 @@
             <h3><a href="#company/${id}">${name}</a></h3>
             <button type="button" data-edit-date="${id}" aria-label="${iso?'Edit':'Add'} date for ${name}">${iso?'Edit date':'Add date'}</button>
           </div>
+          ${plan?noticeSummary(plan):''}
           ${events.length?`<details><summary>${events.length} recorded ${events.length===1?'change':'changes'}</summary>${events.map(e=>`<div class="wl-entry">${row(e)}</div>`).join('')}</details>`:'<p class="wl-help">No changes found in the sources checked.</p>'}
         </article>`
       }
       root.innerHTML=`<section class="wl-intro wl-renew-head"><div><a href="#watchlists">← Watchlists</a>
         <h1>Upcoming renewals</h1><p>Review supplier changes before a contract renews.</p></div>
         ${button('dates',dated?'Edit renewal dates':'Add renewal dates','wl-primary')}</section>
+        ${due.length?`<section class="wl-deadlines" aria-label="Notice deadlines">
+          <h2>Notice deadlines</h2>
+          ${due.map(({id,plan})=>`<div data-notice-due="${id}">
+            <strong>${esc(companies.get(id).name)}</strong>
+            <span class="${plan.noticeLeft<=0?'wl-caution':''}">${plan.noticeLeft<0?'Notice date passed':'Notice by'} ${date(plan.by)} · ${remaining(plan.noticeLeft)}</span>
+            <span>Renews ${date(plan.date)}</span>
+            <button type="button" data-review-date="${id}">Review</button>
+          </div>`).join('')}
+          <p>Includes deadlines in the next 90 days and past notice dates for contracts still due to renew. Check the dates against your contract.</p>
+        </section>`:''}
         <section class="wl-workspace wl-renew" aria-label="Contracts in this watchlist">
           ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Add dates here or create your own list.</span>${button('new','New watchlist')}</div>`:''}
           <div class="wl-heading"><div><p class="wl-eyebrow">Today · ${date(today)}</p><h2>${esc(current.name)}</h2></div>
@@ -108,9 +210,10 @@
           ${shown.length?shown.map(supplier).join(''):`<div class="wl-empty"><h3>${bucket==='upcoming'?'No renewal dates in the next 90 days':'No suppliers in this group'}</h3><p>Choose another window or update your dates.</p></div>`}
         </section>
         <p class="wl-feedback" role="status">${esc(note)}</p>
-        <div class="wl-limits"><p>Dates stay ${store.persistent()?'in this browser':'in this session only'} and are excluded from exports. No reminders are sent.</p><p>Supplier changes cover the 30 days through ${date(D.date)}. Renewal timing uses your local calendar.</p></div>`
+        <div class="wl-limits"><p>Dates stay ${store.persistent()?'in this browser':'in this session only'} and are excluded from exports. Alerts appear in Watchlists only. No email or background notifications.</p><p>Supplier changes cover the 30 days through ${date(D.date)}. Renewal timing uses your local calendar.</p></div>`
       bindSwitch()
       root.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>act(b.dataset.watch))
+      root.querySelectorAll('[data-review-date]').forEach(b=>b.onclick=()=>editDates(b.dataset.reviewDate))
       root.querySelectorAll('[data-edit-date]').forEach(b=>b.onclick=()=>editDates(b.dataset.editDate))
       root.querySelectorAll('[data-bucket]').forEach(b=>b.onclick=()=>{bucket=b.dataset.bucket;note='';draw(`[data-bucket="${bucket}"]`)})
       if(focus)root.querySelector(focus)?.focus({preventScroll:true})
@@ -123,16 +226,31 @@
       const chartRows=mode==='alerts'?matches.map(m=>m.event):events
       const shown=chartRows.filter(e=>!day||e.date===day)
       const reasons=new Map(matches.map(m=>[m.event.id,m.reason]))
+      const reminders=store.renewalAlerts(current)
+      const enabled=Object.values(current.contracts||{}).filter(c=>c.leads.length).length
       const lists=store.all(), perf=store.performance(current), metricUnread=perf.matches.filter(m=>!current.read?.includes(m.id))
+      const total=matches.length+perf.matches.length + reminders.length
+      const pending=unread.length+metricUnread.length + reminders.filter(r=>!current.read.includes(r.id)).length
       root.innerHTML=`<section class="wl-intro"><div><h1>Watchlists</h1><p>Alerts use saved data. No notifications are sent.</p></div>${button('new','＋ New watchlist','wl-primary')}</section>
       <section class="wl-workspace" aria-label="Personal watchlist">
       ${sample?`<div class="wl-sample"><span><strong>Sample watchlist</strong> · Not saved yet.</span>${button('save','Save this watchlist')}</div>`:''}
       <div class="wl-heading"><div>${sample?'':`<p class="wl-eyebrow">${current.paused?'Alerts paused':'Your watchlist'}</p>`}<h2>${esc(current.name)}</h2></div><div class="wl-actions">${listSwitch(lists)}${button('edit','Edit watchlist')}${!sample?`<details class="wl-more"><summary aria-label="Watchlist options">•••</summary><div>${button('pause',current.paused?'Resume alerts':'Pause alerts')}${button('remove','Remove watchlist')}</div></details>`:''}</div></div>
       <nav class="wl-review-links" aria-label="Watchlist tools"><a href="#since">Since my last visit</a><a href="#watchlists/renewals">Upcoming renewals${store.renewalCount(current)?` <b>${store.renewalCount(current)}</b>`:''}</a><a href="#compare">Compare suppliers</a></nav>
       <div class="wl-chips" aria-label="Suppliers in this watchlist">${names(current).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
-      <p class="wl-rule">${current.rules?.length?`${current.rules.length} performance rule${current.rules.length===1?'':'s'} · `:''}${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null&&!current.rules?.length?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
-      <div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-label="All changes, ${events.length}" aria-pressed="${mode==='all'}"><span class="wl-all-label">All<span> changes</span></span> <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-label="Alerts, ${matches.length+perf.matches.length} ${matches.length+perf.matches.length===1?'match':'matches'}, ${unread.length+metricUnread.length} unread" aria-pressed="${mode==='alerts'}">Alerts <b>${matches.length+perf.matches.length}</b>${unread.length+metricUnread.length?`<span class="wl-unread">${unread.length+metricUnread.length} unread</span>`:''}</button><button type="button" data-watch="performance" aria-pressed="${mode==='performance'}">Performance</button></div>${mode==='alerts'&&!sample&&(unread.length||metricUnread.length)?button('read','Mark all read'):''}</div>
-      <div class="wl-chart-head" ${mode==='performance'?'hidden':''}><span><strong>${chartRows.length} ${mode==='alerts'?'alert':'change'}${chartRows.length===1?'':'s'}</strong> across ${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}</span><span>30-day snapshot through ${date(D.date)}</span></div><div class="wl-chart" id="wl-chart" ${mode==='performance'?'hidden':''}></div>
+      <p class="wl-rule">${enabled?`Renewal alerts for ${enabled} ${enabled===1?'supplier':'suppliers'}${current.rules?.length||current.groups.length||current.below!==null?' · ':''}`:''}${current.rules?.length?`${current.rules.length} performance rule${current.rules.length===1?'':'s'} · `:''}${current.groups.length?current.groups.map(id=>esc(D.groups.find(g=>g.id===id)?.label||id)).join(' · '):current.below===null&&!current.rules?.length&&!enabled?'Alerts off':''}${current.below!==null?`${current.groups.length?'<span class="wl-rule-sep">or</span>':''}Quarterly revenue growth below <strong>${esc(current.below)}%</strong> year over year`:''}</p>
+      <div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-label="All changes, ${events.length}" aria-pressed="${mode==='all'}"><span class="wl-all-label">All<span> changes</span></span> <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-label="Alerts, ${total} ${total===1?'match':'matches'}, ${pending} unread" aria-pressed="${mode==='alerts'}">Alerts <b>${total}</b>${pending?`<span class="wl-unread">${pending} unread</span>`:''}</button><button type="button" data-watch="performance" aria-pressed="${mode==='performance'}">Performance</button></div>${mode==='alerts'&&!sample&&pending?button('read','Mark all read'):''}</div>
+      ${mode==='alerts'&&reminders.length?`<section class="wl-metric-results wl-reminders">
+        <h3>Renewal alerts · ${reminders.length}</h3>
+        ${reminders.map(m=>`<article data-renewal-alert="${m.company}">
+          <div><strong>${esc(companies.get(m.company).name)} · ${alertTitle(m)}</strong>
+          <p>${m.basis==='notice'?'Notice deadline':'Renewal date'} ${date(m.target)} · ${m.lead}-day alert</p>
+          ${m.by?`<div>${m.notice} days’ notice · ${m.basis==='notice'?'Renews '+date(m.date):'Notice by '+date(m.by)}</div>`:''}
+          ${warning(m)?`<div class="wl-caution">${warning(m)}</div>`:''}
+          <a href="#watchlists/renewals">Review renewals →</a></div>
+          ${current.read.includes(m.id)?'<small>Read</small>':`<button type="button" data-read="${m.id}">Mark read</button>`}
+        </article>`).join('')}
+      </section>`:''}
+      <div class="wl-chart-head" ${mode==='performance'?'hidden':''}><span><strong>${chartRows.length} ${mode==='alerts'?'event alert':'change'}${chartRows.length===1?'':'s'}</strong> across ${current.ids.length} ${current.ids.length===1?'supplier':'suppliers'}</span><span>30-day snapshot through ${date(D.date)}</span></div><div class="wl-chart" id="wl-chart" ${mode==='performance'?'hidden':''}></div>
       <div class="wl-export" ${mode==='performance'?'hidden':''}><span>${shown.length} ${shown.length===1?'change':'changes'} with sources${mode==='alerts'?' and match categories':''}. Your settings stay private.</span>${button('agents','Open in agent view')}</div>
       </section>
       <section id="wl-performance" ${mode==='performance'?'':'hidden'}>${mode==='performance'?`<div class="wl-performance-actions"><p>Compare your suppliers, then set thresholds for the figures you follow.</p>${button('edit','Configure performance alerts')}</div><div id="wl-performance-view"></div>`:''}</section><section class="wl-results" aria-label="Watchlist activity" ${mode==='performance'?'hidden':''}>
@@ -161,7 +279,7 @@
       }
       if(action==='save'){current=store.save(current);store.select(current.id);sample=false;note='Watchlist saved in this browser.'}
       if(action==='pause'){current=store.save({...current,paused:!current.paused});note=current.paused?'Alerts paused.':'Alerts resumed.'}
-      if(action==='read'){current=store.save({...current,read:[...new Set([...(current.read||[]),...store.matches(current).map(m=>m.event.id),...store.performance(current).matches.map(m=>m.id)])]});note='All matching alerts marked as read.'}
+      if(action==='read'){current=store.save({...current,read:[...new Set([...(current.read||[]),...store.matches(current).map(m=>m.event.id),...store.performance(current).matches.map(m=>m.id),...store.renewalAlerts(current).map(m=>m.id)])]});note='All matching alerts marked as read.'}
       if(action==='all'||action==='alerts'||action==='performance'){mode=action;day=''}
       if(action==='clear')day=''
       draw(`[data-watch="${action}"]`)
@@ -172,7 +290,7 @@
     }
     function edit(draft) {
       draft.rules=draft.rules||[]
-      panel(draft.id?'Edit watchlist':'Make it yours',`<form class="wl-editor"><h2>${draft.id?'Fine-tune your watchlist':'Follow your corner of the market'}</h2><p>Choose suppliers, then decide what should appear in Alerts. Leave the rules empty to follow all changes with alerts off.</p><label class="wl-label" for="wl-name">Watchlist name</label><input id="wl-name" name="name" maxlength="70" required placeholder="For example, Renewal shortlist" value="${esc(draft.name)}"><fieldset><legend>1. Choose suppliers <span id="wl-selected-count"></span></legend><label class="wl-sr" for="wl-search">Search suppliers</label><input id="wl-search" type="search" placeholder="Search suppliers or ticker"><div class="wl-selection" id="wl-selection"></div><div class="wl-suppliers">${D.companies.map(c=>`<label data-supplier="${esc((c.name+' '+(c.ticker||'')).toLowerCase())}"><input type="checkbox" name="supplier" value="${esc(c.id)}" ${draft.ids.includes(c.id)?'checked':''}><span>${esc(c.name)}<small>${esc(c.ticker||c.kind||'Supplier')}</small></span></label>`).join('')}</div><p id="wl-search-empty" hidden>No suppliers found. Try another name.</p></fieldset><fieldset class="wl-dates"><legend>2. Contract renewal dates <span>Optional</span></legend><p class="wl-help">Enter one date per supplier for this watchlist. Dates stay in this browser. No reminders are sent.</p><div class="wl-date-fields"></div></fieldset><fieldset><legend>3. Set your alert rules</legend><p class="wl-help">An alert can match an event type or the growth threshold. Choose Results and you will also see results above your threshold. For growth alerts alone, leave all event types unchecked.</p><div class="wl-event-types">${D.groups.map(g=>`<label><input type="checkbox" name="group" value="${esc(g.id)}" ${draft.groups.includes(g.id)?'checked':''}>${esc(g.label)}</label>`).join('')}</div><label class="wl-threshold"><span><input type="checkbox" id="wl-growth" ${draft.below!==null?'checked':''}> Quarterly revenue growth below</span><span><input aria-label="Quarterly year-over-year growth threshold in percent" id="wl-number" type="number" step="any" placeholder="10" value="${draft.below===null?'10':esc(draft.below)}"> % year over year</span></label><p class="wl-help">Only reported quarterly revenue growth is evaluated. Missing values and guidance are excluded.</p></fieldset><fieldset><legend>4. Performance thresholds</legend><p class="wl-help">Evaluate the latest available figure, including reports older than 30 days. Add several rules for the whole list or a single supplier. Each rule can match separately. Missing values are skipped.</p><div id="wl-rules"></div><button type="button" id="wl-add-rule">＋ Add performance rule</button></fieldset><section class="wl-preview" aria-labelledby="wl-preview-title"><p class="wl-eyebrow">Preview before saving</p><h3 id="wl-preview-title" aria-live="polite"></h3><div id="wl-preview-items"></div><div id="wl-metric-preview"></div><p class="wl-help">Event matches in this 30-day snapshot through ${date(D.date)}. Partial coverage.</p></section><p class="wl-error" role="alert" id="wl-error"></p><div class="wl-editor-footer"><button type="submit" class="wl-primary">${draft.id?'Save changes':'Save watchlist'}</button><button type="button" id="wl-cancel">Cancel</button><span>Only in this browser</span></div></form>`)
+      panel(draft.id?'Edit watchlist':'Make it yours',`<form class="wl-editor"><h2>${draft.id?'Fine-tune your watchlist':'Follow your corner of the market'}</h2><p>Choose suppliers, then decide what should appear in Alerts. Leave the rules empty to follow all changes with alerts off.</p><label class="wl-label" for="wl-name">Watchlist name</label><input id="wl-name" name="name" maxlength="70" required placeholder="For example, Renewal shortlist" value="${esc(draft.name)}"><fieldset><legend>1. Choose suppliers <span id="wl-selected-count"></span></legend><label class="wl-sr" for="wl-search">Search suppliers</label><input id="wl-search" type="search" placeholder="Search suppliers or ticker"><div class="wl-selection" id="wl-selection"></div><div class="wl-suppliers">${D.companies.map(c=>`<label data-supplier="${esc((c.name+' '+(c.ticker||'')).toLowerCase())}"><input type="checkbox" name="supplier" value="${esc(c.id)}" ${draft.ids.includes(c.id)?'checked':''}><span>${esc(c.name)}<small>${esc(c.ticker||c.kind||'Supplier')}</small></span></label>`).join('')}</div><p id="wl-search-empty" hidden>No suppliers found. Try another name.</p></fieldset><fieldset class="wl-dates"><legend>2. Contract renewal dates <span>Optional</span></legend><p class="wl-help">Enter a date to set up notice periods and alerts. ${contractHelp}</p><div class="wl-date-fields"></div></fieldset><fieldset><legend>3. Set your alert rules</legend><p class="wl-help">An alert can match an event type or the growth threshold. Choose Results and you will also see results above your threshold. For growth alerts alone, leave all event types unchecked.</p><div class="wl-event-types">${D.groups.map(g=>`<label><input type="checkbox" name="group" value="${esc(g.id)}" ${draft.groups.includes(g.id)?'checked':''}>${esc(g.label)}</label>`).join('')}</div><label class="wl-threshold"><span><input type="checkbox" id="wl-growth" ${draft.below!==null?'checked':''}> Quarterly revenue growth below</span><span><input aria-label="Quarterly year-over-year growth threshold in percent" id="wl-number" type="number" step="any" placeholder="10" value="${draft.below===null?'10':esc(draft.below)}"> % year over year</span></label><p class="wl-help">Only reported quarterly revenue growth is evaluated. Missing values and guidance are excluded.</p></fieldset><fieldset><legend>4. Performance thresholds</legend><p class="wl-help">Evaluate the latest available figure, including reports older than 30 days. Add several rules for the whole list or a single supplier. Each rule can match separately. Missing values are skipped.</p><div id="wl-rules"></div><button type="button" id="wl-add-rule">＋ Add performance rule</button></fieldset><section class="wl-preview" aria-labelledby="wl-preview-title"><p class="wl-eyebrow">Preview before saving</p><h3 id="wl-preview-title" aria-live="polite"></h3><div id="wl-preview-items"></div><div id="wl-metric-preview"></div><p class="wl-help">Event matches in this 30-day snapshot through ${date(D.date)}. Partial coverage.</p></section><p class="wl-error" role="alert" id="wl-error"></p><div class="wl-editor-footer"><button type="submit" class="wl-primary">${draft.id?'Save changes':'Save watchlist'}</button><button type="button" id="wl-cancel">Cancel</button><span>Only in this browser</span></div></form>`)
       const form=drawer.querySelector('form')
       const updateDates=bindDates(form,draft)
       function ruleRows() {

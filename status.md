@@ -14,7 +14,9 @@ The [second local prototype](docs/active/pulse-2030/index.html) adds an interact
 
 Pulse offers the 30-day wave, daily bars by event type and **Reset view**. The [local prototype](docs/active/pulse-2030/index.html) also compares the records on this page load against the previous visit in this browser. On the first visit, readers can explore by date. The active watchlist limits the results unless the reader chooses the entire market.
 
-Each [watchlist](docs/active/pulse-2030/watchlists.md) can store one renewal date per supplier. The next 90 days use the reader’s local calendar. Visit history and renewal dates stay in the browser and are excluded from agent exports. The comparison view shows two to four suppliers across financials, stock returns, open job postings and market events. No live refresh or renewal reminders.
+Each [watchlist](docs/active/pulse-2030/watchlists.md) can store a renewal date, auto-renewal terms and a notice period per supplier. Readers can select 30, 60 and 90-day alerts before the calculated notice deadline or renewal date. Notice deadlines appear even when renewal is more than 90 days away. Check the calendar-day calculation against the contract. Alerts appear in the browser only. Contract settings and visit history stay out of agent exports. No background checks or email.
+
+The comparison view shows two to four suppliers across financials, stock returns, open job postings and market events. The [internal shortlist brief](docs/active/pulse-2030/shortlist-review.md) uses fictional evidence to illustrate a procurement review and proposes two pricing tests. No contract uploads or billing were added.
 
 The market opens on a monthly activity trend, with selectable months and an event-type column view. Both partial Decembers are marked. Local review only.
 

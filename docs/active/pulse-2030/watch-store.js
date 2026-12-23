@@ -15,20 +15,50 @@
     const now = new Date();
     return new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())).toISOString().slice(0,10);
   };
+  const leadDays = [30,60,90];
+  const day = 86400000;
+  const earlier = (date, n) => new Date(Date.parse(date)-n*day).toISOString().slice(0,10);
+  const terms = value => {
+    const auto = ['yes','no'].includes(value?.auto) ? value.auto : 'unknown';
+    const notice = auto==='yes' && Number.isInteger(value.notice) && value.notice>=0 && value.notice<=9999 ? value.notice : null;
+    const leads = leadDays.filter(n=>Array.isArray(value?.leads) && value.leads.includes(n));
+    return {auto,notice,leads,basis:notice!==null && value.basis==='renewal'?'renewal':'notice'};
+  };
+  // The saved renewal date remains separate so existing watchlists do not opt into alerts.
+  const plan = (date, value, today=localDay()) => {
+    if(!validDate(date))return null;
+    const {auto,notice,leads,basis:preferred} = terms(value);
+    const by = notice===null ? null : earlier(date,notice);
+    const basis = by && preferred==='notice' ? 'notice' : 'renewal';
+    const target = basis==='notice' ? by : date;
+    const daysLeft = (Date.parse(target)-Date.parse(today))/day;
+    const noticeLeft = by ? (Date.parse(by)-Date.parse(today))/day : null;
+    const lead = leads.find(n=>daysLeft<=n);
+    const schedule = leads.map(n=>({lead:n,on:earlier(target,n)})).reverse();
+    return {auto,notice,leads,date,by,basis,target,daysLeft,noticeLeft,lead,schedule};
+  };
   const renewals = (value, today = localDay()) => {
     const list = clean(value);
     return (list?.ids || []).map(id => {
       const date = list.renewals[id] || '';
       const days = date ? (Date.parse(date)-Date.parse(today))/86400000 : null;
-      return {id,date,days,bucket:!date?'undated':days<0?'past':days<=90?'upcoming':'later'};
+      return {id,date,days,plan:plan(date,list.contracts[id],today),bucket:!date?'undated':days<0?'past':days<=90?'upcoming':'later'};
     }).sort((a,b) => Math.abs(a.days ?? Infinity)-Math.abs(b.days ?? Infinity));
   };
   const renewalCount = (list, today) => renewals(list,today).filter(r => r.bucket === 'upcoming').length;
+  const noticesDue = (list,today) => renewals(list,today)
+    .filter(r=>r.days>=0 && r.plan?.by && r.plan.noticeLeft<=90)
+    .sort((a,b)=>a.plan.noticeLeft-b.plan.noticeLeft);
+  const renewalAlerts = (list,today) => list?.paused ? [] : renewals(list,today)
+    .filter(r=>r.days>=0 && r.plan?.lead)
+    .map(({id:company,plan:p})=>({...p,company,id:['renewal',company,p.date,p.basis,p.target,p.lead].join(':')}))
+    .sort((a,b)=>a.daysLeft-b.daysLeft);
   const clean = value => {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
     const ids = strings(value.ids,suppliers);
     const renewals = Object.fromEntries(ids.filter(id=>validDate(value.renewals?.[id])).map(id=>[id,value.renewals[id]]));
-    return {id:typeof value.id === 'string' ? value.id.slice(0,120) : '', name:typeof value.name === 'string' ? value.name.trim().slice(0,120) || 'My suppliers' : 'My suppliers', ids, renewals, groups:strings(value.groups,groups), below:typeof value.below === 'number' && Number.isFinite(value.below) ? value.below : null, rules:cleanRules(value.rules), paused:value.paused === true, read:strings(value.read)};
+    const contracts = Object.fromEntries(Object.keys(renewals).map(id=>[id,terms(value.contracts?.[id])]));
+    return {id:typeof value.id === 'string' ? value.id.slice(0,120) : '', name:typeof value.name === 'string' ? value.name.trim().slice(0,120) || 'My suppliers' : 'My suppliers', ids, renewals, contracts, groups:strings(value.groups,groups), below:typeof value.below === 'number' && Number.isFinite(value.below) ? value.below : null, rules:cleanRules(value.rules), paused:value.paused === true, read:strings(value.read).filter(id=>!id.startsWith('renewal:') || ids.some(s=>id.startsWith('renewal:'+s+':'+renewals[s]+':')))};
   };
   let lists = [], selected = null, storage = null;
   try {
@@ -96,6 +126,7 @@
     return {matches:matches.filter((m,i,a)=>a.findIndex(x=>x.id===m.id)===i),skipped};
   };
   window.pulseWatch = {metrics, performance, observation, localDay, renewals, renewalCount,
+    leadDays, plan, noticesDue, renewalAlerts,
     all:() => copy(lists),
     save(value) {
       const list = clean(value); if (!list) throw new TypeError('A supplier list is required');

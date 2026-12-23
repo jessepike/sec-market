@@ -409,7 +409,7 @@ def inspect_market(page, width):
     page.locator("#wl-number").fill("14.347")
     page.locator('#drawer button[type=submit]').click()
     alerts.click()
-    expect(page.locator(".wl-chart-head")).to_contain_text("1 alert")
+    expect(page.locator(".wl-chart-head")).to_contain_text("1 event alert")
     expect(page.locator(".wl-chart [data-day]")).to_have_count(1)
     page.locator('.wl-chart [data-day="2026-12-02"]').click()
     page.locator('[data-watch="agents"]').click()
@@ -595,10 +595,100 @@ def inspect_reviews(page, width):
     print(f'{width}px: first and later visits, watchlist scope, renewal windows, date changes and supplier comparison passed.')
 
 
+def inspect_deadlines(page, width):
+    page.goto(HTML+'#watchlists/renewals')
+    today = date.fromisoformat(page.evaluate('pulseWatch.localDay()'))
+    renewal = today + timedelta(days=120)
+    deadline = renewal - timedelta(days=60)
+    notice_label = deadline.strftime('%b %-d, %Y')
+    watch = lambda action: page.locator(f'[data-watch="{action}"]')
+    submit = page.locator('#drawer button[type=submit]')
+    contract = page.locator('#drawer [data-contract="okta"]')
+    lead = lambda n: contract.locator(f'[data-lead="{n}"]')
+    basis = contract.locator('[data-basis="okta"]')
+    auto = contract.locator('[data-auto="okta"]')
+    notice = contract.locator('[data-notice="okta"]')
+    due = page.locator('[data-notice-due="okta"]')
+    alert = page.locator('[data-renewal-alert="okta"]')
+    matches = lambda: page.evaluate('pulseWatch.renewalAlerts(pulseWatch.active())')
+
+    # Keep a different renewal in the first window. Okta's notice deadline must
+    # still be visible when the renewal itself is beyond the 90-day filter.
+    watch('dates').click()
+    page.locator('[data-renewal="f5"]').fill((today+timedelta(days=8)).isoformat())
+    page.locator('[data-renewal="okta"]').fill(renewal.isoformat())
+    auto.select_option('yes')
+    notice.fill('60')
+    for n in (30, 60, 90):
+        lead(n).check()
+    expect(basis).to_have_value('notice')
+    expect(contract.locator('[data-preview="okta"]')).to_contain_text(notice_label)
+    assert page.locator('#drawer').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+    submit.click()
+    page.reload()
+    expect(due).to_be_visible()
+    expect(due).to_contain_text(notice_label)
+    check_width(page)
+    assert page.evaluate('pulseWatch.active().renewals.okta') == renewal.isoformat()
+    saved = page.evaluate('pulseWatch.active().contracts.okta')
+    assert saved['auto'] == 'yes' and saved['notice'] == 60
+    assert saved['basis'] == 'notice' and sorted(saved['leads']) == [30, 60, 90]
+    active, = matches()
+    assert active['lead'] == active['daysLeft'] == 60 and active['target'] == deadline.isoformat()
+    page.goto(HTML+'#home')
+    expect(page.locator('.rv-links [href="#watchlists/renewals"]')).to_contain_text('1 notice')
+    event_count = page.evaluate('pulseWatch.matches(pulseWatch.active()).length')
+    expect(page.locator('.hp-watch')).to_contain_text(f'{event_count+1} unread')
+    check_width(page)
+    page.goto(HTML+'#watchlists')
+    watch('alerts').click()
+    expect(alert).to_be_visible()
+    expect(alert).to_contain_text(notice_label)
+    expect(page.locator('.wl-chart-head')).to_contain_text(f'{event_count} event alerts')
+    check_width(page)
+    alert.locator('[data-read]').click()
+    expect(watch('alerts')).to_have_attribute('aria-label', f'Alerts, {event_count+1} matches, {event_count} unread')
+    page.reload()
+    assert active['id'] in page.evaluate('pulseWatch.active().read')
+    watch('alerts').click()
+    for pause in (True, False):
+        page.locator('.wl-more summary').click()
+        watch('pause').click()
+        expect(alert).to_have_count(0 if pause else 1)
+        assert len(matches()) == (0 if pause else 1)
+    assert active['id'] in page.evaluate('pulseWatch.active().read')
+    watch('agents').click()
+    exported = json.dumps(packet(page))
+    assert all(value not in exported for value in (
+        active['id'], renewal.isoformat(), deadline.isoformat(), '"contracts"', '"leads"', '"renewals"'
+    ))
+
+    # Change the basis from the full watchlist editor, then verify the alert
+    # disappears while the derived notice date remains visible.
+    page.goto(HTML+'#watchlists')
+    watch('edit').first.click()
+    if not basis.is_visible():
+        contract.locator('[data-settings="okta"]').click()
+    basis.select_option('renewal')
+    lead(60).uncheck()
+    submit.click()
+    assert matches() == []
+    page.goto(HTML+'#watchlists/renewals')
+    expect(due).to_contain_text(notice_label)
+    watch('dates').click()
+    if not basis.is_visible():
+        contract.locator('[data-settings="okta"]').click()
+    expect(basis).to_have_value('renewal')
+    expect(lead(60)).not_to_be_checked()
+    expect(lead(90)).to_be_checked()
+    expect(lead(30)).to_be_checked()
+    print(f'{width}px: renewal and notice alerts, date previews, editor sync, read, pause and agent privacy passed.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:4177")
-    checks = {"pulse":inspect_pulse,"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance,"reviews":inspect_reviews}
+    checks = {"pulse":inspect_pulse,"watchlists":inspect_watchlists,"market":inspect_market,"performance":inspect_performance,"reviews":inspect_reviews,"deadlines":inspect_deadlines}
     parser.add_argument("--section", choices=("all","reader",*checks), default="all")
     args = parser.parse_args()
     if args.section in ("reader","all"):

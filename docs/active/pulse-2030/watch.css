@@ -445,3 +445,50 @@
   .wl-date-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}
   .wl-date-row label{grid-column:1/-1}
 }
+
+/* Renewal terms are private to this browser and this list. */
+.wl-settings details{margin:0 0 13px}
+.wl-settings summary{font-size:14px;color:var(--hp-blue);font-weight:500;cursor:pointer;padding:4px 0 8px}
+.wl-settings-body{background:#f5f9ff;border-radius:12px;padding:15px;display:grid;gap:14px}
+.wl-term-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wl-term-fields label,.wl-alert-basis,.wl-lead-options{font-size:14px;color:#344f70;font-weight:500}
+.wl-term-fields label{display:grid;gap:5px;min-width:0}
+.wl-settings-body select{display:block;min-width:0;max-width:100%;font:400 15px var(--font);padding:9px;border-radius:8px;color:#173657;border:1px solid #cddaea;background:white;min-height:43px}
+.wl-lead-options,.wl-lead-options label,.wl-alert-basis{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wl-lead-options label{cursor:pointer;gap:6px;padding:7px 9px;min-height:36px;border-radius:8px;border:1px solid #cedded;background:white;font-size:13px}
+.wl-lead-options label:has(:checked){background:#e3efff;color:#174ca6;border-color:#93baf1}
+.wl-lead-options input{margin:0}
+.wl-plan,.wl-saved-terms{font:400 14px/1.55 var(--font);color:#365374}
+.wl-plan{background:white;padding:10px 12px;border-radius:7px;border-left:3px solid var(--hp-blue)}
+.wl-plan strong,.wl-saved-terms strong{color:var(--ink);font-weight:600}
+.wl-caution{color:#8a4806;font-weight:600}
+.wl-schedule{border-top:1px solid var(--line);padding-top:6px;margin-top:6px;font-size:13px}
+.wl-schedule>div{display:grid;grid-template-columns:75px 1fr auto;align-items:baseline;gap:8px;padding-top:5px;font-variant-numeric:tabular-nums}
+.wl-active-window{color:var(--hp-blue);font-weight:600}
+.wl-saved-terms{margin:4px 0 5px 172px}
+.wl-saved-terms span{color:var(--hp-sub);font-size:13px}
+.wl-deadlines{padding:18px 25px 12px;border:1px solid #d4e4fa;background:#f6f9ff;border-radius:15px;margin-bottom:20px}
+.wl-deadlines h2{font:600 20px var(--display);margin:0 0 10px}
+.wl-deadlines>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) auto;gap:15px;align-items:center;font-size:15px;padding:10px 0;border-top:1px solid #dce5f1}
+.wl-deadlines strong{overflow-wrap:anywhere}
+.wl-deadlines p{font-size:13px;color:var(--hp-sub);line-height:1.5;margin:8px 0}
+.wl-reminders a{display:inline-block;margin-top:9px}
+@media(max-width:770px){
+  .wl-deadlines{padding:15px 17px 9px}
+  .wl-deadlines>div{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:14px}
+  .wl-deadlines>div button{grid-area:1/2/3/3}
+  .wl-deadlines>div span{grid-column:1}
+}
+@media(max-width:650px){
+  .wl-schedule>div{grid-template-columns:49px 1fr auto;gap:5px;font-size:12px}
+  .wl-saved-terms{margin:10px 0 5px}
+  .wl-settings-body{padding:12px;gap:10px}
+  .wl-term-fields{gap:8px}
+  .wl-lead-options{gap:6px}
+  .wl-lead-options span{width:100%}
+  .wl-lead-options label{font-size:13px;padding:6px;gap:4px;flex:1;justify-content:center;white-space:nowrap}
+  .wl-term-fields label{align-content:end;font-size:13px}
+  .wl-settings-body select{width:100%;font-size:14px}
+  .wl-alert-basis{gap:5px}
+}
+@media(max-width:360px){.wl-term-fields{grid-template-columns:1fr}}

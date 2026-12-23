@@ -305,8 +305,9 @@ SOFTWARE.
   let pendingCompany = null
   function watchLink() {
     const list = window.pulseWatch.active()
-    const unread = list ? window.pulseWatch.matches(list).filter(({event})=>!list.read.includes(event.id)).length + (window.pulseWatch.performance?.(list).matches||[]).filter(match=>!list.read.includes(match.id)).length : 0
-    const status = list?.paused ? 'Paused' : list && !list.groups.length && list.below===null && !list.rules?.length ? 'Alerts off' : `${unread} unread`
+    const reminders = list ? window.pulseWatch.renewalAlerts(list) : []
+    const unread = list ? reminders.filter(m=>!list.read.includes(m.id)).length + window.pulseWatch.matches(list).filter(({event})=>!list.read.includes(event.id)).length + (window.pulseWatch.performance?.(list).matches||[]).filter(match=>!list.read.includes(match.id)).length : 0
+    const status = list?.paused ? 'Paused' : list && !list.groups.length && list.below===null && !list.rules?.length && !Object.values(list.contracts||{}).some(c=>c.leads.length) ? 'Alerts off' : `${unread} unread`
     const title = list ? `${esc(list.name)} · ${status}` : 'Track suppliers'
     const label = list ? `<span>${esc(list.name)}</span><b>${status}</b>` : title
     return `<a class="hp-watch" href="#watchlists" title="${title}" aria-label="${title}">${icon('bell',16)}${label}</a>`
