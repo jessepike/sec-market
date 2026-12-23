@@ -155,7 +155,7 @@
       lastSize=size
       const ratio=Math.min(devicePixelRatio||1,3)
       canvas.width=w*ratio; canvas.height=h*ratio; ctx.scale(ratio,ratio)
-      const inset=Math.max(20,w*.034)
+      const inset=Math.max(22,w*.034)
       const day=(w-2*inset)/29, base=h-49, axis=h-32
       const unit=(base-47)/Math.max(2,...peaks.map(p=>p.n))
       const busy=[]
@@ -178,8 +178,8 @@
         while(days[lo-1]?.n===p.n)lo--
         while(days[hi+1]?.n===p.n)hi++
         const sibling=lo===hi ? null : days[p.i===lo ? hi : lo]
-        const crowded=day<36 && sibling
-        const dx=crowded ? (p.i-(lo+hi)/2)*(36-day) : 0
+        const crowded=day<44 && sibling
+        const dx=crowded ? (p.i-(lo+hi)/2)*(44-day) : 0
         const bx=p.x+dx, by=p.y-(crowded?9:0)
         const ink=p.i<8?'#0764b6':p.i<15?'#204fca':'#6634bc'
         ctx.strokeStyle='#27349666';ctx.setLineDash([2,3])

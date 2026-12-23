@@ -12,6 +12,8 @@ updated: 2026-12-23
 
 The [second local prototype](docs/active/pulse-2030/index.html) adds an interactive timeline and an agent entry. [Reader research](docs/active/pulse-2030/reader-research.md) proposes testing acquisition news in renewal reviews.
 
+The local prototype applies Human Overlay to supplier decisions. Pulse and watchlists surface the next notice deadline. Free highlights missing financial evidence. Pro compares each exit window with the reader’s migration target. Open Why? for sources and Receipt for record details. The dated snapshot has no live sync or automated reader workflow. No public site changes.
+
 Pulse offers the 30-day wave, daily bars by event type and **Reset view**. The [local prototype](docs/active/pulse-2030/index.html) also compares the records on this page load against the previous visit in this browser. On the first visit, readers can explore by date. The active watchlist limits the results unless the reader chooses the entire market.
 
 Each [watchlist](docs/active/pulse-2030/watchlists.md) can store a renewal date, auto-renewal terms and a notice period per supplier. Readers can select 30, 60 and 90-day alerts before the calculated notice deadline or renewal date. Notice deadlines appear even when renewal is more than 90 days away. Check the calendar-day calculation against the contract. Alerts appear in the browser only. Contract settings and visit history stay out of agent exports. No background checks or email.

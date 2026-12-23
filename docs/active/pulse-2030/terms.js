@@ -2,6 +2,7 @@
 ;(() => {
   'use strict'
   const key='pulse-2030-terms-v1', sessions=new Map()
+  let saveFailed=false
   const colors=['#205dda','#008477','#8148c8','#b75017']
   const example={
     'sample-a':{
@@ -66,12 +67,9 @@
       if(c.auto!=='yes')return date(p.date)+' · Auto-renewal unknown'
       return 'Renews '+date(p.date)+'. '+(p.by?days(p.notice)+' of notice. Notice by '+date(p.by)+'.':'Notice period unknown.')
     }
-    const gap=c=>{
-      if(!valid(c.days))return ['No window entered','']
-      if(!valid(state.need))return ['Set a target','']
-      const n=c.days-state.need
-      return [n===0?'Exact match':days(Math.abs(n))+(n<0?' short':' extra'), n<0?'short':'enough']
-    }
+    const overlay=window.pulseOverlay
+    const decision=()=>overlay.derive({kind:'contracts',sample,suppliers,terms:state.terms,need:state.need})
+    let review
     const intro=sample?'Fictional review · May 3, 2027':'Manual review · Use nonconfidential examples only'
     const action=(s,label,cls='')=>`<button type="button" class="tr-btn ${cls}" data-tr-${s}>${label}</button>`
     const label=(c,i)=>`<strong class="tr-company" style="--tr-color:${colors[i]}">${esc(c.name)}</strong>`
@@ -79,11 +77,11 @@
       const max=Math.max(1,state.need,...ids.map(id=>t(id).days||0))
       const scale=n=>100*n/max+'%'
       return suppliers.map((c,i)=>{
-        const v=t(c.id), known=valid(v.days), [delta,kind]=gap(v)
+        const v=t(c.id), known=valid(v.days), {delta,kind,state:signal}=review.rows[i]
         return `<div class="tr-bar" style="--tr-color:${colors[i]}">
           ${label(c,i)}<b>${known?days(v.days):'Unknown'}</b>
           <span class="tr-track" aria-hidden="true"><i style="width:${known?scale(v.days):'0'}"></i>${valid(state.need)?`<em style="left:${scale(state.need)}"></em>`:''}</span>
-          <span class="tr-gap ${kind}" data-tr-gap="${c.id}">${delta}</span></div>`
+          <span class="tr-gap ${kind}" data-tr-gap="${c.id}">${overlay.label({state:signal,label:delta})}</span></div>`
       }).join('')
     }
     function cell(c,id,topic){
@@ -91,7 +89,7 @@
       const quote=c[topic+'Quote'], ref=c[topic+'Ref']
       return `<div class="tr-cell">
         ${c[topic+'Edited']?'<small class="tr-entered">Manually entered</small>':''}
-        ${p?.by?`<b data-tr-deadline="${id}">Notice by ${date(p.by)}</b><div>${days(p.notice)} before ${date(p.date)}</div>`:esc(summary(c,topic))||'<span class="tr-unknown">Unconfirmed</span>'}
+        ${p?.by?`<b data-tr-deadline="${id}">Notice by ${date(p.by)}</b><div>${days(p.notice)} before ${date(p.date)}</div>`:esc(summary(c,topic))||'<span class="tr-unknown">Unknown</span>'}
         ${quote?`<details><summary>${esc(ref||'Excerpt')}</summary><q>${esc(quote)}</q></details>`:ref?`<small>${esc(ref)}</small>`:''}
       </div>`
     }
@@ -115,13 +113,15 @@
     }
     function draw(note=''){
       const has=saved()
+      review=decision()
       host.innerHTML=`<section class="tr">
         <div class="tr-tools"><span>${intro}</span>
           ${action('reset',sample?'Reset sample':'Clear draft','tr-link')}
           ${library().length?action('saved','Saved reviews ('+library().length+')','tr-link'):''}
-          ${action('save',has?'Update saved review':'Save review',brief?'':'tr-primary')}
+          ${action('save',saveFailed?'Retry save':has?'Update saved review':'Save review',brief?'':'tr-primary')}
         </div>
         <div class="tr-status" role="status">${esc(note)}</div>
+        <div class="tr-attention" aria-live="polite">${overlay.render(saveFailed?overlay.derive({stopped:true,download:true}):review)}</div>
         ${brief?briefBody():''}
         <div class="tr-visual">
           <div class="tr-heading"><h2>Time to move your data</h2>
@@ -143,6 +143,8 @@
       const input=host.querySelector('#tr-need')
       input.oninput=()=>{
         state.need=input.validity.valid?parse(input.value):null
+        review=decision()
+        if(!saveFailed)host.querySelector('.tr-attention').innerHTML=overlay.render(review)
         host.querySelector('.tr-bars').innerHTML=bars()
         host.querySelector('.tr-status').textContent=input.validity.valid?'':'Enter a whole number from 1 to 9,999.'
       }
@@ -263,7 +265,7 @@
         const v=t(c.id)
         lines.push('','## '+md(c.name),'')
         for(const e of evidence.filter(e=>e.id===c.id))lines.push(md(e.text),/^https?:\/\//.test(e.url)?e.url:'')
-        lines.push('',gap(v)[0],'')
+        lines.push('',review.rows.find(row=>row.id===c.id).delta,'')
         for(const [k,title] of topics){
           const source=[v[k+'Ref'],v[k+'Quote'],v[k+'Edited']?'Edited manually':''].filter(Boolean).map(md).join(' · ')
           lines.push(`- **${title}**  ${md(summary(v,k)||'Unconfirmed')}${source?' · '+source:''}`)
@@ -278,15 +280,19 @@
       const b=e.target.closest('button')
       if(!b)return
       const has=k=>b.hasAttribute('data-tr-'+k)
-      if((has('save')||has('download'))&&!host.querySelector('#tr-need').reportValidity())return
-      if(has('edit'))edit(suppliers.find(c=>c.id===b.dataset.trEdit))
+      if((has('save')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
+      if(b.dataset.ho==='target')host.querySelector('#tr-need').focus()
+      else if(b.dataset.ho==='exit')edit(suppliers.find(c=>c.id===review.id))
+      else if(b.dataset.ho==='matrix')host.querySelector('.tr-grid').focus()
+      else if(has('edit'))edit(suppliers.find(c=>c.id===b.dataset.trEdit))
       else if(has('actions'))editTasks()
-      else if(has('download'))download()
+      else if(has('download')||b.dataset.ho==='download')download()
       else if(has('saved'))shelf()
       else if(has('reset')){state=fresh();remember();draw('Draft reset. Saved reviews are unchanged.')}
       else if(has('save')){
         const r={...state,savedOn:new Date().toLocaleDateString('en-US',{dateStyle:'medium'})}
-        draw(write([r,...library().filter(item=>listKey(item.ids)!==scope)])?'Review saved in this browser only.':'Could not save. Download the brief to keep a copy.')
+        saveFailed=!write([r,...library().filter(item=>listKey(item.ids)!==scope)])
+        draw(saveFailed?'Could not save. Download the brief to keep a copy.':'Review saved in this browser only.')
       }
     }
     draw(saved()?'A saved review is available in this browser.':'')

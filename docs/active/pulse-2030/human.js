@@ -56,7 +56,7 @@ SOFTWARE.
   const companies = new Map(D.companies.map(c => [c.id, c]))
   const labels = {ownership: 'Acquisitions & divestitures', funding:'Funding rounds', results:'Results & guidance', restructuring:'Restructuring & layoffs', debt:'Debt & credit ratings', leadership:'Leadership changes'}
   const categories = {ownership:'M&A', funding:'Funding', results:'Results', restructuring:'Restructuring', debt:'Debt & credit', leadership:'Leadership'}
-  const partial = D.coverage.some(g => g.read < g.registered)
+  const overlay = window.pulseOverlay
   const companyHref = id => '#company/' + encodeURIComponent(id)
   const mark = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path fill="#7c3aed" d="M14.6 1.5 4.2 13.4c-.5.6-.1 1.5.7 1.5h5.6l-1.3 7.2c-.2.9 1 1.4 1.6.7l10.4-11.9c.5-.6.1-1.5-.7-1.5h-5.6l1.3-7.2c.2-.9-1-1.4-1.6-.7z"/></svg>'
   const paths = {
@@ -70,7 +70,7 @@ SOFTWARE.
   const icon = (name, size=17) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/>${name==='find'?'<circle cx="11" cy="11" r="8"/>':''}</svg>`
   const link = (url,text,desc=text) => /^https?:\/\//i.test(url) ? `<a class="hp-ext" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(desc)} (opens in a new tab)">${esc(text)}${icon('external',15)}</a>` : ''
   const company = c => `<a href="${companyHref(c.id)}">${esc(c.name)}</a>`
-  const coverage = `<button data-coverage class="hp-coverage">${partial?'Partial coverage':'All sources read'}${icon('next',14)}</button>`
+  const coverage = `<button data-coverage class="hp-coverage">${overlay.label(overlay.derive({kind:'coverage'}))}${icon('next',14)}</button>`
   const sample = ['Who raised funding?', 'Compare CrowdStrike and Zscaler', 'What changed at F5?']
   const saved = new Set()
   const brief = () => D.feed.filter(e=>saved.has(e.id))
@@ -303,11 +303,7 @@ SOFTWARE.
     byId('hp-form').onfocusout=e=>{if(!byId('hp-form').contains(e.relatedTarget)) close()}
   }
   let pendingCompany = null
-  function watchLink() {
-    const list = window.pulseWatch.active()
-    const reminders = list ? window.pulseWatch.renewalAlerts(list) : []
-    const unread = list ? reminders.filter(m=>!list.read.includes(m.id)).length + window.pulseWatch.matches(list).filter(({event})=>!list.read.includes(event.id)).length + (window.pulseWatch.performance?.(list).matches||[]).filter(match=>!list.read.includes(match.id)).length : 0
-    const status = list?.paused ? 'Paused' : list && !list.groups.length && list.below===null && !list.rules?.length && !Object.values(list.contracts||{}).some(c=>c.leads.length) ? 'Alerts off' : `${unread} unread`
+  function watchLink({list,status}) {
     const title = list ? `${esc(list.name)} · ${status}` : 'Track suppliers'
     const label = list ? `<span>${esc(list.name)}</span><b>${status}</b>` : title
     return `<a class="hp-watch" href="#watchlists" title="${title}" aria-label="${title}">${icon('bell',16)}${label}</a>`
@@ -322,10 +318,12 @@ SOFTWARE.
       `<a class="rv-company" href="#compare/${encodeURIComponent(company.id)}">Compare suppliers ${icon('next',15)}</a>`)
   }
   function home(root) {
+    const watch=overlay.derive({kind:'watch',list:window.pulseWatch.active(),screen:'home'})
     root.innerHTML=`<div class="hp-home">
       <section class="hp-intro">
         <div class="hp-topline"><h1>What changed for your suppliers?</h1>
         <div class="hp-context">Snapshot · ${date(D.date)}${coverage}</div></div>
+        ${watch.card?overlay.render(watch.card):''}
         <form id="hp-form">
           ${icon('find',23)}
           <input id="ask" type="text" value="${esc(question)}" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-controls="hp-complete" aria-expanded="false" aria-describedby="hp-help" aria-label="Search by company, domain or event type" placeholder="Ask about a supplier or event">
@@ -333,9 +331,9 @@ SOFTWARE.
           <button id="hp-go" aria-label="Find changes">${icon('arrow',22)}</button>
           <div id="hp-complete" role="listbox" aria-label="Company matches" hidden></div>
         </form>
-        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink()}</div>
+        <div class="hp-samples">${[1,0,2].map(i=>`<button data-query="${i}">${esc(sample[i])}</button>`).join('')}${watchLink(watch)}</div>
         <div id="hp-help" class="hp-sr">Matches names, domains and event types in this snapshot.</div>
-        ${window.pulseReviews.shortcuts(icon)}
+        ${window.pulseReviews.shortcuts(icon,watch)}
         <div id="hp-answer"></div>
         <span id="hp-status" role="status" class="hp-sr"></span>
       </section>
@@ -421,7 +419,7 @@ SOFTWARE.
       ${meeting()}<h3>Public records</h3>${terms?`<p>${esc(e.title)}</p>`:''}${sources(e,terms)}`)
   }
   function showCoverage() {
-    panel('Source coverage',`<h2>Snapshot through ${date(D.date)}</h2>
+    panel('Source coverage',`<h2>Last known coverage through ${date(D.date)}</h2>
       <p>A zero count means no matching events were found in the sources checked. Some sources could not be read.</p>
       ${D.coverage.map(g=>`<section class="hp-source"><h3>${esc(g.label)}</h3>
         <strong>${g.read} of ${g.registered} read</strong><p>${esc(g.scope)}</p>
@@ -510,7 +508,7 @@ SOFTWARE.
       updateSaved()
     }
     if(b.dataset.event) detail(D.feed.find(i=>i.id===b.dataset.event))
-    if(b.hasAttribute('data-coverage')) showCoverage()
+    if(b.hasAttribute('data-coverage')||b.dataset.ho==='coverage') showCoverage()
     if(b.dataset.query) submit(sample[b.dataset.query])
     if(b.hasAttribute('data-reset')) submit('')
     if(b.dataset.suggestion) {
@@ -572,10 +570,10 @@ SOFTWARE.
     }
     else if(route==='agents') agentPage()
     else if(active==='market') window.marketPage(byId('page'),route,{esc,date,icon,coverage,link,panel,drawer})
-    else if(route==='watchlists'||route==='watchlists/renewals') {
+    else if(route==='watchlists'||route==='watchlists/renewals'||route==='watchlists/alerts') {
       const addId = pendingCompany
       pendingCompany = null
-      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,route==='watchlists/renewals'?'renewals':undefined)
+      window.watchPage(byId('page'),{row,panel,drawer,esc,date,icon,coverage,watchHandoff},addId,route.split('/')[1])
     } else {
       window.explore(route)
       if(route.startsWith('company/')) {

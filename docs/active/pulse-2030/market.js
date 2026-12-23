@@ -112,6 +112,11 @@
         host.querySelector('#mk-trend-readout').textContent=`${row.list.length} events · ${monthLabel(m,true)}${m===months[0]||m===months.at(-1)?' (partial)':''}`
         host.querySelector('#mk-trend-month').value=m
         host.querySelector('.mk-trend-guide').style.left=positions[months.indexOf(m)].x/10+'%'
+        const plot=host.querySelector('.mk-trend-chart')
+        if(plot.scrollWidth>plot.clientWidth) {
+          const point=plot.querySelector('[aria-pressed=true]').getBoundingClientRect()
+          plot.scrollLeft+=point.left-plot.getBoundingClientRect().left+(point.width-plot.clientWidth)/2
+        }
         records(host.querySelector('#mk-month-detail'),ordered(row.list),monthLabel(m,true))
       }
       host.querySelector('#mk-trend-month').onchange=e=>select(e.target.value)

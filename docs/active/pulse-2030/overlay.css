@@ -1,0 +1,323 @@
+/* Human Overlay, layered over the shared Attention-First base.
+   Only attention marks describe state. Chart series still identify dates and suppliers. */
+:root {
+  color-scheme:light;
+  --bg:#f6f8fb;
+  --surface:#f2f5fa;
+  --line:#dbe3ee;
+  --hp-sub:#47596f;
+  --muted:#52657f;
+  --ho-stop:#dc2626;
+  --ho-review:#c26507;
+  --ho-ok:#059669;
+  --ho-off:#64748b;
+  --ho-edge:#d0dbea;
+  --ho-rest:inset 0 1px 0 white,0 1px 2px #0f172a0d,0 4px 10px -6px #0f172a1f;
+  --ho-lift:inset 0 1px 0 white,0 3px 8px -2px #0f172a17,0 14px 26px -12px #17255436;
+  --ho-ease:160ms cubic-bezier(.22,1,.36,1);
+}
+
+/* Single state attribute shared by full decisions and inline notices. */
+:is(.ho-label,.ho-card)[data-state=red] {
+  --mark:var(--ho-stop); --status-ink:var(--danger); --rail:var(--mark);
+  --tint:var(--danger-soft); --edge:var(--mark);
+}
+:is(.ho-label,.ho-card)[data-state=yellow] {
+  --mark:var(--ho-review); --status-ink:var(--amber); --rail:var(--mark);
+  --tint:var(--amber-soft); --edge:#e0a561;
+}
+:is(.ho-label,.ho-card)[data-state=green] {
+  --mark:var(--ho-ok); --status-ink:var(--ink-2); --rail:#d7e1e9;
+}
+:is(.ho-label,.ho-card)[data-state=grey] {
+  --mark:var(--ho-off); --status-ink:var(--hp-sub); --rail:#e1e7f0; --edge:#b9c6d7;
+}
+.ho-label[data-state],.wl-match .ho-label[data-state] {
+  display:inline-flex; align-items:center; gap:7px; color:var(--status-ink);
+  font-weight:600; line-height:1.35;
+}
+.ho-label[data-state] .ho-mark {
+  display:inline-block; flex:none; width:11px; height:11px; margin:0; border:0;
+  border-radius:0; background:var(--mark); vertical-align:middle;
+}
+.ho-label[data-state=red] .ho-mark { border-radius:1px }
+.ho-label[data-state=yellow] .ho-mark {
+  width:12px; height:10.4px; clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.ho-label[data-state=green] .ho-mark { width:10px; height:10px; border-radius:50% }
+.ho-label[data-state=grey] .ho-mark { border-radius:50%; background:none; border:2px solid var(--mark) }
+.hp-coverage::before { display:none }
+
+.ho-card[data-state] {
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:end; column-gap:18px; margin:14px 0 16px; padding:14px 19px 15px 21px;
+  color:var(--ink); background:var(--tint,white); border:1px solid var(--edge,var(--line));
+  border-radius:15px; box-shadow:inset 4px 0 0 var(--rail),0 2px 5px #21304906;
+  font:400 14px/1.45 var(--font); font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.ho-card[data-state=red] { border-width:2px; box-shadow:inset 4px 0 var(--rail),0 3px 14px #b91c1c13 }
+.ho-card[data-state=grey] { border-style:dashed; box-shadow:inset 3px 0 var(--rail) }
+.ho-copy>.ho-label { font-size:13px; margin-bottom:4px }
+.ho-card .ho-copy h2 { font:650 19px/1.25 var(--display); letter-spacing:-.025em; margin:0; text-wrap:pretty }
+.ho-card p { margin:4px 0 0; color:var(--ink-2); text-wrap:pretty }
+.ho-card .ho-next { color:var(--ink); font-weight:550; margin-top:2px }
+.ho-tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+.ho-card .ho-tools .ho-action {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; text-align:center;
+  font:600 14px/1.35 var(--font); text-decoration:none; padding:9px 16px; min-height:40px;
+  background:white; color:var(--hp-blue); border:1px solid #adc3e1; border-radius:10px;
+  box-shadow:var(--ho-rest); cursor:pointer;
+}
+.ho-card[data-state=red] .ho-action:not(:disabled) { border-color:var(--ho-stop); color:var(--danger) }
+.ho-card .ho-action:disabled { color:var(--hp-sub); background:#f1f5f9; cursor:not-allowed; box-shadow:none }
+.ho-why { grid-column:1/-1; font-size:14px; min-width:0 }
+.ho-why[open] { border-top:1px solid #0f172a24; margin-top:13px; padding-top:8px }
+.ho-card .ho-why summary {
+  width:fit-content; cursor:pointer; color:var(--hp-blue); font:600 14px/1.4 var(--font);
+  padding:6px 0; text-underline-offset:3px;
+}
+.ho-card .ho-why>summary { position:absolute; top:6px; right:12px; padding:7px 8px; border-radius:9px }
+.ho-card .ho-why summary:hover,.ho-card .ho-why[open]>summary { text-decoration:underline }
+.ho-card .ho-why a { color:var(--hp-blue); font-weight:600; text-underline-offset:3px }
+.ho-receipt { margin-top:8px }
+.ho-card .ho-receipt summary { color:var(--ink-2); font-size:13px }
+.ho-receipt p { font:400 12px/1.6 var(--mono); user-select:text }
+.ho-receipt[open] { border-top:1px dashed var(--ho-edge); padding-top:4px }
+
+/* Controls lift within the layout, never moving chart coordinates or data rows. */
+.hp-bar,.hp-cap,.dd-tools,.dd-evidence article,.tr-visual,.wl-workspace,.wl-deadlines,
+.cmp-plot,.pf-intro,.pf-card,.rv-controls,.dd-picks>div,.dd-picks>label { background:white }
+:is(.dd-evidence article,.tr-visual,.wl-workspace,.cmp-plot,.pf-card) {
+  border-color:var(--line); box-shadow:0 2px 5px #192e5106;
+}
+.hp-brief,.hp-agent,#hp-menu,.hp-samples .hp-watch,.xp .xp-crumb .hp-watch,
+.rv-links a,#hp-reset-view,.hp-key button,.cmp [data-cmp-reset],.cmp-presets a.cmp-review,
+.tr .tr-link,.dd-toggle button,.dd-picks>div,.dd-picks>label,.wl-export button,
+.wl-page .wl-more summary,.hp-cap [data-close] {
+  background:white; box-shadow:var(--ho-rest); color:var(--hp-blue);
+  border:1px solid var(--ho-edge); border-radius:10px;
+}
+.hp-brief,.hp-agent { min-height:36px; padding:6px 11px; color:var(--ink-2) }
+.hp-agent[aria-current] { color:var(--hp-blue) }
+:is(.tr .tr-link,.dd-head .dd-toggle button) { padding:7px 12px; min-height:36px }
+.hp-cap [data-close] { color:var(--ink-2) }
+:where(.wl-actions,.wl-sample,.wl-contract-line,.wl-deadlines,.wl-editor,.tr,.ag-tools)
+  :is(button,select):not(.wl-danger,.wl-primary,.tr-primary,[aria-pressed=false],:disabled),
+:where(.cmp-slot,.pf-export,.mk-more,#tr-need,#type,.hp-types #hp-type-label) {
+  box-shadow:var(--ho-rest);
+}
+:is(#hp-views,.dd-plan nav,.dd-tabs,.mk-segments,.pf-segments,.rv-modes,.hp-modes,.cmp-plot [role=group]) {
+  background:#e9eef6; border-color:var(--line);
+}
+:is(#hp-views,.dd-plan nav,.dd-tabs,.mk-segments,.pf-segments,.rv-modes,.hp-modes,.cmp-plot [role=group])
+  :is(a,button):not([aria-current],[aria-pressed=true]) { color:#41516b }
+:is(#hp-views,.dd-tabs,.mk-segments,.pf-segments,.rv-modes,.hp-modes,.cmp-plot [role=group])
+  :is([aria-current],[aria-pressed=true]) { box-shadow:var(--ho-rest); color:var(--hp-blue) }
+:is(.ho-action,.hp-brief,.hp-agent,#hp-menu,.hp-watch,.rv-links a,#hp-reset-view,.hp-key button,
+  .dd-toggle button,.dd-cta a,.dd-next a,.tr-btn,.wl-page button,.wl-editor button,.wl-more summary,
+  .cmp-review,[data-cmp-reset],.pf-export,.mk-more,.hp-cap [data-close],#hp-go,
+  .dd-plan a,.dd-tabs a,#hp-views button,.mk-segments button,.pf-segments button,.rv-modes button) {
+  transition:box-shadow var(--ho-ease),translate var(--ho-ease),border-color var(--ho-ease),background-color var(--ho-ease);
+}
+@media (hover:hover) {
+  :is(.ho-tools .ho-action,.hp-brief,.hp-agent,#hp-menu,.hp-watch,.rv-links a,#hp-reset-view,.hp-key button,
+     .dd-toggle button,.tr-btn,.wl-actions button,.wl-more summary,.wl-contract button,.cmp-review,
+     [data-cmp-reset],.pf-export,.mk-more,.hp-cap [data-close],.dd-plan a,.dd-tabs a,#hp-views button,
+     .mk-segments button,.pf-segments button,.rv-modes button):not(:disabled):hover {
+    translate:0 -1.5px; box-shadow:var(--ho-lift); border-color:#92b1d8; text-decoration:none;
+  }
+}
+:where(button,a,summary,input,select,textarea) { touch-action:manipulation }
+body :is(button,a,summary,input,select,textarea,[tabindex]):focus-visible:not(#page,#ask) {
+  outline:3px solid #1d4ed8; outline-offset:2px;
+}
+body :is(.mp-landscape .mp-point,.mk-trend-point,.mk-column,.ho-card .ho-why>summary):focus-visible:not(#page) { outline-offset:-4px }
+:is(.hp-actions,.rv-links,.hp-samples,.hp-tools,.ho-action,.xp-crumb) :is(button,a) svg,
+:is(.hp-watch,.ho-action,.hp-coverage,#hp-reset-view) svg { width:18px; height:18px; flex:none }
+
+/* The daily timeline and monthly plot use dates as coordinates, never status. */
+.hp-intro { padding:26px 0 15px }
+.hp-topline h1 { font-size:clamp(29px,3.1vw,39px) }
+#hp-form { margin-top:15px; box-shadow:var(--ho-rest); border-color:#bccce2; border-radius:15px; padding-block:7px }
+.hp-samples { margin-top:5px }
+.rv-links { background:none; border:0; padding:0; gap:10px; margin:10px 0 2px }
+.rv-links a { color:var(--ink-2); min-height:46px }
+.rv-links svg:first-child { width:19px; height:19px }
+.rv-links svg:last-child { color:#4f6483 }
+.hp-home>.hp-line,.hp-home>#hp-vis {
+  background:white; border:1px solid var(--line); padding-inline:20px;
+}
+.hp-home>.hp-line { border-radius:16px 16px 0 0; padding-top:15px; border-bottom:none }
+.hp-home>#hp-vis { border-radius:0 0 16px 16px; border-top:none; margin-bottom:12px; padding-bottom:12px }
+.hp-home:has(#hp-vis[hidden])>.hp-line { border-bottom:1px solid var(--line); padding-bottom:15px; border-radius:16px; margin-bottom:14px }
+.hp-line strong { font-size:17px }
+.hp-chart-title { gap:1px }
+.mp-landscape .mp-point,.mk-trend-point { width:44px; height:44px }
+.mp-landscape.mp-tracing .mp-point:not(.mp-hot) { opacity:1 }
+.mp-landscape.mp-tracing .mp-point:not(.mp-hot) .mp-key { box-shadow:none }
+.mp-landscape.mp-tracing .mp-point:not(.mp-hot) .mp-caption { color:var(--hp-sub) }
+.mk-trend-chart { overflow-x:auto; padding:23px 23px 35px 0; gap:24px }
+.mk-trend-plot { min-width:530px }
+.mk-trend-axis {
+  position:sticky; left:0; z-index:3; background:var(--bg); pointer-events:none;
+  box-shadow:0 0 0 1px var(--bg),0 14px 0 var(--bg),0 28px 0 var(--bg),0 40px 0 var(--bg);
+}
+.mk-columns { gap:3px }
+.mk-column { min-width:44px }
+.mk-tile::before,.mk-tile::after { display:none }
+.mk-tile { background:color-mix(in srgb,var(--tile) 72%,#102347) }
+.mk-tile-value small,.mk-map.mk-selected .mk-tile:not([aria-pressed=true]) { opacity:1 }
+.mk-map.mk-selected .mk-tile:not([aria-pressed=true]) { background:#f0f4fa; color:#30435f }
+.mk-tile[aria-pressed=true] { box-shadow:inset 0 0 0 2px white,inset 0 0 0 4px var(--ink) }
+.mk-trend-months span:not(.mk-major-month) { display:block }
+:is(.mk-unit,.mk-record small,.mk-record time,.mk-type,.mk-eyebrow,.mk-nav a>span,.mk-chart-caption,
+  .mk-column,.mk-trend-top label,.mk-trend-axis,.mk-trend-months,.mk-trend-range,.mk-note,
+  .mk-watch>span,.mk-company-types span,.mk-empty,.mk-record-head>span,.mk-invitation,.pf-supplier small,
+  .wl-eyebrow,.wl-tabs button,.wl-chart-head,.wl-feedback,.wl-filter,.wl-limits,.wl-match small,.wl-rule,
+  .wl-metric-results small,.wl-empty p,.wl-editor>p,.wl-performance-actions,.wl-help,.wl-more summary) { color:var(--hp-sub) }
+.pf-workspace,.pf-company { --pf-muted:var(--hp-sub) }
+.pf-supplier,.pf-source { display:block }
+.pf-source,.pf-supplier>span { color:var(--hp-sub) }
+.pf-source a { color:var(--hp-blue)!important }
+.pf-positive,.pf-negative,.dd-fin strong,.cmp-summary strong,.tr-bar b { color:var(--ink) }
+.pf-signed i b.pf-down { background:#6376a0!important }
+.tr-company::before,.dd-evidence h3 i,.dd-picks i,.cmp-slot i,.cmp-summary i {
+  width:14px; height:5px; border-radius:2px;
+}
+.tr-gap.short,.tr-gap.enough { color:var(--ink-2) }
+.tr-gap .ho-label { justify-content:flex-end; gap:5px }
+.tr-grid { background:white; border:1px solid var(--line); border-radius:14px; padding:0 17px }
+.tr-row:last-child { border-bottom:0 }
+.tr-first { background:white }
+.tr-status:not(:empty) { background:white; color:var(--ink-2) }
+.dd-page { padding-top:15px }
+.dd-tools { border-color:var(--line) }
+.dd-evidence article:not(.ho-card) { background:white }
+.wl-workspace .wl-sample { background:var(--surface); border-color:var(--line) }
+.wl-intro { padding:25px 0 16px }
+.wl-intro h1 { font-size:clamp(29px,3.3vw,40px); margin-bottom:8px }
+.wl-empty { border:1px dashed #b9c6d7; background:white }
+.wl-renew-head a { margin-bottom:4px }
+.wl-intro.wl-renew-head { padding:15px 0 2px }
+.wl-intro .wl-primary,.tr-tools .tr-primary {
+  color:var(--hp-blue); border:1px solid var(--ho-edge); box-shadow:var(--ho-rest); background:white;
+}
+.wl-intro .wl-primary:hover,.tr-tools .tr-primary:hover { color:var(--hp-blue); background:var(--accent-soft) }
+.wl-review-links a,.wl-review-links a:visited { color:var(--hp-blue) }
+.wl-editor .wl-danger { background:white; color:var(--danger); border-color:#d9b1b1 }
+.wl-editor .wl-danger:hover { background:var(--danger-soft) }
+.wl-contract summary { padding-top:8px }
+.hp-bar [hidden],.ho-card [hidden] { display:none!important }
+
+@media (max-width:900px) {
+  .hp-intro { padding-top:18px }
+  #hp-form { margin-top:9px }
+  .rv-links { gap:7px }
+  #hp-menu { width:40px; height:40px; flex:none }
+  .hp-brief { padding-inline:8px }
+  .ho-card[data-state] { column-gap:12px; padding:13px 16px }
+  .ho-card .ho-copy h2 { font-size:18px }
+  .ho-card .ho-tools .ho-action { max-width:170px; padding-inline:11px }
+  .ho-card .ho-why>summary { right:9px }
+}
+@media (max-width:760px) {
+  .hp-line { gap:10px }
+  .hp-line .hp-chart-title { order:0 }
+  .hp-home>.hp-line,.hp-home>#hp-vis { padding-inline:12px }
+  .hp-home>.hp-line { padding-top:11px }
+  .hp-home>#hp-vis { padding-bottom:9px }
+  .hp-line strong { font-size:16px }
+}
+@media (max-width:700px) {
+  /* Minimums apply equally to the combobox, summary and selected states.
+     Checkbox and radio labels carry the larger hit area. */
+  body :is(a,button,summary,select,input:not([type=checkbox],[type=radio]),label:has(input:is([type=checkbox],[type=radio]))) {
+    min-width:44px!important; min-height:44px!important;
+  }
+  body :is(.xp-crumb,.cmp-presets,.hp-foot,.hp-actions,.wl-limits,.mk-company-links,
+     .tr-source,.ho-why,.agent-view nav,.ag-tools,.xp-jump) a,
+  .rv-page>a,.cmp-flex>a,.pf-source a,.wl-reminders a {
+    display:inline-flex; align-items:center;
+  }
+  body :is(.tr-cell,.wl-settings,.wl-contract,.dd-profiles,.hp-source,.ho-why,.cmp) summary { padding-block:12px }
+  .hp-bar>div { gap:6px }
+  .hp-brand { font-size:15px; line-height:1.1; min-width:0; white-space:normal }
+  .hp-brand svg { flex:none }
+  .hp-brief { padding:4px; justify-content:center; gap:2px }
+  .hp-brief b { background:none; padding:0; min-width:0 }
+  .hp-agent { padding:6px 5px; justify-content:center }
+  .mp-landscape .mp-caption { pointer-events:none }
+  .hp-intro { padding:18px 0 10px }
+  .hp-topline { gap:1px }
+  .hp-context { gap:9px }
+  #hp-form { margin:1px 0 2px; padding:4px 5px 4px 11px }
+  .hp-samples { margin-top:0 }
+  .hp-samples .hp-watch { padding-inline:7px }
+  .rv-links { margin:6px 0 2px; gap:6px }
+  .rv-links a { padding:6px 8px; gap:3px 6px }
+  .hp-tools { flex-wrap:wrap; column-gap:7px; row-gap:0 }
+  #hp-type-label { min-height:44px; line-height:26px }
+  #hp-reset-view { padding-inline:9px }
+  .ho-card[data-state] { display:block; padding:14px 15px; margin:11px 0 13px }
+  .ho-card .ho-copy h2 { font-size:17px }
+  .ho-card .ho-copy>.ho-label { max-width:calc(100% - 70px); margin-bottom:15px }
+  .ho-card .ho-why>summary { top:1px; right:7px; padding-block:12px }
+  .ho-card .ho-tools .ho-action { max-width:100%; margin-top:10px; padding-inline:14px }
+  .dd-page { padding-top:7px }
+  .dd-heading { margin-block:7px 9px; gap:8px }
+  .dd-tools { padding:7px 10px; gap:5px 8px }
+  .dd-tools:has([data-dd-public])>div:first-child { display:contents }
+  .dd-tools>div:first-child>span { order:1; font-size:13px }
+  .dd-head .dd-toggle button { font-size:13px; padding-inline:10px }
+  .tr-tools { margin:8px 0; gap:5px 7px }
+  .tr-tools>span { width:auto; flex:1 1 100px; text-wrap:balance }
+  .tr-tools .tr-btn { font-size:13px; padding-inline:10px }
+  .tr-visual { padding:11px 14px }
+  .tr-visual .tr-heading { gap:5px; margin-bottom:2px }
+  .tr-visual .tr-heading h2 { flex:1 1 112px; font-size:18px; text-wrap:balance }
+  .tr-visual label { max-width:127px; flex-wrap:nowrap; font-size:13px; line-height:1.25; gap:4px }
+  #tr-need { width:63px; flex:none; padding-inline:3px; font-size:16px }
+  .dd-tools .dd-toggle { gap:6px 12px }
+  .dd-picks>div { padding-right:5px }
+  .tr-bar { grid-template-columns:minmax(0,1fr) 112px }
+  .tr-grid { padding:0 }
+  .tr-matrix { padding:0 11px }
+  .tr-cell summary { overflow-wrap:anywhere }
+  .wl-intro.wl-renew-head { padding:6px 0 1px; position:relative }
+  .wl-renew-head .wl-primary { position:absolute; top:6px; right:0; font-size:13px }
+  .cmp-slot,.cmp-selectors label { height:46px }
+  .mk-head { padding-top:20px }
+  .mk-title { gap:6px }
+  .mk-nav { display:flex; gap:0; margin-top:5px; justify-content:space-between; overflow-x:auto }
+  .mk-nav a { padding:10px 4px; font-size:12px }
+  .mk-context { padding-block:10px; gap:3px }
+  .mk-trend-top { margin:10px 0; gap:8px }
+  .wl-intro { gap:10px }
+  .wl-tabs button { padding-inline:6px }
+  .wl-more summary { text-align:center }
+  .wl-workspace .wl-review-links { gap:0 14px }
+}
+@media (max-width:365px) {
+  .hp-agent { padding-inline:5px }
+  .hp-brand { max-width:124px; font-size:14px }
+  .hp-bar>div { gap:4px }
+  .rv-links a { padding-inline:6px; gap:2px 4px; font-size:12px }
+  .hp-topline h1 { font-size:27px }
+  .hp-context { font-size:12px; gap:7px }
+  .hp-chart-actions { gap:6px }
+  #hp-reset-view { padding-inline:7px }
+  #hp-views button { padding-inline:9px }
+  .tr-bar { grid-template-columns:minmax(0,1fr) 105px }
+  .tr-visual { padding-inline:11px }
+  .tr-tools>span { flex-basis:100% }
+  .dd-tools .dd-toggle { width:100% }
+  .mk-nav a { padding:10px 3px; font-size:11px }
+  .wl-intro:not(.wl-renew-head) { padding:16px 0 12px }
+  .wl-workspace .wl-sample { margin-bottom:13px; padding-block:9px }
+  .wl-workspace .wl-heading { gap:10px }
+  .wl-workspace .wl-review-links { margin-top:7px }
+  .wl-tabs button { padding-inline:4px }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; translate:none!important }
+}

@@ -72,9 +72,9 @@
           ${link(f.url,'Funding source')}<p>No revenue history on file.</p>`:'No revenue or funding figure on file.'}
       </div>
       <div class="dd-observation"><b>90-day price return</b>${Number.isFinite(ret)?`<strong>${ret>0?'+':''}${ret}%</strong>
-        <small>${link(st.url,'Price history')} · ${date(st.date)}</small>`:'<small>Unavailable</small>'}</div>
+        <small>${link(st.url,'Price history')} · ${date(st.date)}</small>`:'<small>Unknown</small>'}</div>
       <div class="dd-observation"><b>Open jobs</b>${jobs?`<strong>${jobs.count}</strong>
-        <small>${link(jobBoard(jobs),'Listings')} · ${date(jobs.date)}</small>`:'<small>Unavailable</small>'}</div>
+        <small>${link(jobBoard(jobs),'Listings')} · ${date(jobs.date)}</small>`:'<small>Unknown</small>'}</div>
       ${records('Leadership',eventList.filter(e=>e.group==='leadership'))}
       ${records('Acquisitions & divestitures',eventList.filter(e=>e.group==='ownership'))}
       ${records('Other changes',eventList.filter(e=>!['ownership','leadership'].includes(e.group)))}
@@ -82,7 +82,7 @@
   }
 
   window.diligencePage=(root,api,route)=>{
-    const {esc,icon,date,coverage}=api
+    const {esc,icon,date,coverage,panel}=api, overlay=window.pulseOverlay
     const [,tier,...parts]=route.split('/')
     const pro=tier==='pro'
     const view=pro&&parts[0]==='brief'?'brief':pro&&parts[0]!=='evidence'?'contracts':'evidence'
@@ -136,6 +136,7 @@
           ${sample?'':picks()}
         </header>
         ${view==='evidence'?`<div class="dd-evidence">
+          ${overlay.render(overlay.derive({kind:'evidence',sample,suppliers}))}
           ${sample?examples():`<div class="dd-section"><h2>Supplier evidence</h2><a href="#compare/${selected.join('/')}">Compare trends ${icon('next')}</a></div>
           <p class="dd-context">Changes cover 12 months through ${date(D.date)}. Expand each category for sources. Each revenue chart uses its own scale.</p>
           <div class="dd-profiles" style="--dd-count:${selected.length}">${suppliers.map((c,i)=>profile(c,i,api)).join('')}</div>
@@ -157,6 +158,11 @@
       paint(focus)
     }
     root.addEventListener('click',e=>{
+      if(e.target.closest('[data-ho=figures]')) {
+        panel('Sample financial evidence',demo.map(c=>`<section class="hp-source"><h2>${c.name}</h2>
+          <p>${esc(evidenceFor(c).text)}</p></section>`).join('')+'<p>Fictional example. Available credit is unknown.</p>')
+        return
+      }
       const b=e.target.closest('.dd-head button')
       if(!b)return
       if(b.hasAttribute('data-dd-sample'))sample=true
