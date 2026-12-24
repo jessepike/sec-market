@@ -104,7 +104,7 @@ class RssDateBridgeTests(unittest.TestCase):
             source.pop('rssDates', None)
 
     def test_every_rss_source_carries_the_mode(self):
-        self.assertEqual(len(self.rss), 19)
+        self.assertEqual(len(self.rss), 20)  # 19 at D-167, plus snyk:official:3 (D-171)
         for source in self.current['sources']:
             self.assertEqual(source.get('rssDates'), 'rss-pubdate-v1' if source['kind'] == 'rss' else None, source['id'])
 
