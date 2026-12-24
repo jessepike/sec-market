@@ -3803,7 +3803,7 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
 .rk .rk-head h2 span { font:500 14px/1.4 var(--font); letter-spacing:0 }
 .rk .rk-message:not(:empty) { margin:8px 0 16px }
 .rk-item { border:1px solid var(--ho-edge); box-shadow:var(--ho-rest); background:#fff; border-radius:17px; padding:26px 30px 12px }
-.rk-item:is([data-status=due],[data-status=changed]) { border-left:4px solid var(--ho-review) }
+.rk-item:is([data-status=due],[data-status=changed],.rk-overdue) { border-left:4px solid var(--ho-review) }
 .rk-item[data-status=closed] { border-style:dashed }
 .rk-top,.rk-people { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr); gap:30px; align-items:start }
 .rk .rk-state { gap:15px; font-size:14px; font-weight:600 }
@@ -3829,6 +3829,7 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
 .rk-people { margin-top:24px; padding:20px 0; border-block:1px solid var(--line) }
 .rk-people b,.rk-review b,.rk-people span { display:block }
 .rk-people span { font-size:14px }
+.rk-people .rk-due { margin-top:5px }
 .rk-people b { margin:3px 0; font-size:16px }
 .rk .rk-footer { gap:6px 16px; padding-top:7px; align-items:start; justify-content:space-between }
 .rk .rk-footer nav { gap:0 20px }
@@ -3888,6 +3889,147 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
   .rk .rk-button:hover,#risk-form .rk-button:hover { translate:none }
 }
 .front-contract .rk-example { display:inline-flex; align-items:center; min-height:44px; font:600 14px/1.5 var(--font); color:var(--hp-blue) }
+
+/* A shared watchlist summary, with the full register one level deeper. */
+[data-register-home] {
+  display:grid; grid-template-columns:.76fr 1.17fr 1fr 1fr;
+  background:white; border:1px solid var(--ho-edge); border-radius:15px; box-shadow:var(--ho-rest);
+  margin:16px 0 23px; font:500 15px/1.4 var(--font); font-variant-numeric:tabular-nums;
+}
+.front-searching [data-register-home] {display:none}
+[data-register-home] a {
+  display:flex; align-items:center; gap:14px; justify-content:flex-start; min-height:48px;
+  padding:17px 20px; color:var(--ink); text-decoration:none; position:relative; border-radius:14px;
+}
+[data-register-home] a+a::before {content:""; position:absolute; left:0; inset-block:16px; width:1px; background:var(--line)}
+[data-register-home] a:hover {background:#f2f6fd}
+[data-register-home] b {font:640 31px/1 var(--display);letter-spacing:-.035em}
+[data-register-home] strong {display:block; font-weight:620}
+[data-register-home] a:first-child strong {font:650 18px/1.2 var(--display); letter-spacing:-.02em; color:var(--hp-blue)}
+[data-register-home] small {display:block; color:var(--hp-sub); font:400 14px/1.4 var(--font); margin-top:3px}
+[data-register-home] svg {flex:none; color:var(--hp-blue);margin-left:auto}
+#portfolio .rg-work-title {margin:0 0 12px; font:650 20px/1.3 var(--display); letter-spacing:-.025em}
+.rg-watch,.rg-trail a {min-width:44px;display:inline-flex; min-height:44px; align-items:center; text-decoration:none; color:var(--hp-blue); font:600 15px/1.4 var(--font)}
+.rg-watch:hover,.rg-trail a:hover {text-decoration:underline}
+.rg {margin:14px 0 44px; font:400 15px/1.42 var(--font);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rg-trail,.rg-title,.rg-tools,.rg-nav a,.rg-empty-row {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.rg-trail {color:var(--hp-sub)}
+.rg-title {justify-content:space-between; margin:7px 0 22px}
+.rg h1 {margin:0; font:660 clamp(28px,3.7vw,38px)/1.15 var(--display); letter-spacing:-.035em}
+.rg-title p {margin:7px 0 0;color:var(--hp-sub)}
+.rg-nav {display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr;gap:4px;padding:4px;background:#f2f5fa;border:1px solid #d6e0ee;border-radius:15px}
+.rg-nav a {padding:10px 18px;min-height:46px;border-radius:11px;justify-content:space-between;color:#334866;text-decoration:none;font:600 15px/1.3 var(--font);border:1px solid transparent;flex-wrap:nowrap}
+.rg-nav a:hover {background:#f4f7fc}
+.rg-nav a[aria-current] {color:var(--hp-blue);background:white;box-shadow:var(--ho-rest);border-color:var(--ho-edge)}
+.rg-nav b {font:650 18px/1.3 var(--display)}
+.rg-tools {margin:17px 0; gap:9px}
+.rg-tools :is(select,input) {display:block; width:100%; max-width:100%; min-width:0; height:44px; font:500 15px/1.4 var(--font); background:white; border:1px solid var(--ho-edge); border-radius:10px; color:var(--ink);padding:8px 12px; box-shadow:var(--ho-rest)}
+.rg-tools select {width:auto;max-width:290px}
+.rg-tools input {padding-left:38px}
+.rg-tools input::placeholder {color:var(--hp-sub);opacity:1}
+.rg-find {position:relative; max-width:224px}
+.rg-find svg {position:absolute; top:13px; left:12px; color:var(--hp-sub)}
+.rg-tools button {min-height:44px; border:1px solid var(--ho-edge); border-radius:10px; background:white; box-shadow:var(--ho-rest); color:var(--hp-blue); font:600 14px/1.35 var(--font); padding:0 9px; cursor:pointer}
+.rg-tools [role=status] {margin-left:auto; color:var(--hp-sub); font-size:14px}
+.rg-message:empty {display:none}
+.rg-list {background:white;border:1px solid var(--ho-edge);border-radius:14px;box-shadow:var(--ho-rest)}
+.rg-columns,[data-register-row]>summary,.rg-risk {
+  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1.85fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr) 18px;
+  gap:16px; align-items:center;
+}
+.rg-columns,[data-register-row]>summary {padding:14px 22px}
+.rg-columns {font:600 14px/1.4 var(--font);color:var(--hp-sub);padding-block:13px}
+.rg-body>p {padding:20px;margin:0;border-top:1px solid var(--line)}
+[data-register-row] {border-top:1px solid var(--line)}
+[data-register-row]>summary {min-height:58px; cursor:pointer; list-style:none}
+[data-register-row]>summary::-webkit-details-marker {display:none}
+[data-register-row]>summary:hover,[data-register-row][open]>summary {background:#f3f7fe}
+[data-register-row]:last-child:not([open])>summary {border-radius:0 0 14px 14px}
+[data-register-row]>summary svg {color:var(--hp-blue)}
+[data-register-row][open]>summary svg {transform:rotate(90deg)}
+.rg-name {font:625 16px/1.38 var(--font); letter-spacing:-.012em}
+.rg-lines {display:grid;grid-column:2/5;grid-template-columns:subgrid;gap:16px}
+.rg-lines>.ho-label {grid-column:1/-1}
+.rg-risk {grid-template-columns:subgrid;grid-column:1/-1}
+.rg-risk+.rg-risk {border-top:1px solid var(--line);padding-top:11px}
+.rg-subject b {font-weight:500}
+.rg-subject small,.rg-renew>small {display:block;font-size:14px;color:var(--hp-sub);margin-top:3px}
+.rg-action>small,.rg-date>small,.rg-renew>span>small {display:none}
+.rg-renew time {font-weight:600}
+.rg-detail .rk {margin:0;padding:12px;background:var(--bg)}
+.rg-detail .rk-item+.rk-item {margin-top:12px}
+.rg-empty-row {padding:4px 10px;justify-content:space-between}
+.rg :is(a,button,input,select,summary):focus-visible,[data-register-home] a:focus-visible,.rg-watch:focus-visible {outline:3px solid #1457ba;outline-offset:2px}
+.rk-people span.ho-label {display:inline-flex}
+@media(max-width:1050px) {
+  [data-register-home] a {padding:14px;gap:9px}
+  [data-register-home] a:first-child strong {font-size:16px}
+  .rg-columns,[data-register-row]>summary,.rg-risk,.rg-lines {gap:10px}
+  .rg-columns,[data-register-row]>summary {padding-inline:14px}
+  .rg-risk,.rg-renew,.rg-name {font-size:14px}
+  .rg-subject small,.rg-renew>small {font-size:13px}
+}
+@media(max-width:905px) {
+  [data-register-home] {grid-template-columns:.95fr 1.05fr;margin:10px 0 16px}
+  [data-register-home] a {padding:11px 15px}
+  [data-register-home] a:nth-child(3)::before {display:none}
+  [data-register-home] a:nth-child(n+3) {border-top:1px solid var(--line);border-radius:0}
+  [data-register-home] b {font-size:25px}
+  .rg-nav {grid-template-columns:1fr 1.55fr 1.23fr 1.19fr}
+  .rg-nav a {padding:8px; gap:6px;font-size:14px}
+  .rg-columns {display:none}
+  [data-register-row]:first-child {border:none}
+  [data-register-row]>summary {grid-template-columns:minmax(0,1fr) auto 18px; gap:9px;padding:14px 16px}
+  .rg-name {font-size:17px}
+  .rg-lines {grid-area:2/1/3/-1;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+  .rg-risk {grid-template-columns:subgrid}
+  .rg-action>small,.rg-date>small {display:block;color:var(--hp-sub);font-size:13px;margin-bottom:3px}
+  .rg-renew>span>small {display:inline;font-size:inherit;margin-right:6px}
+  .rg-renew>small {display:inline;margin:0 0 0 9px}
+  .rg-tools [role=status] {font-size:13px}
+}
+@media(max-width:655px) {
+  [data-register-home] {grid-template-columns:1fr}
+  [data-register-home] a+a::before {display:none}
+  [data-register-home] a,[data-register-home] a:nth-child(n+3) {min-height:46px;border-top:0; padding:8px 14px;gap:12px}
+  [data-register-home] a+a {box-shadow:inset 0 1px var(--line);border-radius:0}
+  [data-register-home] a>span {display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1px 6px}
+  [data-register-home] strong {font-size:14px}
+  [data-register-home] small {font-size:13px;margin:0}
+  [data-register-home] b {font-size:20px;min-width:14px}
+  .rg-trail a {font-size:14px}
+  .rg-title {display:grid; grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:4px 0 15px}
+  .rg-title>div {display:contents}
+  .rg-title p {grid-area:2/1/3/-1;margin:0;font-size:14px}
+  .rg-title .rk-button {font-size:14px;padding:8px 12px}
+  .rg-nav {grid-template-columns:1fr 1.33fr;gap:2px}
+  .rg-nav a {padding:8px 10px;font-size:14px}
+  .rg-tools {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:12px 0}
+  .rg-tools label,.rg-tools select {max-width:100%;width:100%}
+  .rg-tools label {grid-column:1/-1}
+  .rg-tools input,.rg-tools select {font-size:16px}
+  .rg-tools [role=status] {grid-column:1/-1;margin:3px 0 0}
+  [data-register-row]>summary {grid-template-columns:1fr 18px;gap:9px;padding:14px 15px}
+  .rg-lines {grid-template-columns:1fr 1fr}
+  .rg-risk {gap:8px}
+  .rg-subject {grid-column:1/-1}
+  .rg-subject small {margin-top:1px}
+  .rg-renew {grid-area:3/1/4/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:center;padding-top:9px;border-top:1px solid var(--line);font-size:13px}
+  .rg-renew>small {margin:0}
+  .rg-detail .rk {padding:6px}
+  .rg-detail .rk-item {padding-inline:13px}
+  .rg-detail .rk .rk-state {gap:8px}
+}
+@media(max-width:375px) {
+  .rg-nav a {font-size:13px;padding:7px}
+  .rg-nav a .ho-label {gap:5px}
+  .rg-title h1 {font-size:24px}
+  .rg-title .rk-button {font-size:13px;padding-inline:9px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-register-home] a {transition:box-shadow var(--ho-ease),translate var(--ho-ease)}
+  [data-register-home] a:hover {box-shadow:var(--ho-lift);translate:0 -1px}
+}
 
 </style>
 </head>
@@ -3963,6 +4105,93 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
       f5:['renegotiate','Ask for a shorter extension before committing funds.'],
       sailpoint:['exit','The team has budgeted for a migration.']
     }
+    // These are invented buyer-side exceptions, never findings about a supplier.
+    // Dates use the same calendar as the signed term and the notice deadline.
+    const ciso='Maya Chen, CISO',privacy='Elena Park, Privacy Officer',cio='Jay Patel, CIO'
+    const ops='Alex Rivera, Security Operations',it='Jordan Bell, IT',legal='Lena Kim, Legal'
+    const resilience='Sam Ortiz, Recovery',data='Renee Hall, Privacy'
+    const exceptions={
+      okta:[{
+        title:'15 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-01-26',
+        acceptedBy:ciso,reason:'We can begin the export while the service is active.',
+        owner:ops,plan:'Test a full restore before relying on an early export.',
+        progress:'First export complete. Full restore test pending.',evidence:'Dec 8 export log · 18,420 records',
+        due:-8,review:2,verified:{on:after(-5),progress:'All exported records restored.',evidence:'Dec 17 restore log · 18,420 records matched'}
+      }],
+      panw:[{
+        title:'Backup deletion needs confirmation',clause:'§8 Data return',signedOn:'2026-03-01',
+        acceptedBy:privacy,reason:'Our team can verify deletion using a test tenant.',
+        owner:data,plan:'Check the deletion receipt against the backup inventory.',
+        progress:'Test tenant removed. Backup check pending.',evidence:'Dec 11 test deletion receipt',
+        due:-5,review:12,verified:{on:after(-3),progress:'Backup inventory reconciled.',evidence:'Dec 19 privacy review · all test copies removed'}
+      }],
+      rubrik:[{
+        title:'Recovery time untested at full volume',clause:'§4 Recovery',signedOn:'2026-05-16',
+        acceptedBy:cio,reason:'The team can use a second recovery environment during the drill.',
+        owner:resilience,plan:'Time a full recovery of the finance archive in isolation.',
+        progress:'Small restore passed. Full drill pending.',evidence:'Dec 10 rehearsal log · 12 GB',
+        due:-2,review:27,verified:{on:after(-1),progress:'Full drill met the four-hour target.',evidence:'Dec 21 recovery report · 3 h 42 min'}
+      },{
+        title:'Exit assistance requires a separate order',clause:'Schedule B',signedOn:'2026-05-16',
+        acceptedBy:ciso,reason:'We can prepare an order while the contract is active.',
+        owner:legal,plan:'Confirm the order lead time with procurement.',progress:'Estimate requested.',
+        evidence:'Procurement request 38',due:35,review:65
+      }],
+      cyera:[{
+        title:'10 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-03-22',
+        acceptedBy:ciso,reason:'A parallel export can cover the first ten days.',
+        owner:ops,plan:'Run a parallel export and reconcile the two inventories.',
+        progress:'Inventory baseline captured.',evidence:'Dec 18 inventory log',due:18,review:30
+      }],
+      zscaler:[{
+        title:'Service credits require a written claim',clause:'§5 Service levels',signedOn:'2026-04-17',
+        acceptedBy:cio,reason:'IT can retain independent availability logs.',
+        owner:it,plan:'Test the claim process with a sample outage record.',
+        progress:'Claim template prepared.',evidence:'IT playbook · revision 2',due:15,review:40
+      }],
+      cloudflare:[{
+        title:'Secondary contact missing from the escalation list',clause:'§3 Support',signedOn:'2026-05-23',
+        acceptedBy:ciso,reason:'The incident desk can route calls while we test a backup.',
+        owner:ops,plan:'Run an after-hours call with the backup contact.',
+        progress:'Contact nominated.',evidence:'Operations roster · December',due:24,review:45
+      }],
+      tenable:[{
+        title:'Annual assurance report arrives after audit',clause:'§9 Assurance',signedOn:'2026-07-06',
+        acceptedBy:privacy,reason:'An interim letter can cover the review period.',
+        owner:legal,plan:'Collect an interim assurance letter for the audit.',
+        progress:'Audit dates confirmed.',evidence:'Audit schedule · March',due:44,review:58
+      }],
+      rapid7:[{
+        title:'Manual archive handoff',clause:'§6 Records',signedOn:'2026-08-30',
+        acceptedBy:cio,reason:'The records team can verify each batch.',
+        owner:it,plan:'Reconcile the archive against the transfer log.',
+        progress:'First batch prepared.',evidence:'Archive inventory · batch 1',due:40,review:67
+      }],
+      netskope:[{
+        title:'Regional storage needs a separate instruction',clause:'§7 Storage',signedOn:'2026-07-15',
+        acceptedBy:privacy,reason:'The pilot uses sample data until the region is confirmed.',
+        owner:data,plan:'Verify the selected region before onboarding real accounts.',
+        progress:'Pilot accounts created.',evidence:'Pilot checklist · phase 1',due:8,review:19
+      }],
+      cyberark:[{
+        title:'15 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-08-09',
+        acceptedBy:ciso,reason:'An early handoff is possible with a second administrator.',
+        owner:it,plan:'Rehearse the handoff with the backup administrator.',
+        progress:'Test account ready.',evidence:'Handoff checklist · December',due:50,review:70
+      }],
+      splunk:[{
+        title:'Retention ends before annual reconciliation',clause:'§11 Retention',signedOn:'2026-09-28',
+        acceptedBy:privacy,reason:'We can retain a separate copy for the audit.',
+        owner:data,plan:'Validate a quarterly archive against the retention schedule.',
+        progress:'Retention schedule approved.',evidence:'Records policy · December',due:31,review:46
+      }],
+      veeam:[{
+        title:'Recovery support limited to business hours',clause:'§3 Support',signedOn:'2026-07-05',
+        acceptedBy:cio,reason:'Our internal team covers the overnight shift.',
+        owner:resilience,plan:'Test the recovery checklist with the night shift.',
+        progress:'Walkthrough scheduled.',evidence:'January shift plan',due:21,review:56
+      }]
+    }
     // The quiet visit changes only the review history, never the terms,
     // reminder settings, supplier roster or underlying market records.
     const answers=mode==='quiet'?{
@@ -3990,7 +4219,11 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
       list.ids.push(id)
       list.renewals[id]=after(until)
       list.contracts[id]={auto:notice===null?'no':'yes',notice,leads:[30,60,90],basis:notice===null?'renewal':'notice'}
-      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],
+      const risks=(exceptions[id]||[]).map(({clause,due,review,verified,...risk})=>({
+        ...risk,acceptedOn:risk.signedOn,source:'Fictional signed agreement · '+clause,
+        mitigationDue:after(due),reviewOn:after(review),verified:mode==='quiet'?verified:null
+      }))
+      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],risks,
         tasks:(tasks[id]||[]).map(([owner,offset,ask])=>({supplier:id,owner,due:after(offset),ask}))}
     })
   }
@@ -5141,6 +5374,12 @@ Credit ${attribution}.
     const {row,panel,drawer,esc,date,coverage}=api
     const risks=window.riskView
     const store=window.pulseWatch, overlay=window.pulseOverlay
+    function watchRisks(){
+      const register=window.riskRegister()
+      if(!register)return risks.area(api)
+      if(register.risks.length>1)return window.registerView.home(register,api)
+      return '<a class="rg-watch" href="#watchlists/register">Open risk register →</a>'+risks.area(api)
+    }
     if(!store.active()&&window.residual.list().length&&!addId&&screen!=='settings')return risks.watch(root,api)
     const replay=Boolean(window.pulseSample?.enabled)
     const dayLabel=replay?'Sample date':'Today'
@@ -5356,8 +5595,8 @@ Credit ${attribution}.
         <p class="wl-feedback" role="status">${esc(note)}</p>
         <div class="wl-limits"><p>Dates stay ${replay?'in this sample only':store.persistent()?'in this browser':'in this session only'} and are excluded from exports. Open Watchlists to review alerts. No email or background notifications.</p><p>Supplier changes cover the 30 days through ${date(D.date)}. Renewal timing uses ${replay?'the sample date':'your local calendar'}.</p></div>`
       if(replay)window.securitySample.mount(root,current,root.querySelector('.wl-deadlines,.wl-renew'))
-      root.querySelector('.wl-deadlines,.wl-renew')?.insertAdjacentHTML('beforebegin',risks.area(api))
-      risks.wire(root,api,{refresh:draw})
+      root.querySelector('.wl-deadlines,.wl-renew')?.insertAdjacentHTML('beforebegin',watchRisks())
+      risks.wire(root,api,{refresh:()=>draw()})
       bindSwitch()
       root.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>act(b.dataset.watch))
       const primary=root.querySelector('[data-ho]')
@@ -5398,7 +5637,7 @@ Credit ${attribution}.
       </div>
       ${card&&!(mode==='alerts'&&(card.command==='alerts'||repeatedReminder))?overlay.render(card):''}
       <nav class="wl-review-links" aria-label="Watchlist tools"><a href="#since">Since last visit</a><a href="#watchlists/renewals">Renewals${upcoming.length?` <b>${upcoming.length}</b>`:''}</a><a href="#compare">Compare</a></nav>
-      ${risks.area(api)}
+      ${watchRisks()}
       <section class="wl-workspace wl-board" aria-label="Personal watchlist">
       <div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-label="All changes, ${events.length}" aria-pressed="${mode==='all'}"><span class="wl-all-label">All<span> changes</span></span> <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-label="Alerts, ${total} ${total===1?'match':'matches'}, ${pending} unread" aria-pressed="${mode==='alerts'}">Alerts <b>${total}</b>${pending?`<span class="wl-unread">${pending} unread</span>`:''}</button><button type="button" data-watch="performance" aria-pressed="${mode==='performance'}">Performance</button></div>${mode==='alerts'&&!sample&&pending?button('read','Mark all read'):''}</div>
       ${mode==='alerts'&&reminders.length?`<section class="wl-metric-results wl-reminders">
@@ -5432,7 +5671,7 @@ Credit ${attribution}.
       <div class="wl-export" ${mode==='performance'?'hidden':''}><span>Only the records and sources are shared with the agent view.</span>${button('agents','Open in agent view')}</div>
       <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>${replay?'In this sample only':sample?'Sample only':store.persistent()?'Saved in this browser':'Browser storage unavailable. Saved for this session only'}. No email, push notifications or background monitoring.</p><p>Event records end ${date(D.date)}. Performance figures keep their own observation dates. Growth rules use reported quarterly year-over-year revenue growth only. Missing values never trigger a match. Coverage is partial. ${coverage||''}</p></div>`
       if(replay)window.securitySample.mount(root.querySelector('.wl-disclosures'),current)
-      risks.wire(root,api,{refresh:draw})
+      risks.wire(root,api,{refresh:()=>draw()})
       bindSwitch()
       root.querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>b.dataset.watch==='agents'?api.watchHandoff(shown,mode==='alerts'?matches:null):act(b.dataset.watch)))
       const manage=root.querySelector('.wl-manage')
@@ -6260,7 +6499,8 @@ Credit ${attribution}.
       return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
     })
     const facts=[id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events]
-    if(risks.length)facts.push(risks.map(r=>[r.id,r.history.length,r.status,r.nextReview]))
+    if(risks.length)facts.push(risks.map(r=>[r.id,r.history.length,r.status,r.nextReview,
+      ...(r.mitigationDue?[r.mitigationDue,r.mitigationOverdue]:[])]))
     const reviewKey=JSON.stringify(facts)
     const review=c.renewalReview
     return {...m,t,signedExit:!!signed,risks,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
@@ -6331,7 +6571,7 @@ Credit ${attribution}.
     // A recorded decision covers the review, never proof of notice or delivery.
     // A missing date, a stale answer or an unanswered notice blocks a quiet visit.
     const caughtUp=!!items.length&&!active.paused&&!decisions.length&&!followups.length&&
-      items.every(i=>i.linked&&!i.stale&&!i.risks?.some(r=>r.needsReview)&&i.renewal&&i.daysLeft>=0&&
+      items.every(i=>i.linked&&!i.stale&&!i.risks?.some(r=>r.needsReview||r.mitigationOverdue)&&i.renewal&&i.daysLeft>=0&&
         (i.auto==='no'||(i.noticeBy&&i.noticeLeft>=0&&(i.noticeLeft>90||i.decision==='renew'))))
     const nextDecision=items.find(i=>i.linked&&i.daysToTarget>90&&
       (!i.recorded||i.stale||i.decision==='pending'))||null
@@ -6361,7 +6601,9 @@ Credit ${attribution}.
     }
   }
   const fixtures=window.pulseSample?.drafts
-  if(fixtures){
+  // Build these choices after the risk projection exists. An already recorded
+  // renewal then covers the same facts that Monitor and Renew will display.
+  if(fixtures)window.pulseSample.seedPortfolio=makeRisks=>{
     const list=store.active(),today=store.localDay()
     const quiet=window.pulseSample.mode==='quiet'
     if(quiet){
@@ -6369,7 +6611,7 @@ Credit ${attribution}.
       const {unread}=window.pulseOverlay.derive({kind:'watch',list,screen:'home'})
       store.save({...list,read:unread.map(alert=>alert.id)})
     }
-    for(const {id,peer,days,need,tasks,outcome,answers} of fixtures){
+    for(const {id,peer,days,need,tasks,outcome,answers,risks} of fixtures){
       const ids=[id,peer]
       const dates={renewal:list.renewals[id],...list.contracts[id]}
       const draft={id,ids,portfolio:true,watchId:list.id,pro:true,need,tasks,...dates,
@@ -6378,15 +6620,17 @@ Credit ${attribution}.
           exitRef:'Fictional draft §12',renewalRef:'Fictional draft §6'},[peer]:{}}}
       if(answers)draft.followups=Object.fromEntries(tasks.map((q,n)=>[questionKey(q),
         {owner:q.owner,status:'answered',note:answers[n],updated:today}]))
+      if(risks.length)draft.risks=makeRisks(draft,risks)
+      records.set(recordKey(draft),draft)
       if(outcome){
         const [decision,reason,status]=outcome
         const choice=status==='stale'?{...draft,need:30}:draft
         const {reviewKey}=model({choice,today,pro:true,sample:false})
         draft.renewalReview={decision,reason,reviewKey,updated:quiet?today:'2026-12-14'}
+        if(risks.length)draft.renewalReview.riskAcknowledged=true
       }
-      records.set(scope(ids),draft)
     }
-    recent=scope(records.values().next().value.ids)
+    recent=records.keys().next().value
     window.pulseSample.storage.setItem(key,JSON.stringify({records:[...records.values()],recent}))
   }
 
@@ -7551,13 +7795,18 @@ Credit ${attribution}.
     const nextReview=r.closed?null:before&&before<r.reviewOn?before:r.reviewOn
     const status=r.closed?'closed':changed?'changed':nextReview<=day?'due':'accepted'
     const needsReview=status==='due'||status==='changed'
+    // The work and its acceptance are independent. An export can be overdue
+    // even if the CISO is not due to reconsider the exception for months.
+    const mitigationDays=valid(r.mitigationDue)?(Date.parse(r.mitigationDue)-Date.parse(day))/86400000:null
+    const mitigationOverdue=!r.closed&&!r.mitigationDone&&mitigationDays!==null&&mitigationDays<0
     const target=demo(id)?id:'review/'+encodeURIComponent(id)
     const link=stage=>'#diligence/pro/'+stage+'/'+target
     const {basis:_,...entry}=r
-    return {...entry,name:names.get(id),renewal,noticeBy,nextReview,needsReview,status,
+    return {mitigationDue:'',mitigationDone:false,completedOn:'',...entry,mitigationDays,mitigationOverdue,
+      name:names.get(id),renewal,noticeBy,nextReview,needsReview,status,
       label:status==='due'&&nextReview<day?'Review overdue':labels[status],state:needsReview?'yellow':'grey',
       monitorHref:link('monitor'),renewHref:link('renew'),
-      sourceHref:r.topic?link('redlines')+'/item/'+encodeURIComponent(id)+'/'+r.topic:''}
+      sourceHref:r.topic&&r.receipt?link('redlines')+'/item/'+encodeURIComponent(id)+'/'+r.topic:''}
   }
   function list(choice,day){
     if(choice&&!choice.pro)return []
@@ -7568,8 +7817,18 @@ Credit ${attribution}.
       .sort((a,b)=>Number(b.needsReview)-Number(a.needsReview)||(a.nextReview||'9999').localeCompare(b.nextReview||'9999'))
   }
   function log(r,action,on,note){
-    const {acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn}=r
-    r.history.push({action,on,note,acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn})
+    const {acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,mitigationDue,mitigationDone,completedOn}=r
+    r.history.push({action,on,note,acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,
+      mitigationDue,mitigationDone,completedOn})
+  }
+  function mitigation(r,patch,day){
+    const due=clean(patch.mitigationDue??r.mitigationDue)
+    if(due&&!valid(due))return 'Use a valid date for the mitigation.'
+    const done=(patch.mitigationDone??r.mitigationDone)===true
+    if(done&&!r.evidence)return 'Add evidence before marking the mitigation complete.'
+    r.mitigationDue=due
+    r.mitigationDone=done
+    r.completedOn=done?r.completedOn||day:''
   }
   function tooLate(c,date){
     const p=watch.plan(c.renewal,c)
@@ -7596,6 +7855,8 @@ Credit ${attribution}.
     if(!valid(r.reviewOn)||r.reviewOn<=r.acceptedOn)return {error:'Set a review date after acceptance.'}
     const late=tooLate(c,r.reviewOn)
     if(late)return {error:late}
+    const problem=mitigation(r,patch,day)
+    if(problem)return {error:problem}
     if(line&&c.risks?.some(item=>item.topic===line.topic&&item.final===line.final&&item.source===r.source))
       return {error:'This clause is already tracked for that signed version.'}
     const days=line?.topic==='exit'?window.contractFields('exit',line.final).days??null:null
@@ -7641,8 +7902,12 @@ Credit ${attribution}.
       return {error:'Check the current status before making this change.'}
     if(action!=='progress'&&!note)return {error:'Record why you made this decision.'}
     if(action==='progress'){
+      if(patch.mitigationDone===true&&!r.mitigationDone&&r.evidence&&clean(patch.evidence??r.evidence)===r.evidence)
+        return {error:'Add new evidence that the mitigation is complete. The previous reference stays in the history.'}
       for(const k of ['owner','plan','progress','evidence'])if(k in patch)r[k]=clean(patch[k])
       if(!r.owner||!r.plan)return {error:'Keep an owner and a mitigation plan on this risk.'}
+      const problem=mitigation(r,patch,day)
+      if(problem)return {error:problem}
     }else if(action==='review'){
       if(!clean(patch.acceptedBy)||!clean(patch.reason))return {error:'Record who accepted the remaining risk and why.'}
       if(!valid(patch.reviewOn)||patch.reviewOn<=day)return {error:'Choose a future review date.'}
@@ -7663,6 +7928,33 @@ Credit ${attribution}.
   }
   window.residual={choices,list,today,update,fromRedline,add:(c,patch={})=>create(c,patch)}
 
+  window.pulseSample?.seedPortfolio?.((choice,records)=>records.map((fixture,n)=>{
+    const {verified,exit,progress,evidence,...data}=fixture
+    const r={...data,id:'portfolio-'+choice.id+'-'+n,supplier:choice.id,history:[],topic:'',receipt:'',original:''}
+    if(exit){
+      r.topic='exit'
+      r.days=choice.terms[choice.id].days
+      r.need=choice.need
+      r.gap=r.need-r.days
+      r.final='The customer has '+r.days+' days after expiry to export its records.'
+    }
+    r.basis=basis(choice,r)
+    mitigation(r,{},r.acceptedOn)
+    log(r,'accept',r.acceptedOn,r.reason)
+    // Progress came after signing. Keep each dated entry true to that point.
+    r.progress=progress
+    r.evidence=evidence
+    const reported={okta:'2026-12-14',panw:'2026-12-16',rubrik:'2026-12-18'}
+    log(r,'progress',reported[choice.id]||'2026-12-21',progress)
+    if(verified){
+      r.progress=verified.progress
+      r.evidence=verified.evidence
+      mitigation(r,{mitigationDone:true},verified.on)
+      log(r,'progress',verified.on,r.progress)
+    }
+    return r
+  }))
+
   if(window.pulseSample?.mode==='risks'){
     const id='sample-a',topic='exit'
     const draft={ids:[id,'sample-b'],terms:JSON.parse(JSON.stringify(window.agreementPair.terms)),need:45}
@@ -7679,6 +7971,51 @@ Credit ${attribution}.
       owner:'Alex Rivera, Security Operations',plan:'Start exports 15 days before expiry and test a full restore every month.',
       reviewOn:'2027-06-15'})
     update(item.id,'progress',{progress:'First export complete. Full restore test pending.',evidence:'June 10 export log · 18,420 records'})
+  }
+})()
+
+;
+// Private, active watchlist only. Review and mitigation counts describe risks.
+// A renewal belongs to one supplier regardless of the number of open risks.
+;(() => {
+  'use strict'
+  const watch=window.pulseWatch
+  const order=(key)=>(a,b)=>(a[key]||'9999').localeCompare(b[key]||'9999')||a.name.localeCompare(b.name)
+  const compare=(a,b)=>a.rank-b.rank||order('next')(a,b)
+  const project=risks=>{
+    const open=risks.filter(r=>r.status!=='closed')
+    const closed=risks.filter(r=>r.status==='closed')
+    const overdue=open.filter(r=>r.mitigationOverdue).sort(order('mitigationDue'))
+    const reviews=open.filter(r=>r.upcoming).sort(order('nextReview'))
+    const due=open.filter(r=>r.needsReview).sort(order('nextReview'))
+    return {risks,open,closed,overdue,reviews,due}
+  }
+  window.riskRegister=()=>{
+    const list=watch.active()
+    if(!list)return null
+    const choices=window.residual.choices()
+    if(!choices.length)return null
+    const today=watch.localDay()
+    const risks=window.residual.list(null,today).map(r=>{
+      const reviewDays=r.nextReview?(Date.parse(r.nextReview)-Date.parse(today))/86400000:null
+      const upcoming=!r.needsReview&&reviewDays>0&&reviewDays<=30
+      const next=r.mitigationOverdue?r.mitigationDue:r.nextReview
+      const rank=r.mitigationOverdue?0:r.needsReview?1:upcoming?2:r.status==='closed'?5:3
+      return {...r,reviewDays,upcoming,next,rank}
+    }).sort(compare)
+    const items=watch.renewals(list,today).map(({id,date,days,plan,bucket})=>{
+      const choice=choices.find(c=>c.id===id)
+      const rows=project(risks.filter(r=>r.supplier===id))
+      const lead=rows.risks[0]
+      const linked=!!window.diligenceState.forSupplier(id)
+      const href=stage=>linked?'#diligence/pro/'+stage+'/review/'+encodeURIComponent(id):'#watchlists/renewals'
+      return {id,name:choice.name,...rows,rank:lead?.rank??4,next:lead?.next||plan?.by||date,
+        renewal:date||null,daysLeft:days,noticeBy:plan?.by||null,auto:plan?.auto||'unknown',
+        scheduled:bucket==='upcoming',renewHref:href('renew'),monitorHref:href('monitor')}
+    }).sort(compare)
+    const renewals=items.filter(i=>i.scheduled).sort(order('renewal'))
+    const owners=[...new Set(risks.map(r=>r.owner))].sort()
+    return {today,items,...project(risks),owners,renewals}
   }
 })()
 
@@ -7723,7 +8060,8 @@ Credit ${attribution}.
     const recordLink=link(r.sourceHref,'source','View redline',esc)
     const next=mode==='renew'?'<a href="#watchlists" data-risk-watch>Open watchlist</a>':
       link(r.renewHref,'renew','Review renewal →',esc)
-    const action=active(r)?button('review',due(r))+button('update'):button('reopen')
+    const action=active(r)?(r.mitigationOverdue?button('update',true)+button('review'):button('review',due(r))+button('update')):button('reopen')
+    const mitigation=r.mitigationDone?'Completed '+stamp(r.completedOn):r.mitigationDue?'Due '+stamp(r.mitigationDue):'Due date unknown'
     const actionNames={accept:'Risk accepted',progress:'Mitigation updated',review:'Risk accepted again',close:'Risk closed',reopen:'Risk reopened'}
     const history=`<details data-risk-history><summary>Evidence and history · ${stamp(r.history.at(-1)?.on)}</summary>
       <p><b>Signed ${stamp(r.signedOn)}</b> · ${esc(r.source)}</p>
@@ -7733,11 +8071,11 @@ Credit ${attribution}.
         <strong>${stamp(h.on)} · ${esc(actionNames[h.action]||h.action)}</strong>
         ${h.note?`<p>${esc(h.note)}</p>`:''}
         <details><summary>Record at this step</summary>
-          ${[['Accepted by',h.acceptedBy],['Reason',h.reason],['Owner',h.owner],['Mitigation',h.plan],['Progress',h.progress],['Evidence',h.evidence],['Review',h.reviewOn?stamp(h.reviewOn):'']].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}
+          ${[['Accepted by',h.acceptedBy],['Reason',h.reason],['Owner',h.owner],['Mitigation',h.plan],['Due',h.mitigationDue&&stamp(h.mitigationDue)],['Completed',h.completedOn&&stamp(h.completedOn)],['Progress',h.progress],['Evidence',h.evidence],['Review',h.reviewOn?stamp(h.reviewOn):'']].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}
         </details>
       </li>`).join('')}</ol>
     </details>`
-    return `<article class="rk-item" data-risk-item="${esc(r.id)}" data-status="${r.status}" tabindex="-1">
+    return `<article class="rk-item${r.mitigationOverdue?' rk-overdue':''}" data-risk-item="${esc(r.id)}" data-status="${r.status}" tabindex="-1">
       <div class="rk-top">
         <div class="rk-prompt">
           <div class="rk-state">${flag(r)} <span>${esc(r.name)}</span></div>
@@ -7749,7 +8087,7 @@ Credit ${attribution}.
         ${watch?calendar(r,date,next):`<div class="rk-review"><b>${active(r)?'Review by '+stamp(r.nextReview):'Closed'}</b>${active(r)&&r.noticeBy?`<span>Notice by ${stamp(r.noticeBy)}</span>`:''}</div>`}
       </div>
       <div class="rk-people">
-        <div><span>Mitigation owner</span><b>${esc(r.owner)}</b><p>${esc(r.plan)}</p></div>
+        <div><span>Mitigation owner</span><b>${esc(r.owner)}</b><p>${esc(r.plan)}</p><span class="rk-due">${r.mitigationOverdue?window.pulseOverlay.label({state:'yellow',label:'Overdue since '+stamp(r.mitigationDue)}):mitigation}</span></div>
         <div><span>Accepted ${stamp(r.acceptedOn)}</span><b>${esc(r.acceptedBy)}</b><p>${esc(r.reason)}</p></div>
       </div>
       <div class="rk-footer">${history}<nav aria-label="Risk actions">
@@ -7801,18 +8139,35 @@ Credit ${attribution}.
       ${create||review?field('acceptedBy','Who accepted this risk?')+(create?field('acceptedOn','Accepted on',today,'date'):'')+
         field('reason','Why was it accepted?','','area'):''}
       ${create||update?field('owner','Mitigation owner',r?.owner)+field('plan','How will you limit the risk?',r?.plan,'area')+
+        field('mitigationDue','Mitigation due date',r?.mitigationDue,'date',true)+
         field('progress','Latest progress',r?.progress,'area',true):''}
       ${create||update||kind==='close'?field('evidence',kind==='close'?'Evidence of resolution':'Evidence reference',update?r?.evidence:'','text',kind!=='close'):''}
+      ${create||update?`<label class="rk-confirm"><input type="checkbox" name="mitigationDone" ${r?.mitigationDone?'checked':''}>
+        <span>Mark mitigation complete with new evidence. The risk stays open.</span></label>`:''}
       ${create||review?field('reviewOn','Next risk review'+(review&&r.noticeBy?' · Before notice on '+date(r.noticeBy):''),'','date'):''}
       <small>${note()} No notice or approval is sent.</small>
       <p role="alert"></p><div class="rk-actions"><button type="submit" class="rk-button rk-primary">${actions[kind]}</button>
         <button type="button" class="rk-button" data-close>Cancel</button></div>
     </form>`)
     const form=drawer.querySelector('#risk-form')
+    if(update&&!r.mitigationDone)form.elements.mitigationDone.onchange=e=>{
+      const field=form.elements.evidence
+      if(e.target.checked&&field.value===r.evidence){
+        field.value=''
+        field.placeholder='Enter completion evidence'
+        field.focus()
+      }else if(!e.target.checked&&!field.value){
+        field.value=r.evidence||''
+        field.placeholder=''
+      }
+    }
     form.onsubmit=e=>{
       e.preventDefault()
       const patch=Object.fromEntries(new FormData(form))
+      if(create||update)patch.mitigationDone=form.elements.mitigationDone.checked
       if(create)patch.confirmed=form.elements.confirmed.checked
+      if(update&&patch.mitigationDone&&!r.mitigationDone&&patch.progress===r.progress)
+        patch.progress='Mitigation completed on '+date(today)+'.'
       const result=kind==='handoff'?model.fromRedline(state,line,patch):
         kind==='add'?model.add(choices.find(c=>c.id===patch.supplier),patch):
           model.update(r.id,update?'progress':kind,patch)
@@ -7839,7 +8194,7 @@ Credit ${attribution}.
       const id=button.closest('[data-risk-item]')?.dataset.riskItem
       const item=items.find(r=>r.id===id)
       editor(api,kind,{item,choices,done(saved){
-        refresh()
+        refresh(saved)
         const row=[...host.querySelectorAll('[data-risk-item]')].find(n=>n.dataset.riskItem===saved.id)
         if(!row)return
         if(row.closest('.rk-extra'))row.closest('.rk-extra').open=true
@@ -7864,12 +8219,181 @@ Credit ${attribution}.
     return items.flatMap(r=>['',r.name+' · '+r.title+' · '+r.label,
       'Signed '+r.signedOn+' · '+r.source,...(signed(r)?[gap(r)]:[]),
       'Risk accepted by '+r.acceptedBy+' on '+r.acceptedOn+' · '+r.reason,
-      'Mitigation · '+r.owner+' · '+r.plan,'Progress · '+(r.progress||'Unknown'),
+      'Mitigation · '+r.owner+' · '+r.plan,
+      'Mitigation due · '+(r.mitigationDue||'Unknown')+' · '+(r.mitigationDone?'Completed '+(r.completedOn||'Unknown'):r.mitigationOverdue?'Overdue':'Incomplete'),
+      'Progress · '+(r.progress||'Unknown'),
       'Evidence · '+(r.evidence||'Unknown'),
       active(r)?'Next review · '+(r.nextReview||'Unknown'):'Closed',
       ...r.history.map(h=>[h.on,h.action,h.note].filter(Boolean).join(' · '))])
   }
-  window.riskView={area,wire,watch,editor,brief,active,due,demo}
+  window.riskView={area,record,wire,watch,editor,brief,active,due,demo}
+})()
+
+;
+/* One register for the active watchlist. Links carry a category only.
+   Names, evidence and filter terms stay out of URLs and public exports. */
+;(() => {
+  'use strict'
+  const path='#watchlists/register'
+  const plural=(n,label)=>n+' '+label+(n===1?'':'s')
+  const alert=label=>window.pulseOverlay.label({state:'yellow',label})
+  const bucket=(key,i)=>key==='reviews'?[...i.due,...i.reviews]:key==='overdue'?i.overdue:i.risks
+  const summary=d=>plural(d.open.length,'open risk')+' across '+plural(d.items.filter(i=>i.open.length).length,'supplier')
+  const url=key=>path+(key==='all'?'':'/'+key)
+  const stamp=(date,d)=>d?date(d,false):'Unknown'
+  function groups(d,date){
+    const first=d.overdue[0]
+    const next=d.due[0]||d.reviews[0]
+    const renewal=d.renewals[0]
+    return [
+      {id:'overdue',label:'Overdue mitigations',count:d.overdue.length,urgent:!!first,
+        note:first?first.name+' · '+plural(Math.abs(first.mitigationDays),'day')+' late':'No late actions'},
+      {id:'reviews',label:'Risk reviews',count:d.reviews.length+d.due.length,urgent:!!d.due.length,
+        note:d.due.length?d.due.length+' need review now':next?'30 days · First '+stamp(date,next.nextReview):'Next 30 days'},
+      {id:'renewals',label:'Renewals',count:d.renewals.length,
+        note:renewal?'90 days · First '+stamp(date,renewal.renewal):'Next 90 days'}
+    ]
+  }
+  function home(d,{esc,date,icon}){
+    const number=d.open.length
+    return `<nav data-register-home aria-label="Supplier risk register">
+      <a href="${path}" data-register-link="all">
+        <span><strong>Risk register</strong><small>${plural(number,'open risk')}</small></span>${icon('next',16)}
+      </a>
+      ${groups(d,date).map(({id,count,label,note,urgent})=>`<a data-register-link="${id}" href="${url(id)}">
+        <b>${count}</b><span><strong>${urgent?alert(label):label}</strong><small>${esc(note)}</small></span>${icon('next',16)}
+      </a>`).join('')}
+    </nav>`
+  }
+  function mount(root,api,key){
+    const {esc,date,icon}=api
+    const risks=window.riskView
+    const list=window.pulseWatch.active()
+    let data=window.riskRegister()
+    if(!data){
+      root.innerHTML=`<section class="rg"><a href="#watchlists">Back to Watchlists</a><h1>Risk register</h1>
+        <p>Open a Pro supplier review linked to this watchlist to track signed agreements.</p></section>`
+      return
+    }
+    if(!['all','overdue','reviews','renewals'].includes(key))key='all'
+    const fictional=window.pulseSample?.enabled
+    const el=s=>root.querySelector(s)
+    const notice=i=>i.auto==='no'?'No auto-renewal':i.noticeBy?'Notice by '+date(i.noticeBy):'Notice unknown'
+    const when=d=>d?`<time datetime="${esc(d)}">${date(d)}</time>`:'Unknown'
+    const choices=()=>window.residual.choices()
+    const selected=i=>bucket(key,i).filter(r=>!owner.value||r.owner===owner.value)
+    const row=(i,records)=>{
+      const mitigation=r=>r.mitigationDone?'Complete':r.status==='closed'?'Closed':r.mitigationOverdue?
+        alert(plural(Math.abs(r.mitigationDays),'day')+' late'):when(r.mitigationDue)
+      const review=r=>r.status==='closed'?'Closed':r.needsReview?alert(r.label):when(r.nextReview)
+      const lines=records.map(r=>`<span class="rg-risk">
+        <span class="rg-subject"><b>${esc(r.title)}</b><small>${esc(r.owner||'Owner unknown')}</small></span>
+        <span class="rg-action"><small>Mitigation</small>${mitigation(r)}</span>
+        <span class="rg-date"><small>Risk review</small>${review(r)}</span>
+      </span>`).join('')
+      return `<details name="rg-suppliers" data-register-row="${esc(i.id)}">
+        <summary><span class="rg-name">${esc(i.name)}</span>
+          <span class="rg-lines">${lines||window.pulseOverlay.label({state:'grey',label:'No risk recorded'})}</span>
+          <span class="rg-renew"><span><small>Renewal</small>${when(i.renewal)}</span><small>${esc(notice(i))}</small></span>
+          ${icon('next',18)}
+        </summary><div class="rg-detail"></div>
+      </details>`
+    }
+    root.innerHTML=`<div class="rg" data-register>
+      <div class="rg-trail"><a href="#home">Pulse</a> / <a href="#watchlists">${esc(list.name)}</a></div>
+      <div class="rg-title">
+        <div><h1>Risk register</h1><p data-register-total></p></div>
+        <button class="rk-button" data-risk-add>Record risk</button>
+      </div>
+      <nav aria-label="Filter supplier risks" class="rg-nav"></nav>
+      <div class="rg-tools">
+        <label class="rg-find">${icon('find',18)}<input aria-label="Search suppliers" type="search" placeholder="Find a supplier" data-register-search></label>
+        <select aria-label="Mitigation owner" data-register-owner></select>
+        <button data-register-reset>Reset</button>
+        <span role="status" data-register-count></span>
+      </div>
+      <p role="status" class="rg-message" tabindex="-1"></p>
+      <div class="rg-list">
+        <div class="rg-columns" aria-hidden="true"><span>Supplier</span><span>Risk and owner</span><span>Mitigation due</span><span>Risk review</span><span>Renewal and notice</span></div>
+        <div class="rg-body"></div>
+      </div>
+      <p class="rk-caption">${fictional?'Fictional risks and agreements. Replay or reload resets this sample.':'Private to this browser. Use sample information only.'} No notices are sent.</p>
+    </div>`
+    const search=el('[data-register-search]'),owner=el('[data-register-owner]')
+    const message=el('.rg-message'),body=el('.rg-body')
+    function totals(){
+      const previous=owner.value
+      owner.innerHTML='<option value="">All mitigation owners</option>'+data.owners.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('')
+      if(data.owners.includes(previous))owner.value=previous
+      el('[data-register-total]').textContent=summary(data)+' · '+(fictional?'Fictional sample · ':'')+date(data.today)
+      const facets=[{id:'all',label:'All suppliers',count:data.items.length},...groups(data,date)]
+      el('.rg-nav').innerHTML=facets.map(({id,label,count,urgent})=>`<a href="${url(id)}" data-register-filter="${id}" ${key===id?'aria-current="page"':''}>
+        <span>${urgent?alert(label):label}${id==='reviews'?' · 30d':id==='renewals'?' · 90d':''}</span><b>${count}</b></a>`).join('')
+    }
+    function saved(r){
+      data=window.riskRegister()
+      totals()
+      draw(r)
+      message.textContent='Risk record updated. '+(fictional?'Replay or reload resets this sample.':'Saved in this browser.')
+      const visible=[...body.querySelectorAll('[data-risk-item]')].find(n=>n.dataset.riskItem===r.id)
+      if(!visible)message.textContent+=' This risk is outside the current filter.'
+      const focus=visible||message
+      focus.focus({preventScroll:true})
+      focus.scrollIntoView({block:'nearest'})
+    }
+    function expand(node,i,records){
+      const box=node.querySelector('.rg-detail')
+      const scope=choices().filter(c=>c.id===i.id)
+      box.innerHTML=`<section class="rk" data-risk-list>
+        <div class="rk-message" role="status"></div>
+        ${records.length?records.map(r=>risks.record(r,api,'watch')).join(''):
+          `<div class="rg-empty-row">
+            ${scope.length?'<button class="rk-button" data-risk-add>Record risk for '+esc(i.name)+'</button>':''}
+            ${i.renewHref?`<a href="${esc(i.renewHref)}">Review renewal →</a>`:''}
+          </div>`}
+      </section>`
+      risks.wire(box,api,{items:records,choices:scope,refresh:saved})
+    }
+    function draw(savedRisk){
+      message.textContent=''
+      const query=search.value.trim().toLowerCase()
+      const rows=(key==='renewals'?data.renewals:data.items).filter(i=>i.name.toLowerCase().includes(query))
+        .map(i=>({i,records:selected(i)}))
+        .filter(({records})=>records.length||(!owner.value&&['all','renewals'].includes(key)))
+      if(key==='reviews'||key==='overdue'){
+        const order=bucket(key,data)
+        rows.sort((a,b)=>order.indexOf(a.records[0])-order.indexOf(b.records[0]))
+      }
+      const scope=key==='reviews'?' · Due now or within 30 days':key==='renewals'?' · Next 90 days':''
+      el('[data-register-count]').textContent=plural(rows.length,'supplier')+scope
+      body.innerHTML=rows.map(({i,records})=>row(i,records)).join('')||'<p>No suppliers match this view. Reset to see all suppliers.</p>'
+      body.querySelectorAll('[data-register-row]').forEach((node,n)=>{
+        const {i,records}=rows[n]
+        node.ontoggle=()=>{
+          if(node.open&&!node.querySelector('.rk'))expand(node,i,records)
+          else if(!node.open)node.querySelector('.rg-detail').replaceChildren()
+        }
+        if(records.some(r=>r.id===savedRisk?.id)){
+          node.open=true
+          expand(node,i,records)
+        }
+      })
+    }
+    search.oninput=()=>draw()
+    owner.onchange=()=>draw()
+    el('[data-register-reset]').onclick=()=>{
+      key='all'
+      history.replaceState(null,'',path)
+      search.value=owner.value=''
+      totals()
+      draw()
+      search.focus()
+    }
+    el('[data-risk-add]').onclick=()=>risks.editor(api,'add',{choices:choices(),done:saved})
+    totals()
+    draw()
+  }
+  window.registerView={home,mount}
 })()
 
 ;
@@ -9216,8 +9740,9 @@ Credit ${attribution}.
     ['30','8 to 30 days',n=>n>7&&n<=30],
     ['90','31 to 90 days',n=>n>30&&n<=90]
   ]
-  function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories}){
+  function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories,register}){
     const {items,decisions,renewals,followups,today}=portfolio
+    const registerLinks=register?window.registerView.home(register,{esc,date,icon}):''
     const entries=new Map(items.map(i=>[i.id,i]))
     const owners=[...new Set(followups.map(q=>q.owner||'Unassigned'))].sort()
     const stamp=iso=>iso?date(iso,iso.slice(0,4)!==today.slice(0,4)):'Unknown'
@@ -9246,6 +9771,7 @@ Credit ${attribution}.
           ${renewals.length?`<details><summary>View decisions ${icon('next',16)}</summary>
             ${renewals.map(item=>row({item,date:item.renewal,kind:'renewals'})).join('')}</details>`:''}
         </section>
+        ${registerLinks}
         <div class="port-work">
           <section class="port-recent">
             <h3>${previousThrough?'Changes since '+stamp(previousThrough):'Supplier activity'}</h3>
@@ -9327,6 +9853,8 @@ Credit ${attribution}.
     }
     const option=(id,text)=>`<option value="${esc(id)}">${esc(text)}</option>`
     root.innerHTML=`<div class="port-focus"></div>
+      ${registerLinks}
+      <h2 class="rg-work-title">Renewal work</h2>
       <div class="port-work"><section class="port-main" aria-label="Supplier work">
         <div class="port-top">
           <div role="group" class="port-tabs" aria-label="View supplier work">
@@ -9957,7 +10485,7 @@ SOFTWARE.
         <h1>${esc(title)}</h1>
         <div class="hp-context">
           ${list?`<span>${count} ${count===1?'supplier':'suppliers'}${pause?' · '+pause:''}</span>`:''}
-          ${demo?portfolio?'<span>Fictional terms</span>':'':`<span>Through ${date(D.date)}</span>`} ${coverage}
+          ${demo?portfolio?'<span>Fictional terms and risks</span>':'':`<span>Through ${date(D.date)}</span>`} ${coverage}
         </div>
       </div>${window.pulseReviews.shortcuts(icon,watch,false,watchLink(watch),route==='diligence/free'?undefined:route,portfolio?pending:0,portfolio?.quiet)}</div>
       <nav class="arrival-follow" aria-label="Watchlist activity">
@@ -9970,14 +10498,17 @@ SOFTWARE.
   function home(root,context) {
     const {list,review,draftIds,contract,portfolio}=context
     const watch=overlay.derive({kind:'watch',list,screen:'home',review:contract})
-    const riskReviews=window.residual.list().filter(window.riskView.due)
+    const register=window.riskRegister()
+    const riskReviews=register?[...register.due,...register.overdue]:window.residual.list().filter(window.riskView.due)
+    const showRegister=register&&(portfolio||register.risks.length)
     if(portfolio)portfolio.quiet=!riskReviews.length && portfolio.caughtUp && !watch.pending && watch.card?.state!=='red' && watch.today===D.date
     const first=!watch.list&&!review&&!draftIds
     root.innerHTML=`<div class="hp-home arrival" data-front="${first?'first':'return'}">
       <section class="hp-intro">
         ${first?firstVisit(watch):returning(watch,context)}
-        ${riskReviews.length?`<a class="rk-alert" href="#watchlists">${overlay.label({state:'yellow',label:riskReviews.length===1?'Risk review due':riskReviews.length+' risk reviews due'})} ${esc(riskReviews[0].name)} · ${esc(riskReviews[0].title)} →</a>`:''}
+        ${!showRegister&&riskReviews.length?`<a class="rk-alert" href="#watchlists">${overlay.label({state:'yellow',label:riskReviews.length===1?'Risk review due':riskReviews.length+' risk reviews due'})} ${esc(riskReviews[0].name)} · ${esc(riskReviews[0].title)} →</a>`:''}
         ${!portfolio&&watch.card&&(!riskReviews.length||watch.card.state!=='green')?overlay.render(watch.card):''}
+        ${!portfolio&&showRegister?window.registerView.home(register,{esc,date,icon}):''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
         <span id="hp-status" role="status" class="hp-sr"></span>
@@ -10015,7 +10546,7 @@ SOFTWARE.
       ${portfolio?'</details>':''}
     </div>`
     if(portfolio){
-      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay,categories})
+      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay,categories,register})
       const activity=root.querySelector('[data-portfolio-activity]')
       activity.ontoggle=()=>{if(activity.open)update()}
     }
@@ -10376,6 +10907,9 @@ SOFTWARE.
     }
     else if(route==='agents') agentPage()
     else if(active==='market') window.marketPage(byId('page'),route,{esc,date,icon,coverage,link,panel,drawer})
+    else if(/^watchlists\/register(\/|$)/.test(route)) {
+      window.registerView.mount(byId('page'),{panel,drawer,esc,date,icon},route.split('/')[2])
+    }
     else if(route==='watchlists'||route==='watchlists/renewals'||route==='watchlists/alerts') {
       const addId = pendingCompany
       pendingCompany = null

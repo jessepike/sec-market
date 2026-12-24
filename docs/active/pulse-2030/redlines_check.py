@@ -107,7 +107,8 @@ def demo(page):
     expect(diff.locator('del')).to_have_count(0)
 
     find('[data-dd-tab=contracts]').tap()
-    find('[data-dd-tab=contracts]').focus()
+    # Hash navigation replaces the tab bar. Focus the new tab after it is active.
+    find('[data-dd-tab=contracts][aria-current=page]').focus()
     keyboard_entry(page, find(TAB))
     row(page).tap()
     expect(find(DETAIL)).to_contain_text('Supplier A')

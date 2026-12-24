@@ -102,7 +102,8 @@
       return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
     })
     const facts=[id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events]
-    if(risks.length)facts.push(risks.map(r=>[r.id,r.history.length,r.status,r.nextReview]))
+    if(risks.length)facts.push(risks.map(r=>[r.id,r.history.length,r.status,r.nextReview,
+      ...(r.mitigationDue?[r.mitigationDue,r.mitigationOverdue]:[])]))
     const reviewKey=JSON.stringify(facts)
     const review=c.renewalReview
     return {...m,t,signedExit:!!signed,risks,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
@@ -173,7 +174,7 @@
     // A recorded decision covers the review, never proof of notice or delivery.
     // A missing date, a stale answer or an unanswered notice blocks a quiet visit.
     const caughtUp=!!items.length&&!active.paused&&!decisions.length&&!followups.length&&
-      items.every(i=>i.linked&&!i.stale&&!i.risks?.some(r=>r.needsReview)&&i.renewal&&i.daysLeft>=0&&
+      items.every(i=>i.linked&&!i.stale&&!i.risks?.some(r=>r.needsReview||r.mitigationOverdue)&&i.renewal&&i.daysLeft>=0&&
         (i.auto==='no'||(i.noticeBy&&i.noticeLeft>=0&&(i.noticeLeft>90||i.decision==='renew'))))
     const nextDecision=items.find(i=>i.linked&&i.daysToTarget>90&&
       (!i.recorded||i.stale||i.decision==='pending'))||null
@@ -203,7 +204,9 @@
     }
   }
   const fixtures=window.pulseSample?.drafts
-  if(fixtures){
+  // Build these choices after the risk projection exists. An already recorded
+  // renewal then covers the same facts that Monitor and Renew will display.
+  if(fixtures)window.pulseSample.seedPortfolio=makeRisks=>{
     const list=store.active(),today=store.localDay()
     const quiet=window.pulseSample.mode==='quiet'
     if(quiet){
@@ -211,7 +214,7 @@
       const {unread}=window.pulseOverlay.derive({kind:'watch',list,screen:'home'})
       store.save({...list,read:unread.map(alert=>alert.id)})
     }
-    for(const {id,peer,days,need,tasks,outcome,answers} of fixtures){
+    for(const {id,peer,days,need,tasks,outcome,answers,risks} of fixtures){
       const ids=[id,peer]
       const dates={renewal:list.renewals[id],...list.contracts[id]}
       const draft={id,ids,portfolio:true,watchId:list.id,pro:true,need,tasks,...dates,
@@ -220,15 +223,17 @@
           exitRef:'Fictional draft §12',renewalRef:'Fictional draft §6'},[peer]:{}}}
       if(answers)draft.followups=Object.fromEntries(tasks.map((q,n)=>[questionKey(q),
         {owner:q.owner,status:'answered',note:answers[n],updated:today}]))
+      if(risks.length)draft.risks=makeRisks(draft,risks)
+      records.set(recordKey(draft),draft)
       if(outcome){
         const [decision,reason,status]=outcome
         const choice=status==='stale'?{...draft,need:30}:draft
         const {reviewKey}=model({choice,today,pro:true,sample:false})
         draft.renewalReview={decision,reason,reviewKey,updated:quiet?today:'2026-12-14'}
+        if(risks.length)draft.renewalReview.riskAcknowledged=true
       }
-      records.set(scope(ids),draft)
     }
-    recent=scope(records.values().next().value.ids)
+    recent=records.keys().next().value
     window.pulseSample.storage.setItem(key,JSON.stringify({records:[...records.values()],recent}))
   }
 

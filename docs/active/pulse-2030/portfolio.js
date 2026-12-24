@@ -10,8 +10,9 @@
     ['30','8 to 30 days',n=>n>7&&n<=30],
     ['90','31 to 90 days',n=>n>30&&n<=90]
   ]
-  function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories}){
+  function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories,register}){
     const {items,decisions,renewals,followups,today}=portfolio
+    const registerLinks=register?window.registerView.home(register,{esc,date,icon}):''
     const entries=new Map(items.map(i=>[i.id,i]))
     const owners=[...new Set(followups.map(q=>q.owner||'Unassigned'))].sort()
     const stamp=iso=>iso?date(iso,iso.slice(0,4)!==today.slice(0,4)):'Unknown'
@@ -40,6 +41,7 @@
           ${renewals.length?`<details><summary>View decisions ${icon('next',16)}</summary>
             ${renewals.map(item=>row({item,date:item.renewal,kind:'renewals'})).join('')}</details>`:''}
         </section>
+        ${registerLinks}
         <div class="port-work">
           <section class="port-recent">
             <h3>${previousThrough?'Changes since '+stamp(previousThrough):'Supplier activity'}</h3>
@@ -121,6 +123,8 @@
     }
     const option=(id,text)=>`<option value="${esc(id)}">${esc(text)}</option>`
     root.innerHTML=`<div class="port-focus"></div>
+      ${registerLinks}
+      <h2 class="rg-work-title">Renewal work</h2>
       <div class="port-work"><section class="port-main" aria-label="Supplier work">
         <div class="port-top">
           <div role="group" class="port-tabs" aria-label="View supplier work">

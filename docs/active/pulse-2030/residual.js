@@ -44,13 +44,18 @@
     const nextReview=r.closed?null:before&&before<r.reviewOn?before:r.reviewOn
     const status=r.closed?'closed':changed?'changed':nextReview<=day?'due':'accepted'
     const needsReview=status==='due'||status==='changed'
+    // The work and its acceptance are independent. An export can be overdue
+    // even if the CISO is not due to reconsider the exception for months.
+    const mitigationDays=valid(r.mitigationDue)?(Date.parse(r.mitigationDue)-Date.parse(day))/86400000:null
+    const mitigationOverdue=!r.closed&&!r.mitigationDone&&mitigationDays!==null&&mitigationDays<0
     const target=demo(id)?id:'review/'+encodeURIComponent(id)
     const link=stage=>'#diligence/pro/'+stage+'/'+target
     const {basis:_,...entry}=r
-    return {...entry,name:names.get(id),renewal,noticeBy,nextReview,needsReview,status,
+    return {mitigationDue:'',mitigationDone:false,completedOn:'',...entry,mitigationDays,mitigationOverdue,
+      name:names.get(id),renewal,noticeBy,nextReview,needsReview,status,
       label:status==='due'&&nextReview<day?'Review overdue':labels[status],state:needsReview?'yellow':'grey',
       monitorHref:link('monitor'),renewHref:link('renew'),
-      sourceHref:r.topic?link('redlines')+'/item/'+encodeURIComponent(id)+'/'+r.topic:''}
+      sourceHref:r.topic&&r.receipt?link('redlines')+'/item/'+encodeURIComponent(id)+'/'+r.topic:''}
   }
   function list(choice,day){
     if(choice&&!choice.pro)return []
@@ -61,8 +66,18 @@
       .sort((a,b)=>Number(b.needsReview)-Number(a.needsReview)||(a.nextReview||'9999').localeCompare(b.nextReview||'9999'))
   }
   function log(r,action,on,note){
-    const {acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn}=r
-    r.history.push({action,on,note,acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn})
+    const {acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,mitigationDue,mitigationDone,completedOn}=r
+    r.history.push({action,on,note,acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,
+      mitigationDue,mitigationDone,completedOn})
+  }
+  function mitigation(r,patch,day){
+    const due=clean(patch.mitigationDue??r.mitigationDue)
+    if(due&&!valid(due))return 'Use a valid date for the mitigation.'
+    const done=(patch.mitigationDone??r.mitigationDone)===true
+    if(done&&!r.evidence)return 'Add evidence before marking the mitigation complete.'
+    r.mitigationDue=due
+    r.mitigationDone=done
+    r.completedOn=done?r.completedOn||day:''
   }
   function tooLate(c,date){
     const p=watch.plan(c.renewal,c)
@@ -89,6 +104,8 @@
     if(!valid(r.reviewOn)||r.reviewOn<=r.acceptedOn)return {error:'Set a review date after acceptance.'}
     const late=tooLate(c,r.reviewOn)
     if(late)return {error:late}
+    const problem=mitigation(r,patch,day)
+    if(problem)return {error:problem}
     if(line&&c.risks?.some(item=>item.topic===line.topic&&item.final===line.final&&item.source===r.source))
       return {error:'This clause is already tracked for that signed version.'}
     const days=line?.topic==='exit'?window.contractFields('exit',line.final).days??null:null
@@ -134,8 +151,12 @@
       return {error:'Check the current status before making this change.'}
     if(action!=='progress'&&!note)return {error:'Record why you made this decision.'}
     if(action==='progress'){
+      if(patch.mitigationDone===true&&!r.mitigationDone&&r.evidence&&clean(patch.evidence??r.evidence)===r.evidence)
+        return {error:'Add new evidence that the mitigation is complete. The previous reference stays in the history.'}
       for(const k of ['owner','plan','progress','evidence'])if(k in patch)r[k]=clean(patch[k])
       if(!r.owner||!r.plan)return {error:'Keep an owner and a mitigation plan on this risk.'}
+      const problem=mitigation(r,patch,day)
+      if(problem)return {error:problem}
     }else if(action==='review'){
       if(!clean(patch.acceptedBy)||!clean(patch.reason))return {error:'Record who accepted the remaining risk and why.'}
       if(!valid(patch.reviewOn)||patch.reviewOn<=day)return {error:'Choose a future review date.'}
@@ -155,6 +176,33 @@
     return save(c,r)
   }
   window.residual={choices,list,today,update,fromRedline,add:(c,patch={})=>create(c,patch)}
+
+  window.pulseSample?.seedPortfolio?.((choice,records)=>records.map((fixture,n)=>{
+    const {verified,exit,progress,evidence,...data}=fixture
+    const r={...data,id:'portfolio-'+choice.id+'-'+n,supplier:choice.id,history:[],topic:'',receipt:'',original:''}
+    if(exit){
+      r.topic='exit'
+      r.days=choice.terms[choice.id].days
+      r.need=choice.need
+      r.gap=r.need-r.days
+      r.final='The customer has '+r.days+' days after expiry to export its records.'
+    }
+    r.basis=basis(choice,r)
+    mitigation(r,{},r.acceptedOn)
+    log(r,'accept',r.acceptedOn,r.reason)
+    // Progress came after signing. Keep each dated entry true to that point.
+    r.progress=progress
+    r.evidence=evidence
+    const reported={okta:'2026-12-14',panw:'2026-12-16',rubrik:'2026-12-18'}
+    log(r,'progress',reported[choice.id]||'2026-12-21',progress)
+    if(verified){
+      r.progress=verified.progress
+      r.evidence=verified.evidence
+      mitigation(r,{mitigationDone:true},verified.on)
+      log(r,'progress',verified.on,r.progress)
+    }
+    return r
+  }))
 
   if(window.pulseSample?.mode==='risks'){
     const id='sample-a',topic='exit'

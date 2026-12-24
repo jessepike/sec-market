@@ -528,7 +528,7 @@ SOFTWARE.
         <h1>${esc(title)}</h1>
         <div class="hp-context">
           ${list?`<span>${count} ${count===1?'supplier':'suppliers'}${pause?' · '+pause:''}</span>`:''}
-          ${demo?portfolio?'<span>Fictional terms</span>':'':`<span>Through ${date(D.date)}</span>`} ${coverage}
+          ${demo?portfolio?'<span>Fictional terms and risks</span>':'':`<span>Through ${date(D.date)}</span>`} ${coverage}
         </div>
       </div>${window.pulseReviews.shortcuts(icon,watch,false,watchLink(watch),route==='diligence/free'?undefined:route,portfolio?pending:0,portfolio?.quiet)}</div>
       <nav class="arrival-follow" aria-label="Watchlist activity">
@@ -541,14 +541,17 @@ SOFTWARE.
   function home(root,context) {
     const {list,review,draftIds,contract,portfolio}=context
     const watch=overlay.derive({kind:'watch',list,screen:'home',review:contract})
-    const riskReviews=window.residual.list().filter(window.riskView.due)
+    const register=window.riskRegister()
+    const riskReviews=register?[...register.due,...register.overdue]:window.residual.list().filter(window.riskView.due)
+    const showRegister=register&&(portfolio||register.risks.length)
     if(portfolio)portfolio.quiet=!riskReviews.length && portfolio.caughtUp && !watch.pending && watch.card?.state!=='red' && watch.today===D.date
     const first=!watch.list&&!review&&!draftIds
     root.innerHTML=`<div class="hp-home arrival" data-front="${first?'first':'return'}">
       <section class="hp-intro">
         ${first?firstVisit(watch):returning(watch,context)}
-        ${riskReviews.length?`<a class="rk-alert" href="#watchlists">${overlay.label({state:'yellow',label:riskReviews.length===1?'Risk review due':riskReviews.length+' risk reviews due'})} ${esc(riskReviews[0].name)} · ${esc(riskReviews[0].title)} →</a>`:''}
+        ${!showRegister&&riskReviews.length?`<a class="rk-alert" href="#watchlists">${overlay.label({state:'yellow',label:riskReviews.length===1?'Risk review due':riskReviews.length+' risk reviews due'})} ${esc(riskReviews[0].name)} · ${esc(riskReviews[0].title)} →</a>`:''}
         ${!portfolio&&watch.card&&(!riskReviews.length||watch.card.state!=='green')?overlay.render(watch.card):''}
+        ${!portfolio&&showRegister?window.registerView.home(register,{esc,date,icon}):''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
         <span id="hp-status" role="status" class="hp-sr"></span>
@@ -586,7 +589,7 @@ SOFTWARE.
       ${portfolio?'</details>':''}
     </div>`
     if(portfolio){
-      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay,categories})
+      window.portfolioHome.mount(byId('portfolio'),{list,portfolio,watch,esc,date,icon,overlay,categories,register})
       const activity=root.querySelector('[data-portfolio-activity]')
       activity.ontoggle=()=>{if(activity.open)update()}
     }
@@ -947,6 +950,9 @@ SOFTWARE.
     }
     else if(route==='agents') agentPage()
     else if(active==='market') window.marketPage(byId('page'),route,{esc,date,icon,coverage,link,panel,drawer})
+    else if(/^watchlists\/register(\/|$)/.test(route)) {
+      window.registerView.mount(byId('page'),{panel,drawer,esc,date,icon},route.split('/')[2])
+    }
     else if(route==='watchlists'||route==='watchlists/renewals'||route==='watchlists/alerts') {
       const addId = pendingCompany
       pendingCompany = null

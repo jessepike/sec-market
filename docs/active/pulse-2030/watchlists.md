@@ -26,9 +26,9 @@ Switching samples, replaying, reloading or exiting discards edits to sample watc
 
 Choose [Pro · 25](index.html?sample=portfolio#home) in the sample bar or Settings. The simulated date is December 22, 2026. The supplier names are public. The contracts, deadlines, tasks and decisions are fictional. **Pro · 5** still opens the smaller exercise with its own dates.
 
-Start with Okta’s December 27 notice deadline. The draft gives the team 30 days to export data for a move that needs 45. Choose **Follow up with Procurement** to open the December 24 task. Enter an answer and save it as answered, then return to Pulse. The next open Okta task appears in its place. **Review decision** opens the supplier’s renewal record.
+Start with Okta’s December 27 notice deadline. The fictional signed agreement gives the team 30 days to export data for a move that needs 45. Choose **Follow up with Procurement** to open the December 24 task. Enter an answer and save it as answered, then return to Pulse. The next open Okta task appears in its place. **Review decision** opens the supplier’s renewal record.
 
-**All** shows one entry per supplier with work. The first decision gets the top spot. The other suppliers appear in order of the next date for each. Ten suppliers have work in the sample. The category counts overlap.
+Under **Renewal work**, **All** shows one entry per supplier with a renewal, decision or follow-up. The first decision gets the top spot. The other suppliers appear in order of the next date for each. Ten suppliers have work in the sample. The category counts overlap.
 
 - **Decisions** shows six open choices. The list uses notice dates where known and otherwise uses the renewal date. The chart covers the five open decisions with notice dates. Select a bar to narrow the list.
 - **Renewals** shows eight contracts due within 90 days, including those with a recorded choice. A previous decision needs another look if its evidence or terms have changed.
@@ -40,6 +40,18 @@ Recording a choice updates only the linked supplier’s review. It sends no noti
 On a [quiet day](index.html?sample=quiet#home), the same 25 suppliers have the same dates. The eight renewals within 90 days have recorded decisions, the seven follow-ups have answers and the alerts have been read. Open **View decisions** for the records. The next renewal is Fortinet on January 7. Rubrik has the next undecided notice deadline on April 1. Neither a recorded decision nor a read alert confirms that a notice was sent.
 
 Select a change to inspect its sources. A quiet watchlist says nothing about events outside the available records. Changing a saved answer can reopen a decision and bring the work list back.
+
+## Risk register
+
+Open the [Pro front door](index.html?sample=portfolio#home) or the [register for all 25 suppliers](index.html?sample=portfolio#watchlists/register). The names are public. The risks, contract terms, people and evidence are fictional. The register shows 13 open risks across 12 suppliers. Search by supplier or filter by mitigation owner. Rubrik has two risks with different owners. **No risk recorded** means this watchlist has no entry for the supplier.
+
+- [Overdue mitigations](index.html?sample=portfolio#watchlists/register/overdue) shows three actions past their due date. The count excludes closed risks, completed actions and actions without a known due date.
+- [Risk reviews](index.html?sample=portfolio#watchlists/register/reviews) includes reviews due now, changes that need another look and the next 30 days. Five are scheduled in the sample.
+- [Renewals](index.html?sample=portfolio#watchlists/register/renewals) shows eight suppliers renewing within 90 days. The register counts each supplier once and keeps the earlier notice deadline visible. A supplier can appear in all three views.
+
+Open Okta. Alex Rivera’s restore test was due December 14. Maya Chen accepted the remaining migration risk. Choose **Update mitigation**, mark the work complete and add a new evidence reference such as “December 22 restore drill, all 18,420 records recovered.” Save and return to Pulse. The overdue count falls to two. The December 24 review stays open, ahead of the December 27 notice deadline and January 26 renewal. Open **Review renewal** from Okta’s risk record to see the evidence in context.
+
+On the [quiet front door](index.html?sample=quiet#home), all three late actions now have completion records. All 13 risks remain open. Open Okta and clear the completion checkbox to see the overdue action and earlier renewal decision return for review. Replay resets sample changes.
 
 ## What to try
 

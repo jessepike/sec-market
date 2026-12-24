@@ -12,7 +12,7 @@
 .rk .rk-head h2 span { font:500 14px/1.4 var(--font); letter-spacing:0 }
 .rk .rk-message:not(:empty) { margin:8px 0 16px }
 .rk-item { border:1px solid var(--ho-edge); box-shadow:var(--ho-rest); background:#fff; border-radius:17px; padding:26px 30px 12px }
-.rk-item:is([data-status=due],[data-status=changed]) { border-left:4px solid var(--ho-review) }
+.rk-item:is([data-status=due],[data-status=changed],.rk-overdue) { border-left:4px solid var(--ho-review) }
 .rk-item[data-status=closed] { border-style:dashed }
 .rk-top,.rk-people { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr); gap:30px; align-items:start }
 .rk .rk-state { gap:15px; font-size:14px; font-weight:600 }
@@ -38,6 +38,7 @@
 .rk-people { margin-top:24px; padding:20px 0; border-block:1px solid var(--line) }
 .rk-people b,.rk-review b,.rk-people span { display:block }
 .rk-people span { font-size:14px }
+.rk-people .rk-due { margin-top:5px }
 .rk-people b { margin:3px 0; font-size:16px }
 .rk .rk-footer { gap:6px 16px; padding-top:7px; align-items:start; justify-content:space-between }
 .rk .rk-footer nav { gap:0 20px }
