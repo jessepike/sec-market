@@ -84,6 +84,7 @@
     "snyk:official:1": "HTTP_404 on snyk.io/sitemap-index.xml on two daily runs to Dec 17; the sitemap appears to have moved. A replacement URL is a contract change",
     "upwind:official:1": "HTTP_429 (rate limited) on the upwind.io sitemap on two daily runs to Dec 17",
     "upwind:citation:TR-upwind-1": "HTTP_429 from upwind.io on Dec 22, before the sitemap fetch that day; the site rate-limits the collector itself, same cause as upwind:official:1",
-    "upwind:citation:TR-upwind-2": "HTTP_429 from upwind.io on Dec 22, same cause as upwind:official:1 and TR-upwind-1"
+    "upwind:citation:TR-upwind-2": "HTTP_429 from upwind.io on Dec 22, same cause as upwind:official:1 and TR-upwind-1",
+    "wwt:official:1": "HTTP_403 on www.wwt.com/sitemap.xml in the Dec 23 20:25 collection (intake and processing); the site refuses the runner, as it does for WWT's citation page"
   }
 }
