@@ -16,6 +16,7 @@ from discovery import MAX_DISCOVERY_BYTES, decoded_discovery_body, discover, xml
 
 BASE = 'https://orca.security/resources/news/'
 ITEM = 'https://orca.security/resources/press-releases/example-release/'
+ORCA_WP = 'https://orca.security/wp-json/wp/v2/press-releases?per_page=100&_fields=date,link,title'
 DATA_PATH = '/content/barracuda-corp/us/en/company/news/jcr:content/root/container/container/news_room.news_room.json'
 
 
@@ -327,6 +328,47 @@ class DiscoveryRepairTests(unittest.TestCase):
         validate_contract(contract)
         candidate['url'] = 'https://orca.security/'
         with self.assertRaisesRegex(ValueError, 'Orca HTML mode'):
+            validate_contract(contract)
+
+
+    def _orca_wp_source(self, **changes):
+        return source(**{'id': 'orca:official:3', 'url': ORCA_WP, 'scopePrefixes': ['/resources/press-releases/'],
+                         'maxPages': 3, 'htmlCompleteness': 'orca-wp-press-json-v1', **changes})
+
+    def test_orca_wp_listing_reads_every_page_with_its_dates(self):
+        first = [{'date': '2026-11-10T06:00:00', 'link': 'https://orca.security/resources/press-releases/orca-expands-platform/'}]
+        first += [{'date': '2025-01-%02dT06:00:00' % (i % 28 + 1),
+                   'link': 'https://orca.security/resources/press-releases/release-%d/' % i} for i in range(98)]
+        first += [{'date': '2026-01-01T06:00:00', 'link': 'https://orca.security/blog/not-a-release/'}]
+        second = [{'date': '2020-10-29T06:00:00', 'link': 'https://orca.security/resources/press-releases/oldest'}]
+        found, calls, original = replay({ORCA_WP: json.dumps(first).encode(), ORCA_WP + '&page=2': json.dumps(second).encode()},
+                                        self._orca_wp_source())
+        self.assertTrue(found['complete'])
+        self.assertEqual(calls, [ORCA_WP, ORCA_WP + '&page=2'])
+        self.assertEqual(len(found['items']), 100)
+        self.assertEqual(found['itemDates']['https://orca.security/resources/press-releases/orca-expands-platform/'], '2026-11-10')
+        self.assertEqual(found['itemDates']['https://orca.security/resources/press-releases/oldest/'], '2020-10-29')
+        self.assertNotIn('https://orca.security/blog/not-a-release/', found['items'])
+        self.assertEqual(found['observations'], original)
+
+    def test_orca_wp_listing_fails_closed(self):
+        found, _, _ = replay({ORCA_WP: b'{"code": "rest_no_route"}'}, self._orca_wp_source())
+        self.assertFalse(found['complete'])
+        self.assertTrue(found['reason'].startswith('ORCA_WP_INCOMPLETE'))
+        found, _, _ = replay({}, self._orca_wp_source())
+        self.assertFalse(found['complete'])
+        self.assertEqual(found['reason'], 'ARCHIVED_PAGE_MISSING')
+        full = [{'date': '2026-01-01T00:00:00', 'link': 'https://orca.security/resources/press-releases/r-%d/' % i} for i in range(100)]
+        found, _, _ = replay({ORCA_WP: json.dumps(full).encode()}, self._orca_wp_source(maxPages=1))
+        self.assertFalse(found['complete'])
+        self.assertEqual(found['reason'], 'ORCA_WP_PAGE_LIMIT')
+
+    def test_orca_wp_mode_is_pinned_to_its_source(self):
+        contract = json.loads((ROOT / 'contracts/market.json').read_text())
+        validate_contract(contract)
+        orca = next(s for s in contract['sources'] if s['id'] == 'orca:official:3')
+        orca['url'] = ORCA_WP + '&page=9'
+        with self.assertRaises(Exception):
             validate_contract(contract)
 
 

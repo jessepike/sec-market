@@ -1,204 +1,204 @@
 {
   "contractVersion": "smp-certified-v2",
-  "checkedAt": "2026-12-25T23:05:02.390Z",
-  "windowEnd": "2026-12-25",
+  "checkedAt": "2026-10-21T04:45:33.748Z",
+  "windowEnd": "2026-10-21",
   "state": "complete",
-  "lastDataChangeAt": "2026-12-24T08:11:54.466Z",
+  "lastDataChangeAt": "2026-10-21T04:45:33.748Z",
   "allSuppliersAttempted": true,
   "supplierCount": 16,
   "supplierChecksReceived": 16,
   "sourceChecks": [
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
-      "checkedAt": "2026-12-25T05:37:41.340177Z",
+      "checkedAt": "2026-10-21T04:45:25.036Z",
       "status": "ok",
-      "sha256": "133dc2f16d0c041aed84439f6f5569235b26a75006c02a74aa8cd2d891994fc0"
+      "sha256": "04cc636210456fc5163996c546c38dd049e53b5f9ce59b8f824f1725b06afe11"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001477333.json",
-      "checkedAt": "2026-12-25T05:37:42.254986Z",
+      "checkedAt": "2026-10-21T04:45:25.313Z",
       "status": "ok",
-      "sha256": "eea147d30db2611f194a05077f52436a4f1923c88d50c5f42458a12de9546966"
+      "sha256": "625a8bce14a3ae55583a943188675b4ee6cadc438b8cbdc99b7dd25ff93b94fd"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
-      "checkedAt": "2026-12-25T05:37:44.412896Z",
+      "checkedAt": "2026-10-21T04:45:25.640Z",
       "status": "ok",
-      "sha256": "7634bf7644061fe22fb4db05267a53aad02f017507bffd6515616b2cbbad125b"
+      "sha256": "8e18cf1384df1e5c6d7ec27ecaf92c266cb738259dabddc6621e743e1dd9d8b6"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001169561.json",
-      "checkedAt": "2026-12-25T05:37:39.689571Z",
+      "checkedAt": "2026-10-21T04:45:25.919Z",
       "status": "ok",
-      "sha256": "1a2f4e68f2f0fdaadd0d93da0401a795cbb61293bc33fe2d66d3978ece13a16e"
+      "sha256": "f66df6450b27cfe3bc0922c1d4e0f785b58eaf9ed00611b08b350bc387eb5d33"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-      "checkedAt": "2026-12-25T05:37:47.288552Z",
+      "checkedAt": "2026-10-21T04:45:26.226Z",
       "status": "ok",
-      "sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
+      "sha256": "a71a92f1f11bd3032271ca55be7a7770a96a846ec809f925829ef952fd5f3fa1"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001535527.json",
-      "checkedAt": "2026-12-25T05:37:35.111284Z",
+      "checkedAt": "2026-10-21T04:45:26.504Z",
       "status": "ok",
-      "sha256": "3cf2a8f7d34fee3b7ccabe668cd8b98c5f0f0b65135fc1901bc42976750a005a"
+      "sha256": "f301965a3e0cffc6e4798e9aa3a4c6dca9f5530ac03dcf6374a7266bd37e057a"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
-      "checkedAt": "2026-12-25T05:37:47.707989Z",
+      "checkedAt": "2026-10-21T04:45:26.800Z",
       "status": "ok",
-      "sha256": "b29f9cfd9dc88b77b7ee4e957ac36599da40d1923ff1102ae0c82f3c2c78f1ae"
+      "sha256": "59391fcf61ddfa58093873acd02d39b714d88ff78987ce7e749fcc6a62f4c7f8"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001262039.json",
-      "checkedAt": "2026-12-25T05:37:40.331369Z",
+      "checkedAt": "2026-10-21T04:45:27.110Z",
       "status": "ok",
-      "sha256": "747f323dd34e0c8c0bedb374c7c204372d0d9795b3af13a5f2d7cd7ec4fb6ac3"
+      "sha256": "5ab4113b0ba5630a1220098e234b319dc4fb92b2b25fc4701efb03dcad0abc74"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
-      "checkedAt": "2026-12-25T05:37:37.596609Z",
+      "checkedAt": "2026-10-21T04:45:27.388Z",
       "status": "ok",
-      "sha256": "e1085e12a4946c54c29082884e58309d21125af08720cd7e19dd2dfcb9326916"
+      "sha256": "5714aee0eea8ab7fa48eb1a828aacf1ede8160c9bf01aed3ce738dc080e762d7"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001800667.json",
-      "checkedAt": "2026-12-25T05:37:45.630128Z",
+      "checkedAt": "2026-10-21T04:45:27.655Z",
       "status": "ok",
-      "sha256": "406bf076a5540710485be6b2c4527b63aa9b3f5a4acbc9930e08c68cf9586740"
+      "sha256": "417d96ae4e7641fe336a493fd8d4943f2b996f61d9c3d38147eb7b729e632c66"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
-      "checkedAt": "2026-12-25T05:37:37.879386Z",
+      "checkedAt": "2026-10-21T04:45:27.922Z",
       "status": "ok",
-      "sha256": "e2c18e4b7a66efcd03b4ba1df3eeabbb0d3886b09f29ed1d1e440cd550afe939"
+      "sha256": "e526ccaf33366fa8af1b9a07cc6c92b80217feba3eaf0905fd63fbb6a0d8ca7c"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0002063196.json",
-      "checkedAt": "2026-12-25T05:37:44.966997Z",
+      "checkedAt": "2026-10-21T04:45:28.210Z",
       "status": "ok",
-      "sha256": "f5a655b6c1d09c25201391ee630c4c24603104f89bbd1e1b065e00944b9afa47"
+      "sha256": "627a91a0f096223b7deafdfd82b80d75d7654991459b9e7255ed32dec6c37f89"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
-      "checkedAt": "2026-12-25T05:37:43.158190Z",
+      "checkedAt": "2026-10-21T04:45:28.487Z",
       "status": "ok",
-      "sha256": "25f74ade034fc0e909b26538087a483ff908af4d088165b47445a83db5acf7c9"
+      "sha256": "ce9d8dc684e7e95b8ab313f731115188cc90b20d383e32a0725832de18cef1d7"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001660134.json",
-      "checkedAt": "2026-12-25T05:37:34.842925Z",
+      "checkedAt": "2026-10-21T04:45:28.755Z",
       "status": "ok",
-      "sha256": "9710f5dec0e97897b6b8e41a116aab5277b441845da9865750ddf5245531bffc"
+      "sha256": "3d0e46e72cbbc4a776b7391c6913b465d05ce32da79003d32f63668d1302c949"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-      "checkedAt": "2026-12-25T05:37:39.421183Z",
+      "checkedAt": "2026-10-21T04:45:29.052Z",
       "status": "ok",
-      "sha256": "9be33326fbb9c4c7413aab9c30d0f33047efdfb99d6d8f5d55c4f6a2a2bf4e87"
+      "sha256": "0fce8129e237331262a97979fde517a19797896a44f4d4eeab2a0767aaa6029f"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001327567.json",
-      "checkedAt": "2026-12-25T05:37:35.809527Z",
+      "checkedAt": "2026-10-21T04:45:29.328Z",
       "status": "ok",
-      "sha256": "04b34f37bcbdcfd41f368cd7c9e3f0c0f3cc4c6dc6d1543ca7f095cc19df9f7a"
+      "sha256": "54acd6c26e8bfcdf5e0f0dea30dabef27123525133df99729bb4ccd8f000c402"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
-      "checkedAt": "2026-12-25T05:37:47.060580Z",
+      "checkedAt": "2026-10-21T04:45:29.618Z",
       "status": "ok",
-      "sha256": "f0605b424ef3ff4e4fe6e967e97ab2448726645c7705c3099e899a4cd87fe553"
+      "sha256": "5881840c35ba2fea8db2bf555735c059a487ca5962c4dea1febf05955d9a1f15"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001107843.json",
-      "checkedAt": "2026-12-25T05:37:41.064126Z",
+      "checkedAt": "2026-10-21T04:45:29.913Z",
       "status": "ok",
-      "sha256": "79bf5c285364d664760f218aaa0c7d04acef86f997c05b04f33ae24ea5b312db"
+      "sha256": "ef101e1dbd847df75729f81ac64e3af0ff4c9e100a086321ce2b1b266f7891d5"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
-      "checkedAt": "2026-12-25T05:37:40.240922Z",
+      "checkedAt": "2026-10-21T04:45:30.201Z",
       "status": "ok",
-      "sha256": "66f936c003cac75cf1dbb8a568f0791058a56523422e5510a12a21da4bcb9330"
+      "sha256": "196e90024aeca936e03fd58c8cc38a5e64022d181c0f01516cfb0c5d11f1d29b"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001560327.json",
-      "checkedAt": "2026-12-25T05:37:36.155849Z",
+      "checkedAt": "2026-10-21T04:45:30.473Z",
       "status": "ok",
-      "sha256": "368db4c281d4076fb9094f1bc442791b46905b40f7d4c7272f27975de23bbe4f"
+      "sha256": "e93004204275f625bed1c39976c7544f91b7716b41efc52dba8cc2b50b63e7ae"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
-      "checkedAt": "2026-12-25T05:37:35.595513Z",
+      "checkedAt": "2026-10-21T04:45:30.744Z",
       "status": "ok",
-      "sha256": "22594f09569e09dc6bacd4816706066abe23542ded75ac5141bce01a8ef45f05"
+      "sha256": "7d6489b8a651ac695a633d56676efce3ca3796eb75cc5596785822855f40c1c4"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001943896.json",
-      "checkedAt": "2026-12-25T05:37:36.951702Z",
+      "checkedAt": "2026-10-21T04:45:31.017Z",
       "status": "ok",
-      "sha256": "e0ca33377ebbb1445e439ab0bb619e894435dfd0c112d3fc22f42152b25992f9"
+      "sha256": "2bfecf1e2747d99a4f3230babe28b8966a9b278ad837e0a007647eb1e3bbdda9"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
-      "checkedAt": "2026-12-25T05:37:38.317830Z",
+      "checkedAt": "2026-10-21T04:45:31.294Z",
       "status": "ok",
-      "sha256": "31648c6be5245580507fdd468b17d29cee6ed0a410f8efddd102675120633b31"
+      "sha256": "8c493fe6c6c4cd7e944856a59eb4f053bd56f94cf7d176c6eef713e1e87f205c"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001583708.json",
-      "checkedAt": "2026-12-25T05:37:39.033855Z",
+      "checkedAt": "2026-10-21T04:45:31.558Z",
       "status": "ok",
-      "sha256": "315bc38561d7f8703edc0f816559f5dad251c47ce6f6de7ac2488936ce2a54dd"
+      "sha256": "e7aec0c5dfda445357c44565e2b7cf1c9caaff54293f50f8e7929ccd29c862d3"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
-      "checkedAt": "2026-12-25T05:37:36.959137Z",
+      "checkedAt": "2026-10-21T04:45:31.824Z",
       "status": "ok",
-      "sha256": "bc4200c047de6f4bf058753dca529bae92f2dc25885aacddfb113ed2d4def4f5"
+      "sha256": "d31f2c9865a8a3e2e3e362086ba45eddd4b8ad52a892aba51d0738d3a3742ac5"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0002030781.json",
-      "checkedAt": "2026-12-25T05:37:37.508399Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "status": "ok",
-      "sha256": "457eb8ee4f8613f32ae31276a4c32b4c8c2f46fc2cd2b0402968fd2c0081d20c"
+      "sha256": "ea7992a4bc286485ab8a4db6bba7b346a763789baf3c92ee6da36405e7f16152"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
-      "checkedAt": "2026-12-25T05:37:36.563892Z",
+      "checkedAt": "2026-10-21T04:45:32.367Z",
       "status": "ok",
-      "sha256": "d467a41c772a3448377f486f745ec049c8b81ae3530390431290579b335dd8c2"
+      "sha256": "25756b942a29567cbb25e024fb51cdee78bbd29e0b31498a50eb533c7e470b11"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001660280.json",
-      "checkedAt": "2026-12-25T05:37:42.138204Z",
+      "checkedAt": "2026-10-21T04:45:32.635Z",
       "status": "ok",
-      "sha256": "60dcf534c988185fd5c1a20e1d0ae6afe046c610f96544573fb8825e9fee395a"
+      "sha256": "4c0916ed8cc7c703f36317069af6b437104a181b41722761b5847dd8ed8b9934"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
-      "checkedAt": "2026-12-25T05:37:38.665315Z",
+      "checkedAt": "2026-10-21T04:45:32.917Z",
       "status": "ok",
-      "sha256": "bfcd7bb0d7ebbc168c3d1974f7fafd3a2c3b72a9655df45f01e7cba6de8f0a0c"
+      "sha256": "5c7576b0fa53ccb95eac41b4bb2859484614b21a670c8a3b610da2be91cacc8a"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001361113.json",
-      "checkedAt": "2026-12-25T05:37:43.535994Z",
+      "checkedAt": "2026-10-21T04:45:33.192Z",
       "status": "ok",
-      "sha256": "dd2b062f6b4abedf3600c807317e666718f474a1c1dd6a72c63c615917833e75"
+      "sha256": "e470c85e2dec6743089d70bc658c20ece2fd7169750d4a1f6a072579e278132b"
     },
     {
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
-      "checkedAt": "2026-12-25T05:37:42.923088Z",
+      "checkedAt": "2026-10-21T04:45:33.469Z",
       "status": "ok",
-      "sha256": "48d48a36d610d10fcceb1dc09ad003a30d0d4dbe7e99ab78992c631a9570ac3f"
+      "sha256": "06053c252007a7d76d154eb77a698c48c832f9b4d6ad121a33b41d14a27a1434"
     },
     {
       "url": "https://data.sec.gov/submissions/CIK0001713683.json",
-      "checkedAt": "2026-12-25T05:37:40.662432Z",
+      "checkedAt": "2026-10-21T04:45:33.738Z",
       "status": "ok",
-      "sha256": "93f77ad1095f3b5cf84f97d10a529dbdbe4d36ea5a8a081abaa74eddb33eda12"
+      "sha256": "77d6aaef6a6f9f56986a8b6ec0c2a9baef9890e37c8360b2ebbe35c8788fb6a0"
     }
   ],
   "fields": [
@@ -206,7 +206,7 @@
       "supplierId": "cloudflare",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.568Z",
+      "checkedAt": "2026-10-21T04:45:25.315Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -219,7 +219,7 @@
       "supplierId": "cloudflare",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.568Z",
+      "checkedAt": "2026-10-21T04:45:25.315Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -232,7 +232,7 @@
       "supplierId": "cloudflare",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.568Z",
+      "checkedAt": "2026-10-21T04:45:25.315Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -245,85 +245,7 @@
       "supplierId": "cloudflare",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.570Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
-        "https://data.sec.gov/submissions/CIK0001477333.json"
-      ],
-      "value": "$782,513,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "cloudflare",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.570Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
-        "https://data.sec.gov/submissions/CIK0001477333.json"
-      ],
-      "value": "$562,027,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "cloudflare",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.570Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
-        "https://data.sec.gov/submissions/CIK0001477333.json"
-      ],
-      "value": "+39.2%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "cloudflare",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.570Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
-        "https://data.sec.gov/submissions/CIK0001477333.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "cloudflare",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.570Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
-        "https://data.sec.gov/submissions/CIK0001477333.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "cloudflare",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.570Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
-        "https://data.sec.gov/submissions/CIK0001477333.json"
-      ],
-      "value": "2026-11-05",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "cloudflare",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.575Z",
+      "checkedAt": "2026-10-21T04:45:25.318Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -334,9 +256,9 @@
     },
     {
       "supplierId": "cloudflare",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.575Z",
+      "checkedAt": "2026-10-21T04:45:25.318Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -347,9 +269,9 @@
     },
     {
       "supplierId": "cloudflare",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.575Z",
+      "checkedAt": "2026-10-21T04:45:25.318Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -360,9 +282,9 @@
     },
     {
       "supplierId": "cloudflare",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.575Z",
+      "checkedAt": "2026-10-21T04:45:25.318Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -373,9 +295,9 @@
     },
     {
       "supplierId": "cloudflare",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.575Z",
+      "checkedAt": "2026-10-21T04:45:25.318Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -386,9 +308,87 @@
     },
     {
       "supplierId": "cloudflare",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.318Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+        "https://data.sec.gov/submissions/CIK0001477333.json"
+      ],
+      "value": "2026-08-06",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "cloudflare",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.327Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+        "https://data.sec.gov/submissions/CIK0001477333.json"
+      ],
+      "value": "$639,755,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "cloudflare",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.327Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+        "https://data.sec.gov/submissions/CIK0001477333.json"
+      ],
+      "value": "$479,087,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "cloudflare",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.327Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+        "https://data.sec.gov/submissions/CIK0001477333.json"
+      ],
+      "value": "+33.5%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "cloudflare",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.327Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+        "https://data.sec.gov/submissions/CIK0001477333.json"
+      ],
+      "value": "Quarter ended 2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "cloudflare",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.327Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+        "https://data.sec.gov/submissions/CIK0001477333.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "cloudflare",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.576Z",
+      "checkedAt": "2026-10-21T04:45:25.329Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
@@ -457,19 +457,12 @@
       "supplierId": "cloudflare",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:54.577Z",
+      "checkedAt": "2026-10-21T04:45:25.332Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
         "https://data.sec.gov/submissions/CIK0001477333.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 782513000,
-          "filedDate": "2026-11-05",
-          "accessionNumber": "0001477333-26-000061",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 696061000,
@@ -494,8 +487,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 562027000,
-          "filedDate": "2026-11-05",
-          "accessionNumber": "0001477333-26-000061",
+          "filedDate": "2025-10-30",
+          "accessionNumber": "0001477333-25-000141",
           "derived": false
         },
         {
@@ -518,6 +511,13 @@
           "filedDate": "2026-02-26",
           "accessionNumber": "0001477333-26-000016",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 430082000,
+          "filedDate": "2025-10-30",
+          "accessionNumber": "0001477333-25-000141",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -527,7 +527,7 @@
       "supplierId": "commvault",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.105Z",
+      "checkedAt": "2026-10-21T04:45:25.920Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -540,7 +540,7 @@
       "supplierId": "commvault",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.105Z",
+      "checkedAt": "2026-10-21T04:45:25.920Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -553,7 +553,7 @@
       "supplierId": "commvault",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.105Z",
+      "checkedAt": "2026-10-21T04:45:25.920Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -566,85 +566,7 @@
       "supplierId": "commvault",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.107Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
-        "https://data.sec.gov/submissions/CIK0001169561.json"
-      ],
-      "value": "$312,389,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "commvault",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.107Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
-        "https://data.sec.gov/submissions/CIK0001169561.json"
-      ],
-      "value": "$276,188,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "commvault",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.107Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
-        "https://data.sec.gov/submissions/CIK0001169561.json"
-      ],
-      "value": "+13.1%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "commvault",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.107Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
-        "https://data.sec.gov/submissions/CIK0001169561.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "commvault",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.107Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
-        "https://data.sec.gov/submissions/CIK0001169561.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "commvault",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.107Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
-        "https://data.sec.gov/submissions/CIK0001169561.json"
-      ],
-      "value": "2026-10-28",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "commvault",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.113Z",
+      "checkedAt": "2026-10-21T04:45:25.921Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -655,9 +577,9 @@
     },
     {
       "supplierId": "commvault",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.113Z",
+      "checkedAt": "2026-10-21T04:45:25.921Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -668,9 +590,9 @@
     },
     {
       "supplierId": "commvault",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.113Z",
+      "checkedAt": "2026-10-21T04:45:25.921Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -681,9 +603,9 @@
     },
     {
       "supplierId": "commvault",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.113Z",
+      "checkedAt": "2026-10-21T04:45:25.921Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -694,9 +616,9 @@
     },
     {
       "supplierId": "commvault",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.113Z",
+      "checkedAt": "2026-10-21T04:45:25.921Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -707,9 +629,87 @@
     },
     {
       "supplierId": "commvault",
-      "field": "secEvents",
+      "field": "revenue.latest.releaseDate",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.114Z",
+      "checkedAt": "2026-10-21T04:45:25.921Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
+        "https://data.sec.gov/submissions/CIK0001169561.json"
+      ],
+      "value": "2026-07-29",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "commvault",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.927Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
+        "https://data.sec.gov/submissions/CIK0001169561.json"
+      ],
+      "value": "$311,692,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "commvault",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.927Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
+        "https://data.sec.gov/submissions/CIK0001169561.json"
+      ],
+      "value": "$275,039,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "commvault",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.927Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
+        "https://data.sec.gov/submissions/CIK0001169561.json"
+      ],
+      "value": "+13.3%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "commvault",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.927Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
+        "https://data.sec.gov/submissions/CIK0001169561.json"
+      ],
+      "value": "Quarter ended 2026-03-31 (derived from annual less preceding quarters)",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "commvault",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:25.927Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
+        "https://data.sec.gov/submissions/CIK0001169561.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "commvault",
+      "field": "secEvents",
+      "status": "updated",
+      "checkedAt": "2026-10-21T04:45:25.928Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
@@ -751,6 +751,17 @@
           ]
         },
         {
+          "id": "EV-commvault-4",
+          "date": "2025-12-04",
+          "type": "exec-change",
+          "accessions": [
+            "0001169561-25-000094"
+          ],
+          "evidenceDates": [
+            "2025-12-04"
+          ]
+        },
+        {
           "id": "EV-commvault-5",
           "date": "2026-04-13",
           "type": "exec-change",
@@ -771,17 +782,6 @@
           "evidenceDates": [
             "2026-09-24"
           ]
-        },
-        {
-          "id": "EV-filing-commvault-0001169561-26-000041",
-          "date": "2026-11-13",
-          "type": "exec-change",
-          "accessions": [
-            "0001169561-26-000041"
-          ],
-          "evidenceDates": [
-            "2026-11-13"
-          ]
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -791,19 +791,12 @@
       "supplierId": "commvault",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.115Z",
+      "checkedAt": "2026-10-21T04:45:25.930Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001169561.json",
         "https://data.sec.gov/submissions/CIK0001169561.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 312389000,
-          "filedDate": "2026-10-28",
-          "accessionNumber": "0001169561-26-000035",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 314131000,
@@ -828,8 +821,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 276188000,
-          "filedDate": "2026-10-28",
-          "accessionNumber": "0001169561-26-000035",
+          "filedDate": "2025-10-29",
+          "accessionNumber": "0001169561-25-000089",
           "derived": false
         },
         {
@@ -852,6 +845,13 @@
           "filedDate": "2026-01-28",
           "accessionNumber": "0001169561-26-000006",
           "derived": false
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 233278000,
+          "filedDate": "2025-10-29",
+          "accessionNumber": "0001169561-25-000089",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -861,7 +861,7 @@
       "supplierId": "crwd",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
+      "checkedAt": "2026-10-21T04:45:26.505Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -874,7 +874,7 @@
       "supplierId": "crwd",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
+      "checkedAt": "2026-10-21T04:45:26.505Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -887,7 +887,7 @@
       "supplierId": "crwd",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
+      "checkedAt": "2026-10-21T04:45:26.505Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -900,85 +900,7 @@
       "supplierId": "crwd",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-        "https://data.sec.gov/submissions/CIK0001535527.json"
-      ],
-      "value": "$1,583,419,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "crwd",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-        "https://data.sec.gov/submissions/CIK0001535527.json"
-      ],
-      "value": "$1,234,244,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "crwd",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-        "https://data.sec.gov/submissions/CIK0001535527.json"
-      ],
-      "value": "+28.3%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "crwd",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-        "https://data.sec.gov/submissions/CIK0001535527.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "crwd",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-        "https://data.sec.gov/submissions/CIK0001535527.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "crwd",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.631Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-        "https://data.sec.gov/submissions/CIK0001535527.json"
-      ],
-      "value": "2026-11-23",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "crwd",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.635Z",
+      "checkedAt": "2026-10-21T04:45:26.506Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -989,9 +911,9 @@
     },
     {
       "supplierId": "crwd",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.635Z",
+      "checkedAt": "2026-10-21T04:45:26.506Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -1002,9 +924,9 @@
     },
     {
       "supplierId": "crwd",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.635Z",
+      "checkedAt": "2026-10-21T04:45:26.506Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -1015,9 +937,9 @@
     },
     {
       "supplierId": "crwd",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.635Z",
+      "checkedAt": "2026-10-21T04:45:26.506Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -1028,9 +950,9 @@
     },
     {
       "supplierId": "crwd",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.635Z",
+      "checkedAt": "2026-10-21T04:45:26.506Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -1041,9 +963,87 @@
     },
     {
       "supplierId": "crwd",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:26.506Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+        "https://data.sec.gov/submissions/CIK0001535527.json"
+      ],
+      "value": "2026-08-27",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "crwd",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:26.511Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+        "https://data.sec.gov/submissions/CIK0001535527.json"
+      ],
+      "value": "$1,385,629,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "crwd",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:26.511Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+        "https://data.sec.gov/submissions/CIK0001535527.json"
+      ],
+      "value": "$1,103,434,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "crwd",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:26.511Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+        "https://data.sec.gov/submissions/CIK0001535527.json"
+      ],
+      "value": "+25.6%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "crwd",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:26.511Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+        "https://data.sec.gov/submissions/CIK0001535527.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "crwd",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:26.511Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+        "https://data.sec.gov/submissions/CIK0001535527.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "crwd",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.635Z",
+      "checkedAt": "2026-10-21T04:45:26.512Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
@@ -1072,28 +1072,6 @@
           ]
         },
         {
-          "id": "EV-filing-crwd-0001104659-26-130785",
-          "date": "2026-11-23",
-          "type": "acquisition",
-          "accessions": [
-            "0001104659-26-130785"
-          ],
-          "evidenceDates": [
-            "2026-11-23"
-          ]
-        },
-        {
-          "id": "EV-filing-crwd-0001104659-26-140602",
-          "date": "2026-12-23",
-          "type": "exec-change",
-          "accessions": [
-            "0001104659-26-140602"
-          ],
-          "evidenceDates": [
-            "2026-12-23"
-          ]
-        },
-        {
           "id": "EV-filing-crwd-0001535527-26-000018",
           "date": "2026-04-21",
           "type": "exec-change",
@@ -1112,19 +1090,12 @@
       "supplierId": "crwd",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:55.636Z",
+      "checkedAt": "2026-10-21T04:45:26.513Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
         "https://data.sec.gov/submissions/CIK0001535527.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 1583419000,
-          "filedDate": "2026-11-23",
-          "accessionNumber": "0001535527-26-000038",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 1470897000,
@@ -1149,8 +1120,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 1234244000,
-          "filedDate": "2026-11-23",
-          "accessionNumber": "0001535527-26-000038",
+          "filedDate": "2025-12-03",
+          "accessionNumber": "0001535527-25-000033",
           "derived": false
         },
         {
@@ -1173,6 +1144,13 @@
           "filedDate": "2026-03-05",
           "accessionNumber": "0001535527-26-000010",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-10-31",
+          "value": 1010178000,
+          "filedDate": "2025-12-03",
+          "accessionNumber": "0001535527-25-000033",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -1182,7 +1160,7 @@
       "supplierId": "fortinet",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.162Z",
+      "checkedAt": "2026-10-21T04:45:27.111Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1195,7 +1173,7 @@
       "supplierId": "fortinet",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.162Z",
+      "checkedAt": "2026-10-21T04:45:27.111Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1208,7 +1186,7 @@
       "supplierId": "fortinet",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.162Z",
+      "checkedAt": "2026-10-21T04:45:27.111Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1221,85 +1199,7 @@
       "supplierId": "fortinet",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.163Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
-        "https://data.sec.gov/submissions/CIK0001262039.json"
-      ],
-      "value": "$2,078,400,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "fortinet",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.163Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
-        "https://data.sec.gov/submissions/CIK0001262039.json"
-      ],
-      "value": "$1,724,900,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "fortinet",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.163Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
-        "https://data.sec.gov/submissions/CIK0001262039.json"
-      ],
-      "value": "+20.5%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "fortinet",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.163Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
-        "https://data.sec.gov/submissions/CIK0001262039.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "fortinet",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.163Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
-        "https://data.sec.gov/submissions/CIK0001262039.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "fortinet",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.163Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
-        "https://data.sec.gov/submissions/CIK0001262039.json"
-      ],
-      "value": "2026-10-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "fortinet",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.166Z",
+      "checkedAt": "2026-10-21T04:45:27.112Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1310,9 +1210,9 @@
     },
     {
       "supplierId": "fortinet",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.166Z",
+      "checkedAt": "2026-10-21T04:45:27.112Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1323,9 +1223,9 @@
     },
     {
       "supplierId": "fortinet",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.166Z",
+      "checkedAt": "2026-10-21T04:45:27.112Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1336,9 +1236,9 @@
     },
     {
       "supplierId": "fortinet",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.166Z",
+      "checkedAt": "2026-10-21T04:45:27.112Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1349,9 +1249,9 @@
     },
     {
       "supplierId": "fortinet",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.166Z",
+      "checkedAt": "2026-10-21T04:45:27.112Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1362,9 +1262,87 @@
     },
     {
       "supplierId": "fortinet",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.112Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+        "https://data.sec.gov/submissions/CIK0001262039.json"
+      ],
+      "value": "2026-07-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "fortinet",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.117Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+        "https://data.sec.gov/submissions/CIK0001262039.json"
+      ],
+      "value": "$1,849,600,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "fortinet",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.117Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+        "https://data.sec.gov/submissions/CIK0001262039.json"
+      ],
+      "value": "$1,539,700,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "fortinet",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.117Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+        "https://data.sec.gov/submissions/CIK0001262039.json"
+      ],
+      "value": "+20.1%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "fortinet",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.117Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+        "https://data.sec.gov/submissions/CIK0001262039.json"
+      ],
+      "value": "Quarter ended 2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "fortinet",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.117Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+        "https://data.sec.gov/submissions/CIK0001262039.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "fortinet",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.166Z",
+      "checkedAt": "2026-10-21T04:45:27.117Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
@@ -1377,19 +1355,12 @@
       "supplierId": "fortinet",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.167Z",
+      "checkedAt": "2026-10-21T04:45:27.119Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
         "https://data.sec.gov/submissions/CIK0001262039.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 2078400000,
-          "filedDate": "2026-10-30",
-          "accessionNumber": "0001262039-26-000027",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 2047900000,
@@ -1414,8 +1385,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 1724900000,
-          "filedDate": "2026-10-30",
-          "accessionNumber": "0001262039-26-000027",
+          "filedDate": "2025-11-07",
+          "accessionNumber": "0001262039-25-000039",
           "derived": false
         },
         {
@@ -1438,6 +1409,13 @@
           "filedDate": "2026-02-25",
           "accessionNumber": "0001262039-26-000007",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 1508100000,
+          "filedDate": "2025-11-07",
+          "accessionNumber": "0001262039-25-000039",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -1447,7 +1425,7 @@
       "supplierId": "jfrog",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.680Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1460,7 +1438,7 @@
       "supplierId": "jfrog",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.680Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1473,7 +1451,7 @@
       "supplierId": "jfrog",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.680Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1486,85 +1464,7 @@
       "supplierId": "jfrog",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.681Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
-        "https://data.sec.gov/submissions/CIK0001800667.json"
-      ],
-      "value": "$179,170,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "jfrog",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.681Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
-        "https://data.sec.gov/submissions/CIK0001800667.json"
-      ],
-      "value": "$136,907,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "jfrog",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.681Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
-        "https://data.sec.gov/submissions/CIK0001800667.json"
-      ],
-      "value": "+30.9%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "jfrog",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.681Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
-        "https://data.sec.gov/submissions/CIK0001800667.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "jfrog",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.681Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
-        "https://data.sec.gov/submissions/CIK0001800667.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "jfrog",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.681Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
-        "https://data.sec.gov/submissions/CIK0001800667.json"
-      ],
-      "value": "2026-11-06",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "jfrog",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.683Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1575,9 +1475,9 @@
     },
     {
       "supplierId": "jfrog",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.683Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1588,9 +1488,9 @@
     },
     {
       "supplierId": "jfrog",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.683Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1601,9 +1501,9 @@
     },
     {
       "supplierId": "jfrog",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.683Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1614,9 +1514,9 @@
     },
     {
       "supplierId": "jfrog",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.683Z",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1627,9 +1527,87 @@
     },
     {
       "supplierId": "jfrog",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.656Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
+        "https://data.sec.gov/submissions/CIK0001800667.json"
+      ],
+      "value": "2026-08-07",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "jfrog",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.659Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
+        "https://data.sec.gov/submissions/CIK0001800667.json"
+      ],
+      "value": "$153,977,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "jfrog",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.659Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
+        "https://data.sec.gov/submissions/CIK0001800667.json"
+      ],
+      "value": "$122,407,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "jfrog",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.659Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
+        "https://data.sec.gov/submissions/CIK0001800667.json"
+      ],
+      "value": "+25.8%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "jfrog",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.659Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
+        "https://data.sec.gov/submissions/CIK0001800667.json"
+      ],
+      "value": "Quarter ended 2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "jfrog",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:27.659Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
+        "https://data.sec.gov/submissions/CIK0001800667.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "jfrog",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.683Z",
+      "checkedAt": "2026-10-21T04:45:27.660Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
@@ -1642,19 +1620,12 @@
       "supplierId": "jfrog",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:56.684Z",
+      "checkedAt": "2026-10-21T04:45:27.661Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
         "https://data.sec.gov/submissions/CIK0001800667.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 179170000,
-          "filedDate": "2026-11-06",
-          "accessionNumber": "0001193125-26-451981",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 163772000,
@@ -1679,8 +1650,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 136907000,
-          "filedDate": "2026-11-06",
-          "accessionNumber": "0001193125-26-451981",
+          "filedDate": "2025-11-07",
+          "accessionNumber": "0001193125-25-272362",
           "derived": false
         },
         {
@@ -1703,6 +1674,13 @@
           "filedDate": "2026-02-13",
           "accessionNumber": "0001193125-26-051382",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 109056000,
+          "filedDate": "2025-11-07",
+          "accessionNumber": "0001193125-25-272362",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -1712,7 +1690,7 @@
       "supplierId": "netskope",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.210Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1725,7 +1703,7 @@
       "supplierId": "netskope",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.210Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1738,7 +1716,7 @@
       "supplierId": "netskope",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.210Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1751,85 +1729,7 @@
       "supplierId": "netskope",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
-        "https://data.sec.gov/submissions/CIK0002063196.json"
-      ],
-      "value": "$233,348,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "netskope",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
-        "https://data.sec.gov/submissions/CIK0002063196.json"
-      ],
-      "value": "$184,173,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "netskope",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
-        "https://data.sec.gov/submissions/CIK0002063196.json"
-      ],
-      "value": "+26.7%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "netskope",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
-        "https://data.sec.gov/submissions/CIK0002063196.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "netskope",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
-        "https://data.sec.gov/submissions/CIK0002063196.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "netskope",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
-        "https://data.sec.gov/submissions/CIK0002063196.json"
-      ],
-      "value": "2026-12-02",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "netskope",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1840,9 +1740,9 @@
     },
     {
       "supplierId": "netskope",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1853,9 +1753,9 @@
     },
     {
       "supplierId": "netskope",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1866,9 +1766,9 @@
     },
     {
       "supplierId": "netskope",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1879,9 +1779,9 @@
     },
     {
       "supplierId": "netskope",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.189Z",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
@@ -1892,25 +1792,92 @@
     },
     {
       "supplierId": "netskope",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
+        "https://data.sec.gov/submissions/CIK0002063196.json"
+      ],
+      "value": "2026-09-02",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "netskope",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
+        "https://data.sec.gov/submissions/CIK0002063196.json"
+      ],
+      "value": "$201,592,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "netskope",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
+        "https://data.sec.gov/submissions/CIK0002063196.json"
+      ],
+      "value": "$157,736,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "netskope",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
+        "https://data.sec.gov/submissions/CIK0002063196.json"
+      ],
+      "value": "+27.8%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "netskope",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
+        "https://data.sec.gov/submissions/CIK0002063196.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "netskope",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
+        "https://data.sec.gov/submissions/CIK0002063196.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "netskope",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.190Z",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
       ],
       "value": [
-        {
-          "id": "EV-filing-netskope-0001193125-26-485197",
-          "date": "2026-12-02",
-          "type": "exec-change",
-          "accessions": [
-            "0001193125-26-485197"
-          ],
-          "evidenceDates": [
-            "2026-12-02"
-          ]
-        },
         {
           "id": "EV-netskope-1",
           "date": "2026-09-02",
@@ -1952,19 +1919,12 @@
       "supplierId": "netskope",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.190Z",
+      "checkedAt": "2026-10-21T04:45:28.211Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002063196.json",
         "https://data.sec.gov/submissions/CIK0002063196.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 233348000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001193125-26-485434",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 220541000,
@@ -1989,8 +1949,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 184173000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001193125-26-485434",
+          "filedDate": "2025-12-11",
+          "accessionNumber": "0001193125-25-316190",
           "derived": false
         },
         {
@@ -2022,7 +1982,7 @@
       "supplierId": "okta",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.706Z",
+      "checkedAt": "2026-10-21T04:45:28.756Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2035,7 +1995,7 @@
       "supplierId": "okta",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.706Z",
+      "checkedAt": "2026-10-21T04:45:28.756Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2048,7 +2008,7 @@
       "supplierId": "okta",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.706Z",
+      "checkedAt": "2026-10-21T04:45:28.756Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2061,85 +2021,7 @@
       "supplierId": "okta",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.707Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
-        "https://data.sec.gov/submissions/CIK0001660134.json"
-      ],
-      "value": "$834,000,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "okta",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.707Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
-        "https://data.sec.gov/submissions/CIK0001660134.json"
-      ],
-      "value": "$742,000,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "okta",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.707Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
-        "https://data.sec.gov/submissions/CIK0001660134.json"
-      ],
-      "value": "+12.4%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "okta",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.707Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
-        "https://data.sec.gov/submissions/CIK0001660134.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "okta",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.707Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
-        "https://data.sec.gov/submissions/CIK0001660134.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "okta",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.707Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
-        "https://data.sec.gov/submissions/CIK0001660134.json"
-      ],
-      "value": "2026-12-02",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "okta",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.711Z",
+      "checkedAt": "2026-10-21T04:45:28.757Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2150,9 +2032,9 @@
     },
     {
       "supplierId": "okta",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.711Z",
+      "checkedAt": "2026-10-21T04:45:28.757Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2163,9 +2045,9 @@
     },
     {
       "supplierId": "okta",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.711Z",
+      "checkedAt": "2026-10-21T04:45:28.757Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2176,9 +2058,9 @@
     },
     {
       "supplierId": "okta",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.711Z",
+      "checkedAt": "2026-10-21T04:45:28.757Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2189,9 +2071,9 @@
     },
     {
       "supplierId": "okta",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.711Z",
+      "checkedAt": "2026-10-21T04:45:28.757Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2202,9 +2084,87 @@
     },
     {
       "supplierId": "okta",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.757Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
+        "https://data.sec.gov/submissions/CIK0001660134.json"
+      ],
+      "value": "2026-08-27",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "okta",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.761Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
+        "https://data.sec.gov/submissions/CIK0001660134.json"
+      ],
+      "value": "$765,000,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "okta",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.761Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
+        "https://data.sec.gov/submissions/CIK0001660134.json"
+      ],
+      "value": "$688,000,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "okta",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.761Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
+        "https://data.sec.gov/submissions/CIK0001660134.json"
+      ],
+      "value": "+11.2%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "okta",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.761Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
+        "https://data.sec.gov/submissions/CIK0001660134.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "okta",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:28.761Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
+        "https://data.sec.gov/submissions/CIK0001660134.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "okta",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.711Z",
+      "checkedAt": "2026-10-21T04:45:28.762Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
@@ -2219,6 +2179,17 @@
           ],
           "evidenceDates": [
             "2026-04-22"
+          ]
+        },
+        {
+          "id": "EV-filing-okta-0001660134-25-000173",
+          "date": "2025-12-19",
+          "type": "exec-change",
+          "accessions": [
+            "0001660134-25-000173"
+          ],
+          "evidenceDates": [
+            "2025-12-19"
           ]
         },
         {
@@ -2266,17 +2237,6 @@
           ]
         },
         {
-          "id": "EV-filing-okta-0001660134-26-000089",
-          "date": "2026-12-18",
-          "type": "exec-change",
-          "accessions": [
-            "0001660134-26-000089"
-          ],
-          "evidenceDates": [
-            "2026-12-18"
-          ]
-        },
-        {
           "id": "EV-okta-1",
           "date": "2026-08-26",
           "type": "results",
@@ -2306,19 +2266,12 @@
       "supplierId": "okta",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:57.712Z",
+      "checkedAt": "2026-10-21T04:45:28.763Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
         "https://data.sec.gov/submissions/CIK0001660134.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 834000000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001660134-26-000087",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 805000000,
@@ -2343,8 +2296,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 742000000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001660134-26-000087",
+          "filedDate": "2025-12-03",
+          "accessionNumber": "0001660134-25-000171",
           "derived": false
         },
         {
@@ -2367,6 +2320,13 @@
           "filedDate": "2026-03-05",
           "accessionNumber": "0001660134-26-000020",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-10-31",
+          "value": 665000000,
+          "filedDate": "2025-12-03",
+          "accessionNumber": "0001660134-25-000171",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -2376,7 +2336,7 @@
       "supplierId": "panw",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
+      "checkedAt": "2026-10-21T04:45:29.328Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2389,7 +2349,7 @@
       "supplierId": "panw",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
+      "checkedAt": "2026-10-21T04:45:29.328Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2402,7 +2362,7 @@
       "supplierId": "panw",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
+      "checkedAt": "2026-10-21T04:45:29.328Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2415,85 +2375,7 @@
       "supplierId": "panw",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-        "https://data.sec.gov/submissions/CIK0001327567.json"
-      ],
-      "value": "$3,445,000,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "panw",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-        "https://data.sec.gov/submissions/CIK0001327567.json"
-      ],
-      "value": "$2,474,000,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "panw",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-        "https://data.sec.gov/submissions/CIK0001327567.json"
-      ],
-      "value": "+39.2%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "panw",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-        "https://data.sec.gov/submissions/CIK0001327567.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "panw",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-        "https://data.sec.gov/submissions/CIK0001327567.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "panw",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.234Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-        "https://data.sec.gov/submissions/CIK0001327567.json"
-      ],
-      "value": "2026-11-19",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "panw",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.240Z",
+      "checkedAt": "2026-10-21T04:45:29.329Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2504,9 +2386,9 @@
     },
     {
       "supplierId": "panw",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.240Z",
+      "checkedAt": "2026-10-21T04:45:29.329Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2517,9 +2399,9 @@
     },
     {
       "supplierId": "panw",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.240Z",
+      "checkedAt": "2026-10-21T04:45:29.329Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2530,9 +2412,9 @@
     },
     {
       "supplierId": "panw",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.240Z",
+      "checkedAt": "2026-10-21T04:45:29.329Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2543,9 +2425,9 @@
     },
     {
       "supplierId": "panw",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.240Z",
+      "checkedAt": "2026-10-21T04:45:29.329Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
@@ -2556,14 +2438,114 @@
     },
     {
       "supplierId": "panw",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.329Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+        "https://data.sec.gov/submissions/CIK0001327567.json"
+      ],
+      "value": "2026-09-10",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "panw",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.335Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+        "https://data.sec.gov/submissions/CIK0001327567.json"
+      ],
+      "value": "$3,002,000,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "panw",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.335Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+        "https://data.sec.gov/submissions/CIK0001327567.json"
+      ],
+      "value": "$2,289,000,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "panw",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.335Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+        "https://data.sec.gov/submissions/CIK0001327567.json"
+      ],
+      "value": "+31.1%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "panw",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.335Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+        "https://data.sec.gov/submissions/CIK0001327567.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "panw",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.335Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+        "https://data.sec.gov/submissions/CIK0001327567.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "panw",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.240Z",
+      "checkedAt": "2026-10-21T04:45:29.336Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
       ],
       "value": [
+        {
+          "id": "EV-filing-panw-0001193125-25-288132",
+          "date": "2025-11-19",
+          "type": "exec-change",
+          "accessions": [
+            "0001193125-25-288132"
+          ],
+          "evidenceDates": [
+            "2025-11-19"
+          ]
+        },
+        {
+          "id": "EV-filing-panw-0001193125-25-315915",
+          "date": "2025-12-11",
+          "type": "exec-change",
+          "accessions": [
+            "0001193125-25-315915"
+          ],
+          "evidenceDates": [
+            "2025-12-11"
+          ]
+        },
         {
           "id": "EV-filing-panw-0001193125-26-045600",
           "date": "2026-02-11",
@@ -2598,17 +2580,6 @@
           ]
         },
         {
-          "id": "EV-filing-panw-0001193125-26-492721",
-          "date": "2026-12-10",
-          "type": "exec-change",
-          "accessions": [
-            "0001193125-26-492721"
-          ],
-          "evidenceDates": [
-            "2026-12-10"
-          ]
-        },
-        {
           "id": "EV-panw-1",
           "date": "2026-02-11",
           "type": "acquisition",
@@ -2631,6 +2602,17 @@
           ]
         },
         {
+          "id": "EV-panw-3",
+          "date": "2025-11-19",
+          "type": "acquisition",
+          "accessions": [
+            "0001327567-25-000032"
+          ],
+          "evidenceDates": [
+            "2025-11-19"
+          ]
+        },
+        {
           "id": "EV-panw-4",
           "date": "2026-01-29",
           "type": "acquisition",
@@ -2649,19 +2631,12 @@
       "supplierId": "panw",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.241Z",
+      "checkedAt": "2026-10-21T04:45:29.338Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
         "https://data.sec.gov/submissions/CIK0001327567.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 3445000000,
-          "filedDate": "2026-11-19",
-          "accessionNumber": "0001327567-26-000033",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 3410000000,
@@ -2686,8 +2661,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 2474000000,
-          "filedDate": "2026-11-19",
-          "accessionNumber": "0001327567-26-000033",
+          "filedDate": "2025-11-20",
+          "accessionNumber": "0001327567-25-000035",
           "derived": false
         },
         {
@@ -2710,6 +2685,13 @@
           "filedDate": "2026-02-18",
           "accessionNumber": "0001327567-26-000005",
           "derived": false
+        },
+        {
+          "periodEnd": "2024-10-31",
+          "value": 2139000000,
+          "filedDate": "2025-11-20",
+          "accessionNumber": "0001327567-25-000035",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -2719,7 +2701,7 @@
       "supplierId": "qualys",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.765Z",
+      "checkedAt": "2026-10-21T04:45:29.914Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2732,7 +2714,7 @@
       "supplierId": "qualys",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.765Z",
+      "checkedAt": "2026-10-21T04:45:29.914Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2745,7 +2727,7 @@
       "supplierId": "qualys",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.765Z",
+      "checkedAt": "2026-10-21T04:45:29.914Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2758,85 +2740,7 @@
       "supplierId": "qualys",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.766Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
-        "https://data.sec.gov/submissions/CIK0001107843.json"
-      ],
-      "value": "$188,049,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "qualys",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.766Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
-        "https://data.sec.gov/submissions/CIK0001107843.json"
-      ],
-      "value": "$169,882,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "qualys",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.766Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
-        "https://data.sec.gov/submissions/CIK0001107843.json"
-      ],
-      "value": "+10.7%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "qualys",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.766Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
-        "https://data.sec.gov/submissions/CIK0001107843.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "qualys",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.766Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
-        "https://data.sec.gov/submissions/CIK0001107843.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "qualys",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.766Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
-        "https://data.sec.gov/submissions/CIK0001107843.json"
-      ],
-      "value": "2026-11-09",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "qualys",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.770Z",
+      "checkedAt": "2026-10-21T04:45:29.915Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2847,9 +2751,9 @@
     },
     {
       "supplierId": "qualys",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.770Z",
+      "checkedAt": "2026-10-21T04:45:29.915Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2860,9 +2764,9 @@
     },
     {
       "supplierId": "qualys",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.770Z",
+      "checkedAt": "2026-10-21T04:45:29.915Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2873,9 +2777,9 @@
     },
     {
       "supplierId": "qualys",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.770Z",
+      "checkedAt": "2026-10-21T04:45:29.915Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2886,9 +2790,9 @@
     },
     {
       "supplierId": "qualys",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.770Z",
+      "checkedAt": "2026-10-21T04:45:29.915Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2899,9 +2803,87 @@
     },
     {
       "supplierId": "qualys",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.915Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
+        "https://data.sec.gov/submissions/CIK0001107843.json"
+      ],
+      "value": "2026-08-04",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "qualys",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.919Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
+        "https://data.sec.gov/submissions/CIK0001107843.json"
+      ],
+      "value": "$175,638,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "qualys",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.919Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
+        "https://data.sec.gov/submissions/CIK0001107843.json"
+      ],
+      "value": "$159,899,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "qualys",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.919Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
+        "https://data.sec.gov/submissions/CIK0001107843.json"
+      ],
+      "value": "+9.8%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "qualys",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.919Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
+        "https://data.sec.gov/submissions/CIK0001107843.json"
+      ],
+      "value": "Quarter ended 2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "qualys",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:29.919Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
+        "https://data.sec.gov/submissions/CIK0001107843.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "qualys",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.770Z",
+      "checkedAt": "2026-10-21T04:45:29.920Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
@@ -2937,19 +2919,12 @@
       "supplierId": "qualys",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:58.771Z",
+      "checkedAt": "2026-10-21T04:45:29.921Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001107843.json",
         "https://data.sec.gov/submissions/CIK0001107843.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 188049000,
-          "filedDate": "2026-11-09",
-          "accessionNumber": "0001107843-26-000044",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 182175000,
@@ -2974,8 +2949,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 169882000,
-          "filedDate": "2026-11-09",
-          "accessionNumber": "0001107843-26-000044",
+          "filedDate": "2025-11-04",
+          "accessionNumber": "0001107843-25-000038",
           "derived": false
         },
         {
@@ -2998,6 +2973,13 @@
           "filedDate": "2026-02-20",
           "accessionNumber": "0001107843-26-000008",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 153867000,
+          "filedDate": "2025-11-04",
+          "accessionNumber": "0001107843-25-000038",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -3007,7 +2989,7 @@
       "supplierId": "rapid7",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.289Z",
+      "checkedAt": "2026-10-21T04:45:30.474Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3020,7 +3002,7 @@
       "supplierId": "rapid7",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.289Z",
+      "checkedAt": "2026-10-21T04:45:30.474Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3033,7 +3015,7 @@
       "supplierId": "rapid7",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.289Z",
+      "checkedAt": "2026-10-21T04:45:30.474Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3046,85 +3028,7 @@
       "supplierId": "rapid7",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.290Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
-        "https://data.sec.gov/submissions/CIK0001560327.json"
-      ],
-      "value": "$212,404,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rapid7",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.290Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
-        "https://data.sec.gov/submissions/CIK0001560327.json"
-      ],
-      "value": "$217,960,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rapid7",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.290Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
-        "https://data.sec.gov/submissions/CIK0001560327.json"
-      ],
-      "value": "-2.5%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rapid7",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.290Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
-        "https://data.sec.gov/submissions/CIK0001560327.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rapid7",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.290Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
-        "https://data.sec.gov/submissions/CIK0001560327.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rapid7",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.290Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
-        "https://data.sec.gov/submissions/CIK0001560327.json"
-      ],
-      "value": "2026-11-04",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rapid7",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.294Z",
+      "checkedAt": "2026-10-21T04:45:30.475Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3135,9 +3039,9 @@
     },
     {
       "supplierId": "rapid7",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.294Z",
+      "checkedAt": "2026-10-21T04:45:30.475Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3148,9 +3052,9 @@
     },
     {
       "supplierId": "rapid7",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.294Z",
+      "checkedAt": "2026-10-21T04:45:30.475Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3161,9 +3065,9 @@
     },
     {
       "supplierId": "rapid7",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.294Z",
+      "checkedAt": "2026-10-21T04:45:30.475Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3174,9 +3078,9 @@
     },
     {
       "supplierId": "rapid7",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.294Z",
+      "checkedAt": "2026-10-21T04:45:30.475Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3187,9 +3091,87 @@
     },
     {
       "supplierId": "rapid7",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:30.475Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
+        "https://data.sec.gov/submissions/CIK0001560327.json"
+      ],
+      "value": "2026-08-10",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rapid7",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:30.479Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
+        "https://data.sec.gov/submissions/CIK0001560327.json"
+      ],
+      "value": "$209,691,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rapid7",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:30.479Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
+        "https://data.sec.gov/submissions/CIK0001560327.json"
+      ],
+      "value": "$210,253,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rapid7",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:30.479Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
+        "https://data.sec.gov/submissions/CIK0001560327.json"
+      ],
+      "value": "-0.3%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rapid7",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:30.479Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
+        "https://data.sec.gov/submissions/CIK0001560327.json"
+      ],
+      "value": "Quarter ended 2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rapid7",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:30.479Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
+        "https://data.sec.gov/submissions/CIK0001560327.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rapid7",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.294Z",
+      "checkedAt": "2026-10-21T04:45:30.480Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
@@ -3249,6 +3231,17 @@
           "evidenceDates": [
             "2026-08-31"
           ]
+        },
+        {
+          "id": "EV-rapid7-6",
+          "date": "2025-11-04",
+          "type": "exec-change",
+          "accessions": [
+            "0001560327-25-000059"
+          ],
+          "evidenceDates": [
+            "2025-11-04"
+          ]
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -3258,19 +3251,12 @@
       "supplierId": "rapid7",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.295Z",
+      "checkedAt": "2026-10-21T04:45:30.481Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001560327.json",
         "https://data.sec.gov/submissions/CIK0001560327.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 212404000,
-          "filedDate": "2026-11-04",
-          "accessionNumber": "0001560327-26-000050",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 210883000,
@@ -3295,8 +3281,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 217960000,
-          "filedDate": "2026-11-04",
-          "accessionNumber": "0001560327-26-000050",
+          "filedDate": "2025-11-05",
+          "accessionNumber": "0001560327-25-000062",
           "derived": false
         },
         {
@@ -3319,6 +3305,13 @@
           "filedDate": "2026-02-19",
           "accessionNumber": "0001560327-26-000008",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 214654000,
+          "filedDate": "2025-11-05",
+          "accessionNumber": "0001560327-25-000062",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -3328,7 +3321,7 @@
       "supplierId": "rubrik",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
+      "checkedAt": "2026-10-21T04:45:31.017Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3341,7 +3334,7 @@
       "supplierId": "rubrik",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
+      "checkedAt": "2026-10-21T04:45:31.017Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3354,7 +3347,7 @@
       "supplierId": "rubrik",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
+      "checkedAt": "2026-10-21T04:45:31.017Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3367,85 +3360,7 @@
       "supplierId": "rubrik",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
-        "https://data.sec.gov/submissions/CIK0001943896.json"
-      ],
-      "value": "$461,514,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rubrik",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
-        "https://data.sec.gov/submissions/CIK0001943896.json"
-      ],
-      "value": "$350,166,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rubrik",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
-        "https://data.sec.gov/submissions/CIK0001943896.json"
-      ],
-      "value": "+31.8%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rubrik",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
-        "https://data.sec.gov/submissions/CIK0001943896.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rubrik",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
-        "https://data.sec.gov/submissions/CIK0001943896.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rubrik",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.802Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
-        "https://data.sec.gov/submissions/CIK0001943896.json"
-      ],
-      "value": "2026-12-02",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "rubrik",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.803Z",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3456,9 +3371,9 @@
     },
     {
       "supplierId": "rubrik",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.803Z",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3469,9 +3384,9 @@
     },
     {
       "supplierId": "rubrik",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.803Z",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3482,9 +3397,9 @@
     },
     {
       "supplierId": "rubrik",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.803Z",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3495,9 +3410,9 @@
     },
     {
       "supplierId": "rubrik",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.803Z",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3508,9 +3423,87 @@
     },
     {
       "supplierId": "rubrik",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
+        "https://data.sec.gov/submissions/CIK0001943896.json"
+      ],
+      "value": "2026-09-01",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rubrik",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
+        "https://data.sec.gov/submissions/CIK0001943896.json"
+      ],
+      "value": "$387,068,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rubrik",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
+        "https://data.sec.gov/submissions/CIK0001943896.json"
+      ],
+      "value": "$278,481,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rubrik",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
+        "https://data.sec.gov/submissions/CIK0001943896.json"
+      ],
+      "value": "+39.0%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rubrik",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
+        "https://data.sec.gov/submissions/CIK0001943896.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rubrik",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.018Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
+        "https://data.sec.gov/submissions/CIK0001943896.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "rubrik",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.803Z",
+      "checkedAt": "2026-10-21T04:45:31.019Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
@@ -3557,19 +3550,12 @@
       "supplierId": "rubrik",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:04:59.803Z",
+      "checkedAt": "2026-10-21T04:45:31.019Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
         "https://data.sec.gov/submissions/CIK0001943896.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 461514000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001943896-26-000068",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 427260000,
@@ -3594,8 +3580,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 350166000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001943896-26-000068",
+          "filedDate": "2025-12-08",
+          "accessionNumber": "0001943896-25-000054",
           "derived": false
         },
         {
@@ -3618,6 +3604,13 @@
           "filedDate": "2026-03-19",
           "accessionNumber": "0001943896-26-000013",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-10-31",
+          "value": 236178000,
+          "filedDate": "2025-12-08",
+          "accessionNumber": "0001943896-25-000054",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -3627,7 +3620,7 @@
       "supplierId": "s1",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.313Z",
+      "checkedAt": "2026-10-21T04:45:31.559Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3640,7 +3633,7 @@
       "supplierId": "s1",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.313Z",
+      "checkedAt": "2026-10-21T04:45:31.559Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3653,7 +3646,7 @@
       "supplierId": "s1",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.313Z",
+      "checkedAt": "2026-10-21T04:45:31.559Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3666,85 +3659,7 @@
       "supplierId": "s1",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.314Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
-        "https://data.sec.gov/submissions/CIK0001583708.json"
-      ],
-      "value": "$314,676,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "s1",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.314Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
-        "https://data.sec.gov/submissions/CIK0001583708.json"
-      ],
-      "value": "$258,913,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "s1",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.314Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
-        "https://data.sec.gov/submissions/CIK0001583708.json"
-      ],
-      "value": "+21.5%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "s1",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.314Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
-        "https://data.sec.gov/submissions/CIK0001583708.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "s1",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.314Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
-        "https://data.sec.gov/submissions/CIK0001583708.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "s1",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.314Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
-        "https://data.sec.gov/submissions/CIK0001583708.json"
-      ],
-      "value": "2026-12-04",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "s1",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.316Z",
+      "checkedAt": "2026-10-21T04:45:31.560Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3755,9 +3670,9 @@
     },
     {
       "supplierId": "s1",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.316Z",
+      "checkedAt": "2026-10-21T04:45:31.560Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3768,9 +3683,9 @@
     },
     {
       "supplierId": "s1",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.316Z",
+      "checkedAt": "2026-10-21T04:45:31.560Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3781,9 +3696,9 @@
     },
     {
       "supplierId": "s1",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.316Z",
+      "checkedAt": "2026-10-21T04:45:31.560Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3794,9 +3709,9 @@
     },
     {
       "supplierId": "s1",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.316Z",
+      "checkedAt": "2026-10-21T04:45:31.560Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3807,9 +3722,87 @@
     },
     {
       "supplierId": "s1",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.560Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
+        "https://data.sec.gov/submissions/CIK0001583708.json"
+      ],
+      "value": "2026-08-28",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "s1",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.562Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
+        "https://data.sec.gov/submissions/CIK0001583708.json"
+      ],
+      "value": "$276,657,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "s1",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.562Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
+        "https://data.sec.gov/submissions/CIK0001583708.json"
+      ],
+      "value": "$229,029,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "s1",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.562Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
+        "https://data.sec.gov/submissions/CIK0001583708.json"
+      ],
+      "value": "+20.8%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "s1",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.562Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
+        "https://data.sec.gov/submissions/CIK0001583708.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "s1",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:31.562Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
+        "https://data.sec.gov/submissions/CIK0001583708.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "s1",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.316Z",
+      "checkedAt": "2026-10-21T04:45:31.562Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
@@ -3827,28 +3820,6 @@
           ]
         },
         {
-          "id": "EV-filing-s1-0001104659-26-126231",
-          "date": "2026-11-12",
-          "type": "debt",
-          "accessions": [
-            "0001104659-26-126231"
-          ],
-          "evidenceDates": [
-            "2026-11-12"
-          ]
-        },
-        {
-          "id": "EV-filing-s1-0001104659-26-139128",
-          "date": "2026-12-18",
-          "type": "exec-change",
-          "accessions": [
-            "0001104659-26-139128"
-          ],
-          "evidenceDates": [
-            "2026-12-18"
-          ]
-        },
-        {
           "id": "EV-filing-s1-0001583708-26-000025",
           "date": "2026-03-25",
           "type": "exec-change",
@@ -3857,17 +3828,6 @@
           ],
           "evidenceDates": [
             "2026-03-25"
-          ]
-        },
-        {
-          "id": "EV-filing-s1-0001583708-26-000067",
-          "date": "2026-12-08",
-          "type": "exec-change",
-          "accessions": [
-            "0001583708-26-000067"
-          ],
-          "evidenceDates": [
-            "2026-12-08"
           ]
         },
         {
@@ -3893,6 +3853,17 @@
           ]
         },
         {
+          "id": "EV-s1-3",
+          "date": "2025-12-04",
+          "type": "exec-change",
+          "accessions": [
+            "0001583708-25-000157"
+          ],
+          "evidenceDates": [
+            "2025-12-04"
+          ]
+        },
+        {
           "id": "EV-s1-4",
           "date": "2026-03-05",
           "type": "exec-change",
@@ -3911,19 +3882,12 @@
       "supplierId": "s1",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.317Z",
+      "checkedAt": "2026-10-21T04:45:31.563Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001583708.json",
         "https://data.sec.gov/submissions/CIK0001583708.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 314676000,
-          "filedDate": "2026-12-04",
-          "accessionNumber": "0001583708-26-000064",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 291981000,
@@ -3948,8 +3912,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 258913000,
-          "filedDate": "2026-12-04",
-          "accessionNumber": "0001583708-26-000064",
+          "filedDate": "2025-12-04",
+          "accessionNumber": "0001583708-25-000159",
           "derived": false
         },
         {
@@ -3972,6 +3936,13 @@
           "filedDate": "2026-03-19",
           "accessionNumber": "0001583708-26-000020",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-10-31",
+          "value": 210648000,
+          "filedDate": "2025-12-04",
+          "accessionNumber": "0001583708-25-000159",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -3981,7 +3952,7 @@
       "supplierId": "sailpoint",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -3994,7 +3965,7 @@
       "supplierId": "sailpoint",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4007,7 +3978,7 @@
       "supplierId": "sailpoint",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4020,85 +3991,7 @@
       "supplierId": "sailpoint",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
-        "https://data.sec.gov/submissions/CIK0002030781.json"
-      ],
-      "value": "$328,554,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "sailpoint",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
-        "https://data.sec.gov/submissions/CIK0002030781.json"
-      ],
-      "value": "$281,942,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "sailpoint",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
-        "https://data.sec.gov/submissions/CIK0002030781.json"
-      ],
-      "value": "+16.5%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "sailpoint",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
-        "https://data.sec.gov/submissions/CIK0002030781.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "sailpoint",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
-        "https://data.sec.gov/submissions/CIK0002030781.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "sailpoint",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
-        "https://data.sec.gov/submissions/CIK0002030781.json"
-      ],
-      "value": "2026-12-09",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "sailpoint",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4109,9 +4002,9 @@
     },
     {
       "supplierId": "sailpoint",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4122,9 +4015,9 @@
     },
     {
       "supplierId": "sailpoint",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4135,9 +4028,9 @@
     },
     {
       "supplierId": "sailpoint",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4148,9 +4041,9 @@
     },
     {
       "supplierId": "sailpoint",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4161,9 +4054,87 @@
     },
     {
       "supplierId": "sailpoint",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.098Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
+        "https://data.sec.gov/submissions/CIK0002030781.json"
+      ],
+      "value": "2026-09-10",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "sailpoint",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.099Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
+        "https://data.sec.gov/submissions/CIK0002030781.json"
+      ],
+      "value": "$280,142,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "sailpoint",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.099Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
+        "https://data.sec.gov/submissions/CIK0002030781.json"
+      ],
+      "value": "$230,468,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "sailpoint",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.099Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
+        "https://data.sec.gov/submissions/CIK0002030781.json"
+      ],
+      "value": "+21.6%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "sailpoint",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.099Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
+        "https://data.sec.gov/submissions/CIK0002030781.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "sailpoint",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.099Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
+        "https://data.sec.gov/submissions/CIK0002030781.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "sailpoint",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.823Z",
+      "checkedAt": "2026-10-21T04:45:32.099Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
@@ -4210,19 +4181,12 @@
       "supplierId": "sailpoint",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:00.824Z",
+      "checkedAt": "2026-10-21T04:45:32.099Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0002030781.json",
         "https://data.sec.gov/submissions/CIK0002030781.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 328554000,
-          "filedDate": "2026-12-09",
-          "accessionNumber": "0002030781-26-000023",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 308813000,
@@ -4247,8 +4211,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 281942000,
-          "filedDate": "2026-12-09",
-          "accessionNumber": "0002030781-26-000023",
+          "filedDate": "2025-12-10",
+          "accessionNumber": "0002030781-25-000051",
           "derived": false
         },
         {
@@ -4271,6 +4235,13 @@
           "filedDate": "2026-03-19",
           "accessionNumber": "0002030781-26-000003",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-10-31",
+          "value": 235259000,
+          "filedDate": "2025-12-10",
+          "accessionNumber": "0002030781-25-000051",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -4280,7 +4251,7 @@
       "supplierId": "tenable",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.338Z",
+      "checkedAt": "2026-10-21T04:45:32.635Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4293,7 +4264,7 @@
       "supplierId": "tenable",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.338Z",
+      "checkedAt": "2026-10-21T04:45:32.635Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4306,7 +4277,7 @@
       "supplierId": "tenable",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.338Z",
+      "checkedAt": "2026-10-21T04:45:32.635Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4319,85 +4290,7 @@
       "supplierId": "tenable",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.339Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
-        "https://data.sec.gov/submissions/CIK0001660280.json"
-      ],
-      "value": "$276,387,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "tenable",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.339Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
-        "https://data.sec.gov/submissions/CIK0001660280.json"
-      ],
-      "value": "$252,440,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "tenable",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.339Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
-        "https://data.sec.gov/submissions/CIK0001660280.json"
-      ],
-      "value": "+9.5%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "tenable",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.339Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
-        "https://data.sec.gov/submissions/CIK0001660280.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "tenable",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.339Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
-        "https://data.sec.gov/submissions/CIK0001660280.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "tenable",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.339Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
-        "https://data.sec.gov/submissions/CIK0001660280.json"
-      ],
-      "value": "2026-11-03",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "tenable",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.343Z",
+      "checkedAt": "2026-10-21T04:45:32.636Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4408,9 +4301,9 @@
     },
     {
       "supplierId": "tenable",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.343Z",
+      "checkedAt": "2026-10-21T04:45:32.636Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4421,9 +4314,9 @@
     },
     {
       "supplierId": "tenable",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.343Z",
+      "checkedAt": "2026-10-21T04:45:32.636Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4434,9 +4327,9 @@
     },
     {
       "supplierId": "tenable",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.343Z",
+      "checkedAt": "2026-10-21T04:45:32.636Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4447,9 +4340,9 @@
     },
     {
       "supplierId": "tenable",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.343Z",
+      "checkedAt": "2026-10-21T04:45:32.636Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4460,9 +4353,87 @@
     },
     {
       "supplierId": "tenable",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.636Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
+        "https://data.sec.gov/submissions/CIK0001660280.json"
+      ],
+      "value": "2026-08-04",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "tenable",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.640Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
+        "https://data.sec.gov/submissions/CIK0001660280.json"
+      ],
+      "value": "$262,058,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "tenable",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.640Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
+        "https://data.sec.gov/submissions/CIK0001660280.json"
+      ],
+      "value": "$239,137,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "tenable",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.640Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
+        "https://data.sec.gov/submissions/CIK0001660280.json"
+      ],
+      "value": "+9.6%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "tenable",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.640Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
+        "https://data.sec.gov/submissions/CIK0001660280.json"
+      ],
+      "value": "Quarter ended 2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "tenable",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:32.640Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
+        "https://data.sec.gov/submissions/CIK0001660280.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "tenable",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.344Z",
+      "checkedAt": "2026-10-21T04:45:32.641Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
@@ -4520,19 +4491,12 @@
       "supplierId": "tenable",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.345Z",
+      "checkedAt": "2026-10-21T04:45:32.642Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660280.json",
         "https://data.sec.gov/submissions/CIK0001660280.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 276387000,
-          "filedDate": "2026-11-03",
-          "accessionNumber": "0001660280-26-000054",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 268508000,
@@ -4557,8 +4521,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 252440000,
-          "filedDate": "2026-11-03",
-          "accessionNumber": "0001660280-26-000054",
+          "filedDate": "2025-11-04",
+          "accessionNumber": "0001660280-25-000128",
           "derived": false
         },
         {
@@ -4581,6 +4545,13 @@
           "filedDate": "2026-02-27",
           "accessionNumber": "0001660280-26-000005",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 227088000,
+          "filedDate": "2025-11-04",
+          "accessionNumber": "0001660280-25-000128",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -4590,7 +4561,7 @@
       "supplierId": "varonis",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.861Z",
+      "checkedAt": "2026-10-21T04:45:33.193Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4603,7 +4574,7 @@
       "supplierId": "varonis",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.861Z",
+      "checkedAt": "2026-10-21T04:45:33.193Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4616,7 +4587,7 @@
       "supplierId": "varonis",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.861Z",
+      "checkedAt": "2026-10-21T04:45:33.193Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4629,85 +4600,7 @@
       "supplierId": "varonis",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.862Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
-        "https://data.sec.gov/submissions/CIK0001361113.json"
-      ],
-      "value": "$189,461,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "varonis",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.862Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
-        "https://data.sec.gov/submissions/CIK0001361113.json"
-      ],
-      "value": "$161,577,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "varonis",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.862Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
-        "https://data.sec.gov/submissions/CIK0001361113.json"
-      ],
-      "value": "+17.3%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "varonis",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.862Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
-        "https://data.sec.gov/submissions/CIK0001361113.json"
-      ],
-      "value": "Quarter ended 2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "varonis",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.862Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
-        "https://data.sec.gov/submissions/CIK0001361113.json"
-      ],
-      "value": "2026-09-30",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "varonis",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.862Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
-        "https://data.sec.gov/submissions/CIK0001361113.json"
-      ],
-      "value": "2026-11-04",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "varonis",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.866Z",
+      "checkedAt": "2026-10-21T04:45:33.194Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4718,9 +4611,9 @@
     },
     {
       "supplierId": "varonis",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.866Z",
+      "checkedAt": "2026-10-21T04:45:33.194Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4731,9 +4624,9 @@
     },
     {
       "supplierId": "varonis",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.866Z",
+      "checkedAt": "2026-10-21T04:45:33.194Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4744,9 +4637,9 @@
     },
     {
       "supplierId": "varonis",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.866Z",
+      "checkedAt": "2026-10-21T04:45:33.194Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4757,9 +4650,9 @@
     },
     {
       "supplierId": "varonis",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.866Z",
+      "checkedAt": "2026-10-21T04:45:33.194Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4770,9 +4663,87 @@
     },
     {
       "supplierId": "varonis",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.194Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
+        "https://data.sec.gov/submissions/CIK0001361113.json"
+      ],
+      "value": "2026-07-29",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "varonis",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.197Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
+        "https://data.sec.gov/submissions/CIK0001361113.json"
+      ],
+      "value": "$173,126,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "varonis",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.197Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
+        "https://data.sec.gov/submissions/CIK0001361113.json"
+      ],
+      "value": "$136,423,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "varonis",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.197Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
+        "https://data.sec.gov/submissions/CIK0001361113.json"
+      ],
+      "value": "+26.9%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "varonis",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.197Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
+        "https://data.sec.gov/submissions/CIK0001361113.json"
+      ],
+      "value": "Quarter ended 2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "varonis",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.197Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
+        "https://data.sec.gov/submissions/CIK0001361113.json"
+      ],
+      "value": "2026-03-31",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "varonis",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.866Z",
+      "checkedAt": "2026-10-21T04:45:33.198Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
@@ -4801,28 +4772,6 @@
           ]
         },
         {
-          "id": "EV-filing-varonis-0001213900-26-116540",
-          "date": "2026-11-06",
-          "type": "acquisition",
-          "accessions": [
-            "0001213900-26-116540"
-          ],
-          "evidenceDates": [
-            "2026-11-06"
-          ]
-        },
-        {
-          "id": "EV-filing-varonis-0001213900-26-120640",
-          "date": "2026-11-16",
-          "type": "acquisition",
-          "accessions": [
-            "0001213900-26-120640"
-          ],
-          "evidenceDates": [
-            "2026-11-16"
-          ]
-        },
-        {
           "id": "EV-varonis-1",
           "date": "2026-07-28",
           "type": "results",
@@ -4831,6 +4780,28 @@
           ],
           "evidenceDates": [
             "2026-07-28"
+          ]
+        },
+        {
+          "id": "EV-varonis-2",
+          "date": "2025-10-28",
+          "type": "layoff",
+          "accessions": [
+            "0001171843-25-006721"
+          ],
+          "evidenceDates": [
+            "2025-10-28"
+          ]
+        },
+        {
+          "id": "EV-varonis-3",
+          "date": "2025-10-28",
+          "type": "restructuring",
+          "accessions": [
+            "0001171843-25-006721"
+          ],
+          "evidenceDates": [
+            "2025-10-28"
           ]
         }
       ],
@@ -4841,19 +4812,12 @@
       "supplierId": "varonis",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:01.867Z",
+      "checkedAt": "2026-10-21T04:45:33.199Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001361113.json",
         "https://data.sec.gov/submissions/CIK0001361113.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-09-30",
-          "value": 189461000,
-          "filedDate": "2026-11-04",
-          "accessionNumber": "0001628280-26-070185",
-          "derived": false
-        },
         {
           "periodEnd": "2026-06-30",
           "value": 180023000,
@@ -4878,8 +4842,8 @@
         {
           "periodEnd": "2025-09-30",
           "value": 161577000,
-          "filedDate": "2026-11-04",
-          "accessionNumber": "0001628280-26-070185",
+          "filedDate": "2025-10-29",
+          "accessionNumber": "0001628280-25-047145",
           "derived": false
         },
         {
@@ -4902,6 +4866,13 @@
           "filedDate": "2026-02-04",
           "accessionNumber": "0001628280-26-005450",
           "derived": true
+        },
+        {
+          "periodEnd": "2024-09-30",
+          "value": 148068000,
+          "filedDate": "2025-10-29",
+          "accessionNumber": "0001628280-25-047145",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -4911,7 +4882,7 @@
       "supplierId": "zscaler",
       "field": "identity.name",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.383Z",
+      "checkedAt": "2026-10-21T04:45:33.739Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -4924,7 +4895,7 @@
       "supplierId": "zscaler",
       "field": "identity.ticker",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.383Z",
+      "checkedAt": "2026-10-21T04:45:33.739Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -4937,7 +4908,7 @@
       "supplierId": "zscaler",
       "field": "identity.kind",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.383Z",
+      "checkedAt": "2026-10-21T04:45:33.739Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -4950,85 +4921,7 @@
       "supplierId": "zscaler",
       "field": "revenue.latest.value",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.384Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
-        "https://data.sec.gov/submissions/CIK0001713683.json"
-      ],
-      "value": "$949,326,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "zscaler",
-      "field": "revenue.latest.priorYearValue",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.384Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
-        "https://data.sec.gov/submissions/CIK0001713683.json"
-      ],
-      "value": "$788,112,000",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "zscaler",
-      "field": "revenue.latest.yoyGrowth",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.384Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
-        "https://data.sec.gov/submissions/CIK0001713683.json"
-      ],
-      "value": "+20.5%",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "zscaler",
-      "field": "revenue.latest.period",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.384Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
-        "https://data.sec.gov/submissions/CIK0001713683.json"
-      ],
-      "value": "Quarter ended 2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "zscaler",
-      "field": "revenue.latest.periodEnd",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.384Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
-        "https://data.sec.gov/submissions/CIK0001713683.json"
-      ],
-      "value": "2026-10-31",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "zscaler",
-      "field": "revenue.latest.releaseDate",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.384Z",
-      "sourceUrls": [
-        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
-        "https://data.sec.gov/submissions/CIK0001713683.json"
-      ],
-      "value": "2026-12-02",
-      "reason": "Re-derived from primary SEC data.",
-      "retained": false
-    },
-    {
-      "supplierId": "zscaler",
-      "field": "revenue.prior.value",
-      "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.389Z",
+      "checkedAt": "2026-10-21T04:45:33.740Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -5039,9 +4932,9 @@
     },
     {
       "supplierId": "zscaler",
-      "field": "revenue.prior.priorYearValue",
+      "field": "revenue.latest.priorYearValue",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.389Z",
+      "checkedAt": "2026-10-21T04:45:33.740Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -5052,9 +4945,9 @@
     },
     {
       "supplierId": "zscaler",
-      "field": "revenue.prior.yoyGrowth",
+      "field": "revenue.latest.yoyGrowth",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.389Z",
+      "checkedAt": "2026-10-21T04:45:33.740Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -5065,9 +4958,9 @@
     },
     {
       "supplierId": "zscaler",
-      "field": "revenue.prior.period",
+      "field": "revenue.latest.period",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.389Z",
+      "checkedAt": "2026-10-21T04:45:33.740Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -5078,9 +4971,9 @@
     },
     {
       "supplierId": "zscaler",
-      "field": "revenue.prior.periodEnd",
+      "field": "revenue.latest.periodEnd",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.389Z",
+      "checkedAt": "2026-10-21T04:45:33.740Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
@@ -5091,25 +4984,92 @@
     },
     {
       "supplierId": "zscaler",
+      "field": "revenue.latest.releaseDate",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.740Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
+        "https://data.sec.gov/submissions/CIK0001713683.json"
+      ],
+      "value": "2026-09-03",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "zscaler",
+      "field": "revenue.prior.value",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.746Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
+        "https://data.sec.gov/submissions/CIK0001713683.json"
+      ],
+      "value": "$850,475,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "zscaler",
+      "field": "revenue.prior.priorYearValue",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.746Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
+        "https://data.sec.gov/submissions/CIK0001713683.json"
+      ],
+      "value": "$678,034,000",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "zscaler",
+      "field": "revenue.prior.yoyGrowth",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.746Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
+        "https://data.sec.gov/submissions/CIK0001713683.json"
+      ],
+      "value": "+25.4%",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "zscaler",
+      "field": "revenue.prior.period",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.746Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
+        "https://data.sec.gov/submissions/CIK0001713683.json"
+      ],
+      "value": "Quarter ended 2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "zscaler",
+      "field": "revenue.prior.periodEnd",
+      "status": "checked-no-change",
+      "checkedAt": "2026-10-21T04:45:33.746Z",
+      "sourceUrls": [
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
+        "https://data.sec.gov/submissions/CIK0001713683.json"
+      ],
+      "value": "2026-04-30",
+      "reason": "Re-derived from primary SEC data.",
+      "retained": false
+    },
+    {
+      "supplierId": "zscaler",
       "field": "secEvents",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.389Z",
+      "checkedAt": "2026-10-21T04:45:33.747Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
       ],
       "value": [
-        {
-          "id": "EV-filing-zscaler-0001193125-26-471211",
-          "date": "2026-11-23",
-          "type": "acquisition",
-          "accessions": [
-            "0001193125-26-471211"
-          ],
-          "evidenceDates": [
-            "2026-11-23"
-          ]
-        },
         {
           "id": "EV-filing-zscaler-0001713683-26-000082",
           "date": "2026-04-16",
@@ -5149,6 +5109,17 @@
           "type": "results",
           "accessions": [
             "0001713683-26-000156"
+          ],
+          "evidenceDates": [
+            "2026-09-03"
+          ]
+        },
+        {
+          "id": "EV-zscaler-4",
+          "date": "2025-10-31",
+          "type": "acquisition",
+          "accessions": [
+            "0001713683-26-000157"
           ],
           "evidenceDates": [
             "2026-09-03"
@@ -5195,19 +5166,12 @@
       "supplierId": "zscaler",
       "field": "revenue.history",
       "status": "checked-no-change",
-      "checkedAt": "2026-12-25T23:05:02.390Z",
+      "checkedAt": "2026-10-21T04:45:33.748Z",
       "sourceUrls": [
         "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
         "https://data.sec.gov/submissions/CIK0001713683.json"
       ],
       "value": [
-        {
-          "periodEnd": "2026-10-31",
-          "value": 949326000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001713683-26-000257",
-          "derived": false
-        },
         {
           "periodEnd": "2026-07-31",
           "value": 898185000,
@@ -5232,8 +5196,8 @@
         {
           "periodEnd": "2025-10-31",
           "value": 788112000,
-          "filedDate": "2026-12-02",
-          "accessionNumber": "0001713683-26-000257",
+          "filedDate": "2025-11-25",
+          "accessionNumber": "0001713683-25-000205",
           "derived": false
         },
         {
@@ -5256,6 +5220,13 @@
           "filedDate": "2026-02-26",
           "accessionNumber": "0001713683-26-000048",
           "derived": false
+        },
+        {
+          "periodEnd": "2024-10-31",
+          "value": 627955000,
+          "filedDate": "2025-11-25",
+          "accessionNumber": "0001713683-25-000205",
+          "derived": false
         }
       ],
       "reason": "Re-derived from primary SEC data.",
@@ -5263,8 +5234,8 @@
     }
   ],
   "summary": {
-    "updated": 0,
-    "checked-no-change": 256,
+    "updated": 1,
+    "checked-no-change": 255,
     "failed": 0
   }
 }

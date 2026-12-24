@@ -134,6 +134,15 @@ def validate_contract(contract):
                     source['url'] == ('https://www.barracuda.com/content/barracuda-corp/us/en/company/news/'
                                       'jcr:content/root/container/container/news_room.news_room.json') and
                     source['maxPages'] == 1, 'Barracuda newsroom mode requires its exact source and data endpoint')
+        if source.get('htmlCompleteness') == 'orca-wp-press-json-v1':
+            require(source['kind'] == 'html_index' and source['id'] == 'orca:official:3' and
+                    source['supplierId'] == 'orca' and source['family'] == 'official_announcements' and
+                    source['allowedHosts'] == ['orca.security'] and
+                    source['scopePrefixes'] == ['/resources/press-releases/'] and
+                    source['url'] == ('https://orca.security/wp-json/wp/v2/press-releases'
+                                      '?per_page=100&_fields=date,link,title') and
+                    type(source['maxPages']) is int and 1 <= source['maxPages'] <= 5,
+                    'Orca press listing mode requires its exact source and data endpoint')
         if source.get('htmlCompleteness') == 'prnewswire-issuer-calendar-window-v1':
             from prnewswire_press_list import LIVE_SOURCES, index_url
             require(source['kind'] == 'html_index' and source['id'] in LIVE_SOURCES and

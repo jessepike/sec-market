@@ -25,6 +25,8 @@ DELINEA_HTML_MODE_V3 = 'delinea-news-pagination-v3'
 DELINEA_HTML_MODE_V4 = 'delinea-news-pagination-v4'
 DELINEA_HTML_MODE_V5 = 'delinea-news-pagination-v5'
 BARRACUDA_JSON_MODE = 'barracuda-newsroom-json-v1'
+ORCA_WP_JSON_MODE = 'orca-wp-press-json-v1'
+ORCA_WP_PRESS_JSON = 'https://orca.security/wp-json/wp/v2/press-releases?per_page=100&_fields=date,link,title'
 PRNEWSWIRE_ISSUER_MODE = 'prnewswire-issuer-calendar-window-v1'
 # D-158: an RSS or Atom source registered with this mode records each item's own publish date as its
 # index signature (`itemModified`), as a sitemap's lastmod is. A source without it reads exactly as
@@ -1143,6 +1145,60 @@ def discover_barracuda_newsroom(source, request):
                 'observations': observations, 'reason': 'BARRACUDA_NEWSROOM_INCOMPLETE:' + str(error)[:160]}
 
 
+def parse_orca_wp_press(body):
+    """One page of Orca's WordPress press-release listing (D-171): its sitemaps and newsroom
+    page redirect to themselves, but the site's own REST listing answers with each release's date."""
+    rows = json.loads(decoded_discovery_body(body).decode('utf8'))
+    require(type(rows) is list and len(rows) <= 100, 'ORCA_WP_SHAPE_DIFFERS')
+    items, dates = set(), {}
+    for row in rows:
+        require(type(row) is dict and type(row.get('link')) is str and type(row.get('date')) is str,
+                'ORCA_WP_ROW_SHAPE_DIFFERS')
+        require(re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}', row['date']) is not None, 'ORCA_WP_DATE_DIFFERS')
+        parts = urlsplit(row['link'].strip())
+        path = parts.path if parts.path.endswith('/') else parts.path + '/'
+        if not (parts.scheme == 'https' and parts.netloc == 'orca.security' and not parts.query and
+                re.fullmatch(r'/resources/press-releases/[a-z0-9][a-z0-9-]{0,200}/', path) is not None):
+            continue
+        url = 'https://orca.security' + path
+        day = row['date'][:10]
+        require(dates.get(url, day) == day, 'ORCA_WP_CONFLICTING_DATES')
+        items.add(url)
+        dates[url] = day
+    return {'items': items, 'dates': dates, 'rows': len(rows)}
+
+
+def discover_orca_wp_press(source, request):
+    observations, items, dates = [], set(), {}
+    try:
+        require(source['url'] == ORCA_WP_PRESS_JSON, 'ORCA_WP_ENDPOINT_DIFFERS')
+        for number in range(1, source['maxPages'] + 1):
+            url = source['url'] + ('' if number == 1 else '&page=' + str(number))
+            observed, body = request(url)
+            observations.append(observed)
+            if observed.get('status') not in ('fetched', 'not_modified'):
+                return {'complete': False, 'items': [], 'itemDates': {}, 'itemModified': {},
+                        'observations': observations, 'reason': observed.get('errorCode', 'FETCH_FAILED')}
+            parsed = parse_orca_wp_press(body)
+            items |= parsed['items']
+            for u, day in parsed['dates'].items():
+                require(dates.get(u, day) == day, 'ORCA_WP_CONFLICTING_DATES')
+                dates[u] = day
+            if parsed['rows'] < 100:
+                break
+        else:
+            return {'complete': False, 'items': [], 'itemDates': {}, 'itemModified': {},
+                    'observations': observations, 'reason': 'ORCA_WP_PAGE_LIMIT'}
+        require(bool(items), 'ORCA_WP_NO_PRESS_RELEASES')
+        kept = sorted(u for u in items if scoped(u, source))
+        kept_dates = {u: dates[u] for u in kept}
+        return {'complete': True, 'items': kept, 'itemDates': kept_dates, 'itemModified': dict(kept_dates),
+                'observations': observations, 'reason': None}
+    except (ValueError, KeyError, TypeError, OSError, UnicodeError) as error:
+        return {'complete': False, 'items': [], 'itemDates': {}, 'itemModified': {},
+                'observations': observations, 'reason': 'ORCA_WP_INCOMPLETE:' + str(error)[:160]}
+
+
 def discover_prnewswire_issuer(source, request):
     """A company's PR Newswire issuer page, newest first, read until a release older than 30 days
     proves the daily window is complete (D-163)."""
@@ -1189,6 +1245,8 @@ def discover(source, request):
         return discover_q4_press_list(source, request)
     if source.get('htmlCompleteness') == BARRACUDA_JSON_MODE:
         return discover_barracuda_newsroom(source, request)
+    if source.get('htmlCompleteness') == ORCA_WP_JSON_MODE:
+        return discover_orca_wp_press(source, request)
     if source.get('htmlCompleteness') == PRNEWSWIRE_ISSUER_MODE:
         return discover_prnewswire_issuer(source, request)
     if source["kind"] == "sec_index" or source["kind"] == "sec_documents" and 'regulatoryIssuer' in source:
