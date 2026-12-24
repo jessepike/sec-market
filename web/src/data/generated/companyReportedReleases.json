@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:24:46.504Z",
+  "generatedAt": "2026-12-24T08:11:33.401Z",
   "suppliers": [
     {
       "id": "trend-micro",
@@ -141,11 +141,18 @@
       "excerpt": "62 daily rates from 2025-10-01 (147.16) to 2025-12-31 (156.80); 4 days have no rate. Average 154.072 yen per US dollar."
     }
   ],
-  "failures": [
+  "failures": [],
+  "checks": [
     {
       "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news/trend-micro-incorporated/",
+      "status": "checked"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q3-2025-302612597.html",
+      "status": "unavailable",
       "reason": "Unarchived SEC request held by release gate"
     }
-  ],
-  "checks": []
+  ]
 }
