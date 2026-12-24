@@ -12,6 +12,7 @@
   ]
   function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories,register}){
     const {items,decisions,renewals,followups,today}=portfolio
+    const priority=watch.card?.state==='red'?'':window.priorityView.focus(register,{esc,date},portfolio.quiet)
     const registerLinks=register?window.registerView.home(register,{esc,date,icon}):''
     const entries=new Map(items.map(i=>[i.id,i]))
     const owners=[...new Set(followups.map(q=>q.owner||'Unassigned'))].sort()
@@ -41,7 +42,7 @@
           ${renewals.length?`<details><summary>View decisions ${icon('next',16)}</summary>
             ${renewals.map(item=>row({item,date:item.renewal,kind:'renewals'})).join('')}</details>`:''}
         </section>
-        ${registerLinks}
+        ${priority}${registerLinks}
         <div class="port-work">
           <section class="port-recent">
             <h3>${previousThrough?'Changes since '+stamp(previousThrough):'Supplier activity'}</h3>
@@ -90,6 +91,15 @@
       const question=overdue?`What options remain for ${i.name}?`:
         i.stale?`Does the ${i.name} decision still hold?`:`Should you renew with ${i.name}?`
       const task=followups.find(t=>t.id===i.id)
+      if(priority){
+        const action=overdue?'Check options':i.stale?'Revisit decision':'Review decision'
+        return `<article class="ho-card pr-renewal" data-state="yellow">
+          <div><time class="front-deadline" datetime="${esc(i.target)}">${stamp(i.target)}</time>
+            <b>${esc(i.name)}</b> · ${label}</div>
+          <div>${task?`<a data-featured-task href="${esc(task.href)}">Follow up with ${esc(task.owner||'team')} · ${stamp(task.due)}</a>`:''}
+            <a class="ho-action" href="${esc(i.href)}">${action} →</a></div>
+        </article>`
+      }
       const terms=gap(i)
       const stake=notice?`${plural(i.notice,'day')} of notice for the ${date(i.renewal)} renewal.`:
         i.auto==='no'?'Auto-renewal is off.':'The notice period is unknown.'
@@ -122,9 +132,10 @@
       </a>`
     }
     const option=(id,text)=>`<option value="${esc(id)}">${esc(text)}</option>`
-    root.innerHTML=`<div class="port-focus"></div>
+    root.innerHTML=`${priority||'<div class="port-focus"></div>'}
       ${registerLinks}
       <h2 class="rg-work-title">Renewal work</h2>
+      ${priority?'<div class="port-focus"></div>':''}
       <div class="port-work"><section class="port-main" aria-label="Supplier work">
         <div class="port-top">
           <div role="group" class="port-tabs" aria-label="View supplier work">

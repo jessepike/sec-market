@@ -148,6 +148,8 @@
         '', 'Time to migrate · '+fit,
         'Required · '+(known(c.need)?count(c.need):'Unknown'),(m.signedExit?'Signed':'Draft')+' · '+(known(t.days)?count(t.days):'Unknown')]
       for(const k of ['exit','incident','deletion','data','support'])lines.push(k+' · '+(t[k]||'Unknown')+' '+(t[k+'Ref']||''))
+      if(!m.risks.length)lines.push('','Supplier criticality · '+(m.criticality||'Unknown'),
+        m.criticalityReason||'Reason unknown','No residual risks recorded.')
       if(m.risks.length)lines.push('','Residual risks',...risks.brief(m.risks),
         'A renewal decision does not change an acceptance or close any risk.',
         review?.riskAcknowledged&&!stale?'Open risks reviewed for this decision.':'')
@@ -264,7 +266,7 @@
 
     function draw(message=''){
       const m=model()
-      const options={items:m.risks,choices:[{...m.c,name}],mode:stage}
+      const options={items:m.risks,profile:m,choices:[{...m.c,name}],mode:stage}
       host.innerHTML=`<div class="ct"><div class="ct-feedback" role="status">${esc(message)}</div>
         ${pro?risks.area(api,options):''}${renewing?renew(m):monitor(m)}</div>`
       if(pro)risks.wire(host,api,{...options,refresh:()=>save(null,'[data-risk-list]')})

@@ -14,7 +14,8 @@ from residual_check import NORMAL, RISK_AUDIT, TITLE, accept, action, blocked
 from smoke import HTML, check_width, packet
 
 
-AUDIT = RISK_AUDIT.replace("const parts = '", "const parts = '[data-register-home],[data-register],")
+AUDIT = RISK_AUDIT.replace("const parts = '", "const parts = '[data-priority-home],#criticality-form,"
+                          "#rating-form,[data-register-home],[data-register],")
 LIST = '[data-register]'
 ROW = '[data-register-row]'
 PRIVATE = 'Restore drill 4721 confirmed full recovery.'
@@ -109,7 +110,10 @@ def browse(page, groups, items, shots):
         audit(page)
         find('.hp-brand').tap()
     audit(page, shots, 'list')
+    assert shown(page)[0] == 'rubrik'
+    find('[data-register-sort]').select_option('deadline')
     assert shown(page)[0] == 'okta'
+    find('[data-register-sort]').select_option('priority')
     owner = items['okta']['open'][0]['owner']
     find('[data-register-owner]').select_option(owner)
     expect_rows(page, [k for k, item in items.items() if any(r['owner'] == owner for r in item['open'])])

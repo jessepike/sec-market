@@ -26,9 +26,9 @@ Switching samples, replaying, reloading or exiting discards edits to sample watc
 
 Choose [Pro · 25](index.html?sample=portfolio#home) in the sample bar or Settings. The simulated date is December 22, 2026. The supplier names are public. The contracts, deadlines, tasks and decisions are fictional. **Pro · 5** still opens the smaller exercise with its own dates.
 
-Start with Okta’s December 27 notice deadline. The fictional signed agreement gives the team 30 days to export data for a move that needs 45. Choose **Follow up with Procurement** to open the December 24 task. Enter an answer and save it as answered, then return to Pulse. The next open Okta task appears in its place. **Review decision** opens the supplier’s renewal record.
+The first concern is now Rubrik’s recovery drill. Open **Why first?** to compare it with the oldest overdue action. In **Renewal work**, find Okta’s December 27 notice deadline. The fictional signed agreement gives the team 30 days to export data for a move that needs 45. Choose **Follow up with Procurement** to open the December 24 task. Enter an answer and save it as answered, then return to Pulse. The next open Okta task appears in its place. **Review decision** opens the supplier’s renewal record.
 
-Under **Renewal work**, **All** shows one entry per supplier with a renewal, decision or follow-up. The first decision gets the top spot. The other suppliers appear in order of the next date for each. Ten suppliers have work in the sample. The category counts overlap.
+Under **Renewal work**, **All** shows one entry per supplier with a renewal, decision or follow-up. The first renewal decision appears above the tabs. The other suppliers appear in order of the next date for each. Ten suppliers have work in the sample. The category counts overlap.
 
 - **Decisions** shows six open choices. The list uses notice dates where known and otherwise uses the renewal date. The chart covers the five open decisions with notice dates. Select a bar to narrow the list.
 - **Renewals** shows eight contracts due within 90 days, including those with a recorded choice. A previous decision needs another look if its evidence or terms have changed.
@@ -40,6 +40,22 @@ Recording a choice updates only the linked supplier’s review. It sends no noti
 On a [quiet day](index.html?sample=quiet#home), the same 25 suppliers have the same dates. The eight renewals within 90 days have recorded decisions, the seven follow-ups have answers and the alerts have been read. Open **View decisions** for the records. The next renewal is Fortinet on January 7. Rubrik has the next undecided notice deadline on April 1. Neither a recorded decision nor a read alert confirms that a notice was sent.
 
 Select a change to inspect its sources. A quiet watchlist says nothing about events outside the available records. Changing a saved answer can reopen a decision and bring the work list back.
+
+## Which risk comes first?
+
+[Open the Pro front door](index.html?sample=portfolio#home). This fictional team depends on Rubrik for finance recovery. A delay could interrupt payroll. The team rated the remaining risk High because only a small restore has been tested. Sam Ortiz’s full recovery drill is two days late.
+
+- **Supplier criticality** is how much your work depends on the service. A Critical supplier supports essential work with no timely substitute. Important means a workaround would be costly. Standard means switching is practical. Each watchlist can have its own assessment.
+- **Residual risk** is the likelihood and impact of a specific problem after the safeguards you have today. The team uses High for a credible major loss, Moderate for disruption it can contain and Low for limited exposure. Each risk has its own rating.
+
+The register groups risks by supplier and puts the highest residual rating first. Supplier criticality breaks a tie, followed by urgency and dates. **Unknown** keeps an open risk outside the ranking when either assessment is missing. You can still find the work through its due date. The sample uses fictional buyer judgments. These ratings describe the buyer's own operations.
+
+1. Open the [risk register](index.html?sample=portfolio#watchlists/register) and change **Top risk per supplier** to **By deadline**. Okta moves ahead of Rubrik because its restore test is eight days late. Its migration risk is Moderate. Both suppliers are Critical.
+2. Select **High** to see Rubrik and Palo Alto Networks. Rubrik’s separate Low risk disappears from this view. Choose **Reset** to restore the full register.
+3. Open [the highest rated risk](index.html?sample=portfolio#watchlists/register/priority). Change Rubrik’s criticality to Standard and explain what substitute became available. Both Rubrik risks retain their own ratings. Return to Pulse to see Palo Alto Networks take the lead. Replay restores the original sample.
+4. Open Okta and use **Edit rating** to change its migration risk to High with a reason. Return to Pulse. Okta now has the same risk rating and criticality as Rubrik, so its earlier deadline puts it first.
+
+The [quiet front door](index.html?sample=quiet#home) shows how the same risk can remain High after the team completes a drill. Completion keeps the assessment in place until someone changes it. The original acceptance and prior ratings remain in the history. A change can flag the previous renewal decision for review. Current ratings and their reasons appear in the private renewal brief and stay out of agent exports.
 
 ## Risk register
 

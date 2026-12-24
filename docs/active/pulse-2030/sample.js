@@ -49,6 +49,35 @@
       ['qualys','rapid7',304,90,60],
       ['armis','forescout',363,null,45]
     ]
+    // Fictional buyer assessments. No rating is computed from a supplier's
+    // public profile, deadline, or mitigation progress.
+    const importance={
+      okta:['Critical','Employees need this service to sign in to payroll and clinical systems.'],
+      crwd:['Critical','The incident team depends on these controls to isolate workstations.'],
+      s1:['Important','This covers our secondary endpoint fleet. Replacement takes two days.'],
+      panw:['Important','A second network path can keep our offices connected during an outage.'],
+      zscaler:['Important','Remote staff can use the backup gateway for one day.'],
+      cyera:['Important','The data inventory supports our monthly privacy review.'],
+      fortinet:['Critical','The distribution sites have no alternate network gateway.'],
+      f5:['Important','Our alternate traffic route has limited capacity.'],
+      sailpoint:['Important','Manual access reviews cover short interruptions.'],
+      rubrik:['Critical','We rely on this service to recover payroll and finance records.'],
+      cloudflare:['Critical','Our storefront depends on the public traffic route.'],
+      tenable:['Important','Our vulnerability reports support customer commitments.'],
+      rapid7:['Standard','This archive has a separate read-only copy.'],
+      netskope:['Standard','The pilot covers test accounts only.'],
+      proofpoint:['Important','Our backup mail filter supports a limited number of users.'],
+      cyberark:['Critical','Database administrators need privileged access during recovery.'],
+      splunk:['Important','Local log buffers allow a short interruption in reporting.'],
+      varonis:['Standard','We use these reports for quarterly planning.'],
+      wiz:['Important','Cloud teams can temporarily use the native inventory.'],
+      snyk:['Important','Manual checks limit the number of releases we can approve.'],
+      sophos:['Standard','The pilot devices are isolated from production.'],
+      veeam:['Important','We can rebuild these regional workloads from another copy.'],
+      akamai:['Standard','Traffic can shift to our primary delivery service.'],
+      qualys:['Standard','A second scanner covers the same assets.'],
+      armis:['Important','Technicians can verify inventory by hand for one shift.']
+    }
     const tasks={
       okta:[['Procurement',2,'Request 15 more days of migration access.'],['Legal',4,'Confirm the address for written notice.']],
       crwd:[['Security',6,'Verify that the export includes the required records.']],
@@ -72,6 +101,7 @@
     const exceptions={
       okta:[{
         title:'15 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-01-26',
+        rating:'Moderate',ratingReason:'Starting early covers the gap, but a failed restore would leave little time for another attempt.',
         acceptedBy:ciso,reason:'We can begin the export while the service is active.',
         owner:ops,plan:'Test a full restore before relying on an early export.',
         progress:'First export complete. Full restore test pending.',evidence:'Dec 8 export log · 18,420 records',
@@ -79,73 +109,87 @@
       }],
       panw:[{
         title:'Backup deletion needs confirmation',clause:'§8 Data return',signedOn:'2026-03-01',
+        rating:'High',ratingReason:mode==='quiet'?'One test tenant cannot confirm deletion for every customer backup.':
+          'Backup copies may retain customer data after the primary tenant is removed.',
         acceptedBy:privacy,reason:'Our team can verify deletion using a test tenant.',
         owner:data,plan:'Check the deletion receipt against the backup inventory.',
         progress:'Test tenant removed. Backup check pending.',evidence:'Dec 11 test deletion receipt',
         due:-5,review:12,verified:{on:after(-3),progress:'Backup inventory reconciled.',evidence:'Dec 19 privacy review · all test copies removed'}
       }],
       rubrik:[{
-        title:'Recovery time untested at full volume',clause:'§4 Recovery',signedOn:'2026-05-16',
+        title:'Finance archive recovery may exceed four hours',clause:'§4 Recovery',signedOn:'2026-05-16',
+        rating:'High',ratingReason:mode==='quiet'?'A delay would interrupt payroll. Only one full recovery has met the four-hour target.':
+          'A delay would interrupt payroll. Only a small restore has been tested.',
         acceptedBy:cio,reason:'The team can use a second recovery environment during the drill.',
         owner:resilience,plan:'Time a full recovery of the finance archive in isolation.',
         progress:'Small restore passed. Full drill pending.',evidence:'Dec 10 rehearsal log · 12 GB',
         due:-2,review:27,verified:{on:after(-1),progress:'Full drill met the four-hour target.',evidence:'Dec 21 recovery report · 3 h 42 min'}
       },{
         title:'Exit assistance requires a separate order',clause:'Schedule B',signedOn:'2026-05-16',
+        rating:'Low',ratingReason:'Our procurement team can place the order well before migration.',
         acceptedBy:ciso,reason:'We can prepare an order while the contract is active.',
         owner:legal,plan:'Confirm the order lead time with procurement.',progress:'Estimate requested.',
         evidence:'Procurement request 38',due:35,review:65
       }],
       cyera:[{
         title:'10 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-03-22',
+        rating:'Moderate',ratingReason:'Parallel exports buy time, but a mismatch could delay the final inventory.',
         acceptedBy:ciso,reason:'A parallel export can cover the first ten days.',
         owner:ops,plan:'Run a parallel export and reconcile the two inventories.',
         progress:'Inventory baseline captured.',evidence:'Dec 18 inventory log',due:18,review:30
       }],
       zscaler:[{
         title:'Service credits require a written claim',clause:'§5 Service levels',signedOn:'2026-04-17',
+        rating:'Low',ratingReason:'A missed claim would cost one month of credits without interrupting service.',
         acceptedBy:cio,reason:'IT can retain independent availability logs.',
         owner:it,plan:'Test the claim process with a sample outage record.',
         progress:'Claim template prepared.',evidence:'IT playbook · revision 2',due:15,review:40
       }],
       cloudflare:[{
         title:'Secondary contact missing from the escalation list',clause:'§3 Support',signedOn:'2026-05-23',
+        rating:'Moderate',ratingReason:'The incident desk can route calls, but handoffs may delay an overnight response.',
         acceptedBy:ciso,reason:'The incident desk can route calls while we test a backup.',
         owner:ops,plan:'Run an after-hours call with the backup contact.',
         progress:'Contact nominated.',evidence:'Operations roster · December',due:24,review:45
       }],
       tenable:[{
         title:'Annual assurance report arrives after audit',clause:'§9 Assurance',signedOn:'2026-07-06',
+        rating:'Moderate',ratingReason:'The auditor may request extra evidence even with an interim letter.',
         acceptedBy:privacy,reason:'An interim letter can cover the review period.',
         owner:legal,plan:'Collect an interim assurance letter for the audit.',
         progress:'Audit dates confirmed.',evidence:'Audit schedule · March',due:44,review:58
       }],
       rapid7:[{
         title:'Manual archive handoff',clause:'§6 Records',signedOn:'2026-08-30',
+        rating:'Low',ratingReason:'We can replay a missing batch from the archive copy.',
         acceptedBy:cio,reason:'The records team can verify each batch.',
         owner:it,plan:'Reconcile the archive against the transfer log.',
         progress:'First batch prepared.',evidence:'Archive inventory · batch 1',due:40,review:67
       }],
       netskope:[{
         title:'Regional storage needs a separate instruction',clause:'§7 Storage',signedOn:'2026-07-15',
+        rating:'Low',ratingReason:'The team can delay onboarding until the region is confirmed.',
         acceptedBy:privacy,reason:'The pilot uses sample data until the region is confirmed.',
         owner:data,plan:'Verify the selected region before onboarding real accounts.',
         progress:'Pilot accounts created.',evidence:'Pilot checklist · phase 1',due:8,review:19
       }],
       cyberark:[{
         title:'15 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-08-09',
+        rating:'Moderate',ratingReason:'The backup administrator can help, but a failed handoff could delay emergency access.',
         acceptedBy:ciso,reason:'An early handoff is possible with a second administrator.',
         owner:it,plan:'Rehearse the handoff with the backup administrator.',
         progress:'Test account ready.',evidence:'Handoff checklist · December',due:50,review:70
       }],
       splunk:[{
         title:'Retention ends before annual reconciliation',clause:'§11 Retention',signedOn:'2026-09-28',
+        rating:'Moderate',ratingReason:'A missed quarterly copy could leave gaps in the audit trail.',
         acceptedBy:privacy,reason:'We can retain a separate copy for the audit.',
         owner:data,plan:'Validate a quarterly archive against the retention schedule.',
         progress:'Retention schedule approved.',evidence:'Records policy · December',due:31,review:46
       }],
       veeam:[{
         title:'Recovery support limited to business hours',clause:'§3 Support',signedOn:'2026-07-05',
+        rating:'Moderate',ratingReason:'Overnight staff can start recovery but must wait for specialist support.',
         acceptedBy:cio,reason:'Our internal team covers the overnight shift.',
         owner:resilience,plan:'Test the recovery checklist with the night shift.',
         progress:'Walkthrough scheduled.',evidence:'January shift plan',due:21,review:56
@@ -179,10 +223,11 @@
       list.renewals[id]=after(until)
       list.contracts[id]={auto:notice===null?'no':'yes',notice,leads:[30,60,90],basis:notice===null?'renewal':'notice'}
       const risks=(exceptions[id]||[]).map(({clause,due,review,verified,...risk})=>({
-        ...risk,acceptedOn:risk.signedOn,source:'Fictional signed agreement · '+clause,
+        ...risk,acceptedOn:risk.signedOn,ratingOn:D.date,source:'Fictional signed agreement · '+clause,
         mitigationDue:after(due),reviewOn:after(review),verified:mode==='quiet'?verified:null
       }))
-      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],risks,
+      const [criticality,criticalityReason]=importance[id]
+      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],risks,criticality,criticalityReason,
         tasks:(tasks[id]||[]).map(([owner,offset,ask])=>({supplier:id,owner,due:after(offset),ask}))}
     })
   }

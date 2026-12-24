@@ -14,6 +14,53 @@
   const error='Could not save this risk. Check browser storage and try again.'
   const fields=['title','source','signedOn','acceptedBy','acceptedOn','reason','owner','plan','progress','evidence','reviewOn']
   const labels={accepted:'Accepted',closed:'Closed',due:'Review due',changed:'Review changes'}
+  const ratings=['High','Moderate','Low','Unknown']
+  const levels=['Critical','Important','Standard','Unknown']
+  // Keep buyer assessments out of the public supplier records and Free calendar.
+  // A supplier may have a different role in each private watchlist.
+  const storage=()=>window.pulseSample?.storage||window.localStorage
+  const storageKey=c=>'pulse-2030-criticality-v1:'+JSON.stringify([c.watchId||'',c.id])
+  function classification(c){
+    let history=[]
+    try{
+      const saved=JSON.parse(storage().getItem(storageKey(c)))
+      if(Array.isArray(saved))history=saved
+    }catch{/* No readable assessment. */}
+    if(!history.length&&c.watchId==='sample-portfolio'){
+      const draft=window.pulseSample?.drafts?.find(f=>f.id===c.id)
+      if(draft)history=[{criticality:draft.criticality,criticalityReason:draft.criticalityReason,on:'2025-12-15'}]
+    }
+    const entry=history.at(-1)
+    return {criticality:levels.includes(entry?.criticality)?entry.criticality:'Unknown',
+      criticalityOn:entry?.on||'',criticalityReason:entry?.criticalityReason||'',criticalityHistory:history}
+  }
+  function setCriticality(id,patch={}){
+    const choice=choices().find(c=>c.id===id)
+    if(!choice)return {error:'Open the supplier in a linked Pro watchlist.'}
+    const criticality=clean(patch.criticality),criticalityReason=clean(patch.criticalityReason)
+    if(!levels.includes(criticality))return {error:'Choose a supplier criticality.'}
+    if(criticality!=='Unknown'&&!criticalityReason)return {error:'Explain how you depend on this supplier.'}
+    const before=classification(choice)
+    if(criticality===before.criticality&&criticalityReason===before.criticalityReason)return {item:{...choice,...before}}
+    try{
+      const key=storageKey(choice)
+      const content=JSON.stringify([...before.criticalityHistory,{criticality,criticalityReason,on:today(id)}])
+      storage().setItem(key,content)
+      if(storage().getItem(key)!==content)return {error}
+    }catch{return {error}}
+    return {item:{...choice,...classification(choice)}}
+  }
+  function assess(r,patch,on){
+    const rating=clean(patch.rating??r.rating??'Unknown')
+    const ratingReason=clean(patch.ratingReason??(rating===r.rating?r.ratingReason:''))
+    if(!ratings.includes(rating))return 'Choose a residual risk rating.'
+    if(rating!=='Unknown'&&!ratingReason)return 'Explain the risk that remains after mitigation.'
+    if(rating!==r.rating||ratingReason!==r.ratingReason)r.ratingOn=rating==='Unknown'&&!ratingReason&&!r.rating?'':on
+    Object.assign(r,{rating,ratingReason})
+  }
+  const deadline=(a,b)=>a.rank-b.rank||(a.next||'9999').localeCompare(b.next||'9999')||a.name.localeCompare(b.name)
+  const priority=(a,b)=>Number(!!a.closed)-Number(!!b.closed)||Number(a.missing)-Number(b.missing)||
+    ratings.indexOf(a.rating)-ratings.indexOf(b.rating)||levels.indexOf(a.criticality)-levels.indexOf(b.criticality)||deadline(a,b)
 
   function choices(){
     const active=watch.active()
@@ -51,7 +98,15 @@
     const target=demo(id)?id:'review/'+encodeURIComponent(id)
     const link=stage=>'#diligence/pro/'+stage+'/'+target
     const {basis:_,...entry}=r
-    return {mitigationDue:'',mitigationDone:false,completedOn:'',...entry,mitigationDays,mitigationOverdue,
+    const importance=classification(c)
+    const rating=ratings.includes(r.rating)?r.rating:'Unknown'
+    const missing=rating==='Unknown'||importance.criticality==='Unknown'
+    const reviewDays=nextReview?(Date.parse(nextReview)-Date.parse(day))/86400000:null
+    const upcoming=!needsReview&&reviewDays>0&&reviewDays<=30
+    const next=mitigationOverdue?r.mitigationDue:nextReview
+    const rank=mitigationOverdue?0:needsReview?1:upcoming?2:r.closed?5:3
+    return {mitigationDue:'',mitigationDone:false,completedOn:'',ratingReason:'',ratingOn:'',...entry,
+      ...importance,rating,missing,reviewDays,upcoming,next,rank,mitigationDays,mitigationOverdue,
       name:names.get(id),renewal,noticeBy,nextReview,needsReview,status,
       label:status==='due'&&nextReview<day?'Review overdue':labels[status],state:needsReview?'yellow':'grey',
       monitorHref:link('monitor'),renewHref:link('renew'),
@@ -62,13 +117,12 @@
     const active=watch.active()
     const rows=journey.signedChoices().filter(c=>choice?same(c,choice):
       active?c.watchId===active.id&&active.ids.includes(c.id):demo(c.id))
-    return rows.flatMap(c=>c.risks.map(r=>describe(c,r,day)))
-      .sort((a,b)=>Number(b.needsReview)-Number(a.needsReview)||(a.nextReview||'9999').localeCompare(b.nextReview||'9999'))
+    return rows.flatMap(c=>c.risks.map(r=>describe(c,r,day))).sort(priority)
   }
   function log(r,action,on,note){
     const {acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,mitigationDue,mitigationDone,completedOn}=r
     r.history.push({action,on,note,acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,
-      mitigationDue,mitigationDone,completedOn})
+      mitigationDue,mitigationDone,completedOn,rating:r.rating||'Unknown',ratingReason:r.ratingReason||'',ratingOn:r.ratingOn||''})
   }
   function mitigation(r,patch,day){
     const due=clean(patch.mitigationDue??r.mitigationDue)
@@ -104,7 +158,7 @@
     if(!valid(r.reviewOn)||r.reviewOn<=r.acceptedOn)return {error:'Set a review date after acceptance.'}
     const late=tooLate(c,r.reviewOn)
     if(late)return {error:late}
-    const problem=mitigation(r,patch,day)
+    const problem=mitigation(r,patch,day)||assess(r,patch,r.acceptedOn)
     if(problem)return {error:problem}
     if(line&&c.risks?.some(item=>item.topic===line.topic&&item.final===line.final&&item.source===r.source))
       return {error:'This clause is already tracked for that signed version.'}
@@ -146,11 +200,14 @@
     const c=journey.signedChoices().find(c=>c.risks.some(r=>r.id===id))
     if(!c)return {error:'Reopen the risk from the supplier watchlist.'}
     const r=c.risks.find(r=>r.id===id)
-    const day=today(c.id),note=clean(patch.note)
-    if(r.closed? action!=='reopen':!['progress','review','close'].includes(action))
+    const day=today(c.id),note=clean(action==='rate'?patch.ratingReason:patch.note)
+    if(r.closed? action!=='reopen':!['progress','review','close','rate'].includes(action))
       return {error:'Check the current status before making this change.'}
-    if(action!=='progress'&&!note)return {error:'Record why you made this decision.'}
-    if(action==='progress'){
+    if(!['progress','rate'].includes(action)&&!note)return {error:'Record why you made this decision.'}
+    if(action==='rate'){
+      const problem=assess(r,patch,day)
+      if(problem)return {error:problem}
+    }else if(action==='progress'){
       if(patch.mitigationDone===true&&!r.mitigationDone&&r.evidence&&clean(patch.evidence??r.evidence)===r.evidence)
         return {error:'Add new evidence that the mitigation is complete. The previous reference stays in the history.'}
       for(const k of ['owner','plan','progress','evidence'])if(k in patch)r[k]=clean(patch[k])
@@ -160,7 +217,7 @@
     }else if(action==='review'){
       if(!clean(patch.acceptedBy)||!clean(patch.reason))return {error:'Record who accepted the remaining risk and why.'}
       if(!valid(patch.reviewOn)||patch.reviewOn<=day)return {error:'Choose a future review date.'}
-      const late=tooLate(c,patch.reviewOn)
+      const late=tooLate(c,patch.reviewOn)||assess(r,patch,day)
       if(late)return {error:late}
       Object.assign(r,{acceptedBy:clean(patch.acceptedBy),acceptedOn:day,reason:clean(patch.reason),
         reviewOn:patch.reviewOn,reopened:false,basis:basis(c,r)})
@@ -175,10 +232,11 @@
     log(r,action,day,note)
     return save(c,r)
   }
-  window.residual={choices,list,today,update,fromRedline,add:(c,patch={})=>create(c,patch)}
+  window.residual={choices,list,today,update,fromRedline,add:(c,patch={})=>create(c,patch),
+    classification,setCriticality,deadline,priority}
 
   window.pulseSample?.seedPortfolio?.((choice,records)=>records.map((fixture,n)=>{
-    const {verified,exit,progress,evidence,...data}=fixture
+    const {verified,exit,progress,evidence,rating,ratingReason,ratingOn,...data}=fixture
     const r={...data,id:'portfolio-'+choice.id+'-'+n,supplier:choice.id,history:[],topic:'',receipt:'',original:''}
     if(exit){
       r.topic='exit'
@@ -201,6 +259,10 @@
       mitigation(r,{mitigationDone:true},verified.on)
       log(r,'progress',verified.on,r.progress)
     }
+    // The rationale describes the evidence available on the day of this
+    // assessment. A later completion does not alter the buyer's rating.
+    Object.assign(r,{rating,ratingReason,ratingOn})
+    log(r,'rate',ratingOn,ratingReason)
     return r
   }))
 

@@ -4031,6 +4031,140 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
   [data-register-home] a:hover {box-shadow:var(--ho-lift);translate:0 -1px}
 }
 
+/* A rating describes the buyer's exposure. Status marks remain reserved for work. */
+.pr-lead,.pr-missing {
+  background:white; border:1px solid var(--ho-edge); border-radius:16px; padding:17px 22px;
+  box-shadow:var(--ho-rest); color:var(--ink); font:400 15px/1.4 var(--font); overflow-wrap:anywhere;
+}
+.pr-lead {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;position:relative}
+.pr-lead[data-attention=true] {border-left:4px solid var(--ho-review)}
+.pr-lead .pr-state {display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;padding-right:95px;font:600 14px/1.35 var(--font);grid-column:1/-1}
+.pr-state>*+* {padding-left:14px;border-left:1px solid var(--ho-edge);color:var(--hp-sub)}
+.pr-lead h2 {font:650 23px/1.25 var(--display);letter-spacing:-.025em;margin:0}
+.pr-lead p {margin:0;color:var(--hp-sub)}
+.pr-lead p b {font-weight:600;color:var(--ink)}
+.pr-lead>p,.pr-lead>h2 {grid-column:1}
+[data-priority-open],.pr-lead summary,.pr-missing a,.pr-supplier button,.pr-values button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  color:var(--hp-blue);font:600 14px/1.3 var(--font);text-decoration:none;cursor:pointer;
+}
+[data-priority-open] {grid-column:2;grid-row:2/4;align-self:end;padding:8px 15px;border-radius:11px;border:1px solid var(--ho-edge);background:white;box-shadow:var(--ho-rest)}
+[data-attention=true] [data-priority-open] {background:var(--hp-blue);color:white;border-color:var(--hp-blue)}
+.pr-lead details {grid-column:1/-1}
+.pr-lead summary {position:absolute;right:23px;top:4px;list-style:none}
+.pr-lead summary:before {content:'+';margin-right:7px;font-size:17px}
+.pr-lead details[open] summary:before {content:'−'}
+.pr-lead details[open] {border-top:1px solid var(--line);padding-top:8px}
+.pr-lead details p {font-size:14px;margin-block:5px}
+.pr-lead[data-quiet=true] {box-shadow:none;background:transparent;border:none;padding:0 5px}
+.pr-lead[data-quiet=true] h2 {font-size:19px}
+.pr-lead[data-quiet=true] summary {right:7px;top:-11px}
+.pr-lead :is(a,summary):hover,.pr-values button:hover,.pr-supplier button:hover {text-decoration:underline;text-underline-offset:3px}
+.pr-lead :focus-visible,.pr-form :focus-visible {outline:3px solid #1457ba;outline-offset:3px}
+.front-searching :is(.pr-lead,.pr-missing) {display:none}
+#portfolio .pr-renewal.ho-card {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 14px;
+  margin:0 0 14px;border:1px solid var(--line);box-shadow:none;padding:5px 16px;background:white;border-radius:13px;
+}
+.pr-renewal>div {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pr-renewal .front-deadline {display:inline;min-width:0;padding:0 12px 0 0;font:600 15px/1.4 var(--font);color:var(--amber);border-color:var(--line)}
+.pr-renewal a {display:inline-flex;align-items:center;min-height:44px;color:var(--hp-blue);font:600 14px/1.35 var(--font);text-decoration:none}
+.pr-renewal a:hover {text-decoration:underline}
+#portfolio .pr-renewal .ho-action {border:0;background:none;padding:0 0 0 11px;margin:0;box-shadow:none}
+.pr-values,.pr-supplier {display:flex;align-items:center;gap:0 15px;flex-wrap:wrap;font-size:14px;color:var(--hp-sub)}
+.pr-values b,.pr-supplier b {color:var(--ink);font-weight:620}
+.rk .pr-supplier {margin:0 10px 6px;gap:0 22px}
+.rk .pr-supplier details[open] {flex-basis:100%;margin-bottom:12px}
+.rk .pr-supplier li {padding-block:4px}
+.pr-supplier button,.pr-values button {background:transparent;padding:0;border:0;box-shadow:none}
+.rk .pr-reasons p {font-size:14px;margin:8px 0}
+.rk .pr-reasons+ .rk-progress {margin-top:2px}
+.rk .rk-gap+.pr-values {margin-top:5px}
+.pr-form {display:grid;gap:18px;margin:16px 0}
+.pr-form :is(h2,p),#risk-form .pr-help {margin:0}
+.pr-form label {font:600 15px/1.4 var(--font);min-width:0}
+.pr-form :is(select,textarea) {display:block;width:100%;min-width:0;min-height:44px;font:400 16px/1.5 var(--font);background:white;color:var(--ink);border:1px solid #b0bfd4;border-radius:10px;margin-top:6px;padding:9px 12px}
+.pr-form .pr-help,#risk-form .pr-help,.pr-form small {font:400 14px/1.5 var(--font);color:var(--hp-sub)}
+.pr-form [role=alert] {color:#b91c1c}
+.pr-form [role=alert]:empty {display:none}
+.pr-form .rk-actions {margin:0}
+.pr-form .rk-primary {background:var(--hp-blue);color:white;border-color:var(--hp-blue)}
+.rg-name small {display:block;color:var(--hp-sub);font:400 14px/1.4 var(--font);margin-top:3px}
+.pr-rating b {font-weight:500}
+.pr-rating[data-rating=High] b {font-weight:700}
+.pr-rating[data-rating=Unknown] b {color:var(--hp-sub)}
+.pr-rating small {display:none}
+[data-register-row],.rg-detail {scroll-margin-top:62px}
+.pr-order {font-size:14px;color:var(--hp-sub);margin:0 0 12px}
+.rg-tools {margin-bottom:11px}
+.rg-title {flex-wrap:nowrap}
+.rg-title .rk-button {flex-shrink:0}
+.rg-detail .rk-item:focus-visible {outline:2px solid #1457ba;outline-offset:1px}
+@media(min-width:906px) {
+  .rg-columns,[data-register-row]>summary {grid-template-columns:1.26fr 1.92fr .87fr 1fr .94fr 1.42fr 18px;gap:12px}
+  .rg-lines {grid-column:2/6;gap:12px}
+  .rg-risk {gap:12px}
+}
+@media(max-width:1100px) {
+  .rg-tools select,.rg-tools input {font-size:14px}
+  .rg-tools .rg-find {max-width:175px}
+  .rg-tools select {max-width:220px}
+  .rg-tools [role=status] {font-size:13px}
+}
+@media(max-width:905px) {
+  .rg-lines {grid-template-columns:minmax(0,1.52fr) .85fr .93fr 1fr}
+  .pr-rating small {display:block;color:var(--hp-sub);font-size:13px;margin-bottom:3px}
+  .rg-name small {display:inline-block;font-size:13px;margin-left:10px}
+  .pr-lead h2 {font-size:21px}
+  .pr-lead .pr-state {font-size:13px}
+  .rg-tools {display:grid;grid-template-columns:1fr 1fr auto}
+  .rg-tools :is(select,.rg-find) {min-width:0;max-width:100%;width:100%}
+  .rg-tools [data-register-reset] {grid-row:1;grid-column:3}
+  .rg-tools [role=status] {grid-column:1/-1;margin:0}
+}
+@media(max-width:655px) {
+  .pr-lead {padding:14px 15px 8px;gap:8px 10px;font-size:14px}
+  .pr-lead .pr-state {padding:0;gap:5px 10px}
+  .pr-state>*:first-child {width:100%}
+  .pr-state>*:nth-child(2) {padding-left:0;border-left:0}
+  .pr-lead>h2,.pr-lead>p {grid-column:1/-1}
+  .pr-lead h2 {font-size:19px}
+  .pr-lead [data-priority-open] {grid-column:1;grid-row:auto;justify-self:start;margin-bottom:5px}
+  .pr-lead details {grid-column:2;text-align:right}
+  .pr-lead summary {position:static}
+  .pr-lead details[open] {grid-column:1/-1;text-align:left}
+  .pr-lead details[open] summary {float:right;margin-left:12px}
+  #portfolio .pr-renewal.ho-card {padding:10px 12px 3px}
+  #portfolio .pr-renewal>div {gap:1px 6px;width:100%}
+  #portfolio .pr-renewal .ho-action {padding:0}
+  #portfolio .pr-renewal a {flex:1;font-size:13px;min-height:44px}
+  #portfolio .pr-renewal [data-featured-task] {flex:1.5}
+  .rg-tools {grid-template-columns:minmax(0,1fr) minmax(0,1.33fr);gap:6px}
+  .rg-nav a {font-size:13px;padding-inline:7px}
+  .pr-order {font-size:13px}
+  .rg-title p {text-wrap:balance}
+  .rg-tools [data-register-reset] {grid-row:3;grid-column:2;justify-self:end}
+  .rg-tools [role=status] {grid-row:3;grid-column:1}
+  .rg-tools [data-register-owner] {grid-column:2}
+  .rg-tools label.rg-find {grid-column:1}
+  .rg-tools :is(input,select) {padding-inline:7px;font-size:14px}
+  .rg-tools input {padding-left:30px}
+  .rg-find svg {left:8px}
+  .rg-lines {grid-template-columns:1fr 1fr}
+  .rg-subject {grid-column:1}
+  .pr-rating,.rg-subject {align-self:start}
+  .rg-name small {margin-left:7px}
+  .pr-values {margin-top:8px}
+  .pr-values:has(button) {row-gap:2px}
+  .pr-form {gap:14px}
+}
+@media(max-width:375px) {
+  .rg-tools :is(input,select) {font-size:13px}
+  .rg-tools {grid-template-columns:minmax(0,1fr) minmax(0,1.38fr)}
+  .rg-nav a {text-wrap:balance}
+  .pr-lead {padding-inline:12px}
+}
+
 </style>
 </head>
 <body>
@@ -4090,6 +4224,35 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
       ['qualys','rapid7',304,90,60],
       ['armis','forescout',363,null,45]
     ]
+    // Fictional buyer assessments. No rating is computed from a supplier's
+    // public profile, deadline, or mitigation progress.
+    const importance={
+      okta:['Critical','Employees need this service to sign in to payroll and clinical systems.'],
+      crwd:['Critical','The incident team depends on these controls to isolate workstations.'],
+      s1:['Important','This covers our secondary endpoint fleet. Replacement takes two days.'],
+      panw:['Important','A second network path can keep our offices connected during an outage.'],
+      zscaler:['Important','Remote staff can use the backup gateway for one day.'],
+      cyera:['Important','The data inventory supports our monthly privacy review.'],
+      fortinet:['Critical','The distribution sites have no alternate network gateway.'],
+      f5:['Important','Our alternate traffic route has limited capacity.'],
+      sailpoint:['Important','Manual access reviews cover short interruptions.'],
+      rubrik:['Critical','We rely on this service to recover payroll and finance records.'],
+      cloudflare:['Critical','Our storefront depends on the public traffic route.'],
+      tenable:['Important','Our vulnerability reports support customer commitments.'],
+      rapid7:['Standard','This archive has a separate read-only copy.'],
+      netskope:['Standard','The pilot covers test accounts only.'],
+      proofpoint:['Important','Our backup mail filter supports a limited number of users.'],
+      cyberark:['Critical','Database administrators need privileged access during recovery.'],
+      splunk:['Important','Local log buffers allow a short interruption in reporting.'],
+      varonis:['Standard','We use these reports for quarterly planning.'],
+      wiz:['Important','Cloud teams can temporarily use the native inventory.'],
+      snyk:['Important','Manual checks limit the number of releases we can approve.'],
+      sophos:['Standard','The pilot devices are isolated from production.'],
+      veeam:['Important','We can rebuild these regional workloads from another copy.'],
+      akamai:['Standard','Traffic can shift to our primary delivery service.'],
+      qualys:['Standard','A second scanner covers the same assets.'],
+      armis:['Important','Technicians can verify inventory by hand for one shift.']
+    }
     const tasks={
       okta:[['Procurement',2,'Request 15 more days of migration access.'],['Legal',4,'Confirm the address for written notice.']],
       crwd:[['Security',6,'Verify that the export includes the required records.']],
@@ -4113,6 +4276,7 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
     const exceptions={
       okta:[{
         title:'15 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-01-26',
+        rating:'Moderate',ratingReason:'Starting early covers the gap, but a failed restore would leave little time for another attempt.',
         acceptedBy:ciso,reason:'We can begin the export while the service is active.',
         owner:ops,plan:'Test a full restore before relying on an early export.',
         progress:'First export complete. Full restore test pending.',evidence:'Dec 8 export log · 18,420 records',
@@ -4120,73 +4284,87 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
       }],
       panw:[{
         title:'Backup deletion needs confirmation',clause:'§8 Data return',signedOn:'2026-03-01',
+        rating:'High',ratingReason:mode==='quiet'?'One test tenant cannot confirm deletion for every customer backup.':
+          'Backup copies may retain customer data after the primary tenant is removed.',
         acceptedBy:privacy,reason:'Our team can verify deletion using a test tenant.',
         owner:data,plan:'Check the deletion receipt against the backup inventory.',
         progress:'Test tenant removed. Backup check pending.',evidence:'Dec 11 test deletion receipt',
         due:-5,review:12,verified:{on:after(-3),progress:'Backup inventory reconciled.',evidence:'Dec 19 privacy review · all test copies removed'}
       }],
       rubrik:[{
-        title:'Recovery time untested at full volume',clause:'§4 Recovery',signedOn:'2026-05-16',
+        title:'Finance archive recovery may exceed four hours',clause:'§4 Recovery',signedOn:'2026-05-16',
+        rating:'High',ratingReason:mode==='quiet'?'A delay would interrupt payroll. Only one full recovery has met the four-hour target.':
+          'A delay would interrupt payroll. Only a small restore has been tested.',
         acceptedBy:cio,reason:'The team can use a second recovery environment during the drill.',
         owner:resilience,plan:'Time a full recovery of the finance archive in isolation.',
         progress:'Small restore passed. Full drill pending.',evidence:'Dec 10 rehearsal log · 12 GB',
         due:-2,review:27,verified:{on:after(-1),progress:'Full drill met the four-hour target.',evidence:'Dec 21 recovery report · 3 h 42 min'}
       },{
         title:'Exit assistance requires a separate order',clause:'Schedule B',signedOn:'2026-05-16',
+        rating:'Low',ratingReason:'Our procurement team can place the order well before migration.',
         acceptedBy:ciso,reason:'We can prepare an order while the contract is active.',
         owner:legal,plan:'Confirm the order lead time with procurement.',progress:'Estimate requested.',
         evidence:'Procurement request 38',due:35,review:65
       }],
       cyera:[{
         title:'10 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-03-22',
+        rating:'Moderate',ratingReason:'Parallel exports buy time, but a mismatch could delay the final inventory.',
         acceptedBy:ciso,reason:'A parallel export can cover the first ten days.',
         owner:ops,plan:'Run a parallel export and reconcile the two inventories.',
         progress:'Inventory baseline captured.',evidence:'Dec 18 inventory log',due:18,review:30
       }],
       zscaler:[{
         title:'Service credits require a written claim',clause:'§5 Service levels',signedOn:'2026-04-17',
+        rating:'Low',ratingReason:'A missed claim would cost one month of credits without interrupting service.',
         acceptedBy:cio,reason:'IT can retain independent availability logs.',
         owner:it,plan:'Test the claim process with a sample outage record.',
         progress:'Claim template prepared.',evidence:'IT playbook · revision 2',due:15,review:40
       }],
       cloudflare:[{
         title:'Secondary contact missing from the escalation list',clause:'§3 Support',signedOn:'2026-05-23',
+        rating:'Moderate',ratingReason:'The incident desk can route calls, but handoffs may delay an overnight response.',
         acceptedBy:ciso,reason:'The incident desk can route calls while we test a backup.',
         owner:ops,plan:'Run an after-hours call with the backup contact.',
         progress:'Contact nominated.',evidence:'Operations roster · December',due:24,review:45
       }],
       tenable:[{
         title:'Annual assurance report arrives after audit',clause:'§9 Assurance',signedOn:'2026-07-06',
+        rating:'Moderate',ratingReason:'The auditor may request extra evidence even with an interim letter.',
         acceptedBy:privacy,reason:'An interim letter can cover the review period.',
         owner:legal,plan:'Collect an interim assurance letter for the audit.',
         progress:'Audit dates confirmed.',evidence:'Audit schedule · March',due:44,review:58
       }],
       rapid7:[{
         title:'Manual archive handoff',clause:'§6 Records',signedOn:'2026-08-30',
+        rating:'Low',ratingReason:'We can replay a missing batch from the archive copy.',
         acceptedBy:cio,reason:'The records team can verify each batch.',
         owner:it,plan:'Reconcile the archive against the transfer log.',
         progress:'First batch prepared.',evidence:'Archive inventory · batch 1',due:40,review:67
       }],
       netskope:[{
         title:'Regional storage needs a separate instruction',clause:'§7 Storage',signedOn:'2026-07-15',
+        rating:'Low',ratingReason:'The team can delay onboarding until the region is confirmed.',
         acceptedBy:privacy,reason:'The pilot uses sample data until the region is confirmed.',
         owner:data,plan:'Verify the selected region before onboarding real accounts.',
         progress:'Pilot accounts created.',evidence:'Pilot checklist · phase 1',due:8,review:19
       }],
       cyberark:[{
         title:'15 days short for migration',exit:true,clause:'§12 Exit',signedOn:'2026-08-09',
+        rating:'Moderate',ratingReason:'The backup administrator can help, but a failed handoff could delay emergency access.',
         acceptedBy:ciso,reason:'An early handoff is possible with a second administrator.',
         owner:it,plan:'Rehearse the handoff with the backup administrator.',
         progress:'Test account ready.',evidence:'Handoff checklist · December',due:50,review:70
       }],
       splunk:[{
         title:'Retention ends before annual reconciliation',clause:'§11 Retention',signedOn:'2026-09-28',
+        rating:'Moderate',ratingReason:'A missed quarterly copy could leave gaps in the audit trail.',
         acceptedBy:privacy,reason:'We can retain a separate copy for the audit.',
         owner:data,plan:'Validate a quarterly archive against the retention schedule.',
         progress:'Retention schedule approved.',evidence:'Records policy · December',due:31,review:46
       }],
       veeam:[{
         title:'Recovery support limited to business hours',clause:'§3 Support',signedOn:'2026-07-05',
+        rating:'Moderate',ratingReason:'Overnight staff can start recovery but must wait for specialist support.',
         acceptedBy:cio,reason:'Our internal team covers the overnight shift.',
         owner:resilience,plan:'Test the recovery checklist with the night shift.',
         progress:'Walkthrough scheduled.',evidence:'January shift plan',due:21,review:56
@@ -4220,10 +4398,11 @@ const D = {"date":"2026-12-22","groups":[{"id":"ownership","label":"Acquisitions
       list.renewals[id]=after(until)
       list.contracts[id]={auto:notice===null?'no':'yes',notice,leads:[30,60,90],basis:notice===null?'renewal':'notice'}
       const risks=(exceptions[id]||[]).map(({clause,due,review,verified,...risk})=>({
-        ...risk,acceptedOn:risk.signedOn,source:'Fictional signed agreement · '+clause,
+        ...risk,acceptedOn:risk.signedOn,ratingOn:D.date,source:'Fictional signed agreement · '+clause,
         mitigationDue:after(due),reviewOn:after(review),verified:mode==='quiet'?verified:null
       }))
-      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],risks,
+      const [criticality,criticalityReason]=importance[id]
+      return {id,peer,days,need:45,outcome:outcomes[id],answers:answers[id],risks,criticality,criticalityReason,
         tasks:(tasks[id]||[]).map(([owner,offset,ask])=>({supplier:id,owner,due:after(offset),ask}))}
     })
   }
@@ -6499,11 +6678,13 @@ Credit ${attribution}.
       return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
     })
     const facts=[id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events]
+    const profile=window.residual?.classification(c)
+    if(profile?.criticalityHistory.length)facts.push([profile.criticality,profile.criticalityReason,profile.criticalityHistory.length])
     if(risks.length)facts.push(risks.map(r=>[r.id,r.history.length,r.status,r.nextReview,
-      ...(r.mitigationDue?[r.mitigationDue,r.mitigationOverdue]:[])]))
+      ...(r.mitigationDue?[r.mitigationDue,r.mitigationOverdue]:[]),...(r.ratingOn?[r.rating,r.ratingReason]:[])]))
     const reviewKey=JSON.stringify(facts)
     const review=c.renewalReview
-    return {...m,t,signedExit:!!signed,risks,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
+    return {...m,...profile,t,signedExit:!!signed,risks,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
   }
 
   // Match the chosen supplier AND the active list. A different review for the
@@ -6523,12 +6704,12 @@ Credit ${attribution}.
   }
 
   function details(choice,today,href){
-    const {t,gap,questions,review,stale,risks}=model({choice,pro:true,sample:false,today})
+    const {t,gap,questions,review,stale,risks,criticality}=model({choice,pro:true,sample:false,today})
     const followups=questions.flatMap(({owner,due,ask,done},index)=>done?[]:[{
       id:choice.id,owner,due,ask,overdue:!!due&&due<today,href:href+'/followup/'+index
     }])
     return {
-      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,followups,risks,
+      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,followups,risks,criticality,
       decision:review?.decision||'pending',reason:review?.reason||'',recorded:!!review,stale,
       href,followupHref:followups[0]?.href||href,fictional:!!window.pulseSample?.enabled
     }
@@ -6571,7 +6752,8 @@ Credit ${attribution}.
     // A recorded decision covers the review, never proof of notice or delivery.
     // A missing date, a stale answer or an unanswered notice blocks a quiet visit.
     const caughtUp=!!items.length&&!active.paused&&!decisions.length&&!followups.length&&
-      items.every(i=>i.linked&&!i.stale&&!i.risks?.some(r=>r.needsReview||r.mitigationOverdue)&&i.renewal&&i.daysLeft>=0&&
+      items.every(i=>i.linked&&!i.stale&&i.criticality!=='Unknown'&&
+        !i.risks?.some(r=>r.needsReview||r.mitigationOverdue||(!r.closed&&r.missing))&&i.renewal&&i.daysLeft>=0&&
         (i.auto==='no'||(i.noticeBy&&i.noticeLeft>=0&&(i.noticeLeft>90||i.decision==='renew'))))
     const nextDecision=items.find(i=>i.linked&&i.daysToTarget>90&&
       (!i.recorded||i.stale||i.decision==='pending'))||null
@@ -7765,6 +7947,53 @@ Credit ${attribution}.
   const error='Could not save this risk. Check browser storage and try again.'
   const fields=['title','source','signedOn','acceptedBy','acceptedOn','reason','owner','plan','progress','evidence','reviewOn']
   const labels={accepted:'Accepted',closed:'Closed',due:'Review due',changed:'Review changes'}
+  const ratings=['High','Moderate','Low','Unknown']
+  const levels=['Critical','Important','Standard','Unknown']
+  // Keep buyer assessments out of the public supplier records and Free calendar.
+  // A supplier may have a different role in each private watchlist.
+  const storage=()=>window.pulseSample?.storage||window.localStorage
+  const storageKey=c=>'pulse-2030-criticality-v1:'+JSON.stringify([c.watchId||'',c.id])
+  function classification(c){
+    let history=[]
+    try{
+      const saved=JSON.parse(storage().getItem(storageKey(c)))
+      if(Array.isArray(saved))history=saved
+    }catch{/* No readable assessment. */}
+    if(!history.length&&c.watchId==='sample-portfolio'){
+      const draft=window.pulseSample?.drafts?.find(f=>f.id===c.id)
+      if(draft)history=[{criticality:draft.criticality,criticalityReason:draft.criticalityReason,on:'2025-12-15'}]
+    }
+    const entry=history.at(-1)
+    return {criticality:levels.includes(entry?.criticality)?entry.criticality:'Unknown',
+      criticalityOn:entry?.on||'',criticalityReason:entry?.criticalityReason||'',criticalityHistory:history}
+  }
+  function setCriticality(id,patch={}){
+    const choice=choices().find(c=>c.id===id)
+    if(!choice)return {error:'Open the supplier in a linked Pro watchlist.'}
+    const criticality=clean(patch.criticality),criticalityReason=clean(patch.criticalityReason)
+    if(!levels.includes(criticality))return {error:'Choose a supplier criticality.'}
+    if(criticality!=='Unknown'&&!criticalityReason)return {error:'Explain how you depend on this supplier.'}
+    const before=classification(choice)
+    if(criticality===before.criticality&&criticalityReason===before.criticalityReason)return {item:{...choice,...before}}
+    try{
+      const key=storageKey(choice)
+      const content=JSON.stringify([...before.criticalityHistory,{criticality,criticalityReason,on:today(id)}])
+      storage().setItem(key,content)
+      if(storage().getItem(key)!==content)return {error}
+    }catch{return {error}}
+    return {item:{...choice,...classification(choice)}}
+  }
+  function assess(r,patch,on){
+    const rating=clean(patch.rating??r.rating??'Unknown')
+    const ratingReason=clean(patch.ratingReason??(rating===r.rating?r.ratingReason:''))
+    if(!ratings.includes(rating))return 'Choose a residual risk rating.'
+    if(rating!=='Unknown'&&!ratingReason)return 'Explain the risk that remains after mitigation.'
+    if(rating!==r.rating||ratingReason!==r.ratingReason)r.ratingOn=rating==='Unknown'&&!ratingReason&&!r.rating?'':on
+    Object.assign(r,{rating,ratingReason})
+  }
+  const deadline=(a,b)=>a.rank-b.rank||(a.next||'9999').localeCompare(b.next||'9999')||a.name.localeCompare(b.name)
+  const priority=(a,b)=>Number(!!a.closed)-Number(!!b.closed)||Number(a.missing)-Number(b.missing)||
+    ratings.indexOf(a.rating)-ratings.indexOf(b.rating)||levels.indexOf(a.criticality)-levels.indexOf(b.criticality)||deadline(a,b)
 
   function choices(){
     const active=watch.active()
@@ -7802,7 +8031,15 @@ Credit ${attribution}.
     const target=demo(id)?id:'review/'+encodeURIComponent(id)
     const link=stage=>'#diligence/pro/'+stage+'/'+target
     const {basis:_,...entry}=r
-    return {mitigationDue:'',mitigationDone:false,completedOn:'',...entry,mitigationDays,mitigationOverdue,
+    const importance=classification(c)
+    const rating=ratings.includes(r.rating)?r.rating:'Unknown'
+    const missing=rating==='Unknown'||importance.criticality==='Unknown'
+    const reviewDays=nextReview?(Date.parse(nextReview)-Date.parse(day))/86400000:null
+    const upcoming=!needsReview&&reviewDays>0&&reviewDays<=30
+    const next=mitigationOverdue?r.mitigationDue:nextReview
+    const rank=mitigationOverdue?0:needsReview?1:upcoming?2:r.closed?5:3
+    return {mitigationDue:'',mitigationDone:false,completedOn:'',ratingReason:'',ratingOn:'',...entry,
+      ...importance,rating,missing,reviewDays,upcoming,next,rank,mitigationDays,mitigationOverdue,
       name:names.get(id),renewal,noticeBy,nextReview,needsReview,status,
       label:status==='due'&&nextReview<day?'Review overdue':labels[status],state:needsReview?'yellow':'grey',
       monitorHref:link('monitor'),renewHref:link('renew'),
@@ -7813,13 +8050,12 @@ Credit ${attribution}.
     const active=watch.active()
     const rows=journey.signedChoices().filter(c=>choice?same(c,choice):
       active?c.watchId===active.id&&active.ids.includes(c.id):demo(c.id))
-    return rows.flatMap(c=>c.risks.map(r=>describe(c,r,day)))
-      .sort((a,b)=>Number(b.needsReview)-Number(a.needsReview)||(a.nextReview||'9999').localeCompare(b.nextReview||'9999'))
+    return rows.flatMap(c=>c.risks.map(r=>describe(c,r,day))).sort(priority)
   }
   function log(r,action,on,note){
     const {acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,mitigationDue,mitigationDone,completedOn}=r
     r.history.push({action,on,note,acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn,
-      mitigationDue,mitigationDone,completedOn})
+      mitigationDue,mitigationDone,completedOn,rating:r.rating||'Unknown',ratingReason:r.ratingReason||'',ratingOn:r.ratingOn||''})
   }
   function mitigation(r,patch,day){
     const due=clean(patch.mitigationDue??r.mitigationDue)
@@ -7855,7 +8091,7 @@ Credit ${attribution}.
     if(!valid(r.reviewOn)||r.reviewOn<=r.acceptedOn)return {error:'Set a review date after acceptance.'}
     const late=tooLate(c,r.reviewOn)
     if(late)return {error:late}
-    const problem=mitigation(r,patch,day)
+    const problem=mitigation(r,patch,day)||assess(r,patch,r.acceptedOn)
     if(problem)return {error:problem}
     if(line&&c.risks?.some(item=>item.topic===line.topic&&item.final===line.final&&item.source===r.source))
       return {error:'This clause is already tracked for that signed version.'}
@@ -7897,11 +8133,14 @@ Credit ${attribution}.
     const c=journey.signedChoices().find(c=>c.risks.some(r=>r.id===id))
     if(!c)return {error:'Reopen the risk from the supplier watchlist.'}
     const r=c.risks.find(r=>r.id===id)
-    const day=today(c.id),note=clean(patch.note)
-    if(r.closed? action!=='reopen':!['progress','review','close'].includes(action))
+    const day=today(c.id),note=clean(action==='rate'?patch.ratingReason:patch.note)
+    if(r.closed? action!=='reopen':!['progress','review','close','rate'].includes(action))
       return {error:'Check the current status before making this change.'}
-    if(action!=='progress'&&!note)return {error:'Record why you made this decision.'}
-    if(action==='progress'){
+    if(!['progress','rate'].includes(action)&&!note)return {error:'Record why you made this decision.'}
+    if(action==='rate'){
+      const problem=assess(r,patch,day)
+      if(problem)return {error:problem}
+    }else if(action==='progress'){
       if(patch.mitigationDone===true&&!r.mitigationDone&&r.evidence&&clean(patch.evidence??r.evidence)===r.evidence)
         return {error:'Add new evidence that the mitigation is complete. The previous reference stays in the history.'}
       for(const k of ['owner','plan','progress','evidence'])if(k in patch)r[k]=clean(patch[k])
@@ -7911,7 +8150,7 @@ Credit ${attribution}.
     }else if(action==='review'){
       if(!clean(patch.acceptedBy)||!clean(patch.reason))return {error:'Record who accepted the remaining risk and why.'}
       if(!valid(patch.reviewOn)||patch.reviewOn<=day)return {error:'Choose a future review date.'}
-      const late=tooLate(c,patch.reviewOn)
+      const late=tooLate(c,patch.reviewOn)||assess(r,patch,day)
       if(late)return {error:late}
       Object.assign(r,{acceptedBy:clean(patch.acceptedBy),acceptedOn:day,reason:clean(patch.reason),
         reviewOn:patch.reviewOn,reopened:false,basis:basis(c,r)})
@@ -7926,10 +8165,11 @@ Credit ${attribution}.
     log(r,action,day,note)
     return save(c,r)
   }
-  window.residual={choices,list,today,update,fromRedline,add:(c,patch={})=>create(c,patch)}
+  window.residual={choices,list,today,update,fromRedline,add:(c,patch={})=>create(c,patch),
+    classification,setCriticality,deadline,priority}
 
   window.pulseSample?.seedPortfolio?.((choice,records)=>records.map((fixture,n)=>{
-    const {verified,exit,progress,evidence,...data}=fixture
+    const {verified,exit,progress,evidence,rating,ratingReason,ratingOn,...data}=fixture
     const r={...data,id:'portfolio-'+choice.id+'-'+n,supplier:choice.id,history:[],topic:'',receipt:'',original:''}
     if(exit){
       r.topic='exit'
@@ -7952,6 +8192,10 @@ Credit ${attribution}.
       mitigation(r,{mitigationDone:true},verified.on)
       log(r,'progress',verified.on,r.progress)
     }
+    // The rationale describes the evidence available on the day of this
+    // assessment. A later completion does not alter the buyer's rating.
+    Object.assign(r,{rating,ratingReason,ratingOn})
+    log(r,'rate',ratingOn,ratingReason)
     return r
   }))
 
@@ -7980,42 +8224,48 @@ Credit ${attribution}.
 ;(() => {
   'use strict'
   const watch=window.pulseWatch
-  const order=(key)=>(a,b)=>(a[key]||'9999').localeCompare(b[key]||'9999')||a.name.localeCompare(b.name)
-  const compare=(a,b)=>a.rank-b.rank||order('next')(a,b)
+  const {deadline,priority,classification}=window.residual
+  const order=key=>(a,b)=>(a[key]||'9999').localeCompare(b[key]||'9999')||a.name.localeCompare(b.name)
   const project=risks=>{
     const open=risks.filter(r=>r.status!=='closed')
     const closed=risks.filter(r=>r.status==='closed')
     const overdue=open.filter(r=>r.mitigationOverdue).sort(order('mitigationDue'))
     const reviews=open.filter(r=>r.upcoming).sort(order('nextReview'))
     const due=open.filter(r=>r.needsReview).sort(order('nextReview'))
-    return {risks,open,closed,overdue,reviews,due}
+    const assessed=open.filter(r=>!r.missing)
+    const unknown=open.filter(r=>r.missing)
+    const unassessed=open.filter(r=>r.rating==='Unknown')
+    const high=open.filter(r=>r.rating==='High')
+    return {risks,open,closed,overdue,reviews,due,unknown,unassessed,high,priority:assessed,lead:assessed[0]||null}
   }
+  const compare=(a,b)=>a.lead&&b.lead?priority(a.lead,b.lead):
+    Number(!!b.lead)-Number(!!a.lead)||deadline(a,b)
   window.riskRegister=()=>{
     const list=watch.active()
     if(!list)return null
     const choices=window.residual.choices()
     if(!choices.length)return null
     const today=watch.localDay()
-    const risks=window.residual.list(null,today).map(r=>{
-      const reviewDays=r.nextReview?(Date.parse(r.nextReview)-Date.parse(today))/86400000:null
-      const upcoming=!r.needsReview&&reviewDays>0&&reviewDays<=30
-      const next=r.mitigationOverdue?r.mitigationDue:r.nextReview
-      const rank=r.mitigationOverdue?0:r.needsReview?1:upcoming?2:r.status==='closed'?5:3
-      return {...r,reviewDays,upcoming,next,rank}
-    }).sort(compare)
+    // Do not place potentially sensitive supplier or risk IDs in the URL.
+    const risks=window.residual.list(null,today)
+    const summary=project(risks)
+    if(summary.lead)summary.lead.registerHref='#watchlists/register/priority'
     const items=watch.renewals(list,today).map(({id,date,days,plan,bucket})=>{
       const choice=choices.find(c=>c.id===id)
       const rows=project(risks.filter(r=>r.supplier===id))
-      const lead=rows.risks[0]
+      const first=rows.risks.slice().sort(deadline)[0]
       const linked=!!window.diligenceState.forSupplier(id)
       const href=stage=>linked?'#diligence/pro/'+stage+'/review/'+encodeURIComponent(id):'#watchlists/renewals'
-      return {id,name:choice.name,...rows,rank:lead?.rank??4,next:lead?.next||plan?.by||date,
+      return {id,name:choice.name,...classification(choice),...rows,rank:first?.rank??4,next:first?.next||plan?.by||date,
         renewal:date||null,daysLeft:days,noticeBy:plan?.by||null,auto:plan?.auto||'unknown',
         scheduled:bucket==='upcoming',renewHref:href('renew'),monitorHref:href('monitor')}
     }).sort(compare)
+    const deadlines=risks.slice().sort(deadline)
+    const deadlineItems=items.map(i=>({...i,risks:i.risks.slice().sort(deadline)})).sort(deadline)
+    const unclassified=items.filter(i=>i.criticality==='Unknown')
     const renewals=items.filter(i=>i.scheduled).sort(order('renewal'))
     const owners=[...new Set(risks.map(r=>r.owner))].sort()
-    return {today,items,...project(risks),owners,renewals}
+    return {today,items,...summary,owners,renewals,unclassified,deadlines,deadlineItems}
   }
 })()
 
@@ -8062,7 +8312,7 @@ Credit ${attribution}.
       link(r.renewHref,'renew','Review renewal →',esc)
     const action=active(r)?(r.mitigationOverdue?button('update',true)+button('review'):button('review',due(r))+button('update')):button('reopen')
     const mitigation=r.mitigationDone?'Completed '+stamp(r.completedOn):r.mitigationDue?'Due '+stamp(r.mitigationDue):'Due date unknown'
-    const actionNames={accept:'Risk accepted',progress:'Mitigation updated',review:'Risk accepted again',close:'Risk closed',reopen:'Risk reopened'}
+    const actionNames={rate:'Residual risk rated',accept:'Risk accepted',progress:'Mitigation updated',review:'Risk accepted again',close:'Risk closed',reopen:'Risk reopened'}
     const history=`<details data-risk-history><summary>Evidence and history · ${stamp(r.history.at(-1)?.on)}</summary>
       <p><b>Signed ${stamp(r.signedOn)}</b> · ${esc(r.source)}</p>
       ${r.evidence?`<p><b>Latest evidence</b> · ${esc(r.evidence)}</p>`:''}
@@ -8071,7 +8321,7 @@ Credit ${attribution}.
         <strong>${stamp(h.on)} · ${esc(actionNames[h.action]||h.action)}</strong>
         ${h.note?`<p>${esc(h.note)}</p>`:''}
         <details><summary>Record at this step</summary>
-          ${[['Accepted by',h.acceptedBy],['Reason',h.reason],['Owner',h.owner],['Mitigation',h.plan],['Due',h.mitigationDue&&stamp(h.mitigationDue)],['Completed',h.completedOn&&stamp(h.completedOn)],['Progress',h.progress],['Evidence',h.evidence],['Review',h.reviewOn?stamp(h.reviewOn):'']].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}
+          ${[['Accepted by',h.acceptedBy],['Reason',h.reason],['Residual risk',h.rating],['Rating reason',h.ratingReason],['Owner',h.owner],['Mitigation',h.plan],['Due',h.mitigationDue&&stamp(h.mitigationDue)],['Completed',h.completedOn&&stamp(h.completedOn)],['Progress',h.progress],['Evidence',h.evidence],['Review',h.reviewOn?stamp(h.reviewOn):'']].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}
         </details>
       </li>`).join('')}</ol>
     </details>`
@@ -8080,6 +8330,7 @@ Credit ${attribution}.
         <div class="rk-prompt">
           <div class="rk-state">${flag(r)} <span>${esc(r.name)}</span></div>
           <h3>${esc(r.title)}</h3>${summary}
+          ${window.priorityView.inline(r,api)}
           ${active(r)?`<p class="rk-progress">${esc(r.progress||'No mitigation update recorded.')}</p>`:`<p>${esc(r.history.at(-1)?.note)}</p>`}
           ${r.status==='changed'?'<p>Check the agreement, owner and mitigation plan before accepting this risk again.</p>':''}
           <div class="rk-actions">${action}</div>
@@ -8098,7 +8349,7 @@ Credit ${attribution}.
     </article>`
   }
 
-  function area(api,{mode='watch',items=model.list(),choices=model.choices(),message=''}={}){
+  function area(api,{mode='watch',items=model.list(),choices=model.choices(),message='',profile=null}={}){
     if(!items.length&&!choices.length)return ''
     const open=items.filter(active)
     const others=items.slice(1)
@@ -8109,6 +8360,7 @@ Credit ${attribution}.
         ${choices.length?button('add'):''}
       </header>
       <div class="rk-message" role="status">${api.esc(message)}</div>
+      ${!items.length&&profile?`<p data-risk-profile><b>${api.esc(window.priorityView.supplierLevel(profile.criticality))}</b>${profile.criticalityReason?' · '+api.esc(profile.criticalityReason):''}</p>`:''}
       ${items.length?render(items[0]):'<p>Track an exception after signing and set a date to review it.</p>'}
       ${others.map(r=>`<details class="rk-extra"><summary>${flag(r)} <span>${api.esc(r.name)} · ${api.esc(r.title)}</span></summary>${render(r)}</details>`).join('')}
     </section>`
@@ -8138,6 +8390,7 @@ Credit ${attribution}.
       ${!create&&!update?field('note',review?'What did you verify?':kind==='close'?'Why is this resolved?':'Why reopen this risk?','','area'):''}
       ${create||review?field('acceptedBy','Who accepted this risk?')+(create?field('acceptedOn','Accepted on',today,'date'):'')+
         field('reason','Why was it accepted?','','area'):''}
+      ${create||review?window.priorityView.fields('rating',r,esc):''}
       ${create||update?field('owner','Mitigation owner',r?.owner)+field('plan','How will you limit the risk?',r?.plan,'area')+
         field('mitigationDue','Mitigation due date',r?.mitigationDue,'date',true)+
         field('progress','Latest progress',r?.progress,'area',true):''}
@@ -8190,10 +8443,10 @@ Credit ${attribution}.
       const button=e.target.closest('button')
       if(!button)return
       const kind=Object.keys(labels).find(k=>button.hasAttribute('data-risk-'+k))
-      if(!kind)return
       const id=button.closest('[data-risk-item]')?.dataset.riskItem
       const item=items.find(r=>r.id===id)
-      editor(api,kind,{item,choices,done(saved){
+      if(!kind&&!button.hasAttribute('data-rating-edit'))return
+      function done(saved){
         refresh(saved)
         const row=[...host.querySelectorAll('[data-risk-item]')].find(n=>n.dataset.riskItem===saved.id)
         if(!row)return
@@ -8201,7 +8454,9 @@ Credit ${attribution}.
         host.querySelector('.rk-message').textContent='Risk record updated. '+note()
         row.focus({preventScroll:true})
         row.scrollIntoView({block:'nearest'})
-      }})
+      }
+      if(!kind)return window.priorityView.edit('rating',item,api,done)
+      editor(api,kind,{item,choices,done})
     }
   }
   function watch(host,api){
@@ -8218,6 +8473,7 @@ Credit ${attribution}.
   function brief(items){
     return items.flatMap(r=>['',r.name+' · '+r.title+' · '+r.label,
       'Signed '+r.signedOn+' · '+r.source,...(signed(r)?[gap(r)]:[]),
+      ...window.priorityView.brief(r),
       'Risk accepted by '+r.acceptedBy+' on '+r.acceptedOn+' · '+r.reason,
       'Mitigation · '+r.owner+' · '+r.plan,
       'Mitigation due · '+(r.mitigationDue||'Unknown')+' · '+(r.mitigationDone?'Completed '+(r.completedOn||'Unknown'):r.mitigationOverdue?'Overdue':'Incomplete'),
@@ -8258,7 +8514,7 @@ Credit ${attribution}.
     const number=d.open.length
     return `<nav data-register-home aria-label="Supplier risk register">
       <a href="${path}" data-register-link="all">
-        <span><strong>Risk register</strong><small>${plural(number,'open risk')}</small></span>${icon('next',16)}
+        <span><strong>Risk register</strong><small>${number} open · ${d.high.length} High${d.unknown.length?' · '+d.unknown.length+' unknown':''}</small></span>${icon('next',16)}
       </a>
       ${groups(d,date).map(({id,count,label,note,urgent})=>`<a data-register-link="${id}" href="${url(id)}">
         <b>${count}</b><span><strong>${urgent?alert(label):label}</strong><small>${esc(note)}</small></span>${icon('next',16)}
@@ -8275,24 +8531,32 @@ Credit ${attribution}.
         <p>Open a Pro supplier review linked to this watchlist to track signed agreements.</p></section>`
       return
     }
+    const openLead=key==='priority'&&data.lead
     if(!['all','overdue','reviews','renewals'].includes(key))key='all'
     const fictional=window.pulseSample?.enabled
     const el=s=>root.querySelector(s)
     const notice=i=>i.auto==='no'?'No auto-renewal':i.noticeBy?'Notice by '+date(i.noticeBy):'Notice unknown'
     const when=d=>d?`<time datetime="${esc(d)}">${date(d)}</time>`:'Unknown'
     const choices=()=>window.residual.choices()
-    const selected=i=>bucket(key,i).filter(r=>!owner.value||r.owner===owner.value)
+    const selected=i=>i.risks.filter(r=>{
+      if(key==='reviews'&&!r.needsReview&&!r.upcoming)return false
+      if(key==='overdue'&&!r.mitigationOverdue)return false
+      if(owner.value&&r.owner!==owner.value)return false
+      if(!rating.value)return true
+      return r.status!=='closed'&&(rating.value==='unknown'?r.missing:r.rating.toLowerCase()===rating.value)
+    })
     const row=(i,records)=>{
       const mitigation=r=>r.mitigationDone?'Complete':r.status==='closed'?'Closed':r.mitigationOverdue?
         alert(plural(Math.abs(r.mitigationDays),'day')+' late'):when(r.mitigationDue)
       const review=r=>r.status==='closed'?'Closed':r.needsReview?alert(r.label):when(r.nextReview)
       const lines=records.map(r=>`<span class="rg-risk">
         <span class="rg-subject"><b>${esc(r.title)}</b><small>${esc(r.owner||'Owner unknown')}</small></span>
+        <span class="pr-rating" data-rating="${esc(r.rating)}"><small>Residual risk</small><b>${esc(r.rating)}</b></span>
         <span class="rg-action"><small>Mitigation</small>${mitigation(r)}</span>
         <span class="rg-date"><small>Risk review</small>${review(r)}</span>
       </span>`).join('')
       return `<details name="rg-suppliers" data-register-row="${esc(i.id)}">
-        <summary><span class="rg-name">${esc(i.name)}</span>
+        <summary><span class="rg-name">${esc(i.name)}<small>${esc(window.priorityView.supplierLevel(i.criticality))}</small></span>
           <span class="rg-lines">${lines||window.pulseOverlay.label({state:'grey',label:'No risk recorded'})}</span>
           <span class="rg-renew"><span><small>Renewal</small>${when(i.renewal)}</span><small>${esc(notice(i))}</small></span>
           ${icon('next',18)}
@@ -8307,35 +8571,49 @@ Credit ${attribution}.
       </div>
       <nav aria-label="Filter supplier risks" class="rg-nav"></nav>
       <div class="rg-tools">
-        <label class="rg-find">${icon('find',18)}<input aria-label="Search suppliers" type="search" placeholder="Find a supplier" data-register-search></label>
+        <label class="rg-find">${icon('find',18)}<input aria-label="Search suppliers" type="search" placeholder="Supplier" data-register-search></label>
         <select aria-label="Mitigation owner" data-register-owner></select>
+        <select aria-label="Filter open risk ratings" data-register-rating></select>
+        <select aria-label="Sort suppliers" data-register-sort>
+          <option value="priority">Top risk per supplier</option>
+          <option value="deadline">By deadline</option>
+        </select>
         <button data-register-reset>Reset</button>
         <span role="status" data-register-count></span>
       </div>
+      <p class="pr-order" data-priority-order></p>
       <p role="status" class="rg-message" tabindex="-1"></p>
       <div class="rg-list">
-        <div class="rg-columns" aria-hidden="true"><span>Supplier</span><span>Risk and owner</span><span>Mitigation due</span><span>Risk review</span><span>Renewal and notice</span></div>
+        <div class="rg-columns" aria-hidden="true"><span>Supplier</span><span>Risk and owner</span><span>Residual risk</span><span>Mitigation due</span><span>Risk review</span><span>Renewal and notice</span></div>
         <div class="rg-body"></div>
       </div>
       <p class="rk-caption">${fictional?'Fictional risks and agreements. Replay or reload resets this sample.':'Private to this browser. Use sample information only.'} No notices are sent.</p>
     </div>`
     const search=el('[data-register-search]'),owner=el('[data-register-owner]')
+    const rating=el('[data-register-rating]'),sort=el('[data-register-sort]')
     const message=el('.rg-message'),body=el('.rg-body')
     function totals(){
-      const previous=owner.value
+      const previous=owner.value,priorRating=rating.value
+      rating.innerHTML=`<option value="">All ratings</option>
+        <option value="high">High (${data.high.length})</option>
+        <option value="moderate">Moderate</option>
+        <option value="low">Low</option>
+        <option value="unknown">Unknown (${data.unknown.length})</option>`
+      rating.value=priorRating
       owner.innerHTML='<option value="">All mitigation owners</option>'+data.owners.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('')
       if(data.owners.includes(previous))owner.value=previous
-      el('[data-register-total]').textContent=summary(data)+' · '+(fictional?'Fictional sample · ':'')+date(data.today)
+      el('[data-register-total]').textContent=summary(data)+' · '+data.high.length+' high · '+data.unknown.length+'\u00a0unknown · '+(fictional?'Fictional sample · ':'')+date(data.today)
       const facets=[{id:'all',label:'All suppliers',count:data.items.length},...groups(data,date)]
       el('.rg-nav').innerHTML=facets.map(({id,label,count,urgent})=>`<a href="${url(id)}" data-register-filter="${id}" ${key===id?'aria-current="page"':''}>
         <span>${urgent?alert(label):label}${id==='reviews'?' · 30d':id==='renewals'?' · 90d':''}</span><b>${count}</b></a>`).join('')
     }
-    function saved(r){
+    function saved(r,changedSupplier=''){
       data=window.riskRegister()
       totals()
-      draw(r)
-      message.textContent='Risk record updated. '+(fictional?'Replay or reload resets this sample.':'Saved in this browser.')
-      const visible=[...body.querySelectorAll('[data-risk-item]')].find(n=>n.dataset.riskItem===r.id)
+      draw(r,changedSupplier)
+      message.textContent=(changedSupplier?'Criticality updated. ':'Risk record updated. ')+(fictional?'Replay or reload resets this sample.':'Saved in this browser.')
+      const visible=changedSupplier?body.querySelector('[data-register-row][open]>summary'):
+        [...body.querySelectorAll('[data-risk-item]')].find(n=>n.dataset.riskItem===r.id)
       if(!visible)message.textContent+=' This risk is outside the current filter.'
       const focus=visible||message
       focus.focus({preventScroll:true})
@@ -8346,23 +8624,35 @@ Credit ${attribution}.
       const scope=choices().filter(c=>c.id===i.id)
       box.innerHTML=`<section class="rk" data-risk-list>
         <div class="rk-message" role="status"></div>
+        ${window.priorityView.supplier(i,api)}
         ${records.length?records.map(r=>risks.record(r,api,'watch')).join(''):
           `<div class="rg-empty-row">
             ${scope.length?'<button class="rk-button" data-risk-add>Record risk for '+esc(i.name)+'</button>':''}
             ${i.renewHref?`<a href="${esc(i.renewHref)}">Review renewal →</a>`:''}
           </div>`}
       </section>`
+      box.querySelector('[data-criticality-edit]').onclick=()=>window.priorityView.edit('criticality',i,api,()=>saved(null,i.id))
       risks.wire(box,api,{items:records,choices:scope,refresh:saved})
     }
-    function draw(savedRisk){
+    function draw(savedRisk,changedSupplier){
       message.textContent=''
       const query=search.value.trim().toLowerCase()
-      const rows=(key==='renewals'?data.renewals:data.items).filter(i=>i.name.toLowerCase().includes(query))
+      const byDate=sort.value==='deadline'
+      el('[data-priority-order]').textContent=byDate?
+        (key==='renewals'?'Suppliers are ordered by renewal date.':key==='reviews'?'Suppliers are ordered by review date.':
+          'Overdue actions come first, followed by risk reviews.'):
+        'Suppliers are ordered by their highest residual risk, then criticality and deadline.'
+      const items=byDate?data.deadlineItems:data.items
+      const rows=items.filter(i=>(key!=='renewals'||i.scheduled)&&i.name.toLowerCase().includes(query))
         .map(i=>({i,records:selected(i)}))
-        .filter(({records})=>records.length||(!owner.value&&['all','renewals'].includes(key)))
-      if(key==='reviews'||key==='overdue'){
-        const order=bucket(key,data)
-        rows.sort((a,b)=>order.indexOf(a.records[0])-order.indexOf(b.records[0]))
+        .filter(({records})=>records.length||(!rating.value&&!owner.value&&['all','renewals'].includes(key)))
+      if(byDate&&key==='renewals')rows.sort((a,b)=>a.i.renewal.localeCompare(b.i.renewal))
+      else if(key==='reviews'||key==='overdue'||rating.value||owner.value){
+        const order=byDate?(key==='reviews'||key==='overdue'?bucket(key,data):data.deadlines):data.risks
+        const rank=new Map(order.map((r,n)=>[r.id,n]))
+        const byRecord=(a,b)=>rank.get(a.id)-rank.get(b.id)
+        rows.forEach(({records})=>records.sort(byRecord))
+        rows.sort((a,b)=>byRecord(a.records[0],b.records[0]))
       }
       const scope=key==='reviews'?' · Due now or within 30 days':key==='renewals'?' · Next 90 days':''
       el('[data-register-count]').textContent=plural(rows.length,'supplier')+scope
@@ -8373,27 +8663,150 @@ Credit ${attribution}.
           if(node.open&&!node.querySelector('.rk'))expand(node,i,records)
           else if(!node.open)node.querySelector('.rg-detail').replaceChildren()
         }
-        if(records.some(r=>r.id===savedRisk?.id)){
+        if(i.id===changedSupplier||records.some(r=>r.id===savedRisk?.id)){
           node.open=true
           expand(node,i,records)
         }
       })
     }
     search.oninput=()=>draw()
-    owner.onchange=()=>draw()
+    owner.onchange=rating.onchange=sort.onchange=()=>draw()
     el('[data-register-reset]').onclick=()=>{
       key='all'
       history.replaceState(null,'',path)
-      search.value=owner.value=''
+      search.value=owner.value=rating.value=''
+      sort.value='priority'
       totals()
       draw()
       search.focus()
     }
     el('[data-risk-add]').onclick=()=>risks.editor(api,'add',{choices:choices(),done:saved})
     totals()
-    draw()
+    draw(openLead)
+    if(openLead)requestAnimationFrame(()=>{
+      const selected=body.querySelector('[data-register-row][open] .rk-item')
+      selected?.focus({preventScroll:true})
+      selected?.closest('.rg-detail')?.scrollIntoView({block:'start',behavior:'instant'})
+    })
   }
   window.registerView={home,mount}
+})()
+
+;
+// A team's own dependency and residual exposure are distinct from the state of a task.
+;(() => {
+  'use strict'
+  const options={
+    criticality:['Unknown','Critical','Important','Standard'],
+    rating:['Unknown','High','Moderate','Low']
+  }
+  const help={
+    criticality:'What stops if you lose this supplier? Choose Critical if essential work would stop with no timely substitute, Important if a workaround would be costly, or Standard if you can switch readily.',
+    rating:'Consider the likelihood and impact after safeguards in place today. Choose High for a credible major loss, Moderate for disruption you can contain, or Low for limited exposure.'
+  }
+  const labels={criticality:'Supplier criticality',rating:'Residual risk'}
+  const levels=(field,item)=>options[field].map(value=>
+    `<option ${value===item?.[field]?'selected':''}>${value}</option>`).join('')
+  const supplierLevel=level=>!level||level==='Unknown'?'Criticality unknown':level+' supplier'
+  const late=days=>Math.abs(days)+(days===-1?' day late':' days late')
+  const dateOf=(date,d)=>d?date(d):'Unknown'
+  function guidance(){
+    return `<p>Higher residual risk comes first. When ratings match, the more critical supplier comes first. Deadlines break remaining ties. Unknowns need an assessment and stay outside the ranking.</p>`
+  }
+  function focus(data,{esc,date},quiet=false){
+    if(!data?.open.length)return ''
+    const r=data.lead
+    if(!r)return `<section class="pr-missing"><strong>Priority unknown</strong> · Rate the open risks and set supplier criticality to compare them.
+      <a href="#watchlists/register">Open register →</a></section>`
+    const immediate=r.mitigationOverdue||r.needsReview
+    const state=r.mitigationOverdue?'Mitigation '+late(r.mitigationDays):r.label
+    const oldest=data.overdue[0]
+    const alternative=oldest&&oldest.supplier!==r.supplier?
+      `<p>${esc(oldest.name)} has the oldest overdue action (${late(oldest.mitigationDays)}). Its residual risk is ${esc(oldest.rating)} and its supplier criticality is ${esc(oldest.criticality)}.</p>`:''
+    const why=`<details data-priority-why>
+      <summary>Why first?</summary>
+      <p><b>${esc(r.rating)} residual risk.</b> ${esc(r.ratingReason)}</p>
+      <p><b>${esc(r.criticality)} supplier.</b> ${esc(r.criticalityReason)}</p>
+      ${alternative}${guidance()}
+      <p>${data.priority.length} of ${data.open.length} open risks have both ratings. These are your team’s judgments.</p>
+    </details>`
+    const next=r.mitigationDone?'Mitigation complete · Review '+dateOf(date,r.nextReview):
+      r.needsReview?'Reassess the remaining risk with '+esc(r.owner)+'.':
+        `<b>${esc(r.owner)}</b> · ${esc(r.plan)}`
+    return `<section class="pr-lead" data-priority-home data-quiet="${quiet}" data-attention="${!!immediate}">
+      <div class="pr-state">
+        ${immediate?window.pulseOverlay.label({state:'yellow',label:state}):'<b>Highest rated open risk</b>'}
+        <span>${esc(r.rating)} residual risk</span><span>${esc(r.criticality)} supplier</span>
+      </div>
+      <h2>${esc(r.name)} · ${esc(r.title)}</h2>
+      <p>${next}</p>
+      <a data-priority-open href="${esc(r.registerHref)}">${immediate?'Review risk':'View risk'} →</a>
+      ${why}
+    </section>`
+  }
+  function inline(r,{esc,date}){
+    return `<div class="pr-values">
+      <span>${esc(supplierLevel(r.criticality))}</span>
+      <b>${esc(r.rating||'Unknown')} residual risk</b>
+      ${r.status==='closed'?'':'<button type="button" data-rating-edit>Edit rating</button>'}
+    </div>
+    <details class="pr-reasons"><summary>Rating reasons</summary>
+      <p><b>Residual risk · ${dateOf(date,r.ratingOn)}</b> · ${esc(r.ratingReason||'Unknown')}</p>
+      <p><b>Supplier criticality · ${dateOf(date,r.criticalityOn)}</b> · ${esc(r.criticalityReason||'Unknown')}</p>
+    </details>`
+  }
+  function supplier(i,{esc,date}){
+    const history=i.criticalityHistory||[]
+    return `<div class="pr-supplier">
+      <span><b>${esc(i.name)}</b> · ${esc(supplierLevel(i.criticality))}</span>
+      <button type="button" data-criticality-edit>Edit criticality</button>
+      <details><summary>Why this level?${history.length?' · '+dateOf(date,i.criticalityOn):''}</summary>
+        <p>${esc(i.criticalityReason||'No reason recorded.')}</p>
+        ${history.length>1?`<ol>${history.slice(0,-1).reverse().map(h=>`<li>${dateOf(date,h.on)} · ${esc(h.criticality)} · ${esc(h.criticalityReason)}</li>`).join('')}</ol>`:''}
+      </details>
+    </div>`
+  }
+  function fields(field,item,esc){
+    return `<label>${labels[field]}
+      <select name="${field}">${levels(field,item)}</select>
+    </label>
+    <p class="pr-help">${help[field]}</p>
+    <label>Reason for this assessment
+      <textarea name="${field}Reason" rows="3" maxlength="1000">${esc(item?.[field+'Reason'])}</textarea>
+    </label>`
+  }
+  function edit(field,item,{esc,panel,drawer},done){
+    const critical=field==='criticality'
+    panel(labels[field],`<form class="pr-form" id="${field}-form">
+      <h2>${esc(item.name)}${critical?'':' · '+esc(item.title)}</h2>
+      ${fields(field,item,esc)}
+      <small>${critical?'Applies to every risk for this supplier on this watchlist.':'Applies to this risk only.'} Your change keeps the original acceptance and may reopen a renewal decision.</small>
+      <p role="alert"></p>
+      <div class="rk-actions"><button class="rk-button rk-primary" type="submit">Save ${field}</button>
+      <button class="rk-button" type="button" data-close>Cancel</button></div>
+    </form>`)
+    const form=drawer.querySelector('.pr-form')
+    form.onsubmit=e=>{
+      e.preventDefault()
+      const patch=Object.fromEntries(new FormData(form))
+      const result=critical?window.residual.setCriticality(item.id,patch):window.residual.update(item.id,'rate',patch)
+      if(result.error){
+        form.querySelector('[role=alert]').textContent=result.error
+        return
+      }
+      drawer.close()
+      done(result.item)
+    }
+    form.querySelector('select').focus({preventScroll:true})
+    drawer.scrollTop=0
+  }
+  function brief(item){
+    return ['Supplier criticality · '+(item.criticality||'Unknown')+' · '+(item.criticalityOn||'Unknown'),
+      item.criticalityReason||'Reason unknown',
+      'Residual risk · '+(item.rating||'Unknown')+' · '+(item.ratingOn||'Unknown'),
+      item.ratingReason||'Reason unknown']
+  }
+  window.priorityView={focus,supplierLevel,fields,inline,edit,supplier,brief}
 })()
 
 ;
@@ -9233,6 +9646,8 @@ Credit ${attribution}.
         '', 'Time to migrate · '+fit,
         'Required · '+(known(c.need)?count(c.need):'Unknown'),(m.signedExit?'Signed':'Draft')+' · '+(known(t.days)?count(t.days):'Unknown')]
       for(const k of ['exit','incident','deletion','data','support'])lines.push(k+' · '+(t[k]||'Unknown')+' '+(t[k+'Ref']||''))
+      if(!m.risks.length)lines.push('','Supplier criticality · '+(m.criticality||'Unknown'),
+        m.criticalityReason||'Reason unknown','No residual risks recorded.')
       if(m.risks.length)lines.push('','Residual risks',...risks.brief(m.risks),
         'A renewal decision does not change an acceptance or close any risk.',
         review?.riskAcknowledged&&!stale?'Open risks reviewed for this decision.':'')
@@ -9349,7 +9764,7 @@ Credit ${attribution}.
 
     function draw(message=''){
       const m=model()
-      const options={items:m.risks,choices:[{...m.c,name}],mode:stage}
+      const options={items:m.risks,profile:m,choices:[{...m.c,name}],mode:stage}
       host.innerHTML=`<div class="ct"><div class="ct-feedback" role="status">${esc(message)}</div>
         ${pro?risks.area(api,options):''}${renewing?renew(m):monitor(m)}</div>`
       if(pro)risks.wire(host,api,{...options,refresh:()=>save(null,'[data-risk-list]')})
@@ -9742,6 +10157,7 @@ Credit ${attribution}.
   ]
   function mount(root,{list,portfolio,watch,esc,date,icon,overlay,categories,register}){
     const {items,decisions,renewals,followups,today}=portfolio
+    const priority=watch.card?.state==='red'?'':window.priorityView.focus(register,{esc,date},portfolio.quiet)
     const registerLinks=register?window.registerView.home(register,{esc,date,icon}):''
     const entries=new Map(items.map(i=>[i.id,i]))
     const owners=[...new Set(followups.map(q=>q.owner||'Unassigned'))].sort()
@@ -9771,7 +10187,7 @@ Credit ${attribution}.
           ${renewals.length?`<details><summary>View decisions ${icon('next',16)}</summary>
             ${renewals.map(item=>row({item,date:item.renewal,kind:'renewals'})).join('')}</details>`:''}
         </section>
-        ${registerLinks}
+        ${priority}${registerLinks}
         <div class="port-work">
           <section class="port-recent">
             <h3>${previousThrough?'Changes since '+stamp(previousThrough):'Supplier activity'}</h3>
@@ -9820,6 +10236,15 @@ Credit ${attribution}.
       const question=overdue?`What options remain for ${i.name}?`:
         i.stale?`Does the ${i.name} decision still hold?`:`Should you renew with ${i.name}?`
       const task=followups.find(t=>t.id===i.id)
+      if(priority){
+        const action=overdue?'Check options':i.stale?'Revisit decision':'Review decision'
+        return `<article class="ho-card pr-renewal" data-state="yellow">
+          <div><time class="front-deadline" datetime="${esc(i.target)}">${stamp(i.target)}</time>
+            <b>${esc(i.name)}</b> · ${label}</div>
+          <div>${task?`<a data-featured-task href="${esc(task.href)}">Follow up with ${esc(task.owner||'team')} · ${stamp(task.due)}</a>`:''}
+            <a class="ho-action" href="${esc(i.href)}">${action} →</a></div>
+        </article>`
+      }
       const terms=gap(i)
       const stake=notice?`${plural(i.notice,'day')} of notice for the ${date(i.renewal)} renewal.`:
         i.auto==='no'?'Auto-renewal is off.':'The notice period is unknown.'
@@ -9852,9 +10277,10 @@ Credit ${attribution}.
       </a>`
     }
     const option=(id,text)=>`<option value="${esc(id)}">${esc(text)}</option>`
-    root.innerHTML=`<div class="port-focus"></div>
+    root.innerHTML=`${priority||'<div class="port-focus"></div>'}
       ${registerLinks}
       <h2 class="rg-work-title">Renewal work</h2>
+      ${priority?'<div class="port-focus"></div>':''}
       <div class="port-work"><section class="port-main" aria-label="Supplier work">
         <div class="port-top">
           <div role="group" class="port-tabs" aria-label="View supplier work">
@@ -10508,6 +10934,7 @@ SOFTWARE.
         ${first?firstVisit(watch):returning(watch,context)}
         ${!showRegister&&riskReviews.length?`<a class="rk-alert" href="#watchlists">${overlay.label({state:'yellow',label:riskReviews.length===1?'Risk review due':riskReviews.length+' risk reviews due'})} ${esc(riskReviews[0].name)} · ${esc(riskReviews[0].title)} →</a>`:''}
         ${!portfolio&&watch.card&&(!riskReviews.length||watch.card.state!=='green')?overlay.render(watch.card):''}
+        ${!portfolio&&showRegister&&watch.card?.state!=='red'?window.priorityView.focus(register,{esc,date}):''}
         ${!portfolio&&showRegister?window.registerView.home(register,{esc,date,icon}):''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>

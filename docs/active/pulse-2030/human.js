@@ -551,6 +551,7 @@ SOFTWARE.
         ${first?firstVisit(watch):returning(watch,context)}
         ${!showRegister&&riskReviews.length?`<a class="rk-alert" href="#watchlists">${overlay.label({state:'yellow',label:riskReviews.length===1?'Risk review due':riskReviews.length+' risk reviews due'})} ${esc(riskReviews[0].name)} · ${esc(riskReviews[0].title)} →</a>`:''}
         ${!portfolio&&watch.card&&(!riskReviews.length||watch.card.state!=='green')?overlay.render(watch.card):''}
+        ${!portfolio&&showRegister&&watch.card?.state!=='red'?window.priorityView.focus(register,{esc,date}):''}
         ${!portfolio&&showRegister?window.registerView.home(register,{esc,date,icon}):''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>

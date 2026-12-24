@@ -40,7 +40,7 @@
       link(r.renewHref,'renew','Review renewal →',esc)
     const action=active(r)?(r.mitigationOverdue?button('update',true)+button('review'):button('review',due(r))+button('update')):button('reopen')
     const mitigation=r.mitigationDone?'Completed '+stamp(r.completedOn):r.mitigationDue?'Due '+stamp(r.mitigationDue):'Due date unknown'
-    const actionNames={accept:'Risk accepted',progress:'Mitigation updated',review:'Risk accepted again',close:'Risk closed',reopen:'Risk reopened'}
+    const actionNames={rate:'Residual risk rated',accept:'Risk accepted',progress:'Mitigation updated',review:'Risk accepted again',close:'Risk closed',reopen:'Risk reopened'}
     const history=`<details data-risk-history><summary>Evidence and history · ${stamp(r.history.at(-1)?.on)}</summary>
       <p><b>Signed ${stamp(r.signedOn)}</b> · ${esc(r.source)}</p>
       ${r.evidence?`<p><b>Latest evidence</b> · ${esc(r.evidence)}</p>`:''}
@@ -49,7 +49,7 @@
         <strong>${stamp(h.on)} · ${esc(actionNames[h.action]||h.action)}</strong>
         ${h.note?`<p>${esc(h.note)}</p>`:''}
         <details><summary>Record at this step</summary>
-          ${[['Accepted by',h.acceptedBy],['Reason',h.reason],['Owner',h.owner],['Mitigation',h.plan],['Due',h.mitigationDue&&stamp(h.mitigationDue)],['Completed',h.completedOn&&stamp(h.completedOn)],['Progress',h.progress],['Evidence',h.evidence],['Review',h.reviewOn?stamp(h.reviewOn):'']].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}
+          ${[['Accepted by',h.acceptedBy],['Reason',h.reason],['Residual risk',h.rating],['Rating reason',h.ratingReason],['Owner',h.owner],['Mitigation',h.plan],['Due',h.mitigationDue&&stamp(h.mitigationDue)],['Completed',h.completedOn&&stamp(h.completedOn)],['Progress',h.progress],['Evidence',h.evidence],['Review',h.reviewOn?stamp(h.reviewOn):'']].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}
         </details>
       </li>`).join('')}</ol>
     </details>`
@@ -58,6 +58,7 @@
         <div class="rk-prompt">
           <div class="rk-state">${flag(r)} <span>${esc(r.name)}</span></div>
           <h3>${esc(r.title)}</h3>${summary}
+          ${window.priorityView.inline(r,api)}
           ${active(r)?`<p class="rk-progress">${esc(r.progress||'No mitigation update recorded.')}</p>`:`<p>${esc(r.history.at(-1)?.note)}</p>`}
           ${r.status==='changed'?'<p>Check the agreement, owner and mitigation plan before accepting this risk again.</p>':''}
           <div class="rk-actions">${action}</div>
@@ -76,7 +77,7 @@
     </article>`
   }
 
-  function area(api,{mode='watch',items=model.list(),choices=model.choices(),message=''}={}){
+  function area(api,{mode='watch',items=model.list(),choices=model.choices(),message='',profile=null}={}){
     if(!items.length&&!choices.length)return ''
     const open=items.filter(active)
     const others=items.slice(1)
@@ -87,6 +88,7 @@
         ${choices.length?button('add'):''}
       </header>
       <div class="rk-message" role="status">${api.esc(message)}</div>
+      ${!items.length&&profile?`<p data-risk-profile><b>${api.esc(window.priorityView.supplierLevel(profile.criticality))}</b>${profile.criticalityReason?' · '+api.esc(profile.criticalityReason):''}</p>`:''}
       ${items.length?render(items[0]):'<p>Track an exception after signing and set a date to review it.</p>'}
       ${others.map(r=>`<details class="rk-extra"><summary>${flag(r)} <span>${api.esc(r.name)} · ${api.esc(r.title)}</span></summary>${render(r)}</details>`).join('')}
     </section>`
@@ -116,6 +118,7 @@
       ${!create&&!update?field('note',review?'What did you verify?':kind==='close'?'Why is this resolved?':'Why reopen this risk?','','area'):''}
       ${create||review?field('acceptedBy','Who accepted this risk?')+(create?field('acceptedOn','Accepted on',today,'date'):'')+
         field('reason','Why was it accepted?','','area'):''}
+      ${create||review?window.priorityView.fields('rating',r,esc):''}
       ${create||update?field('owner','Mitigation owner',r?.owner)+field('plan','How will you limit the risk?',r?.plan,'area')+
         field('mitigationDue','Mitigation due date',r?.mitigationDue,'date',true)+
         field('progress','Latest progress',r?.progress,'area',true):''}
@@ -168,10 +171,10 @@
       const button=e.target.closest('button')
       if(!button)return
       const kind=Object.keys(labels).find(k=>button.hasAttribute('data-risk-'+k))
-      if(!kind)return
       const id=button.closest('[data-risk-item]')?.dataset.riskItem
       const item=items.find(r=>r.id===id)
-      editor(api,kind,{item,choices,done(saved){
+      if(!kind&&!button.hasAttribute('data-rating-edit'))return
+      function done(saved){
         refresh(saved)
         const row=[...host.querySelectorAll('[data-risk-item]')].find(n=>n.dataset.riskItem===saved.id)
         if(!row)return
@@ -179,7 +182,9 @@
         host.querySelector('.rk-message').textContent='Risk record updated. '+note()
         row.focus({preventScroll:true})
         row.scrollIntoView({block:'nearest'})
-      }})
+      }
+      if(!kind)return window.priorityView.edit('rating',item,api,done)
+      editor(api,kind,{item,choices,done})
     }
   }
   function watch(host,api){
@@ -196,6 +201,7 @@
   function brief(items){
     return items.flatMap(r=>['',r.name+' · '+r.title+' · '+r.label,
       'Signed '+r.signedOn+' · '+r.source,...(signed(r)?[gap(r)]:[]),
+      ...window.priorityView.brief(r),
       'Risk accepted by '+r.acceptedBy+' on '+r.acceptedOn+' · '+r.reason,
       'Mitigation · '+r.owner+' · '+r.plan,
       'Mitigation due · '+(r.mitigationDue||'Unknown')+' · '+(r.mitigationDone?'Completed '+(r.completedOn||'Unknown'):r.mitigationOverdue?'Overdue':'Incomplete'),

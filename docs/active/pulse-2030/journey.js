@@ -102,11 +102,13 @@
       return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
     })
     const facts=[id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events]
+    const profile=window.residual?.classification(c)
+    if(profile?.criticalityHistory.length)facts.push([profile.criticality,profile.criticalityReason,profile.criticalityHistory.length])
     if(risks.length)facts.push(risks.map(r=>[r.id,r.history.length,r.status,r.nextReview,
-      ...(r.mitigationDue?[r.mitigationDue,r.mitigationOverdue]:[])]))
+      ...(r.mitigationDue?[r.mitigationDue,r.mitigationOverdue]:[]),...(r.ratingOn?[r.rating,r.ratingReason]:[])]))
     const reviewKey=JSON.stringify(facts)
     const review=c.renewalReview
-    return {...m,t,signedExit:!!signed,risks,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
+    return {...m,...profile,t,signedExit:!!signed,risks,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
   }
 
   // Match the chosen supplier AND the active list. A different review for the
@@ -126,12 +128,12 @@
   }
 
   function details(choice,today,href){
-    const {t,gap,questions,review,stale,risks}=model({choice,pro:true,sample:false,today})
+    const {t,gap,questions,review,stale,risks,criticality}=model({choice,pro:true,sample:false,today})
     const followups=questions.flatMap(({owner,due,ask,done},index)=>done?[]:[{
       id:choice.id,owner,due,ask,overdue:!!due&&due<today,href:href+'/followup/'+index
     }])
     return {
-      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,followups,risks,
+      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,followups,risks,criticality,
       decision:review?.decision||'pending',reason:review?.reason||'',recorded:!!review,stale,
       href,followupHref:followups[0]?.href||href,fictional:!!window.pulseSample?.enabled
     }
@@ -174,7 +176,8 @@
     // A recorded decision covers the review, never proof of notice or delivery.
     // A missing date, a stale answer or an unanswered notice blocks a quiet visit.
     const caughtUp=!!items.length&&!active.paused&&!decisions.length&&!followups.length&&
-      items.every(i=>i.linked&&!i.stale&&!i.risks?.some(r=>r.needsReview||r.mitigationOverdue)&&i.renewal&&i.daysLeft>=0&&
+      items.every(i=>i.linked&&!i.stale&&i.criticality!=='Unknown'&&
+        !i.risks?.some(r=>r.needsReview||r.mitigationOverdue||(!r.closed&&r.missing))&&i.renewal&&i.daysLeft>=0&&
         (i.auto==='no'||(i.noticeBy&&i.noticeLeft>=0&&(i.noticeLeft>90||i.decision==='renew'))))
     const nextDecision=items.find(i=>i.linked&&i.daysToTarget>90&&
       (!i.recorded||i.stale||i.decision==='pending'))||null
