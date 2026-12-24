@@ -9701,6 +9701,65 @@
       "seedEvidenceUrls": [],
       "supplierId": "trend-micro",
       "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm"
+    },
+    {
+      "allowedHosts": [
+        "orca.security"
+      ],
+      "family": "official_announcements",
+      "htmlCompleteness": "orca-wp-press-json-v1",
+      "id": "orca:official:3",
+      "kind": "html_index",
+      "maxPages": 3,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/resources/press-releases/"
+      ],
+      "seedEvidenceUrls": [
+        "https://orca.security/resources/press-releases/orca-partner-success-platform-launch/"
+      ],
+      "supplierId": "orca",
+      "url": "https://orca.security/wp-json/wp/v2/press-releases?per_page=100&_fields=date,link,title"
+    },
+    {
+      "allowedHosts": [
+        "snyk.io"
+      ],
+      "family": "official_announcements",
+      "id": "snyk:official:2",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/news/"
+      ],
+      "seedEvidenceUrls": [
+        "https://snyk.io/news/snyk-launches-evo-agentic-appsec/"
+      ],
+      "supplierId": "snyk",
+      "url": "https://snyk.io/sitemap.xml"
+    },
+    {
+      "allowedHosts": [
+        "snyk.io"
+      ],
+      "family": "official_announcements",
+      "id": "snyk:official:3",
+      "kind": "rss",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "rssDates": "rss-pubdate-v1",
+      "scopePrefixes": [
+        "/news/"
+      ],
+      "seedEvidenceUrls": [
+        "https://snyk.io/news/snyk-launches-evo-agentic-appsec/"
+      ],
+      "supplierId": "snyk",
+      "url": "https://snyk.io/news/feed/"
     }
   ],
   "suppliers": [
@@ -11522,7 +11581,8 @@
         "orca:official:1",
         "orca:citation:TR-orca-1",
         "orca:citation:TR-orca-2",
-        "orca:official:2"
+        "orca:official:2",
+        "orca:official:3"
       ],
       "startupStatus": "unclassified"
     },
@@ -12131,7 +12191,9 @@
       "sourceIds": [
         "snyk:official:1",
         "snyk:citation:TR-snyk-3",
-        "snyk:citation:TR-snyk-4"
+        "snyk:citation:TR-snyk-4",
+        "snyk:official:2",
+        "snyk:official:3"
       ],
       "startupStatus": "unclassified"
     },

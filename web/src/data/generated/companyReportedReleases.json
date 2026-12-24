@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T08:11:33.401Z",
+  "generatedAt": "2026-12-14T15:34:30.730Z",
   "suppliers": [
     {
       "id": "trend-micro",
@@ -87,66 +87,33 @@
       }
     }
   ],
-  "rates": [
-    {
-      "id": "TR-h10-jpy-usd-2026-09-30",
-      "currency": "JPY",
-      "periodEnd": "2026-09-30",
-      "perUsd": 159.247,
-      "rate": "¥159.25 per $1",
-      "basis": "Federal Reserve H.10 noon buying rate, average of the 64 business days from 2026-07-01 to 2026-09-30",
-      "title": "Japanese yen to one US dollar, daily noon buying rates, 2026-07-01 to 2026-09-30 (H.10)",
-      "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm",
-      "sha256": "b2cff1a5ab718a724265585a8f15417488a7b94b16f36d832c229a407de195db",
-      "fetchedAt": "2026-12-16T01:30:56.754058Z",
-      "excerpt": "64 daily rates from 2026-07-01 (162.41) to 2026-09-30 (157.25); 2 days have no rate. Average 159.247 yen per US dollar."
-    },
-    {
-      "id": "TR-h10-jpy-usd-2026-06-30",
-      "currency": "JPY",
-      "periodEnd": "2026-06-30",
-      "perUsd": 159.362,
-      "rate": "¥159.36 per $1",
-      "basis": "Federal Reserve H.10 noon buying rate, average of the 63 business days from 2026-04-01 to 2026-06-30",
-      "title": "Japanese yen to one US dollar, daily noon buying rates, 2026-04-01 to 2026-06-30 (H.10)",
-      "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm",
-      "sha256": "b2cff1a5ab718a724265585a8f15417488a7b94b16f36d832c229a407de195db",
-      "fetchedAt": "2026-12-16T01:30:56.754058Z",
-      "excerpt": "63 daily rates from 2026-04-01 (158.63) to 2026-06-30 (162.61); 2 days have no rate. Average 159.362 yen per US dollar."
-    },
-    {
-      "id": "TR-h10-jpy-usd-2026-03-31",
-      "currency": "JPY",
-      "periodEnd": "2026-03-31",
-      "perUsd": 156.901,
-      "rate": "¥156.90 per $1",
-      "basis": "Federal Reserve H.10 noon buying rate, average of the 61 business days from 2026-01-01 to 2026-03-31",
-      "title": "Japanese yen to one US dollar, daily noon buying rates, 2026-01-01 to 2026-03-31 (H.10)",
-      "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm",
-      "sha256": "b2cff1a5ab718a724265585a8f15417488a7b94b16f36d832c229a407de195db",
-      "fetchedAt": "2026-12-16T01:30:56.754058Z",
-      "excerpt": "61 daily rates from 2026-01-02 (156.72) to 2026-03-31 (159.08); 3 days have no rate. Average 156.901 yen per US dollar."
-    },
-    {
-      "id": "TR-h10-jpy-usd-2025-12-31",
-      "currency": "JPY",
-      "periodEnd": "2025-12-31",
-      "perUsd": 154.072,
-      "rate": "¥154.07 per $1",
-      "basis": "Federal Reserve H.10 noon buying rate, average of the 62 business days from 2025-10-01 to 2025-12-31",
-      "title": "Japanese yen to one US dollar, daily noon buying rates, 2025-10-01 to 2025-12-31 (H.10)",
-      "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm",
-      "sha256": "b2cff1a5ab718a724265585a8f15417488a7b94b16f36d832c229a407de195db",
-      "fetchedAt": "2026-12-16T01:30:56.754058Z",
-      "excerpt": "62 daily rates from 2025-10-01 (147.16) to 2025-12-31 (156.80); 4 days have no rate. Average 154.072 yen per US dollar."
-    }
-  ],
+  "rates": [],
   "failures": [],
   "checks": [
     {
       "id": "trend-micro",
       "url": "https://www.prnewswire.com/news/trend-micro-incorporated/",
       "status": "checked"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html",
+      "status": "parsed"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q2-2026-302850324.html",
+      "status": "parsed"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q1-2026-302772200.html",
+      "status": "parsed"
+    },
+    {
+      "id": "trend-micro",
+      "url": "https://www.prnewswire.com/news-releases/trend-micro-reports-earnings-results-for-q4-2025-and-fy-2025-302691252.html",
+      "status": "parsed"
     },
     {
       "id": "trend-micro",

@@ -33,7 +33,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Repository and evidence | D-149 | The code repository is public (free Actions minutes). The evidence archive and all issues live in the private `sec-market-private`, reached with one deploy key |
 | Self-repair | D-150, D-151, D-159, D-169 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
 | AI step efficiency | D-148, D-156, D-170 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 45 minutes (D-170) |
-| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
+| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166, D-171 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
 | Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
 | Data rules | D-157, D-158, D-167, D-168 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date (switched on by D-167). Trend Micro quarters are read from archived PR Newswire releases, converted at the archived Fed H.10 quarter average |
 | Spending and current work | D-123, D-124, D-125 | The owner reviewed company search, requested a permanently visible field and directed continued runner reductions. Complete normal release checks. Paid trial stays stopped, normal metered usage stays limited to $0.05/day, and full-day cost/actual savings remain open |
@@ -1904,3 +1904,15 @@ made this call within the repair step's D-151 allowance for collector limits; it
 approval. The window is now 2700 s and the closing reserve 4600 s, which still covers the measured
 Dec 12 to 15 worst case of 4529 s. Expected job length about 106 minutes. Set it back by restoring
 2100 and 5100 in ops/ci/collect.py and the workflow.
+
+**D-171 · 2026-12-24 — New newsroom addresses for Orca and Snyk.**
+Orca's press sitemap, main sitemap and newsroom page now redirect to themselves (HTTP 302 loop), and
+Snyk's `sitemap-index.xml` returns HTTP 404, so neither company has had a working news source since
+before Dec 18. Checked from the owner's Mac on 2026-12-24. Three sources join through the additive
+roster transition. `orca:official:3` is the site's own WordPress press-release listing
+(`/wp-json/wp/v2/press-releases`, 101 releases over 2 pages, each with its date), read by the new mode
+`orca-wp-press-json-v1`, which is pinned to that one source. `snyk:official:2` is the sitemap that
+robots.txt now names (`/sitemap.xml`, 55 news pages). `snyk:official:3` is the news RSS feed
+(`/news/feed/`, newest 5 with publish dates). The old sources stay. Barracuda's newsroom data, which
+returned 404 to the collector, answers normally from the Mac, so it is unchanged and watched.
+Correction policy restamped. Waits for the owner's yes (Owner-Review).
