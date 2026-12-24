@@ -3,7 +3,9 @@
   'use strict'
   window.watchPage = (root, api, addId, screen, intent, settingsId) => {
     const {row,panel,drawer,esc,date,coverage}=api
+    const risks=window.riskView
     const store=window.pulseWatch, overlay=window.pulseOverlay
+    if(!store.active()&&window.residual.list().length&&!addId&&screen!=='settings')return risks.watch(root,api)
     const replay=Boolean(window.pulseSample?.enabled)
     const dayLabel=replay?'Sample date':'Today'
     const saved=()=>replay?'Saved until replay or reload.':store.persistent()?'Saved in this browser.':'Saved for this session only.'
@@ -218,6 +220,8 @@
         <p class="wl-feedback" role="status">${esc(note)}</p>
         <div class="wl-limits"><p>Dates stay ${replay?'in this sample only':store.persistent()?'in this browser':'in this session only'} and are excluded from exports. Open Watchlists to review alerts. No email or background notifications.</p><p>Supplier changes cover the 30 days through ${date(D.date)}. Renewal timing uses ${replay?'the sample date':'your local calendar'}.</p></div>`
       if(replay)window.securitySample.mount(root,current,root.querySelector('.wl-deadlines,.wl-renew'))
+      root.querySelector('.wl-deadlines,.wl-renew')?.insertAdjacentHTML('beforebegin',risks.area(api))
+      risks.wire(root,api,{refresh:draw})
       bindSwitch()
       root.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>act(b.dataset.watch))
       const primary=root.querySelector('[data-ho]')
@@ -258,6 +262,7 @@
       </div>
       ${card&&!(mode==='alerts'&&(card.command==='alerts'||repeatedReminder))?overlay.render(card):''}
       <nav class="wl-review-links" aria-label="Watchlist tools"><a href="#since">Since last visit</a><a href="#watchlists/renewals">Renewals${upcoming.length?` <b>${upcoming.length}</b>`:''}</a><a href="#compare">Compare</a></nav>
+      ${risks.area(api)}
       <section class="wl-workspace wl-board" aria-label="Personal watchlist">
       <div class="wl-results-head"><div class="wl-tabs" role="group" aria-label="Activity view"><button type="button" data-watch="all" aria-label="All changes, ${events.length}" aria-pressed="${mode==='all'}"><span class="wl-all-label">All<span> changes</span></span> <b>${events.length}</b></button><button type="button" data-watch="alerts" aria-label="Alerts, ${total} ${total===1?'match':'matches'}, ${pending} unread" aria-pressed="${mode==='alerts'}">Alerts <b>${total}</b>${pending?`<span class="wl-unread">${pending} unread</span>`:''}</button><button type="button" data-watch="performance" aria-pressed="${mode==='performance'}">Performance</button></div>${mode==='alerts'&&!sample&&pending?button('read','Mark all read'):''}</div>
       ${mode==='alerts'&&reminders.length?`<section class="wl-metric-results wl-reminders">
@@ -291,6 +296,7 @@
       <div class="wl-export" ${mode==='performance'?'hidden':''}><span>Only the records and sources are shared with the agent view.</span>${button('agents','Open in agent view')}</div>
       <p class="wl-feedback" role="status">${esc(note)}</p><div class="wl-limits"><p>${replay?'In this sample only':sample?'Sample only':store.persistent()?'Saved in this browser':'Browser storage unavailable. Saved for this session only'}. No email, push notifications or background monitoring.</p><p>Event records end ${date(D.date)}. Performance figures keep their own observation dates. Growth rules use reported quarterly year-over-year revenue growth only. Missing values never trigger a match. Coverage is partial. ${coverage||''}</p></div>`
       if(replay)window.securitySample.mount(root.querySelector('.wl-disclosures'),current)
+      risks.wire(root,api,{refresh:draw})
       bindSwitch()
       root.querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>b.dataset.watch==='agents'?api.watchHandoff(shown,mode==='alerts'?matches:null):act(b.dataset.watch)))
       const manage=root.querySelector('.wl-manage')

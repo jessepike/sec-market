@@ -8,15 +8,17 @@
   const store=window.pulseWatch
   const valid=new Set(D.companies.map(c=>c.id))
   const scope=ids=>[...ids].sort().join('/')
-  const privateFields=['terms','tasks','redlines','need','rationale','reviewedAt','followups','renewalReview']
+  const privateFields=['terms','tasks','redlines','need','rationale','reviewedAt','followups','renewalReview','risks']
+  // A signed record survives choosing a different supplier on the same shortlist.
+  const recordKey=r=>scope(r.ids)+(r.risks?.length?'#'+r.id+'#'+(r.watchId||''):'')
   const records=new Map()
   let recent
   try {
     const data=JSON.parse(storage().getItem(key))
     for(const r of data?.records||[]) {
-      if(!Array.isArray(r.ids)||r.ids.length<2||r.ids.length>4||!r.ids.includes(r.id))continue
+      if(!Array.isArray(r.ids)||(r.ids.length<2&&!r.risks?.length)||r.ids.length>4||!r.ids.includes(r.id))continue
       if(!r.ids.every(id=>valid.has(id))&&scope(r.ids)!=='sample-a/sample-b')continue
-      records.set(scope(r.ids),r)
+      records.set(recordKey(r),r)
     }
     recent=data?.recent
   }catch{/* An unavailable browser store still allows a review in this tab. */}
@@ -35,6 +37,31 @@
     return r
   }
   const resume=()=>current(recent)
+  const signedChoices=()=>[...records.keys()].map(current).filter(r=>r?.risks?.length)
+  function persist(r,replace=recordKey(r)){
+    if(r.sessionOnly)return false
+    try {
+      const data=JSON.parse(storage().getItem(key))
+      const group=recordKey(r)
+      const others=(data?.records||[]).filter(x=>Array.isArray(x.ids)&&![replace,group].includes(recordKey(x))&&!x.sessionOnly)
+      const content=JSON.stringify({records:[...others,r],recent:group})
+      storage().setItem(key,content)
+      return storage().getItem(key)===content
+    }catch{return false}
+  }
+  function saveRisks(choice,risks){
+    if(!choice.pro||choice.sessionOnly||!choice.ids.includes(choice.id)||!risks.length)return false
+    const group=recordKey(choice)
+    const previous=current(group)
+    const same=previous?.id===choice.id&&previous.watchId===choice.watchId
+    const r={...(same?previous:choice),risks}
+    const next=recordKey(r)
+    if(!persist(r,same?group:next))return false
+    if(same&&next!==group)records.delete(group)
+    records.set(next,copy(r))
+    recent=next
+    return true
+  }
   const count=n=>n+' day'+(n===1?'':'s')
   const known=n=>Number.isInteger(n)&&n>=0
   const delta=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
@@ -61,7 +88,10 @@
     const list=c.watchId?store.all().find(l=>l.id===c.watchId&&l.ids.includes(id)):null
     const m={c,plan,list,events,change,days:plan?delta(plan.date,today):null}
     if(!pro)return m
-    const t=c.terms?.[id]||{}
+    const risks=window.residual?.list(c,today)||[]
+    const signed=risks.filter(r=>r.topic==='exit'&&r.final).sort((a,b)=>b.signedOn.localeCompare(a.signedOn))[0]
+    const t={...c.terms?.[id]}
+    if(signed)Object.assign(t,{days:signed.days,exit:signed.final,exitRef:signed.source,exitQuote:signed.final})
     const gap=known(t.days)&&known(c.need)?t.days-c.need:null
     const fit=gap===null?'Exit window unknown':gap<0?count(-gap)+' short':gap?count(gap)+' to spare':'Exact match'
     const tasks=(c.tasks||[]).filter(q=>q.ask&&(!q.supplier||q.supplier===id))
@@ -71,9 +101,11 @@
       const saved=c.followups?.[key]
       return {...q,key,owner:saved?.owner||q.owner,answer:saved?.note||'',done:saved?.status==='answered'&&!!saved.note,updated:saved?.updated}
     })
-    const reviewKey=JSON.stringify([id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events])
+    const facts=[id,plan?.date,plan?.auto,plan?.notice,t,c.need,c.rationale,questions,events]
+    if(risks.length)facts.push(risks.map(r=>[r.id,r.history.length,r.status,r.nextReview]))
+    const reviewKey=JSON.stringify(facts)
     const review=c.renewalReview
-    return {...m,t,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
+    return {...m,t,signedExit:!!signed,risks,gap,fit,questions,reviewKey,review,stale:!!review&&review.reviewKey!==reviewKey}
   }
 
   // Match the chosen supplier AND the active list. A different review for the
@@ -93,19 +125,19 @@
   }
 
   function details(choice,today,href){
-    const {t,gap,questions,review,stale}=model({choice,pro:true,sample:false,today})
+    const {t,gap,questions,review,stale,risks}=model({choice,pro:true,sample:false,today})
     const followups=questions.flatMap(({owner,due,ask,done},index)=>done?[]:[{
       id:choice.id,owner,due,ask,overdue:!!due&&due<today,href:href+'/followup/'+index
     }])
     return {
-      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,followups,
+      id:choice.id,watchId:choice.watchId,need:choice.need??null,days:t.days??null,gap,followups,risks,
       decision:review?.decision||'pending',reason:review?.reason||'',recorded:!!review,stale,
       href,followupHref:followups[0]?.href||href,fictional:!!window.pulseSample?.enabled
     }
   }
   function summary(record){
     if(!record?.pro||!record.watchId||record.watchId!==store.active()?.id)return null
-    const choice=current(scope(record.ids))
+    const choice=current(recordKey(record))
     if(!choice?.pro||choice.watchId!==record.watchId||choice.id!==record.id)return null
     const href='#diligence/pro/renew/resume'
     return {...details(choice,store.localDay(),href),followupHref:href+'/followup'}
@@ -141,7 +173,7 @@
     // A recorded decision covers the review, never proof of notice or delivery.
     // A missing date, a stale answer or an unanswered notice blocks a quiet visit.
     const caughtUp=!!items.length&&!active.paused&&!decisions.length&&!followups.length&&
-      items.every(i=>i.linked&&!i.stale&&i.renewal&&i.daysLeft>=0&&
+      items.every(i=>i.linked&&!i.stale&&!i.risks?.some(r=>r.needsReview)&&i.renewal&&i.daysLeft>=0&&
         (i.auto==='no'||(i.noticeBy&&i.noticeLeft>=0&&(i.noticeLeft>90||i.decision==='renew'))))
     const nextDecision=items.find(i=>i.linked&&i.daysToTarget>90&&
       (!i.recorded||i.stale||i.decision==='pending'))||null
@@ -200,12 +232,19 @@
     window.pulseSample.storage.setItem(key,JSON.stringify({records:[...records.values()],recent}))
   }
 
-  function open({suppliers,stage,sample,pro,onFailure,reviewId}){
+  function open({suppliers,stage,sample,pro,onFailure,reviewId,sampleId}){
     const ids=suppliers.map(c=>c.id)
-    const group=scope(ids)
+    const shortlist=scope(ids)
+    const active=store.active()
+    const linkedGroup=reviewId&&active&&reviewIndex(active).get(reviewId)
+    const signed=sampleId&&signedChoices().find(r=>r.id===sampleId)
+    const last=resume()
+    let group=linkedGroup||(signed&&recordKey(signed))||(last&&scope(last.ids)===shortlist?recent:shortlist)
+    if(!records.has(group))group=[...records.keys()].find(k=>k.startsWith(shortlist+'#'))||shortlist
     const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
     const href=(target,paid=pro)=>{
       const suffix=reviewId?'/review/'+encodeURIComponent(reviewId):
+        sample&&journey.choice?.risks?.length?'/'+journey.choice.id:
         paid&&!sample&&['decide','brief','import','redlines'].includes(target)?'/'+ids.map(encodeURIComponent).join('/'):''
       return '#diligence/'+(paid?'pro/':'free/')+target+suffix
     }
@@ -218,19 +257,8 @@
     }
     journey.choice=visible(current(group))
 
-    function persist(r){
-      // Commit just this shortlist. Another session-only or failed edit must
-      // never be promoted to storage by saving an unrelated review.
-      if(r.sessionOnly)return false
-      try {
-        const data=JSON.parse(storage().getItem(key))
-        const others=(data?.records||[]).filter(x=>Array.isArray(x.ids)&&scope(x.ids)!==group&&!x.sessionOnly)
-        const content=JSON.stringify({records:[...others,r],recent:group})
-        storage().setItem(key,content)
-        return storage().getItem(key)===content
-      }catch{return false}
-    }
     function remember(r){
+      group=recordKey(r)
       records.set(group,copy(r))
       recent=group
       journey.choice=visible(r)
@@ -244,6 +272,13 @@
       return store.persistent()
     }
     function save(changes){
+      // The first risk moves the choice to a supplier-specific key while the
+      // calendar and renewal forms can stay open on the same screen.
+      if(!records.has(group)&&journey.choice){
+        const c=journey.choice
+        const signed=signedChoices().find(r=>scope(r.ids)===shortlist&&r.id===c.id&&r.watchId===c.watchId)
+        if(signed)group=recordKey(signed)
+      }
       const r=current(group)
       if(!r)return false
       const list=!r.sessionOnly&&linked(r)
@@ -257,7 +292,8 @@
     }
     function choose(id,details,sessionOnly=false){
       if(!ids.includes(id))return false
-      const previous=current(group)
+      const previous=signedChoices().find(r=>scope(r.ids)===shortlist&&r.id===id&&
+        (sample||r.watchId===store.active()?.id))||current(group)
       const same=previous?.id===id
       // Reconfirming the same supplier in Free edits the calendar, not the
       // review tier. The Free view still receives only the public fields.
@@ -291,5 +327,5 @@
     }
     return journey
   }
-  window.diligenceState={open,resume,model,summary,forSupplier,portfolio}
+  window.diligenceState={open,resume,model,summary,forSupplier,portfolio,signedChoices,saveRisks}
 })()

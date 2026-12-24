@@ -3,7 +3,7 @@
 ;(() => {
   'use strict'
   const mode=new URLSearchParams(location.search).get('sample')
-  if(!['1','first','free','pro','portfolio','quiet','contracts'].includes(mode))return
+  if(!['1','first','free','pro','portfolio','quiet','contracts','risks'].includes(mode))return
   const through='2026-12-07'
   let list={
     id:'sample-core',name:'Core suppliers',ids:['okta','cyera','sailpoint','s1','fortinet'],
@@ -96,12 +96,12 @@
     })
   }
   const drafts=['portfolio','quiet'].includes(mode)?portfolio():null
-  const records=new Map(['first','contracts'].includes(mode)?[]:[
+  const records=new Map(['first','contracts','risks'].includes(mode)?[]:[
     ['pulse-2030-watch-v1',JSON.stringify({lists:[list],selected:list.id})],
     ['pulse-2030-visit-v1',JSON.stringify({at:through+'T12:00:00Z',through,
       ids:D.feed.filter(event=>event.date<=through).map(event=>event.id)})]
   ])
-  window.pulseSample={enabled:true,drafts,mode:mode==='1'?'free':mode,today:D.date,storage:{
+  window.pulseSample={enabled:true,drafts,mode:mode==='1'?'free':mode,today:mode==='risks'?'2027-06-15':D.date,storage:{
     getItem:key=>records.get(key)??null,
     setItem:(key,value)=>records.set(key,value),
     removeItem:key=>records.delete(key)

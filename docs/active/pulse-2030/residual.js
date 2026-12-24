@@ -1,0 +1,176 @@
+// Pro only. Keep the signed wording and the acceptance separate from the
+// editable comparison. Neither a redline nor a renewal decision signs anything.
+;(() => {
+  'use strict'
+  const watch=window.pulseWatch,journey=window.diligenceState
+  const names=new Map(D.companies.map(c=>[c.id,c.name]))
+  names.set('sample-a','Supplier A')
+  names.set('sample-b','Supplier B')
+  const demo=id=>id==='sample-a'||id==='sample-b'
+  const today=id=>demo(id)?'2027-06-15':watch.localDay()
+  const clean=x=>typeof x==='string'?x.trim():''
+  const valid=d=>/^[1-9]\d{3}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
+  const scope=ids=>[...ids].sort().join('/')
+  const error='Could not save this risk. Check browser storage and try again.'
+  const fields=['title','source','signedOn','acceptedBy','acceptedOn','reason','owner','plan','progress','evidence','reviewOn']
+  const labels={accepted:'Accepted',closed:'Closed',due:'Review due',changed:'Review changes'}
+
+  function choices(){
+    const active=watch.active()
+    if(!active)return journey.signedChoices().filter(c=>demo(c.id)).map(c=>({...c,name:names.get(c.id)}))
+    if(!active.ids.some(id=>journey.forSupplier(id)))return []
+    return active.ids.map(id=>{
+      const linked=journey.forSupplier(id)
+      return {...(linked||{id,ids:[id],pro:true,watchId:active.id,renewal:active.renewals[id]||'',
+        auto:'unknown',notice:null,...active.contracts[id]}),name:names.get(id)}
+    })
+  }
+  function same(c,d){
+    return c.id===d.id&&scope(c.ids)===scope(d.ids)&&(!Object.hasOwn(d,'watchId')||c.watchId===d.watchId)
+  }
+  function basis(c,r){
+    const t=c.terms?.[c.id],k=r.topic
+    const redline=c.redlines?.find(l=>l.supplier===c.id&&l.topic===k)
+    return JSON.stringify([c.renewal,c.auto,c.notice,c.need,r.owner,r.plan,
+      k?[t?.[k],t?.[k+'Quote'],t?.[k+'Ref'],t?.days,redline?.status,redline?.final]:t])
+  }
+  function describe(c,r,day=today(c.id)){
+    const {id,renewal}=c
+    const p=watch.plan(renewal,c,day)
+    const noticeBy=p?.by||null
+    const deadline=noticeBy||p?.date
+    const before=deadline?new Date(Date.parse(deadline)-86400000).toISOString().slice(0,10):''
+    const changed=r.reopened||basis(c,r)!==r.basis
+    const nextReview=r.closed?null:before&&before<r.reviewOn?before:r.reviewOn
+    const status=r.closed?'closed':changed?'changed':nextReview<=day?'due':'accepted'
+    const needsReview=status==='due'||status==='changed'
+    const target=demo(id)?id:'review/'+encodeURIComponent(id)
+    const link=stage=>'#diligence/pro/'+stage+'/'+target
+    const {basis:_,...entry}=r
+    return {...entry,name:names.get(id),renewal,noticeBy,nextReview,needsReview,status,
+      label:status==='due'&&nextReview<day?'Review overdue':labels[status],state:needsReview?'yellow':'grey',
+      monitorHref:link('monitor'),renewHref:link('renew'),
+      sourceHref:r.topic?link('redlines')+'/item/'+encodeURIComponent(id)+'/'+r.topic:''}
+  }
+  function list(choice,day){
+    if(choice&&!choice.pro)return []
+    const active=watch.active()
+    const rows=journey.signedChoices().filter(c=>choice?same(c,choice):
+      active?c.watchId===active.id&&active.ids.includes(c.id):demo(c.id))
+    return rows.flatMap(c=>c.risks.map(r=>describe(c,r,day)))
+      .sort((a,b)=>Number(b.needsReview)-Number(a.needsReview)||(a.nextReview||'9999').localeCompare(b.nextReview||'9999'))
+  }
+  function log(r,action,on,note){
+    const {acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn}=r
+    r.history.push({action,on,note,acceptedBy,acceptedOn,reason,owner,plan,progress,evidence,reviewOn})
+  }
+  function tooLate(c,date){
+    const p=watch.plan(c.renewal,c)
+    const deadline=p?.by||p?.date
+    if(deadline&&date>=deadline)return 'Schedule a review before the '+(p.by?'notice deadline':'renewal')+' on '+deadline+' or check the contract dates.'
+  }
+  function save(c,r){
+    const risks=[...(c.risks||[])]
+    const index=risks.findIndex(item=>item.id===r.id)
+    if(index<0)risks.push(r)
+    else risks[index]=r
+    if(!journey.saveRisks(c,risks))return {error}
+    return {item:describe(c,r)}
+  }
+  function create(choice,patch,line){
+    if(!choice?.pro||!names.has(choice.id)||!choice.ids?.includes(choice.id))return {error:'Open the supplier in Pro first.'}
+    if(patch.confirmed!==true)return {error:'Check the clause in the signed contract first.'}
+    const c=journey.signedChoices().find(d=>same(d,choice))||{...choice}
+    const day=today(c.id)
+    const r=Object.fromEntries(fields.map(k=>[k,clean(patch[k])]))
+    if(!r.title||!r.source||!r.acceptedBy||!r.reason||!r.owner||!r.plan)return {error:'Identify the signed terms, decision maker, reason, owner and mitigation plan.'}
+    if(!valid(r.signedOn)||!valid(r.acceptedOn)||r.signedOn>day||r.acceptedOn>day)
+      return {error:'Use actual signing and acceptance dates through today.'}
+    if(!valid(r.reviewOn)||r.reviewOn<=r.acceptedOn)return {error:'Set a review date after acceptance.'}
+    const late=tooLate(c,r.reviewOn)
+    if(late)return {error:late}
+    if(line&&c.risks?.some(item=>item.topic===line.topic&&item.final===line.final&&item.source===r.source))
+      return {error:'This clause is already tracked for that signed version.'}
+    const days=line?.topic==='exit'?window.contractFields('exit',line.final).days??null:null
+    const need=line?.topic==='exit'?choice.need??null:null
+    const gap=Number.isInteger(days)&&Number.isInteger(need)?Math.max(0,need-days):null
+    const id=window.pulseSample?.enabled?[c.watchId||'example',...c.ids,c.id,c.risks?.length||0].join('-'):
+      'risk-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+    Object.assign(r,{id,supplier:c.id,history:[],topic:line?.topic||'',final:line?.final||'',
+      original:line?.original||'',receipt:line?.receipt||'',need,days,gap})
+    r.basis=basis(c,r)
+    log(r,'accept',r.acceptedOn,r.reason)
+    if(c.watchId||demo(c.id))return save(c,r)
+    if(c.watchRemoved||c.sessionOnly)return {error:'Reconnect the watchlist before saving this risk.'}
+    // A signed handoff from a new public comparison can create its first list.
+    const previous=watch.active()
+    const created=watch.save({name:names.get(c.id)+' review',ids:[c.id],renewals:{[c.id]:c.renewal},contracts:{[c.id]:c}})
+    const result=watch.persistent()?save({...c,watchId:created.id},r):{error}
+    if(result.error){watch.remove(created.id);watch.select(previous?.id)}
+    return result
+  }
+  function fromRedline(state,line,patch={}){
+    const id=line?.supplier
+    const current=id&&window.redlines.get(state,id,line.topic)
+    if(!current||current.status!=='resolved'||!current.final||current.final!==line.final||current.receipt!==line.receipt)
+      return {error:'Verify the wording against the final draft first.'}
+    const tracked=journey.forSupplier(id)
+    const match=tracked&&scope(tracked.ids)===scope(state.ids)?tracked:null
+    const active=watch.active()
+    const list=active?.ids.includes(id)?active:null
+    const t=state.terms[id]
+    const c={id,ids:state.ids,pro:true,terms:state.terms,need:state.need,tasks:state.tasks||[],redlines:state.redlines,
+      rationale:'Track the signed agreement and its remaining risks.',reviewedAt:Date.now(),
+      renewal:t.renewal||'',auto:t.auto||'unknown',notice:t.notice??null,leads:demo(id)?[30,60,90]:[],basis:'notice'}
+    if(list)Object.assign(c,{watchId:list.id,renewal:list.renewals[id]||'',auto:'unknown',notice:null},list.contracts[id])
+    return create({...match,...c},patch,current)
+  }
+  function update(id,action,patch={}){
+    const c=journey.signedChoices().find(c=>c.risks.some(r=>r.id===id))
+    if(!c)return {error:'Reopen the risk from the supplier watchlist.'}
+    const r=c.risks.find(r=>r.id===id)
+    const day=today(c.id),note=clean(patch.note)
+    if(r.closed? action!=='reopen':!['progress','review','close'].includes(action))
+      return {error:'Check the current status before making this change.'}
+    if(action!=='progress'&&!note)return {error:'Record why you made this decision.'}
+    if(action==='progress'){
+      for(const k of ['owner','plan','progress','evidence'])if(k in patch)r[k]=clean(patch[k])
+      if(!r.owner||!r.plan)return {error:'Keep an owner and a mitigation plan on this risk.'}
+    }else if(action==='review'){
+      if(!clean(patch.acceptedBy)||!clean(patch.reason))return {error:'Record who accepted the remaining risk and why.'}
+      if(!valid(patch.reviewOn)||patch.reviewOn<=day)return {error:'Choose a future review date.'}
+      const late=tooLate(c,patch.reviewOn)
+      if(late)return {error:late}
+      Object.assign(r,{acceptedBy:clean(patch.acceptedBy),acceptedOn:day,reason:clean(patch.reason),
+        reviewOn:patch.reviewOn,reopened:false,basis:basis(c,r)})
+    }else if(action==='close'){
+      if(!clean(patch.evidence))return {error:'Record evidence that the risk is resolved.'}
+      r.evidence=clean(patch.evidence)
+      r.closed=true
+    }else{
+      r.closed=false
+      r.reopened=true
+    }
+    log(r,action,day,note)
+    return save(c,r)
+  }
+  window.residual={choices,list,today,update,fromRedline,add:(c,patch={})=>create(c,patch)}
+
+  if(window.pulseSample?.mode==='risks'){
+    const id='sample-a',topic='exit'
+    const draft={ids:[id,'sample-b'],terms:JSON.parse(JSON.stringify(window.agreementPair.terms)),need:45}
+    const act=(action,patch)=>window.redlines.update(draft,id,topic,action,patch).item
+    const request=act('waiting',{note:'Procurement requested 45 days.'})
+    const final=request.proposal.replace('45 calendar days','30 calendar days')
+    act('counter',{counter:final,note:'Supplier A offered 30 days.'})
+    act('agree',{agreed:final,note:'Procurement agreed to the shorter window.'})
+    const line=act('resolve',{final,receipt:'Fictional draft 4 · §12',note:'The final draft matches the agreed clause.'})
+    line.history.forEach((event,i)=>{event.at='2027-05-'+['03','05','10','12'][i]+'T12:00:00Z'})
+    const {item}=fromRedline(draft,line,{title:'15 days short for migration',source:'Signed agreement v4 · §12',
+      signedOn:'2027-05-14',confirmed:true,acceptedBy:'Maya Chen, CISO',acceptedOn:'2027-05-14',
+      reason:'We can start the export while the service is still active.',
+      owner:'Alex Rivera, Security Operations',plan:'Start exports 15 days before expiry and test a full restore every month.',
+      reviewOn:'2027-06-15'})
+    update(item.id,'progress',{progress:'First export complete. Full restore test pending.',evidence:'June 10 export log · 18,420 records'})
+  }
+})()

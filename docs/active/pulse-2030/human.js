@@ -499,6 +499,7 @@ SOFTWARE.
         <a data-front-followup aria-describedby="contract-request" href="${esc(followupHref)}">${followups.length===1?'Review follow-up':'Review '+followups.length+' follow-ups'} ${icon('next',15)}</a>
       </div>`:`<div class="contract-task"><strong>No open follow-ups</strong>
         <a href="${esc(href)}">View renewal record ${icon('next',15)}</a></div>`}
+      ${preview==='pro'?'<a class="rk-example" href="?sample=risks#watchlists">Try a signed agreement with an open risk →</a>':''}
     </section>`
   }
   function reviewContext(){
@@ -540,12 +541,14 @@ SOFTWARE.
   function home(root,context) {
     const {list,review,draftIds,contract,portfolio}=context
     const watch=overlay.derive({kind:'watch',list,screen:'home',review:contract})
-    if(portfolio)portfolio.quiet=portfolio.caughtUp && !watch.pending && watch.card?.state!=='red' && watch.today===D.date
+    const riskReviews=window.residual.list().filter(window.riskView.due)
+    if(portfolio)portfolio.quiet=!riskReviews.length && portfolio.caughtUp && !watch.pending && watch.card?.state!=='red' && watch.today===D.date
     const first=!watch.list&&!review&&!draftIds
     root.innerHTML=`<div class="hp-home arrival" data-front="${first?'first':'return'}">
       <section class="hp-intro">
         ${first?firstVisit(watch):returning(watch,context)}
-        ${!portfolio&&watch.card?overlay.render(watch.card):''}
+        ${riskReviews.length?`<a class="rk-alert" href="#watchlists">${overlay.label({state:'yellow',label:riskReviews.length===1?'Risk review due':riskReviews.length+' risk reviews due'})} ${esc(riskReviews[0].name)} · ${esc(riskReviews[0].title)} →</a>`:''}
+        ${!portfolio&&watch.card&&(!riskReviews.length||watch.card.state!=='green')?overlay.render(watch.card):''}
         <div id="hp-answer"></div>
         <button id="hp-reset-view">${icon('reset',16)}Reset view</button>
         <span id="hp-status" role="status" class="hp-sr"></span>
@@ -890,6 +893,10 @@ SOFTWARE.
   function render() {
     if(drawer.open) drawer.close()
     let route=location.hash.slice(1)||'home'
+    if(route==='home'&&preview==='risks'){
+      route='watchlists'
+      history.replaceState(null,'','#watchlists')
+    }
     if(route==='renewal') {
       route='home'
       question=sample[1]
@@ -912,7 +919,8 @@ SOFTWARE.
       <button id="hp-menu" aria-label="Menu" aria-controls="hp-nav" aria-expanded="false">${icon('menu',20)}</button>
     </div></header>
     ${demo?`<aside class="sample-bar" aria-label="Sample visit"><div>
-      ${preview==='contracts'?'<strong class="pair-sandbox">Sample contracts</strong><small>Reload to reset both drafts.</small>':`<strong>Sample <time datetime="${D.date}">${date(D.date,false)}<span>, ${D.date.slice(0,4)}</span></time></strong>
+      ${preview==='risks'?`<strong class="pair-sandbox">Sample · ${date(window.residual.today('sample-a'))}</strong><small>Signed agreement · Replay resets changes.</small>`:
+        preview==='contracts'?'<strong class="pair-sandbox">Sample contracts</strong><small>Reload to reset both drafts.</small>':`<strong>Sample <time datetime="${D.date}">${date(D.date,false)}<span>, ${D.date.slice(0,4)}</span></time></strong>
       ${previewLinks()}
       <small>Switching resets this preview.</small>`}
       <button id="sample-replay" aria-label="Replay sample" title="Replay sample">${icon('reset',17)}<span>Replay</span></button>

@@ -60,6 +60,19 @@ Open **Watchlists** and select **Alerts** to see the most recent threshold reach
 
 **Since my last visit** compares the current feed with the previous page load in this browser. **Compare suppliers** under **Review tools** opens the side-by-side view. Neither link includes contract dates.
 
+## Track a risk after signing
+
+Open [Supplier A’s signed agreement](index.html?sample=risks#watchlists). In this Pro sample, the team needs 45 days to migrate. Supplier A signed for 30. Maya Chen accepted the remaining 15 days on May 14. Alex Rivera owns the early export and monthly restore test. The June 15 review leaves 17 days before the July 2 notice deadline for a September 30 renewal.
+
+1. Open **Evidence and history** to read the signed wording and see what the team has checked. **View redline** opens the negotiation and original clause.
+2. Choose **Update mitigation** to log a restore test and its evidence. Use **Reassess risk** to record a new acceptance, who made it, why and when to check again. Try June 25. A review needs to precede the notice deadline. Changing the mitigation owner or plan calls for another review.
+3. Choose **Review renewal**. Explain how the open risk affects the decision and acknowledge it. Download the private brief to see the signed clause and risk record together. Changing the evidence later flags the previous decision for review.
+4. Use **Close risk** only when you can record a reason and evidence. You can reopen it with a reason. Both steps stay in the history. A renewal decision alone leaves the risk and its acceptance unchanged.
+
+To start from a different agreement, open a verified redline and choose **Track risk after signing**. Check the wording against the signed document and enter its reference. You can also use **Record risk** from a Pro supplier review or its watchlist without a redline.
+
+Use fictional details. The prototype records what you enter and cannot verify anyone’s authority. It sends no notices and signs nothing. Sample changes disappear on replay or reload. Ordinary reviews use local browser storage. Anyone who can use that browser profile or open the downloaded renewal brief can read those details. Risk records stay out of public files, the meeting brief and agent exports.
+
 ## Boundaries
 
 The alert panel uses the public snapshot and the dates you enter. It cannot determine account terms, forecast future events or guarantee complete coverage. There is no email delivery, background monitoring, server storage or cross-device sync. Clearing browser storage removes the lists. Private list names, renewal dates, notice periods, thresholds and read states stay out of machine files and agent exports.

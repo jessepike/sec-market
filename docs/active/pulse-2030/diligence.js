@@ -192,7 +192,7 @@
     }else if(parts.includes('draft')){
       const savedIds=window.termReview.latestIds()
       if(savedIds){sample=savedIds.includes('sample-a');if(!sample)selected=clean(savedIds)}
-    }else if(parts.includes('sample-a'))sample=true
+    }else if(parts.includes('sample-a')||parts.includes('sample-b'))sample=true
     else if(ids.length){
       sample=false
       selected=ids.length===1?clean([...ids,...initial]).slice(0,2):ids
@@ -223,7 +223,7 @@
     }
     function paint(focus){
       const suppliers=sample?demo:selected.map(id=>companies.get(id))
-      const j=state.open({suppliers,stage,pro,sample,onFailure,reviewId})
+      const j=state.open({suppliers,stage,pro,sample,onFailure,reviewId,sampleId:sample&&parts.find(x=>x==='sample-a'||x==='sample-b')})
       const {href,choice}=j
       const top=stage==='shortlist'
       const context=sample?`Fictional review · ${date(j.today)}`:
@@ -255,6 +255,7 @@
             </nav>`:''}
             ${pro&&view!=='redlines'&&(top||stage==='decide')&&window.pulseSample?.mode!=='contracts'?'<a data-pair-entry href="?sample=contracts#diligence/pro/decide/sample-a">Compare sample contracts</a>':''}
             ${pro&&view!=='redlines'&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
+            ${pro&&(top||stage==='decide')&&!window.riskView.demo()?'<a data-risk-demo href="?sample=risks#watchlists">Try a signed agreement</a>':''}
           </div>
           ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>
             <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}

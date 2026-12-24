@@ -1,0 +1,99 @@
+/* Signed agreements use a decision and calendar, with the receipt one level deeper. */
+.rk-watch { margin:34px auto 50px; max-width:1020px }
+.rk-watch h1 { font:660 clamp(26px,3.7vw,38px)/1.2 var(--display); margin:5px 0 24px; letter-spacing:-.035em }
+.rk-kicker,.rk-caption,.rk p,.rk-review,.rk-state span+span,.rk-people span,.rk-head h2 span,.rk-message,#risk-form small { color:var(--hp-sub) }
+.rk-kicker { font:600 14px/1.5 var(--font) }
+.rk-caption { font:400 14px/1.5 var(--font); margin-top:18px }
+.rk { margin:18px 0 22px; font:400 15px/1.5 var(--font); overflow-wrap:anywhere; color:var(--ink) }
+.rk :is(h2,h3,p,ol),.ct .rk details p,#risk-form p { margin:0 }
+.rk .rk-head,.rk .rk-state,.rk-actions,.rk-footer,.rk-footer nav,.rk-alert,.rk-head h2 { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.rk .rk-head { justify-content:space-between; margin-bottom:10px }
+.rk .rk-head h2 { font:650 20px/1.3 var(--display); letter-spacing:-.025em }
+.rk .rk-head h2 span { font:500 14px/1.4 var(--font); letter-spacing:0 }
+.rk .rk-message:not(:empty) { margin:8px 0 16px }
+.rk-item { border:1px solid var(--ho-edge); box-shadow:var(--ho-rest); background:#fff; border-radius:17px; padding:26px 30px 12px }
+.rk-item:is([data-status=due],[data-status=changed]) { border-left:4px solid var(--ho-review) }
+.rk-item[data-status=closed] { border-style:dashed }
+.rk-top,.rk-people { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr); gap:30px; align-items:start }
+.rk .rk-state { gap:15px; font-size:14px; font-weight:600 }
+.rk .rk-state span+span { border-left:1px solid var(--ho-edge); padding-left:15px }
+.rk .rk-item h3 { font:650 clamp(22px,2.5vw,30px)/1.25 var(--display); letter-spacing:-.03em; margin:9px 0 4px }
+.rk .rk-progress { color:var(--ink); font-size:16px; margin:13px 0 0 }
+.rk-actions { margin:18px 0 0 }
+.rk .rk-button,.rk-button,#risk-form .rk-button,.rl-actions .rk-button {
+  display:inline-flex; justify-content:center; align-items:center; min-height:44px;
+  font:600 15px/1.35 var(--font); padding:9px 15px; color:var(--hp-blue); background:white;
+  border:1px solid var(--ho-edge); border-radius:10px; text-decoration:none; cursor:pointer;
+  box-shadow:var(--ho-rest); transition:box-shadow var(--ho-ease),translate var(--ho-ease);
+}
+.rk .rk-button.rk-primary,#risk-form .rk-primary { color:white; background:var(--hp-blue); border-color:var(--hp-blue) }
+.rk .rk-button:hover,#risk-form .rk-button:hover { box-shadow:var(--ho-lift); translate:0 -1px }
+.rk .rk-calendar { align-self:center; padding:18px 22px 6px; background:var(--bg); border-radius:12px }
+.rk .rk-calendar ol,.rk [data-risk-history] ol { list-style:none; padding:0 }
+.rk .rk-calendar li { position:relative; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:8px 0 8px 23px; font-variant-numeric:tabular-nums }
+.rk .rk-calendar li::before { content:''; position:absolute; left:0; width:11px; height:3px; background:#64748b }
+.rk .rk-calendar li:not(:last-child)::after { content:''; position:absolute; top:50%; left:5px; height:100%; border-left:1px solid #9caec4 }
+.rk .rk-interval { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 8px; color:var(--hp-sub); font-size:14px; margin-top:9px; border-top:1px solid var(--line) }
+.rk .rk-interval a { margin-left:auto }
+.rk-people { margin-top:24px; padding:20px 0; border-block:1px solid var(--line) }
+.rk-people b,.rk-review b,.rk-people span { display:block }
+.rk-people span { font-size:14px }
+.rk-people b { margin:3px 0; font-size:16px }
+.rk .rk-footer { gap:6px 16px; padding-top:7px; align-items:start; justify-content:space-between }
+.rk .rk-footer nav { gap:0 20px }
+.rk a,.rk details summary,.rk .rk-footer button,.rk-alert { display:inline-flex; align-items:center; min-height:44px; color:var(--hp-blue); font:600 14px/1.45 var(--font); cursor:pointer; text-decoration:none }
+.rk .rk-footer button { padding:0; border:none; background:transparent; box-shadow:none; color:var(--hp-sub) }
+.rk :is(a,summary):hover,.rk .rk-footer button:hover { text-decoration:underline; text-underline-offset:3px }
+.rk .rk-footer details[open] { flex-basis:100% }
+.rk details>summary::before { content:'+'; font-size:18px; margin-right:8px }
+.rk details[open]>summary::before { content:'−' }
+.rk .rk-footer li { margin-top:14px; padding-left:18px; border-left:2px solid var(--line) }
+.rk .rk-footer p { margin:5px 0 }
+.rk-extra { margin-top:12px }
+.rk .rk-extra>summary { display:flex; flex-wrap:wrap; gap:10px; padding:10px 16px; border:1px solid var(--line); background:white; border-radius:11px }
+.rk-extra[open] .rk-item { margin-top:6px }
+.ct .rk-top { grid-template-columns:minmax(0,1fr) auto }
+.ct .rk .rk-review { text-align:right }
+.ct .rk .rk-item h3 { font-size:22px }
+.ct .rk-item { padding:18px 22px 8px }
+.ct .rk-people { margin-top:14px; padding:13px 0 }
+.ct .rk .rk-progress { margin-top:6px }
+.ct .rk-actions { margin-top:12px }
+.rk-alert { margin:12px 0; padding:12px 16px; background:white; border-radius:10px; border-left:4px solid var(--ho-review); box-shadow:var(--ho-rest) }
+#risk-form { display:grid; gap:16px; margin:20px 0 }
+#risk-form label { display:block; font:600 15px/1.4 var(--font); min-width:0 }
+#risk-form :is(input:not([type=checkbox]),textarea,select) { display:block; min-height:44px; height:auto; width:100%; min-width:0; margin-top:6px; padding:10px 12px; color:var(--ink); background:white; border:1px solid #b0bfd4; border-radius:9px; font:400 16px/1.45 var(--font) }
+#risk-form .rk-confirm,#ct-review .rk-confirm { display:flex; gap:10px; align-items:center; min-height:44px; cursor:pointer; font:500 15px/1.45 var(--font) }
+#risk-form [type=checkbox],#ct-review .rk-confirm input { flex:0 0 19px; width:19px; height:19px; margin:0; min-height:auto; accent-color:var(--hp-blue) }
+#risk-form .rk-actions { margin-top:0 }
+#risk-form [role=alert] { color:#b91c1c }
+#risk-form [role=alert]:empty { display:none }
+.rk :is(a,summary,button):focus-visible,#risk-form :focus-visible,.rk-alert:focus-visible { outline:3px solid #1457ba; outline-offset:3px }
+@media(max-width:850px) {
+  .rk-item { padding:20px 20px 10px }
+  .rk-top,.rk-people { gap:20px }
+  .rk-top { grid-template-columns:minmax(0,1fr) 256px }
+  .rk .rk-calendar { padding:12px 14px 2px }
+  .rk .rk-button { font-size:14px; padding:8px 12px }
+}
+@media(max-width:700px) {
+  .rk-watch { margin:20px 0 }
+  .rk-watch h1 { margin-bottom:12px }
+  .rk-head h2 { gap:5px }
+  .rk .rk-head h2 { font-size:18px }
+  .rk-item,.ct .rk-item { padding:18px 16px 8px }
+  .rk-top,.ct .rk-top,.rk-people { grid-template-columns:1fr; gap:16px }
+  .ct .rk .rk-review { text-align:left }
+  .rk-actions { gap:8px; margin-top:12px }
+  .rk .rk-actions .rk-button { flex:1 1 auto; padding:8px 10px }
+  .rk .rk-footer { gap:0 }
+  .rk .rk-footer nav { gap:0 16px }
+  .rk-people { margin-top:15px; padding:14px 0 }
+  .rk .rk-calendar li { padding-block:4px }
+  .rk .rk-interval { margin-top:6px; font-size:13px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rk .rk-button,#risk-form .rk-button { transition:none; translate:none }
+  .rk .rk-button:hover,#risk-form .rk-button:hover { translate:none }
+}
+.front-contract .rk-example { display:inline-flex; align-items:center; min-height:44px; font:600 14px/1.5 var(--font); color:var(--hp-blue) }

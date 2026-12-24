@@ -67,6 +67,7 @@
       const legend='<span><del>Removed</del> <ins>Added</ins></span>'
       const diff=`<p class="rl-diff">${changes(original,text)||'Enter proposed wording to begin.'}</p>`
       const gap=i.counterGap
+      const linked=window.residual.list({...state,id:i.supplier,pro:true}).find(r=>r.topic===i.topic)
       const response=status==='counter'?`<div class="rl-reply">
           <strong>Supplier counteroffer${Number.isInteger(gap)&&gap>0?' · '+gap+' day'+(gap===1?'':'s')+' short':''}</strong>
           <p>${esc(counter)}</p></div>`:''
@@ -89,8 +90,11 @@
         </div>
         ${response}
         ${status==='counter'&&gap===null&&i.warning?`<p>${esc(i.warning)}</p>`:''}
-        ${(resolved||verify)&&i.warning?`<p class="rl-reply"><strong>${esc(i.warning)}</strong> Only the wording is being tracked.</p>`:''}
-        <div class="rl-actions">${controls}</div>
+        ${(resolved||verify)&&i.warning?`<p class="rl-reply"><strong>${esc(i.warning)}</strong> ${linked?'See the signed agreement on your watchlist.':'Only the wording is being tracked.'}</p>`:''}
+        <div class="rl-actions">${controls}
+          ${linked?'<a class="rk-button" data-risk-watch href="#watchlists">View risk on watchlist →</a>':
+            resolved?'<button type="button" class="rk-button" data-risk-handoff>Track risk after signing</button>':''}
+        </div>
         <div class="rl-docs">
           <details data-rl-source><summary>Original clause</summary><p>${esc(original||'No source wording recorded. This is a proposed addition.')}</p></details>
           ${history(i)}
@@ -133,6 +137,9 @@
         if(!el)return
         if(el.hasAttribute('data-rl-row'))return select(el.dataset.supplier,el.dataset.topic)
         if(el.hasAttribute('data-rl-new'))return choose()
+        if(el.hasAttribute('data-risk-handoff'))return window.riskView.editor({panel,drawer,esc,date},'handoff',{
+          state,line:current,done:()=>render('Signed terms and residual risk recorded. Review the risk on your watchlist.',true)
+        })
         if(el.hasAttribute('data-rl-download')){
           const a=document.createElement('a')
           a.href=URL.createObjectURL(new Blob([current.final||current.agreed||current.proposal],{type:'text/plain;charset=utf-8'}))

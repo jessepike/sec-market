@@ -9,7 +9,9 @@
   const store=window.pulseWatch
   const opt=(value,label,selected)=>`<option value="${value}"${value===selected?' selected':''}>${label}</option>`
 
-  window.continuityPage=(host,{journey:j,date,link,esc,showFollowup,questionIndex})=>{
+  window.continuityPage=(host,api)=>{
+    const {journey:j,date,link,esc,showFollowup,questionIndex}=api
+    const risks=window.riskView
     const {sample,pro,today,stage,href,suppliers}=j
     const supplier=suppliers.find(s=>s.id===j.choice.id)
     const {id,name}=supplier
@@ -107,7 +109,7 @@
       const bar=(text,n)=>`<div class="ct-measure"><span>${text}</span>
         <div>${known(n)?`<i style="width:${100*n/max}%"></i>`:''}</div><b>${known(n)?count(n):'Unknown'}</b></div>`
       return `<section class="ct-terms"><div class="ct-line"><h3>Time to migrate</h3>${gap===null||gap<0?label(fit):esc(fit)}</div>
-        ${bar('Required',c.need)}${bar('In draft',t.days)}
+        ${bar('Required',c.need)}${bar(m.signedExit?'Signed':'In draft',t.days)}
         <p>${esc(t.exit||'Export rights unknown.')} ${esc(t.exitRef)}</p>
         <details><summary>Other terms and original decision</summary>
           ${[['Incident notice','incident'],['Deletion','deletion'],['Data use','data'],['Support','support']].map(([title,k])=>`<p><strong>${title}</strong> · ${esc(t[k]||'Unknown')} ${esc(t[k+'Ref'])}</p>`).join('')}
@@ -126,6 +128,8 @@
         <form id="ct-review">
           <label>Outcome<select name="decision">${Object.entries(outcomes).map(([v,l])=>opt(v,l,review?.decision||'pending')).join('')}</select></label>
           <label>Reason<textarea name="reason" required maxlength="1500" placeholder="What evidence or conditions support this choice?">${esc(review?.reason)}</textarea></label>
+          ${m.risks.some(risks.active)?`<label class="rk-confirm"><input type="checkbox" name="riskAcknowledged" required>
+            <span>I reviewed the open risks and explained how to handle them in the reason above. This decision leaves them open.</span></label>`:''}
           <div class="ct-actions"><button type="submit" class="ct-primary">${review?'Update decision':'Record decision'}</button>
           <button type="button" data-download>Download brief</button></div>
           <small>The brief includes saved entries only. Recording a decision sends no notice and changes no contract.</small>
@@ -142,8 +146,11 @@
         'Notice period · '+(known(p?.notice)?count(p.notice):'Unknown'),
         'Reminders · '+(p?.schedule.map(r=>stamp(r.on)).join(', ')||'Off'),
         '', 'Time to migrate · '+fit,
-        'Required · '+(known(c.need)?count(c.need):'Unknown'),'Draft · '+(known(t.days)?count(t.days):'Unknown')]
+        'Required · '+(known(c.need)?count(c.need):'Unknown'),(m.signedExit?'Signed':'Draft')+' · '+(known(t.days)?count(t.days):'Unknown')]
       for(const k of ['exit','incident','deletion','data','support'])lines.push(k+' · '+(t[k]||'Unknown')+' '+(t[k+'Ref']||''))
+      if(m.risks.length)lines.push('','Residual risks',...risks.brief(m.risks),
+        'A renewal decision does not change an acceptance or close any risk.',
+        review?.riskAcknowledged&&!stale?'Open risks reviewed for this decision.':'')
       lines.push('','Supplier changes')
       if(sample)lines.push(change.then)
       for(const event of events)lines.push([event.date,event.title,event.source,event.url].filter(Boolean).join(' · '))
@@ -167,14 +174,14 @@
         fields:[...form.elements].map(f=>f.type==='checkbox'?f.checked:f.value),
         open:form.closest('details')?.open
       }))
-      const stored=j.save(changes)
+      const stored=changes?j.save(changes):true
       draw(window.pulseSample?.enabled?'Saved in this example.':stored?'Saved in this browser.':'Saved for this session only.')
       for(const draft of drafts){
         const form=host.querySelector(draft.selector)
         if(!form)continue
         if(draft.open)form.closest('details').open=true
         for(const [i,f] of [...form.elements].entries()){
-          if(!f.name)continue
+          if(!f.name||f.name==='riskAcknowledged')continue
           if(f.type==='checkbox')f.checked=draft.fields[i]
           else f.value=draft.fields[i]
         }
@@ -257,8 +264,10 @@
 
     function draw(message=''){
       const m=model()
+      const options={items:m.risks,choices:[{...m.c,name}],mode:stage}
       host.innerHTML=`<div class="ct"><div class="ct-feedback" role="status">${esc(message)}</div>
-        ${renewing?renew(m):monitor(m)}</div>`
+        ${pro?risks.area(api,options):''}${renewing?renew(m):monitor(m)}</div>`
+      if(pro)risks.wire(host,api,{...options,refresh:()=>save(null,'[data-risk-list]')})
       wireCalendar()
       const watchLink=host.querySelector('[data-open-watch]')
       if(watchLink)watchLink.onclick=()=>store.select(m.list.id)
