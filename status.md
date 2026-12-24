@@ -6,6 +6,8 @@ updated: 2026-12-23
 
 # Current state
 
+**Paused on December 23, 2026.** The [V2 prototype checkpoint](docs/active/pulse-2030/PAUSED.md) preserves the local supplier due diligence walkthrough and the last verified code at `13aa614e`. No production changes. Resume when Jesse asks.
+
 [Dec 23 UI review](docs/active/ui-review-2026-12-23/README.md) · Review only · T2 Public · Standards read at `122603304725722f555b1a5030a04b7db98d0b56`.
 
 [Dec 23 reader prototype](docs/active/reader-prototype/README.md) uses the Dec 22 tracker snapshot from preview `9620edfa`. It runs offline for local review. No release.
