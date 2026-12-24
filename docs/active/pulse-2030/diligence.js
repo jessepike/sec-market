@@ -177,7 +177,8 @@
     const pro=tier==='pro'
     const steps={shortlist:'Shortlist',decide:'Decide',monitor:'Monitor',renew:'Renew'}
     const stage=Object.hasOwn(steps,parts[0])?parts[0]:parts[0]==='evidence'?'shortlist':pro?'decide':'shortlist'
-    const view=pro&&parts[0]==='brief'?'brief':'contracts'
+    const view=pro&&['brief','redlines'].includes(parts[0])?parts[0]:'contracts'
+    const target=view==='redlines'&&parts.at(-3)==='item'?parts.splice(-3).slice(1):[]
     const ids=clean(parts)
     let reviewId=parts[1]==='review'?parts[2]:null
     if(parts[1]==='review'){
@@ -232,7 +233,7 @@
       root.innerHTML=`<div class="dd-page dd-journey">
         <header class="dd-head">
           <div class="dd-top">
-            <h1>${sample&&pro&&stage==='decide'&&view==='contracts'?'Compare contracts':'Supplier due diligence'}</h1>
+            <h1>${view==='redlines'?'Contract redlines':sample&&pro&&stage==='decide'&&view==='contracts'?'Compare contracts':'Supplier due diligence'}</h1>
             <div class="dd-plan"><span>Plan preview</span>
               <nav aria-label="Plan preview">
                 <a data-dd-free href="${href(stage,false)}" ${pro?'':'aria-current="page"'}>Free</a>
@@ -249,10 +250,11 @@
             ${watched.length>=2?`<button data-dd-watch>Use watchlist${window.pulseWatch.active().ids.length>4?' (first four)':''}</button>`:''}</div>`:''}
             ${stage==='decide'&&pro?`<nav aria-label="Decision documents" class="dd-docs">
               <a data-dd-tab="contracts" href="${href('decide')}" ${view==='contracts'?'aria-current="page"':''}>Contracts</a>
+              <a data-dd-tab="redlines" href="${href('redlines')}" ${view==='redlines'?'aria-current="page"':''}>Redlines</a>
               <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
             </nav>`:''}
-            ${pro&&(top||stage==='decide')&&window.pulseSample?.mode!=='contracts'?'<a data-pair-entry href="?sample=contracts#diligence/pro/decide/sample-a">Compare sample contracts</a>':''}
-            ${pro&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
+            ${pro&&view!=='redlines'&&(top||stage==='decide')&&window.pulseSample?.mode!=='contracts'?'<a data-pair-entry href="?sample=contracts#diligence/pro/decide/sample-a">Compare sample contracts</a>':''}
+            ${pro&&view!=='redlines'&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
           </div>
           ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>
             <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
@@ -275,7 +277,7 @@
           ${pro?'':`<div class="dd-progress"><a data-dd-cta href="${href('shortlist',true)}">Preview contract review in Pro ${icon('next')}</a>${next}</div>`}
         </div>`
       }else if(stage==='decide'){
-        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j,importing:parts[0]==='import'})
+        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,target,evidence:suppliers.map(evidenceFor),journey:j,importing:parts[0]==='import'})
         else decision(host,api,j)
       }else if(choice){
         window.continuityPage(host,{...api,journey:j,showFollowup:parts.includes('followup'),questionIndex:parts.includes('followup')?parts[parts.indexOf('followup')+1]:undefined})

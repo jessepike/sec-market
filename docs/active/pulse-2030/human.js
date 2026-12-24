@@ -923,7 +923,7 @@ SOFTWARE.
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(demo)byId('sample-replay').onclick=()=>{
-      history.replaceState(null,'',preview==='contracts'?'#diligence/pro/decide/sample-a':'#home')
+      history.replaceState(null,'',preview==='contracts'?(location.hash.startsWith('#diligence/pro/redlines')?'#diligence/pro/redlines/sample-a':'#diligence/pro/decide/sample-a'):'#home')
       location.reload()
     }
     placeBrief()

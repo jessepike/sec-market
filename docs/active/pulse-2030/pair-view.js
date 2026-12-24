@@ -41,13 +41,16 @@
     function detail(row){
       const {key,ask,impact,supplier,owner}=row
       const scope=names.get(supplier)||'Both suppliers'
+      const redline=window.redlines.list(state).find(i=>i.topic===key&&(!supplier||i.supplier===supplier))
+      const focus=supplier||redline?.supplier||suppliers[0].id
       return `<div data-pair-note="${key}" class="pair-detail">
         <div class="pair-context">
           <div><h3>${row.kind==='same'?'What matches':'Why it matters'}</h3><p>${esc(impact)}</p></div>
           <div><h3>Ask ${esc(!supplier?'both suppliers':scope)}</h3><p>${esc(ask)}</p>
           <div class="pair-take"><span>${esc(owner)}</span>
             <button class="tr-btn" type="button" data-pair-add="${key}" ${inBrief(row)?'disabled':''}>${inBrief(row)?'Added to brief':'Add to brief'}</button>
-            <a href="${brief}">Open brief →</a></div></div>
+            <a href="${brief}">Open brief →</a>
+            <a data-pair-redline="${key}" href="${journey.href('redlines')}/item/${esc(focus)}/${key}">${redline?'View redline':'Draft redline'} · ${esc(names.get(focus))} →</a></div></div>
         </div>
         <div class="pair-sources">${suppliers.map(c=>source(c,key)).join('')}</div>
         <div class="pair-feedback" role="status"></div>

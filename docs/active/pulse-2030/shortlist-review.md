@@ -4,6 +4,19 @@ Internal example for May 3, 2027. Both suppliers, all figures, documents and quo
 
 Both security monitoring products passed technical review. The team needs 45 days to move its logs and detection rules. Supplier A generated more cash and has less debt due soon. Supplier B offers enough time to move, but its financing plan needs confirmation.
 
+## Negotiate a clause
+
+Open the [sample redlines](index.html?sample=contracts#diligence/pro/redlines/sample-a). All four negotiations are fictional. Use **View list** on a phone to switch between them.
+
+1. Supplier A offered 30 days of access after exit. Procurement requested 45. The original draft allows 15. Select **Edit proposal** to change the terms, owner or follow-up date. **Download text** gives you clean wording for counsel to review. **Mark shared** only records an exchange that took place elsewhere.
+2. Choose **Record agreement**. Use the counteroffer to see why an agreement may still leave a 15-day migration gap. The original comparison remains unchanged.
+3. Open Supplier B’s incident notice, which already has agreed wording. Select **Check final draft**, then **Use sample final draft**. Review the text and reference, check the confirmation box and mark the item resolved. Try changing the hours to see what prevents resolution.
+4. **History** keeps each version. **Reopen** returns an item to drafting. **Withdraw** requires a reason. The decision brief includes each redline and any remaining access gap.
+
+In the comparison, open a topic and follow its redline link. **New redline** lets you select another supplier or topic. Suggestions use example language and the current review fields. Missing source text appears as an addition. If a source or migration target changes, review the suggestion again. Ask counsel to check the wording before using it.
+
+The reader checks that the pasted final wording matches the agreement after normalizing whitespace. You confirm the source document and section. It cannot verify the authenticity of a document. The prototype sends nothing and signs nothing. Replay or reload resets the sample. Outside the sample, use **Save draft** to keep private review data in this browser. Use only nonconfidential material.
+
 ## Compare both contracts
 
 [Open the two sample contracts](index.html?sample=contracts#diligence/pro/decide/sample-a). The review starts with a 45-day move. Use **Compare exit clauses** to read both excerpts and the proposed request for Supplier A. Select **Read draft** under either supplier to inspect or download the full original. The support update at the end is a separate buyer note.

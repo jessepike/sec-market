@@ -34,7 +34,9 @@
   }
   function freshReview(ids){
     const sample=listKey(ids)===listKey(sampleIDs)
-    return {ids:ids.slice(),need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])}
+    const state={ids:ids.slice(),need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])}
+    window.redlines.init(state)
+    return state
   }
   const datesDiffer=(a,b)=>(a.renewal||'')!==(b.renewal||'') ||
     (a.auto||'unknown')!==(b.auto||'unknown') || (a.notice??null)!==(b.notice??null)
@@ -53,11 +55,11 @@
     const saved=library().find(r=>listKey(r.ids)===scope)
     if(choice?.terms && ids.includes(choice.id) && ids.every(id=>choice.terms[id]) &&
        (!saved || choice.reviewedAt>(saved.savedAt||0))){
-      return withTrackedDates(copy({ids,need:choice.need??null,terms:choice.terms,tasks:choice.tasks||[]}),choice)
+      return withTrackedDates(copy({ids,need:choice.need??null,terms:choice.terms,tasks:choice.tasks||[],redlines:choice.redlines}),choice)
     }
     return withTrackedDates(saved||freshReview(ids),choice)
   }
-  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey,importing})=>{
+  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,target=[],evidence=[],journey,importing})=>{
     const ids=suppliers.map(c=>c.id), scope=listKey(ids), brief=view==='brief'
     const fresh=()=>freshReview(ids)
     const saved=()=>library().find(r=>listKey(r.ids)===scope)
@@ -84,7 +86,7 @@
         return {...card,action:'Compare exit clauses',command:'matrix'}
       return card
     }
-    const pair=sample&&!brief
+    const pair=sample&&view==='contracts'
     let review,comparison
     const intro=sample?'Fictional review · May 3, 2027':window.pulseSample?.enabled?'Fictional contract terms and decisions · Public supplier records':'Manual review · Use nonconfidential examples only'
     const action=(s,label,cls='')=>`<button type="button" class="tr-btn ${cls}" data-tr-${s}>${label}</button>`
@@ -124,6 +126,7 @@
     function briefBody(){
       return `<div class="tr-heading"><h2>Decision brief</h2>${action('download','Download Markdown ↓','tr-primary')}</div>
         ${chosen?`<div class="tr-reason"><strong>Monitoring ${esc(chosen.name)}</strong><p>${esc(choice.rationale||'No reason recorded.')}</p></div>`:'<p>No supplier selected for monitoring.</p>'}
+        ${window.redlineView.brief(state,suppliers,journey,esc)}
         <div class="tr-heading"><h3>Questions to resolve</h3>${action('actions',state.tasks.length?'Edit follow-ups':'Add follow-ups')}</div>
         <div class="tr-tasks">${state.tasks.map(task=>`<div><strong>${esc(task.owner||'Unassigned')}<small>${esc(taskScope(task))}</small></strong><span>${task.due?date(task.due):'Date open'}</span><p>${esc(task.ask)}</p></div>`).join('')||'<p>Assign a question to a reviewer before negotiations.</p>'}</div>
         <h3>Supplier evidence</h3>
@@ -131,7 +134,12 @@
     }
     function draw(note=''){
       const has=saved()
+      window.redlines.init(state)
       review=decision()
+      if(view==='redlines'){
+        window.redlineView.mount(host,{state,suppliers,topics,target,journey,esc,date,panel,drawer,overlay,note,saveFailed,has,savedWhere})
+        return
+      }
       host.innerHTML=`<section class="tr">
         <div class="tr-status" role="status">${esc(note)}</div>
         ${brief?briefBody():''}
@@ -368,6 +376,7 @@
       const lines=['# Supplier decision brief','',intro,'',chosen?'Monitoring '+md(chosen.name)+'. '+md(choice.rationale||'No reason recorded.'):'No supplier selected for monitoring.','',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
       for(const task of state.tasks)lines.push(`- ${md(taskScope(task))} · ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
       if(!state.tasks.length)lines.push('No questions entered.')
+      lines.push(...window.redlineView.markdown(state,suppliers,md))
       if(sample){
         lines.push('','## Contract differences for review','')
         for(const row of window.agreementPair.compare(state)){
@@ -394,7 +403,7 @@
       const b=e.target.closest('button')
       if(!b)return
       const has=k=>b.hasAttribute('data-tr-'+k)
-      if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
+      if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&host.querySelector('#tr-need')?.reportValidity()===false)return
       if(b.dataset.ho==='target')host.querySelector('#tr-need').focus()
       else if(b.dataset.ho==='exit')edit(suppliers.find(c=>c.id===review.id))
       else if(b.dataset.ho==='matrix'){

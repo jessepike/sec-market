@@ -8,7 +8,7 @@
   const store=window.pulseWatch
   const valid=new Set(D.companies.map(c=>c.id))
   const scope=ids=>[...ids].sort().join('/')
-  const privateFields=['terms','tasks','need','rationale','reviewedAt','followups','renewalReview']
+  const privateFields=['terms','tasks','redlines','need','rationale','reviewedAt','followups','renewalReview']
   const records=new Map()
   let recent
   try {
@@ -206,7 +206,7 @@
     const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
     const href=(target,paid=pro)=>{
       const suffix=reviewId?'/review/'+encodeURIComponent(reviewId):
-        paid&&!sample&&['decide','brief','import'].includes(target)?'/'+ids.map(encodeURIComponent).join('/'):''
+        paid&&!sample&&['decide','brief','import','redlines'].includes(target)?'/'+ids.map(encodeURIComponent).join('/'):''
       return '#diligence/'+(paid?'pro/':'free/')+target+suffix
     }
     const journey={suppliers,stage,sample,pro,today,href,choice:null,choose,save}
@@ -264,7 +264,7 @@
       const record={...(same?previous:{}),id,ids,pro:pro||!!(same&&previous.pro),sessionOnly,
         renewal:details.renewal||'',auto:details.auto||'unknown',notice:details.auto==='yes'?details.notice??null:null,
         basis:same?previous.basis:'notice',leads:same?previous.leads:sample?[30,60,90]:[]}
-      if(pro)for(const field of ['terms','tasks','need','rationale','reviewedAt']){
+      if(pro)for(const field of ['terms','tasks','redlines','need','rationale','reviewedAt']){
         if(Object.hasOwn(details,field))record[field]=details[field]
       }
       if(sessionOnly){

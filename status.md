@@ -20,6 +20,8 @@ The 25-supplier Pro preview compares a [busy day](docs/active/pulse-2030/index.h
 
 [Compare two fictional contracts](docs/active/pulse-2030/index.html?sample=contracts#diligence/pro/decide/sample-a). The comparison opens five differences or unknowns for review. Read both originals, test the migration target and add specific requests to the editable brief. Replay or reload resets the example. [Walkthrough](docs/active/pulse-2030/shortlist-review.md#compare-both-contracts)
 
+[Try the Pro redline tracker](docs/active/pulse-2030/index.html?sample=contracts#diligence/pro/redlines/sample-a). Four fictional negotiations show an exit counteroffer, a proposed deletion clause, an agreement awaiting a final wording check and a resolved support clause. The decision brief keeps unresolved gaps visible. [Walkthrough](docs/active/pulse-2030/shortlist-review.md#negotiate-a-clause)
+
 The [Pro importer](docs/active/pulse-2030/index.html#diligence/pro/import) accepts nonconfidential examples locally. A reader checks proposed excerpts before applying selected terms to a comparison draft. [Walkthrough and limitations](docs/active/pulse-2030/shortlist-review.md#import-a-draft-agreement)
 
 The separate [admin map](docs/active/pulse-admin/index.html) is a local file outside the reader build. It illustrates publishing with Nov 2 evidence and labeled simulations. It has no live controls. No public site changes or deployment.

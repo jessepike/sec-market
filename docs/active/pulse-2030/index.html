@@ -3674,6 +3674,121 @@ body:has(:is(#hp-search,#hp-settings)[open]) {overflow:hidden}
  .pair-heading h2 {font-size:15px}
 }
 
+.dd-page:has(.rl-work) {padding-top:16px}
+.dd-page:has(.rl-work) .dd-head {margin-bottom:8px}
+.dd-page:has(.rl-work) .dd-tools {margin-top:2px}
+.dd-page:has(.rl-work) .dd-head nav.dd-tabs {margin-top:5px}
+.rl-layout {display:grid;grid-template-columns:minmax(300px,31%) minmax(0,1fr);gap:24px;align-items:start}
+.rl-cap,.rl-actions,.rl-docs,.rl-footer,.rl-footer>span {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.rl-cap,.rl-footer {justify-content:space-between}
+.rl-footer {border-top:1px solid var(--line);padding:12px 0;color:var(--hp-sub);font-size:14px;margin-top:16px}
+.rl-list>.rl-cap {margin-bottom:12px}
+.rl-work .rl-list h2 {font-size:17px}
+.rl-work .rl-list>button {display:grid;gap:4px;width:100%;color:var(--ink);font:400 14px/1.35 var(--font);text-align:left;border:1px solid var(--line);padding:11px 14px;background:#fff;border-radius:12px;cursor:pointer;margin-top:7px}
+.rl-work .rl-list>button[aria-pressed=true] {background:#edf4ff;border-color:#8baee8;box-shadow:inset 3px 0 var(--hp-blue)}
+.rl-list>button strong {font-weight:600;font-size:15px}
+.rl-list>button small,.rl-detail .rl-cap>span:last-child,.rl-record {color:var(--hp-sub);font-size:14px}
+.rl-list>button[data-status=withdrawn] {border-style:dashed}
+.rl-work .tr-btn,.tr-form:is(#rl-form,#rl-new) .tr-btn {background:white;border:1px solid var(--ho-edge);box-shadow:var(--ho-rest);color:var(--hp-blue);font:600 14px/1.3 var(--font);border-radius:9px;padding:8px 12px;min-height:38px}
+.rl-work .tr-btn.rl-primary,.tr-form:is(#rl-form,#rl-new) [type=submit] {background:#eff5ff;border-color:#96b5ed}
+.rl-work .tr-btn:hover,.tr-form:is(#rl-form,#rl-new) .tr-btn:hover,.rl-list [data-rl-row]:hover {box-shadow:var(--ho-lift);transform:translateY(-1px)}
+.rl-detail {padding:18px 22px 9px;background:white;border:1px solid var(--line);border-radius:15px;min-width:0;scroll-margin:10px}
+.rl-work .rl-detail h2 {margin-top:8px;font-size:23px}
+.rl-detail p {margin:5px 0;white-space:pre-wrap}
+.rl-detail .rl-paper {margin:16px 0 10px;border-top:1px solid var(--line);padding:14px 0 0}
+.rl-paper .rl-cap b {font-weight:600}
+.rl-paper .rl-cap span {display:flex;gap:10px}
+.rl-paper .rl-diff {font:400 17px/1.58 var(--font);margin:9px 0}
+.rl-paper del {color:#674665;background:#f3eaf5;text-decoration:line-through}
+.rl-paper ins {color:#073c91;background:#e5efff;text-decoration:underline;text-underline-offset:3px}
+.rl-reply {background:#fffaed;border-left:3px solid var(--ho-review);padding:10px 14px;margin:15px 0;border-radius:3px 9px 9px 3px}
+.rl-reply strong {font-weight:600}
+.rl-reply p {color:var(--ink-2);margin-bottom:0}
+.rl-actions {margin:12px 0;gap:7px}
+.rl-docs {border-top:1px solid var(--line);gap:0 18px;padding-top:2px}
+.rl-docs summary,[data-rl-brief] summary {min-height:44px;align-content:center}
+.rl-docs details[open] {width:100%}
+.rl-work .rl-docs .tr-btn {color:var(--hp-blue);padding:0;box-shadow:none;border:none;background:transparent}
+.rl-docs .tr-btn:hover {text-decoration:underline}
+.rl-record {border-left:2px solid var(--line);margin:4px 0 15px;padding-left:14px}
+[data-rl-brief] {margin:18px 0}
+[data-rl-brief] details {border-top:1px solid var(--line)}
+[data-rl-brief] a {display:inline-flex;align-items:center;min-height:44px}
+[data-rl-brief] p {margin:5px 0 10px}
+#rl-form h2,#rl-new h2 {font:600 22px/1.25 var(--display);letter-spacing:-.03em;margin:18px 0}
+#rl-form :is(input,textarea),#rl-new select {font-size:16px;min-height:44px}
+#rl-form textarea:not([name=note]) {height:160px}
+#rl-form blockquote {border-left:2px solid var(--line);padding-left:14px;white-space:pre-wrap;margin:8px 0 16px}
+#rl-form .rl-check {display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+#rl-form .rl-check input {width:22px;min-height:22px;margin:0;flex:none}
+#rl-form [role=alert],#rl-form .rl-match {color:#934701;font-weight:600}
+#rl-form [role=alert]:empty {display:none}
+#rl-form .tr-footer,#rl-new .tr-footer {min-height:69px}
+.rl-work .tr-status[role=alert]:not(:empty) {color:var(--danger);border-left:4px solid var(--ho-stop);background:var(--danger-soft)}
+@media(max-width:1000px){
+ .rl-layout {grid-template-columns:minmax(275px,34%) minmax(0,1fr);gap:14px}
+ .rl-work .rl-list h2 {font-size:16px}
+ .rl-list>.rl-cap {gap:5px}
+ .rl-work .tr-btn {padding-inline:9px}
+ .rl-detail {padding:14px}
+}
+@media(max-width:800px){
+ .rl-layout {display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .rl-list {display:contents}
+ .rl-list>.rl-cap {order:-2;margin:0}
+ .rl-detail {order:-1}
+ .rl-work .rl-list>button {margin:0}
+ .rl-work .tr-btn,.tr-form:is(#rl-form,#rl-new) .tr-btn,.dd-docs a {min-height:44px}
+ .rl-docs {gap:0 14px}
+ .rl-paper .rl-diff {font-size:16px}
+ .rl-footer {gap:8px}
+ .rl-footer>span {justify-content:space-between;width:100%}
+}
+@media(max-width:700px){
+ .dd-page:has(.rl-work) {padding-top:8px}
+ .dd-page:has(.rl-work) .dd-plan {width:auto}
+ .dd-page:has(.rl-work) .dd-plan span,.dd-page:has(.rl-work) .dd-tools>b {display:none}
+ .dd-page:has(.rl-work) .dd-top h1 {font-size:clamp(18px,5.6vw,27px)}
+ .dd-page:has(.rl-work) .dd-plan a {padding:3px;min-width:44px}
+ .dd-page:has(.rl-work) .dd-head nav.dd-tabs {margin-top:0}
+ .dd-page .dd-tools .dd-docs {gap:10px}
+ .dd-page:has(.rl-work) .dd-head {margin:0}
+ .dd-page:has(.rl-work) .dd-tools {margin:0}
+ .dd-page:has([data-pair-view]) .dd-tools {gap:0 6px}
+ .dd-page:has([data-pair-view]) .dd-docs {gap:7px}
+ .dd-page:has([data-pair-view]) [data-import-contract] {font-size:0}
+ .dd-page:has([data-pair-view]) [data-import-contract]::before {content:"Import";font-size:13px}
+ .rl-work .rl-detail h2 {font-size:20px}
+ .rl-work .rl-cap {gap:5px}
+ .rl-detail {padding:12px}
+ .rl-paper .rl-cap span,.rl-detail .rl-cap>span:last-child {font-size:13px}
+ .rl-work .tr-btn,.rl-work .rl-docs summary {font-size:13px}
+ .rl-work .rl-docs summary {min-width:44px}
+ .rl-reply {padding:9px 12px}
+ .rl-work .rl-docs {gap:0 8px}
+ #rl-form .tr-pair {grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .rl-work button:hover,.tr-form:is(#rl-form,#rl-new) .tr-btn:hover {transform:none!important}
+}
+.rl-paper .rl-diff del+ins,.rl-paper .rl-diff ins+del {margin-left:.45em}
+.rl-diff del,.rl-diff ins {padding-inline:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rl-work .rl-detail #rl-heading:focus {outline:none}
+.rl-work [data-rl-jump] {display:none}
+.dd-page:has(.rl-work) {max-width:1120px}
+@media (max-width:800px) {
+  .rl-work [data-rl-jump] {display:inline-block;box-shadow:none;background:transparent;border:0;padding-inline:3px}
+  .rl-work .rl-list>.rl-cap {gap:5px}
+  .rl-work .rl-list h2 {font-size:15px}
+  .rl-work [data-rl-new] {font-size:13px}
+}
+@media (max-width:365px) {
+  .rl-work .rl-list h2 {font-size:14px;letter-spacing:-.04em}
+  .rl-work .rl-list>.rl-cap button {padding-inline:4px;font-size:12px}
+}
+.rl-paper .rl-final {font-size:17px;line-height:1.58}
+.rl-paper summary {min-height:44px;align-content:center}
+
 </style>
 </head>
 <body>
@@ -5945,7 +6060,7 @@ Credit ${attribution}.
   const store=window.pulseWatch
   const valid=new Set(D.companies.map(c=>c.id))
   const scope=ids=>[...ids].sort().join('/')
-  const privateFields=['terms','tasks','need','rationale','reviewedAt','followups','renewalReview']
+  const privateFields=['terms','tasks','redlines','need','rationale','reviewedAt','followups','renewalReview']
   const records=new Map()
   let recent
   try {
@@ -6143,7 +6258,7 @@ Credit ${attribution}.
     const today=sample?(['monitor','renew'].includes(stage)?'2027-06-15':'2027-05-03'):store.localDay()
     const href=(target,paid=pro)=>{
       const suffix=reviewId?'/review/'+encodeURIComponent(reviewId):
-        paid&&!sample&&['decide','brief','import'].includes(target)?'/'+ids.map(encodeURIComponent).join('/'):''
+        paid&&!sample&&['decide','brief','import','redlines'].includes(target)?'/'+ids.map(encodeURIComponent).join('/'):''
       return '#diligence/'+(paid?'pro/':'free/')+target+suffix
     }
     const journey={suppliers,stage,sample,pro,today,href,choice:null,choose,save}
@@ -6201,7 +6316,7 @@ Credit ${attribution}.
       const record={...(same?previous:{}),id,ids,pro:pro||!!(same&&previous.pro),sessionOnly,
         renewal:details.renewal||'',auto:details.auto||'unknown',notice:details.auto==='yes'?details.notice??null:null,
         basis:same?previous.basis:'notice',leads:same?previous.leads:sample?[30,60,90]:[]}
-      if(pro)for(const field of ['terms','tasks','need','rationale','reviewedAt']){
+      if(pro)for(const field of ['terms','tasks','redlines','need','rationale','reviewedAt']){
         if(Object.hasOwn(details,field))record[field]=details[field]
       }
       if(sessionOnly){
@@ -6905,13 +7020,16 @@ Credit ${attribution}.
     function detail(row){
       const {key,ask,impact,supplier,owner}=row
       const scope=names.get(supplier)||'Both suppliers'
+      const redline=window.redlines.list(state).find(i=>i.topic===key&&(!supplier||i.supplier===supplier))
+      const focus=supplier||redline?.supplier||suppliers[0].id
       return `<div data-pair-note="${key}" class="pair-detail">
         <div class="pair-context">
           <div><h3>${row.kind==='same'?'What matches':'Why it matters'}</h3><p>${esc(impact)}</p></div>
           <div><h3>Ask ${esc(!supplier?'both suppliers':scope)}</h3><p>${esc(ask)}</p>
           <div class="pair-take"><span>${esc(owner)}</span>
             <button class="tr-btn" type="button" data-pair-add="${key}" ${inBrief(row)?'disabled':''}>${inBrief(row)?'Added to brief':'Add to brief'}</button>
-            <a href="${brief}">Open brief →</a></div></div>
+            <a href="${brief}">Open brief →</a>
+            <a data-pair-redline="${key}" href="${journey.href('redlines')}/item/${esc(focus)}/${key}">${redline?'View redline':'Draft redline'} · ${esc(names.get(focus))} →</a></div></div>
         </div>
         <div class="pair-sources">${suppliers.map(c=>source(c,key)).join('')}</div>
         <div class="pair-feedback" role="status"></div>
@@ -6994,6 +7112,499 @@ Credit ${attribution}.
 })()
 
 ;
+// Negotiation history is private to the review. It never overwrites the contract,
+// applies watchlist dates or asserts that a message was sent.
+;(() => {
+  'use strict'
+  const topics={
+    exit:['Exit and portability','Procurement'],deletion:['Data deletion','Privacy'],
+    incident:['Incident notice','Security'],renewal:['Auto-renewal','Procurement'],
+    support:['Support continuity','IT'],data:['Data use and security','Privacy']
+  }
+  const labels={
+    draft:'Draft',waiting:'Awaiting reply',counter:'Counter received',
+    agreed:'Agreed · Check final draft',resolved:'Resolved',withdrawn:'Withdrawn',stale:'Review changes'
+  }
+  const editable=['draft','waiting','counter']
+  const transitions={
+    save:editable,waiting:editable,counter:editable,agree:editable,resolve:['agreed'],
+    withdraw:[...editable,'agreed','stale'],reopen:['resolved','agreed','withdrawn'],refresh:['stale']
+  }
+  const fields={owner:350,due:10,note:1000,proposal:4000,counter:4000,agreed:4000,final:4000,receipt:350}
+  const clean=value=>typeof value==='string'?value.trim():''
+  const normalize=value=>clean(value).replace(/\s+/g,' ')
+  const A='sample-a',B='sample-b'
+  const sample=()=>window.pulseSample?.mode==='contracts'
+  const days=n=>Number.isInteger(n)&&n>0&&n<=9999?n:0
+  const empty={counter:'',agreed:'',final:'',receipt:''}
+
+  function source(state,supplier,topic){
+    const t=state.terms[supplier],pair=window.agreementPair
+    const fixture=Object.hasOwn(pair.terms,supplier)&&pair.unchanged(t,supplier,topic)
+    let original=clean(t[topic+'Quote']),ref=clean(t[topic+'Ref'])
+    if(fixture){
+      original=pair.clauses[supplier][topic]
+      if(topic==='support'){
+        // The comparison also cites a buyer note. It is outside the agreement.
+        original=pair.documents[supplier].split('\n\n').find(p=>/^§\d+ Support\./.test(p))
+      }
+      ref=original.match(/^(?:Data terms )?§\d+/)?.[0]||'New clause'
+    }
+    const basis=JSON.stringify([original,ref,t[topic],fixture,
+      topic==='exit'?[state.need,t.days]:topic==='renewal'?[t.auto,t.notice]:null])
+    return {original,ref:ref||(!original?'New clause':'Source unknown'),basis,fixture}
+  }
+
+  // Illustrative buyer requests for review. Derive only the terms we can
+  // measure. Free text and manually edited excerpts still need a human check.
+  function proposal(state,supplier,topic,{original,fixture}){
+    const t=state.terms[supplier]
+    const keep=addition=>[original,addition].filter(Boolean).join(' ')
+    switch(topic){
+      case 'exit':{
+        const length=Math.max(days(state.need),days(t.days))
+        const window=length?length+' calendar '+(length===1?'day':'days'):'the migration period agreed in writing before signing'
+        if(fixture&&supplier===A){
+          return original.replace('15 days',window).replace('export its logs','export its logs and detection rules in JSON')+' The subscription price includes the export.'
+        }
+        if(fixture&&supplier===B){
+          return original.replace('60 days',window)+' The customer may test the export before the term ends.'
+        }
+        return 'After termination or expiry, the supplier shall provide read-only access for at least '+window+' and permit export of all customer logs and detection rules in JSON at no additional charge. Any longer agreed access period remains in effect.'
+      }
+      case 'deletion':
+        if(fixture&&original)return keep('The confirmation must identify the affected systems and the date of deletion.')
+        return 'Within 30 calendar days after export access ends, the supplier shall delete all copies of customer data, including backups and copies held by subcontractors, and confirm deletion in writing. For records it must retain by law, the supplier shall identify the basis and retention period, restrict access and confirm deletion when that period ends.'
+      case 'incident':{
+        const notice=fixture?original.replace('48 hours','24 hours').replace('after confirming','after first suspecting'):
+          'The supplier shall notify the customer within 24 hours of first suspecting unauthorized access to customer records, or sooner if the parties agreed to a shorter period.'
+        return notice+' The supplier shall report known impact and containment steps and provide updates at least every 24 hours until containment.'
+      }
+      case 'renewal':
+        if(t.auto==='no')return 'The agreement ends on the stated end date. Any extension requires a written amendment signed by both parties.'
+        return (fixture?original.replace('90 calendar days','30 calendar days'):
+          'If the agreement renews automatically, the customer may prevent renewal by giving written notice at least '+Math.min(30,days(t.notice)||30)+' calendar days before renewal.')+
+          ' Notice may be sent by email to the address specified in the order form. The receiving party shall confirm receipt within one business day.'
+      case 'support':
+        return keep('Before service begins, the supplier shall name a primary escalation contact and a backup, provide their direct contact details and notify the customer before either changes.')
+      case 'data':
+        return keep('The supplier shall limit use of customer data to providing the contracted service, encrypt customer data at rest and in transit and impose these requirements on every subcontractor that handles customer data.')
+    }
+  }
+
+  function fresh(state,supplier,topic){
+    const {original,ref,basis,fixture}=source(state,supplier,topic)
+    return {supplier,topic,title:topics[topic][0],owner:topics[topic][1],due:'',original,ref,basis,
+      proposal:proposal(state,supplier,topic,{original,fixture}),...empty,status:'draft',history:[]}
+  }
+  function describe(state,supplier,topic,record){
+    const current=fresh(state,supplier,topic)
+    const item=record||current
+    const changed=record&&record.basis!==current.basis&&record.status!=='withdrawn'
+    const status=changed?'stale':item.status
+    const assess=topic==='exit'&&['counter','agreed','resolved'].includes(status)
+    const n=assess&&days(state.need)?window.contractFields('exit',item.final||item.agreed||item.counter).days:null
+    const gap=Number.isInteger(n)?Math.max(0,state.need-n):null
+    const warning=!assess?'':gap===null?'Access period or migration target unknown. Check both values.':
+      gap>0?gap+' day'+(gap===1?'':'s')+' short of your migration target.':''
+    const demoFinal=sample()&&supplier===B&&topic==='incident'&&status==='agreed'&&
+      window.agreementPair.unchanged(state.terms[B],B,topic)&&item.agreed===current.proposal?
+      {final:item.agreed,receipt:'Fictional draft 3 · §7'}:null
+    return {...item,tracked:!!record,status,label:labels[status],suggestion:current.proposal,
+      currentOriginal:current.original,currentRef:current.ref,counterGap:gap,warning,
+      state:status==='resolved'&&!warning?'green':status==='withdrawn'?'grey':'yellow',demoFinal}
+  }
+  function valid(state,supplier,topic){
+    return state.ids.includes(supplier)&&Object.hasOwn(state.terms,supplier)&&Object.hasOwn(topics,topic)
+  }
+  function get(state,supplier,topic){
+    if(!valid(state,supplier,topic))return null
+    return describe(state,supplier,topic,init(state).find(r=>r.supplier===supplier&&r.topic===topic))
+  }
+  function list(state){
+    return init(state).filter(r=>r&&valid(state,r.supplier,r.topic))
+      .map(r=>describe(state,r.supplier,r.topic,r))
+  }
+  function record(item,action,note,at){
+    const {history,basis,...entry}=item
+    history.push({...entry,action,note,at,label:labels[item.status]})
+  }
+  function init(state){
+    if(Array.isArray(state.redlines))return state.redlines
+    state.redlines=[]
+    if(!sample()||!state.ids.includes(A)||!state.ids.includes(B))return state.redlines
+    // The example history belongs to the original terms, even if this draft
+    // was first opened after someone changed a clause or the move estimate.
+    const base={terms:window.agreementPair.terms,need:45}
+    function seed(supplier,topic,due){
+      const line=fresh(base,supplier,topic)
+      line.due=due
+      record(line,'save','Initial proposal for counsel review.','2027-05-03T08:00:00Z')
+      state.redlines.push(line)
+      return line
+    }
+    const exit=seed(A,'exit','2027-05-05')
+    exit.status='waiting'
+    record(exit,'waiting','Procurement requested 45 days.','2027-05-03T09:00:00Z')
+    exit.status='counter'
+    exit.counter=exit.proposal.replace('45 calendar days','30 calendar days')
+    record(exit,'counter','Supplier A offered a shorter export window.','2027-05-03T11:00:00Z')
+    seed(A,'deletion','2027-05-07')
+    const incident=seed(B,'incident','2027-05-06')
+    const support=seed(B,'support','2027-05-04')
+    for(const line of [incident,support]){
+      line.status='agreed'
+      line.agreed=line.proposal
+      record(line,'agree','Supplier B accepted the wording. Check the final draft.','2027-05-03T10:00:00Z')
+    }
+    support.status='resolved'
+    support.final=support.agreed
+    support.receipt='Fictional draft 3 · §6'
+    record(support,'resolve','The escalation clause matches the agreed text.','2027-05-03T11:30:00Z')
+    return state.redlines
+  }
+
+  function update(state,supplier,topic,action,patch={}){
+    const current=get(state,supplier,topic)
+    if(!current||!Object.hasOwn(transitions,action)||!transitions[action].includes(current.status))
+      return {error:'Check the current status before making this change.'}
+    const records=state.redlines
+    const index=records.findIndex(r=>r.supplier===supplier&&r.topic===topic)
+    const item=index<0?fresh(state,supplier,topic):{...records[index]}
+    for(const [key,limit] of Object.entries(fields)){
+      if(clean(patch[key]).length>limit)return {error:'Shorten the '+key+' field to '+limit+' characters.'}
+    }
+    for(const key of ['owner','due'])if(key in patch)item[key]=clean(patch[key])
+    if(!item.owner)return {error:'Enter the person or team responsible.'}
+    if(item.due&&(!/^\d{4}-\d{2}-\d{2}$/.test(item.due)||!Number.isFinite(Date.parse(item.due))||
+       new Date(item.due).toISOString().slice(0,10)!==item.due))return {error:'Enter a valid follow-up date.'}
+    const note=clean(patch.note)
+    if(action==='refresh'){
+      const next=fresh(state,supplier,topic)
+      Object.assign(item,next,{history:item.history,owner:item.owner,due:item.due})
+    }
+    if(editable.includes(current.status)&&'proposal' in patch){
+      const text=clean(patch.proposal)
+      if(!text)return {error:'Enter the wording you want to propose.'}
+      if(text!==item.proposal)Object.assign(item,empty,{proposal:text,status:'draft'})
+    }
+    switch(action){
+      case 'waiting':
+        item.status='waiting'
+        break
+      case 'counter':
+        item.counter=clean(patch.counter)
+        if(!item.counter)return {error:'Enter the supplier’s counterproposal.'}
+        item.status='counter'
+        break
+      case 'agree':
+        item.agreed=clean(patch.agreed)
+        if(!item.agreed)return {error:'Enter the exact wording both parties agreed to.'}
+        item.status='agreed'
+        break
+      case 'resolve':
+        item.final=clean(patch.final)
+        item.receipt=clean(patch.receipt)
+        if(!item.receipt)return {error:'Identify the final document version and section.'}
+        if(!item.final||normalize(item.final)!==normalize(item.agreed))
+          return {error:'The final clause must match the agreed wording. Check the text or reopen the item.'}
+        item.status='resolved'
+        break
+      case 'withdraw':
+        if(!note)return {error:'Record why you are withdrawing this request.'}
+        item.status='withdrawn'
+        break
+      case 'reopen':
+        Object.assign(item,empty,{status:'draft'})
+        break
+    }
+    const stamp=sample()?Date.parse('2027-05-03T12:00:00Z')+performance.now():Date.now()
+    const at=new Date(Math.max(stamp,(Date.parse(item.history.at(-1)?.at)||0)+1)).toISOString()
+    record(item,action,note,at)
+    if(index<0)records.push(item)
+    else records[index]=item
+    return {item:describe(state,supplier,topic,item)}
+  }
+
+  // Keep exact source whitespace and punctuation. For unusually long clauses,
+  // compare the two whole passages instead of allocating an unbounded matrix.
+  function diff(before,after){
+    const tokens=s=>s.match(/\s+|[\p{L}\p{N}_]+|[^\s]/gu)||[]
+    const a=tokens(before),b=tokens(after)
+    const parts=[]
+    function add(type,text){
+      if(!text)return
+      const tail=parts.at(-1)
+      if(tail?.type===type)tail.text+=text
+      else parts.push({type,text})
+    }
+    if(before===after)add('same',before)
+    else if(!before||!after||a.length*b.length>250000){
+      add('del',before)
+      add('ins',after)
+    }else{
+      const n=b.length+1
+      const lengths=new Uint16Array((a.length+1)*n)
+      for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--){
+        const k=i*n+j
+        lengths[k]=a[i]===b[j]?1+lengths[k+n+1]:Math.max(lengths[k+n],lengths[k+1])
+      }
+      let i=0,j=0
+      while(i<a.length||j<b.length){
+        const k=i*n+j
+        if(a[i]===b[j]){add('same',a[i++]);j++}
+        else if(j===b.length||(i<a.length&&lengths[k+n]>=lengths[k+1]))add('del',a[i++])
+        else add('ins',b[j++])
+      }
+    }
+    return parts
+  }
+  window.redlines={init,list,get,update,diff}
+})()
+
+;
+// Negotiations live inside a private review. A proposal never replaces evidence.
+;(() => {
+  'use strict'
+  const model=window.redlines
+  const title=(suppliers,id)=>suppliers.find(s=>s.id===id)?.name||'Unknown supplier'
+  const counts=items=>{
+    const resolved=items.filter(i=>i.status==='resolved').length
+    const withdrawn=items.filter(i=>i.status==='withdrawn').length
+    return (items.length-resolved-withdrawn)+' open · '+resolved+' resolved'+(withdrawn?' · '+withdrawn+' withdrawn':'')
+  }
+  const closed=i=>i.status==='resolved'||i.status==='withdrawn'
+  const itemDate=i=>closed(i)?i.history.at(-1)?.at?.slice(0,10):i.due
+  const dateLabel=i=>closed(i)?(i.status==='resolved'?'Checked ':'Withdrawn '):'Due '
+  function brief(state,suppliers,journey,esc){
+    const items=model.list(state)
+    if(!items.length)return ''
+    return `<section data-rl-brief>
+      <div class="tr-heading"><h3>Redlines · ${counts(items)}</h3><a href="${journey.href('redlines')}">Review redlines →</a></div>
+      ${items.map(i=>`<details><summary>${esc(title(suppliers,i.supplier))} · ${esc(i.title)} · ${esc(i.label)}</summary>
+        <p>${esc(i.owner)}${itemDate(i)?' · '+dateLabel(i)+esc(itemDate(i)):''}</p>
+        ${wording(i).map(([name,value])=>`<p><b>${name}</b> · ${esc(value)}</p>`).join('')}</details>`).join('')}
+      <p class="tr-note">Review proposed language with counsel. The comparison shows the original offers and your edits.</p></section>`
+  }
+  function wording(i){
+    return [['Migration check',i.warning],['Proposal',i.proposal],['Supplier response',i.counter],['Agreed wording',i.agreed],['Final wording',i.final],['Document',i.receipt]].filter(([,v])=>v)
+  }
+  function markdown(state,suppliers,md){
+    const items=model.list(state)
+    if(!items.length)return []
+    const lines=['','## Redlines · '+counts(items),'','Review proposed language with counsel. No notices or agreements are sent.']
+    for(const i of items){
+      lines.push('','### '+md(title(suppliers,i.supplier))+' · '+md(i.title)+' · '+md(i.label),'',
+        md(i.owner)+' · '+md(itemDate(i)?dateLabel(i)+itemDate(i):'No due date')+' · '+md(i.ref),'')
+      for(const [name,value] of wording(i))lines.push('**'+name+'** '+md(value),'')
+      for(const event of i.history)lines.push('- '+md([event.at,event.label,event.note].filter(Boolean).join(' · ')))
+    }
+    return lines
+  }
+  function mount(host,{state,suppliers,topics,target,esc,date,panel,drawer,overlay,note,saveFailed,has,savedWhere}){
+    const name=id=>title(suppliers,id)
+    const day=iso=>iso?date(iso):'No due date'
+    const button=(action,text,primary=false)=>`<button type="button" class="tr-btn${primary?' rl-primary':''}" data-rl-${action}>${text}</button>`
+    const marker=i=>overlay.label({state:i.state,label:i.label})
+    const summary=i=>esc(i.owner||'Unassigned')+' · '+(itemDate(i)?dateLabel(i):'')+day(itemDate(i))
+    let current
+    const find=s=>host.querySelector(s)
+    const same=(i,a,b)=>i.supplier===a&&i.topic===b
+    const changes=(from,to)=>model.diff(from,to).map(({type,text})=>{
+      const safe=esc(text)
+      return type==='del'?'<del>'+safe+'</del>':type==='ins'?'<ins>'+safe+'</ins>':safe
+    }).join('')
+    function history(i){
+      if(!i.history.length)return ''
+      return `<details data-rl-history><summary>History (${i.history.length})</summary>
+        ${i.history.slice().reverse().map(ev=>`<div class="rl-record">
+          <b>${esc(ev.label)}</b> · ${esc(ev.at)}<p>${esc(ev.owner)}${ev.due?' · Due '+day(ev.due):''}</p>
+          ${ev.note?`<p>${esc(ev.note)}</p>`:''}
+          <details><summary>Wording at this step</summary>${wording(ev).map(([key,value])=>`<p><b>${key}</b> · ${esc(value)}</p>`).join('')}</details>
+        </div>`).join('')}</details>`
+    }
+    function detail(i){
+      const {status,tracked,original,proposal,agreed,counter}=i
+      const stale=status==='stale',resolved=status==='resolved',verify=status==='agreed'
+      const open=['draft','waiting','counter'].includes(status)
+      const text=resolved?i.final:verify?agreed:proposal
+      const heading=stale?'Previous proposal':resolved?'Verified wording':verify?'Agreed wording':'Proposed wording'
+      const legend='<span><del>Removed</del> <ins>Added</ins></span>'
+      const diff=`<p class="rl-diff">${changes(original,text)||'Enter proposed wording to begin.'}</p>`
+      const gap=i.counterGap
+      const response=status==='counter'?`<div class="rl-reply">
+          <strong>Supplier counteroffer${Number.isInteger(gap)&&gap>0?' · '+gap+' day'+(gap===1?'':'s')+' short':''}</strong>
+          <p>${esc(counter)}</p></div>`:''
+      const controls=!tracked?button('edit','Edit and track',true):
+        stale?button('refresh','Review changes',true):
+        verify?button('verify','Check final draft',true)+button('reopen','Reopen'):
+        open?button('edit','Edit proposal',status!=='waiting')+
+          (status!=='waiting'?button('waiting','Mark shared'):'')+
+          button('counter',counter?'Update counter':'Record counter',status==='waiting')+
+          button('agree','Record agreement'):
+          button('reopen','Reopen')
+      return `<article class="rl-detail" aria-labelledby="rl-heading">
+        <div class="rl-cap">${tracked?marker(i):'<b>Suggested clause</b>'}<span>${summary(i)}</span></div>
+        <h2 id="rl-heading" tabindex="-1">${esc(name(i.supplier))} · ${esc(i.title)}</h2>
+        ${stale?'<p>The draft or requirement changed. Check the current source before continuing.</p>':''}
+        ${resolved?`<p>Checked against ${esc(i.receipt)}.</p>`:verify?'<p>Check the agreed text against the final draft before closing this item.</p>':''}
+        <div class="rl-paper">
+          <div class="rl-cap"><b>${heading} · ${esc(i.ref)}</b>${resolved?'':legend}</div>
+          ${resolved?`<p class="rl-final">${esc(text)}</p><details><summary>Show changes</summary><div class="rl-cap">${legend}</div>${diff}</details>`:diff}
+        </div>
+        ${response}
+        ${status==='counter'&&gap===null&&i.warning?`<p>${esc(i.warning)}</p>`:''}
+        ${(resolved||verify)&&i.warning?`<p class="rl-reply"><strong>${esc(i.warning)}</strong> Only the wording is being tracked.</p>`:''}
+        <div class="rl-actions">${controls}</div>
+        <div class="rl-docs">
+          <details data-rl-source><summary>Original clause</summary><p>${esc(original||'No source wording recorded. This is a proposed addition.')}</p></details>
+          ${history(i)}
+          ${text?button('download','Download text'):''}
+          ${tracked&&(open||stale||verify)?button('withdraw','Withdraw'):''}
+        </div>
+      </article>`
+    }
+    function render(message='',focus=false){
+      const rows=model.list(state)
+      const [id,key]=target
+      const valid=suppliers.some(c=>c.id===id)&&topics.some(([k])=>k===key)
+      current=valid?model.get(state,id,key):rows[0]||model.get(state,suppliers[0].id,'exit')
+      const selected=i=>same(i,current.supplier,current.topic)
+      const options=rows.map(i=>`<button type="button" data-rl-row data-supplier="${esc(i.supplier)}" data-topic="${esc(i.topic)}" data-status="${esc(i.status)}" aria-pressed="${selected(i)}">
+        <strong>${esc(name(i.supplier))} · ${esc(i.title)}</strong>
+        ${marker(i)}<small>${summary(i)}</small></button>`).join('')
+      host.innerHTML=`<section class="tr rl-work">
+        <div class="tr-status" role="${saveFailed?'alert':'status'}">${esc(message)}</div>
+        <div class="rl-layout">
+          <section class="rl-list" aria-label="Tracked changes">
+            <div class="rl-cap"><h2>${counts(rows)}</h2>${rows.length?button('jump','View list ↓'):''}${button('new','New redline')}</div>
+            ${options||'<p>Choose a supplier and clause, then save the proposal to start tracking.</p>'}
+          </section>
+          ${detail(current)}
+        </div>
+        <div class="rl-footer"><span>Review suggestions with counsel. Nothing is sent or signed.</span>
+          <span>${window.pulseSample?.enabled?'Replay resets changes.':'Save this review in this browser.'}
+          <button class="tr-btn" data-tr-save>${saveFailed?'Retry save':has?'Update draft':'Save draft'}</button></span></div>
+      </section>`
+      const view=find('.rl-work')
+      const jump=view.querySelector('[data-rl-jump]')
+      if(jump)jump.onclick=()=>{
+        const row=view.querySelector('[data-rl-row]')
+        row.focus({preventScroll:true})
+        row.scrollIntoView({block:'start'})
+      }
+      view.onclick=e=>{
+        const el=e.target.closest('button')
+        if(!el)return
+        if(el.hasAttribute('data-rl-row'))return select(el.dataset.supplier,el.dataset.topic)
+        if(el.hasAttribute('data-rl-new'))return choose()
+        if(el.hasAttribute('data-rl-download')){
+          const a=document.createElement('a')
+          a.href=URL.createObjectURL(new Blob([current.final||current.agreed||current.proposal],{type:'text/plain;charset=utf-8'}))
+          a.download='clause-'+current.topic+'.txt'
+          a.click()
+          return setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+        }
+        for(const action of ['edit','counter','waiting','agree','verify','reopen','refresh','withdraw']){
+          if(el.hasAttribute('data-rl-'+action))return transition(current,action)
+        }
+      }
+      if(focus){
+        const box=find('.rl-detail')
+        find('#rl-heading').focus({preventScroll:true})
+        if(box.getBoundingClientRect().top<0||matchMedia('(max-width: 800px)').matches)
+          box.scrollIntoView({block:'start'})
+      }
+    }
+    function select(id,topic,message){
+      target.splice(0,target.length,id,topic)
+      render(message,true)
+    }
+    const bottom=text=>`<p role="alert"></p><div class="tr-footer">
+      <button type="submit" class="tr-btn">${text}</button>${button('cancel','Cancel')}</div>`
+    function choose(){
+      panel('New redline',`<form class="tr-form" id="rl-new">
+        <h2>Which clause are you reviewing?</h2>
+        <label>Supplier<select name="supplier">${suppliers.map(c=>`<option value="${esc(c.id)}" ${c.id===current.supplier?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+        <label>Topic<select name="topic">${topics.map(([key,label])=>`<option value="${key}" ${key===current.topic?'selected':''}>${label}</option>`).join('')}</select></label>
+        <p>If a proposal already exists, you’ll open it here.</p>${bottom('Review wording')}</form>`)
+      const form=drawer.querySelector('#rl-new')
+      form.querySelector('[data-rl-cancel]').onclick=()=>drawer.close()
+      form.onsubmit=e=>{
+        e.preventDefault()
+        drawer.close()
+        select(form.elements.supplier.value,form.elements.topic.value)
+      }
+      form.elements.supplier.focus()
+    }
+    function transition(i,action){
+      const textarea=(field,label,value)=>`<label>${label}<textarea name="${field}" maxlength="4000" required>${esc(value||'')}</textarea></label>`
+      const field=(key,label,value)=>`<label>${label}<input name="${key}" maxlength="350" required value="${esc(value||'')}"></label>`
+      const [heading,submit]={
+        edit:['Edit proposal','Save proposal'],waiting:['Record sharing','Mark shared'],counter:['Supplier response','Record counter'],
+        agree:['Record agreement','Save agreed wording'],verify:['Check final draft','Mark resolved'],
+        reopen:['Reopen redline','Reopen'],withdraw:['Withdraw request','Withdraw'],refresh:['Review changes','Refresh proposal']
+      }[action]
+      let content=''
+      if(action==='edit')content=textarea('proposal','Proposed wording',i.proposal)+`<div class="tr-pair">${field('owner','Owner',i.owner)}
+        <label>Due date<input type="date" name="due" value="${esc(i.due||'')}"></label></div>`
+      if(action==='waiting')content='<p>Record that you shared this version outside the prototype. No message will be sent.</p><blockquote>'+esc(i.proposal)+'</blockquote>'
+      if(action==='counter')content=textarea('counter','Supplier’s proposed wording',i.counter)
+      if(action==='agree')content=`<p>Record only wording both parties have agreed to. You’ll still need to check the final draft.</p>
+        ${i.counter?'<div class="rl-actions">'+button('ours','Use our proposal')+button('theirs','Use counteroffer')+'</div>':''}
+        ${textarea('agreed','Agreed wording',i.counter?'':i.proposal)}`
+      if(action==='verify')content=`<strong>Agreed wording</strong><blockquote>${esc(i.agreed)}</blockquote>
+        ${i.demoFinal?button('sample','Use sample final draft'):''}
+        ${textarea('final','Paste the final clause', '')}
+        ${field('receipt','Document version and section','')}
+        <p class="rl-match" role="status"></p>
+        <label class="rl-check"><input type="checkbox" name="confirmed" required>I checked the final wording and document reference.</label>`
+      if(action==='refresh')content=`<p>The source or target changed. Review the new suggestion. Your earlier proposal stays in History.</p>
+        <strong>${esc(i.currentRef)}</strong><blockquote>${esc(i.currentOriginal||'No source wording recorded.')}</blockquote>
+        <strong>New suggestion</strong><blockquote>${esc(i.suggestion)}</blockquote>`
+      if(action==='withdraw'||action==='reopen')content='<p>Earlier wording and decisions stay in History.</p>'
+      panel(heading,`<form class="tr-form" id="rl-form"><h2>${esc(name(i.supplier))} · ${esc(i.title)}</h2>
+        ${content}
+        <label>${action==='withdraw'?'Reason for withdrawal':'Note (optional)'}<textarea name="note" maxlength="1000" ${action==='withdraw'?'required':''}></textarea></label>
+        <p>${window.pulseSample?.enabled?'Sample changes last until replay or reload.':'Use Save draft to keep changes in this browser.'} Nothing is sent.</p>
+        ${bottom(submit)}</form>`)
+      const form=drawer.querySelector('#rl-form'), fields=form.elements
+      const get=s=>form.querySelector(s)
+      get('[data-rl-cancel]').onclick=()=>drawer.close()
+      if(get('[data-rl-ours]')){
+        get('[data-rl-ours]').onclick=()=>{fields.agreed.value=i.proposal;fields.agreed.focus()}
+        get('[data-rl-theirs]').onclick=()=>{fields.agreed.value=i.counter;fields.agreed.focus()}
+      }
+      if(action==='verify'){
+        const check=()=>{
+          fields.confirmed.checked=false
+          const raw=fields.final.value.trim()
+          const normalize=t=>t.trim().replace(/\s+/g,' ')
+          get('.rl-match').textContent=!raw?'':normalize(raw)===normalize(i.agreed)?'The wording matches. Confirm the document reference.':'Wording differs. Correct the text or reopen the request.'
+        }
+        fields.final.oninput=fields.receipt.oninput=check
+        if(i.demoFinal)get('[data-rl-sample]').onclick=()=>{
+          fields.final.value=i.demoFinal.final
+          fields.receipt.value=i.demoFinal.receipt
+          check()
+        }
+      }
+      form.onsubmit=e=>{
+        e.preventDefault()
+        const payload=Object.fromEntries(new FormData(form))
+        const result=model.update(state,i.supplier,i.topic,({edit:'save',verify:'resolve'})[action]||action,payload)
+        if(result.error){get('[role=alert]').textContent=result.error;return}
+        drawer.close()
+        select(i.supplier,i.topic,window.pulseSample?.enabled?'Sample updated until replay or reload.':'Changes are unsaved. Save the draft to keep this review in your browser.')
+      }
+      form.querySelector('textarea,input').focus()
+    }
+    render(note)
+  }
+  window.redlineView={mount,brief,markdown}
+})()
+
+;
 // Private draft values are never attached to D, the shared brief or the agent view.
 ;(() => {
   'use strict'
@@ -7030,7 +7641,9 @@ Credit ${attribution}.
   }
   function freshReview(ids){
     const sample=listKey(ids)===listKey(sampleIDs)
-    return {ids:ids.slice(),need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])}
+    const state={ids:ids.slice(),need:sample?45:null,terms:Object.fromEntries(ids.map(id=>[id,copy(sample?example[id]:{})])),tasks:copy(sample?tasks:[])}
+    window.redlines.init(state)
+    return state
   }
   const datesDiffer=(a,b)=>(a.renewal||'')!==(b.renewal||'') ||
     (a.auto||'unknown')!==(b.auto||'unknown') || (a.notice??null)!==(b.notice??null)
@@ -7049,11 +7662,11 @@ Credit ${attribution}.
     const saved=library().find(r=>listKey(r.ids)===scope)
     if(choice?.terms && ids.includes(choice.id) && ids.every(id=>choice.terms[id]) &&
        (!saved || choice.reviewedAt>(saved.savedAt||0))){
-      return withTrackedDates(copy({ids,need:choice.need??null,terms:choice.terms,tasks:choice.tasks||[]}),choice)
+      return withTrackedDates(copy({ids,need:choice.need??null,terms:choice.terms,tasks:choice.tasks||[],redlines:choice.redlines}),choice)
     }
     return withTrackedDates(saved||freshReview(ids),choice)
   }
-  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,evidence=[],journey,importing})=>{
+  window.termReview=(host,{esc,date,link,panel,drawer,suppliers,sample,view,target=[],evidence=[],journey,importing})=>{
     const ids=suppliers.map(c=>c.id), scope=listKey(ids), brief=view==='brief'
     const fresh=()=>freshReview(ids)
     const saved=()=>library().find(r=>listKey(r.ids)===scope)
@@ -7080,7 +7693,7 @@ Credit ${attribution}.
         return {...card,action:'Compare exit clauses',command:'matrix'}
       return card
     }
-    const pair=sample&&!brief
+    const pair=sample&&view==='contracts'
     let review,comparison
     const intro=sample?'Fictional review · May 3, 2027':window.pulseSample?.enabled?'Fictional contract terms and decisions · Public supplier records':'Manual review · Use nonconfidential examples only'
     const action=(s,label,cls='')=>`<button type="button" class="tr-btn ${cls}" data-tr-${s}>${label}</button>`
@@ -7120,6 +7733,7 @@ Credit ${attribution}.
     function briefBody(){
       return `<div class="tr-heading"><h2>Decision brief</h2>${action('download','Download Markdown ↓','tr-primary')}</div>
         ${chosen?`<div class="tr-reason"><strong>Monitoring ${esc(chosen.name)}</strong><p>${esc(choice.rationale||'No reason recorded.')}</p></div>`:'<p>No supplier selected for monitoring.</p>'}
+        ${window.redlineView.brief(state,suppliers,journey,esc)}
         <div class="tr-heading"><h3>Questions to resolve</h3>${action('actions',state.tasks.length?'Edit follow-ups':'Add follow-ups')}</div>
         <div class="tr-tasks">${state.tasks.map(task=>`<div><strong>${esc(task.owner||'Unassigned')}<small>${esc(taskScope(task))}</small></strong><span>${task.due?date(task.due):'Date open'}</span><p>${esc(task.ask)}</p></div>`).join('')||'<p>Assign a question to a reviewer before negotiations.</p>'}</div>
         <h3>Supplier evidence</h3>
@@ -7127,7 +7741,12 @@ Credit ${attribution}.
     }
     function draw(note=''){
       const has=saved()
+      window.redlines.init(state)
       review=decision()
+      if(view==='redlines'){
+        window.redlineView.mount(host,{state,suppliers,topics,target,journey,esc,date,panel,drawer,overlay,note,saveFailed,has,savedWhere})
+        return
+      }
       host.innerHTML=`<section class="tr">
         <div class="tr-status" role="status">${esc(note)}</div>
         ${brief?briefBody():''}
@@ -7364,6 +7983,7 @@ Credit ${attribution}.
       const lines=['# Supplier decision brief','',intro,'',chosen?'Monitoring '+md(chosen.name)+'. '+md(choice.rationale||'No reason recorded.'):'No supplier selected for monitoring.','',state.need?'Migration target of '+days(state.need)+'.':'No migration target entered.','','## Questions to resolve','']
       for(const task of state.tasks)lines.push(`- ${md(taskScope(task))} · ${md(task.owner||'Unassigned')} · ${md(task.due||'Date open')} · ${md(task.ask)}`)
       if(!state.tasks.length)lines.push('No questions entered.')
+      lines.push(...window.redlineView.markdown(state,suppliers,md))
       if(sample){
         lines.push('','## Contract differences for review','')
         for(const row of window.agreementPair.compare(state)){
@@ -7390,7 +8010,7 @@ Credit ${attribution}.
       const b=e.target.closest('button')
       if(!b)return
       const has=k=>b.hasAttribute('data-tr-'+k)
-      if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&!host.querySelector('#tr-need').reportValidity())return
+      if((has('save')||has('decide')||has('download')||b.dataset.ho==='download')&&host.querySelector('#tr-need')?.reportValidity()===false)return
       if(b.dataset.ho==='target')host.querySelector('#tr-need').focus()
       else if(b.dataset.ho==='exit')edit(suppliers.find(c=>c.id===review.id))
       else if(b.dataset.ho==='matrix'){
@@ -7914,7 +8534,8 @@ Credit ${attribution}.
     const pro=tier==='pro'
     const steps={shortlist:'Shortlist',decide:'Decide',monitor:'Monitor',renew:'Renew'}
     const stage=Object.hasOwn(steps,parts[0])?parts[0]:parts[0]==='evidence'?'shortlist':pro?'decide':'shortlist'
-    const view=pro&&parts[0]==='brief'?'brief':'contracts'
+    const view=pro&&['brief','redlines'].includes(parts[0])?parts[0]:'contracts'
+    const target=view==='redlines'&&parts.at(-3)==='item'?parts.splice(-3).slice(1):[]
     const ids=clean(parts)
     let reviewId=parts[1]==='review'?parts[2]:null
     if(parts[1]==='review'){
@@ -7969,7 +8590,7 @@ Credit ${attribution}.
       root.innerHTML=`<div class="dd-page dd-journey">
         <header class="dd-head">
           <div class="dd-top">
-            <h1>${sample&&pro&&stage==='decide'&&view==='contracts'?'Compare contracts':'Supplier due diligence'}</h1>
+            <h1>${view==='redlines'?'Contract redlines':sample&&pro&&stage==='decide'&&view==='contracts'?'Compare contracts':'Supplier due diligence'}</h1>
             <div class="dd-plan"><span>Plan preview</span>
               <nav aria-label="Plan preview">
                 <a data-dd-free href="${href(stage,false)}" ${pro?'':'aria-current="page"'}>Free</a>
@@ -7986,10 +8607,11 @@ Credit ${attribution}.
             ${watched.length>=2?`<button data-dd-watch>Use watchlist${window.pulseWatch.active().ids.length>4?' (first four)':''}</button>`:''}</div>`:''}
             ${stage==='decide'&&pro?`<nav aria-label="Decision documents" class="dd-docs">
               <a data-dd-tab="contracts" href="${href('decide')}" ${view==='contracts'?'aria-current="page"':''}>Contracts</a>
+              <a data-dd-tab="redlines" href="${href('redlines')}" ${view==='redlines'?'aria-current="page"':''}>Redlines</a>
               <a data-dd-tab="brief" href="${href('brief')}" ${view==='brief'?'aria-current="page"':''}>Decision brief</a>
             </nav>`:''}
-            ${pro&&(top||stage==='decide')&&window.pulseSample?.mode!=='contracts'?'<a data-pair-entry href="?sample=contracts#diligence/pro/decide/sample-a">Compare sample contracts</a>':''}
-            ${pro&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
+            ${pro&&view!=='redlines'&&(top||stage==='decide')&&window.pulseSample?.mode!=='contracts'?'<a data-pair-entry href="?sample=contracts#diligence/pro/decide/sample-a">Compare sample contracts</a>':''}
+            ${pro&&view!=='redlines'&&(top||stage==='decide')?`<a data-import-contract href="${href('import')}">Import contract</a>`:''}
           </div>
           ${sample||!top?'':`<details class="dd-edit room-detail" ${focus||ids.length?'open':''}>
             <summary>Change suppliers · ${selected.length} selected</summary>${picks()}</details>`}
@@ -8012,7 +8634,7 @@ Credit ${attribution}.
           ${pro?'':`<div class="dd-progress"><a data-dd-cta href="${href('shortlist',true)}">Preview contract review in Pro ${icon('next')}</a>${next}</div>`}
         </div>`
       }else if(stage==='decide'){
-        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,evidence:suppliers.map(evidenceFor),journey:j,importing:parts[0]==='import'})
+        if(pro)window.termReview(host,{...api,suppliers:suppliers.map(({id,name})=>({id,name})),sample,view,target,evidence:suppliers.map(evidenceFor),journey:j,importing:parts[0]==='import'})
         else decision(host,api,j)
       }else if(choice){
         window.continuityPage(host,{...api,journey:j,showFollowup:parts.includes('followup'),questionIndex:parts.includes('followup')?parts[parts.indexOf('followup')+1]:undefined})
@@ -9203,7 +9825,7 @@ SOFTWARE.
     <main id="page" tabindex="-1"></main>
     <footer class="hp-foot"><span>Prototype · Public data through ${date(D.date)}</span>${link('https://securitymarketpulse.com/method/','How it works')}</footer>`
     if(demo)byId('sample-replay').onclick=()=>{
-      history.replaceState(null,'',preview==='contracts'?'#diligence/pro/decide/sample-a':'#home')
+      history.replaceState(null,'',preview==='contracts'?(location.hash.startsWith('#diligence/pro/redlines')?'#diligence/pro/redlines/sample-a':'#diligence/pro/decide/sample-a'):'#home')
       location.reload()
     }
     placeBrief()
