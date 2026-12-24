@@ -69,10 +69,15 @@ spec.loader.exec_module(session_runtime)
 # D-169 (2026-12-16, owner): the job limit rose to 150 minutes, so the step rose by the
 # same 1800 s and the full 35-minute collection fits again with the measured reserve.
 STEP_SECONDS = 8400
-POST_COLLECTION_RESERVE_SECONDS = 5100
+# Dec 24: closing work fell after the snapshot fixes (Dec 24: about 960 s overrun plus
+# 1600 s closing, against 1459 + 3070 s measured Dec 12-15). The reserve still covers
+# that older worst case, and leaves room for the 45-minute window below.
+POST_COLLECTION_RESERVE_SECONDS = 4600
 MINIMUM_COLLECTION_SECONDS = 300
 # D-156 (2026-11-30, Jess): the collection window is 35 minutes, not 20.
-MAXIMUM_COLLECTION_SECONDS = 2100
+# D-170 (2026-12-24, coordinator, within D-151): 45 minutes. On Dec 21, 23 and 24 the
+# 35-minute window ran out before 5 or 6 sources, Hiddenlayer and Mimecast each time.
+MAXIMUM_COLLECTION_SECONDS = 2700
 # Source probes keep the twenty-minute cap their capture modules assume.
 SOURCE_PROBE_MAXIMUM_SECONDS = 1200
 

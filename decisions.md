@@ -32,7 +32,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Roadmap | D-94, D-104 | A quarterly owner-written note is on the backlog. Private-company extraction is now authorized within the daily pipeline workstream |
 | Repository and evidence | D-149 | The code repository is public (free Actions minutes). The evidence archive and all issues live in the private `sec-market-private`, reached with one deploy key |
 | Self-repair | D-150, D-151, D-159, D-169 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
-| AI step efficiency | D-148, D-156 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 35 minutes |
+| AI step efficiency | D-148, D-156, D-170 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 45 minutes (D-170) |
 | Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
 | Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
 | Data rules | D-157, D-158, D-167, D-168 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date (switched on by D-167). Trend Micro quarters are read from archived PR Newswire releases, converted at the archived Fed H.10 quarter average |
@@ -1896,3 +1896,11 @@ minutes". The collector job limit is now 150 minutes and its step 8400 s, so the
 fits again. GitHub minutes cost nothing on this public repo. Raises the D-151 collector cap from 120
 to 150. The snapshot's daily re-verification of past records was also removed (fb632cf), so the
 time actually used should fall.
+
+**D-170 · 2026-12-24 — The daily collection window is 45 minutes.**
+On Dec 21, 23 and 24 the 35-minute window (D-156) ran out before 5 or 6 sources; Hiddenlayer and
+Mimecast were cut three runs running. The Dec 24 job took 96 of its 150 minutes. The coordinator
+made this call within the repair step's D-151 allowance for collector limits; it is not an owner
+approval. The window is now 2700 s and the closing reserve 4600 s, which still covers the measured
+Dec 12 to 15 worst case of 4529 s. Expected job length about 106 minutes. Set it back by restoring
+2100 and 5100 in ops/ci/collect.py and the workflow.
