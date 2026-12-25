@@ -1359,6 +1359,23 @@ class SplitReleaseTests(unittest.TestCase):
         self.assertEqual(self.checkpoints, 2)  # reservation before dispatch, pending after
         self.m["publish"].assert_not_called()
 
+    def test_no_gate_is_requested_once_todays_publications_are_used(self):
+        # Dec 19 and 24: an evening gate ran, then publish() hit the daily limit.
+        from release import publication_budget_spent
+        now = datetime.now(timezone.utc)
+        self.store.compare_and_swap(f"publication-budget-{now.date().isoformat()}", None, {"attempts": ["r1", "r2"]})
+        with patch("release.datetime") as clock:
+            clock.now.return_value = now.replace(hour=21, minute=21)
+            result = self.run_release()
+        self.assertEqual(result, {"published": False, "reason": "DAILY_PUBLICATION_BUDGET_ALREADY_USED"})
+        self.m["dispatch"].assert_not_called()
+        self.assertEqual(self.budget(), 0)
+        late = now.replace(hour=22, minute=30)
+        self.assertFalse(publication_budget_spent(self.store, self.c, late))  # its release lands tomorrow
+        self.assertTrue(publication_budget_spent(self.store, self.c, now.replace(hour=8)))
+        self.store.compare_and_swap(f"publication-budget-{now.date().isoformat()}", {"attempts": ["r1", "r2"]}, {"attempts": ["r1"]})
+        self.assertFalse(publication_budget_spent(self.store, self.c, now.replace(hour=8)))
+
     def test_failed_gate_check_names_the_failing_test_in_the_job_log(self):
         from gate import failure_excerpt
         body = ("test_failed_x ... ok\n" * 100 + "  1) [chromium] > market page\n"

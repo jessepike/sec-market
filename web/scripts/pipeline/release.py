@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import time
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from artifacts import inventory, unpack
@@ -159,6 +159,26 @@ def gate_budget_check(prior, revision, per_revision):
     return count, by_revision
 
 
+# A gate takes about 70 minutes. Near midnight its release falls on the next
+# day's publication budget, so a gate started then is still worth running.
+GATE_SPAN = timedelta(hours=2)
+
+
+def publication_budget_spent(store, contract, now):
+    """True when today's publications are used up and a gate would end today.
+
+    Dec 19 and Dec 24: an evening publisher spent a gate attempt (about 70 min)
+    on a backup collection, then publish() refused with
+    DAILY_PUBLICATION_BUDGET_EXHAUSTED. publish() stays the authority; this only
+    avoids requesting a gate whose release cannot be promoted.
+    """
+    day = now.date().isoformat()
+    if (now + GATE_SPAN).date().isoformat() != day:
+        return False
+    attempts = (store.read(f"heads/publication-budget-{day}.json") or {}).get("attempts", [])
+    return len(attempts) >= contract["publication"].get("maxBatchesPerDay", 2)
+
+
 def release_daily(store, contract, archive, revision, config, checkpoint, split=False, complete_only=False):
     """Publish the archived collection through the independent gate.
 
@@ -190,6 +210,8 @@ def release_daily(store, contract, archive, revision, config, checkpoint, split=
         return {"published": False, "reason": "EXACT_COLLECTION_AND_CODE_ALREADY_ACKNOWLEDGED", "releaseId": previous["releaseId"]}
     preflight_corrections(Path(__file__).resolve().parents[3], store, contract, latest.get("runId"),
                           already["manifest"] if already else None, utcnow())
+    if publication_budget_spent(store, contract, datetime.now(timezone.utc)):
+        return {"published": False, "reason": "DAILY_PUBLICATION_BUDGET_ALREADY_USED"}
     authority = GitHubAuthority()
     day = datetime.now(timezone.utc).date().isoformat()
     with store.lock("daily-release-controller"):
