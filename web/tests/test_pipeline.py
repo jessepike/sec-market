@@ -1456,11 +1456,23 @@ class SplitReleaseTests(unittest.TestCase):
     def test_new_collection_or_code_supersedes_the_gate_result(self):
         self.run_release()
         self.store.compare_and_swap("latest-run", self.store.read("heads/latest-run.json"), {"receipt": {"sha256": "e" * 64}})
-        self.assertEqual(self.run_release()["reason"], "GATE_SUPERSEDED")
+        self.assertEqual(self.run_release(complete_only=True)["reason"], "GATE_SUPERSEDED")
         self.assertEqual(self.pending()["outcome"], "superseded")
         self.m["publish"].assert_not_called()
-        self.run_release()  # the next run may request a fresh gate for the new collection
+        self.assertEqual(self.budget(), 1)  # a gate callback never requests a new gate
+        # Dec 25: a publisher run closes the superseded gate and requests one for the
+        # new collection in the same run, instead of waiting for another start.
+        self.assertEqual(self.run_release()["reason"], "GATE_REQUESTED")
         self.assertEqual(self.budget(), 2)
+        self.assertEqual(self.pending()["collectionReceiptSha256"], "e" * 64)
+        self.assertNotIn("closedAt", self.pending())
+
+    def test_superseded_gate_after_a_finished_release_requests_the_new_collection(self):
+        self.run_release()
+        self.store.compare_and_swap("latest-run", self.store.read("heads/latest-run.json"), {"receipt": {"sha256": "e" * 64}})
+        self.assertEqual(self.run_release()["reason"], "GATE_REQUESTED")
+        self.assertEqual(self.m["dispatch"].call_count, 2)
+        self.m["publish"].assert_not_called()
 
     def test_failed_gate_refuses_records_and_retains_production(self):
         self.run_release()

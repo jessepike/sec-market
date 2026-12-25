@@ -200,7 +200,12 @@ def release_daily(store, contract, archive, revision, config, checkpoint, split=
         if run["status"] != "completed":
             return {"published": False, "reason": "GATE_PENDING", "githubRunId": pending["gateRunId"]}
         with store.lock("daily-release-controller"):
-            return complete_gate(store, contract, revision, adapter, previous, authority, pending, checkpoint)
+            outcome = complete_gate(store, contract, revision, adapter, previous, authority, pending, checkpoint)
+        # Dec 25: the publisher after the 05:17 collection only closed the evening's
+        # superseded gate and stopped, so today's collection waited about an hour for
+        # the doctor to start another publisher. Carry on and request its gate now.
+        if outcome.get("reason") != "GATE_SUPERSEDED" or complete_only:
+            return outcome
     if complete_only:
         return {"published": False, "reason": "NO_PENDING_GATE"}
     latest = store.read("heads/latest-run.json")
