@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "enabled": true,
   "policySha256": "1d1250aabde40964b820ee64a67173ca1e8a718aa25961707231dd18b904aaa4",
-  "checkedAt": "2026-12-24T08:02:28.699000Z",
+  "checkedAt": "2026-12-25T08:51:04.736250Z",
   "groups": [
     {
       "id": "FC-20261023-checkpoint-sase",
