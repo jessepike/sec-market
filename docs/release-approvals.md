@@ -16,3 +16,5 @@ Format: `- <commit id, 7+ characters> | <date> | "<the owner's words>"`
 - 0f4ab6a | 2026-12-14 | "Yes, and fetch the Fed rate too" (decision card in the project thread: "Let the release gate read saved Trend Micro press releases so quarters update automatically?"; it said "I also add the Federal Reserve's public exchange rate as a source")
 - 9f43602 | 2026-12-14 | "Yes to both" (decision card in the project thread: "Put the merger terms live and show Trend Micro Q3 in yen?"), and "we can convert that yen to dollars. Just as showing the conversion, like showing the US dollar conversion rate in parentheses." Recorded here because the commit's Owner-Approved line sits above its attribution paragraph, where git does not read it as a trailer
 - adff991 | 2026-12-23 | "Yes, put it live" (decision card in the project thread: "Put the funding double-count fix live on the site?"; IL-020)
+- d2f8e46 | 2026-12-25 | "Yes, add them" (card: "Add the new news sources for Orca and Snyk to the site?")
+- b08ef3c | 2026-12-25 | "Yes, add them" (card: "Add the new news sources for Orca and Snyk to the site?")
