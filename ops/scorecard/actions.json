@@ -75,6 +75,26 @@
       "state": "fixing",
       "since": "2026-12-10",
       "text": "Company site refuses the collector (403) on every page; the seed record verifies through its fintech.global copy. Looking for a wire-service copy of its releases; needs a test from a machine that can reach the wire sites before it is added."
+    },
+    "orca": {
+      "state": "watching",
+      "since": "2026-12-26",
+      "text": "New newsroom reader orca:official:3 (D-171, Orca's own press-release listing) answered on the Dec 26 run; its pages are queued for reading. Confirming facts arrive."
+    },
+    "snyk": {
+      "state": "watching",
+      "since": "2026-12-26",
+      "text": "Old sitemap address is gone (404). New sitemap snyk:official:2 and news feed snyk:official:3 (D-171) answered on the Dec 26 run; pages are waiting for review. Confirming facts arrive."
+    },
+    "upwind": {
+      "state": "fixing",
+      "since": "2026-12-23",
+      "text": "upwind.io rate-limits the collector (429) on every page, from the runner and from the Mac. Needs a copy of its releases on a wire or trade site the collector can read; adding one is a source change that needs the owner's yes."
+    },
+    "wwt": {
+      "state": "fixing",
+      "since": "2026-12-24",
+      "text": "wwt.com refuses the collector (403) on its sitemap and press pages, from the runner and from the Mac. Needs a copy of its releases on a wire site the collector can read; adding one is a source change that needs the owner's yes."
     }
   }
 }
