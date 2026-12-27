@@ -4,7 +4,7 @@
     "ping-identity": {
       "state": "watching",
       "since": "2026-12-11",
-      "text": "PR Newswire copy (D-163) is live and answered on Dec 11; its pages are queued for reading. Confirming facts arrive."
+      "text": "On Dec 27 every PR Newswire page (14 sources, 9 companies) answered 403 to the collector; all of them read fine on Dec 26, so this looks like a one-day block of that run's machine. Watching the next run; if it repeats, find another copy."
     },
     "sonatype": {
       "state": "watching",
@@ -28,8 +28,8 @@
     },
     "barracuda": {
       "state": "watching",
-      "since": "2026-11-22",
-      "text": "barracuda:official:2 collected on the Nov 22 run with the fixed parser: 27 newsroom pages found, now queued for AI review. Watching for the first facts."
+      "since": "2026-12-27",
+      "text": "barracuda:official:2 answered 404 again on Dec 27, while it reads fine from the owner's Mac. The 404 comes from the collector's side. Watching; if it repeats, add a wire-service copy."
     },
     "axonius": {
       "state": "fixing",
@@ -39,7 +39,7 @@
     "bigid": {
       "state": "watching",
       "since": "2026-11-16",
-      "text": "bigid:official:1 collected on the Nov 16 run: 24 pages found and queued for AI review. Watching for the first facts."
+      "text": "On Dec 27 every PR Newswire page (14 sources, 9 companies) answered 403 to the collector; all of them read fine on Dec 26, so this looks like a one-day block of that run's machine. Watching the next run; if it repeats, find another copy."
     },
     "claroty": {
       "state": "watching",
@@ -59,12 +59,12 @@
     "black-duck": {
       "state": "watching",
       "since": "2026-12-11",
-      "text": "PR Newswire copy (D-163) is live and answered on Dec 11; its pages are queued for reading. Confirming facts arrive."
+      "text": "On Dec 27 every PR Newswire page (14 sources, 9 companies) answered 403 to the collector; all of them read fine on Dec 26, so this looks like a one-day block of that run's machine. Watching the next run; if it repeats, find another copy."
     },
     "trend-micro": {
       "state": "watching",
       "since": "2026-12-11",
-      "text": "PR Newswire copy (D-163) is live and answered on Dec 11; its pages are queued for reading. Confirming facts arrive."
+      "text": "On Dec 27 every PR Newswire page (14 sources, 9 companies) answered 403 to the collector; all of them read fine on Dec 26, so this looks like a one-day block of that run's machine. Watching the next run; if it repeats, find another copy."
     },
     "tekstream": {
       "state": "decision",
@@ -95,6 +95,16 @@
       "state": "fixing",
       "since": "2026-12-24",
       "text": "wwt.com refuses the collector (403) on its sitemap and press pages, from the runner and from the Mac. Needs a copy of its releases on a wire site the collector can read; adding one is a source change that needs the owner's yes."
+    },
+    "beyondtrust": {
+      "state": "watching",
+      "since": "2026-12-27",
+      "text": "Own site answered 403 on Dec 27 (fine on Dec 26), the same run where PR Newswire refused every page. Watching the next run."
+    },
+    "xalient": {
+      "state": "watching",
+      "since": "2026-12-27",
+      "text": "xalient.com connection failed on Dec 27; the Companies House record still verifies. Watching the next run before changing anything."
     }
   }
 }
