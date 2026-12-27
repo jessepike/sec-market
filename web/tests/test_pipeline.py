@@ -1488,3 +1488,42 @@ class SplitReleaseTests(unittest.TestCase):
         self.assertTrue(result["published"])
         self.assertEqual(self.m["dispatch"].call_args.kwargs, {})
         self.assertIsNone(self.pending())
+
+
+class DeploymentProbeRetryTests(unittest.TestCase):
+    """Dec 26: a READY staged deployment failed its first probe and served fine later."""
+
+    def run_get(self, outcomes):
+        import urllib.error
+        from vercel import VercelAdapter
+        calls, waits = [], []
+        def once(base, path):
+            calls.append(path)
+            outcome = outcomes[len(calls) - 1]
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+        with patch.object(VercelAdapter, "_get_once", side_effect=once):
+            try:
+                return VercelAdapter._get("https://x-pikeholdings.vercel.app", "/app-release.json", sleep=waits.append), calls, waits
+            except Exception as error:
+                return error, calls, waits
+
+    def test_a_redirect_or_network_blip_is_probed_again(self):
+        import urllib.error
+        from contracts import ContractError
+        result, calls, waits = self.run_get([ContractError("Deployment probe redirected or failed"),
+                                             urllib.error.URLError("reset"), {"ok": True}])
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(waits, [15, 45])
+
+    def test_a_lasting_failure_still_fails_and_404_is_not_retried(self):
+        import urllib.error
+        from contracts import ContractError
+        result, calls, waits = self.run_get([ContractError("Deployment probe redirected or failed")] * 3)
+        self.assertIsInstance(result, ContractError)
+        self.assertEqual(len(calls), 3)
+        missing = urllib.error.HTTPError("u", 404, "missing", {}, None)
+        result, calls, waits = self.run_get([missing])
+        self.assertIs(result, missing)
+        self.assertEqual((len(calls), waits), (1, []))

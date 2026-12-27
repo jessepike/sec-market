@@ -112,9 +112,28 @@ class VercelAdapter:
                 actual = response.read(len(expected) + 1)
             require(actual == expected, 'DEPLOYED_STATIC_FILE_BYTES_DIFFER')
 
+    # Dec 26 22:23: a READY staged deployment failed its first probe ("redirected or
+    # failed") and served the same file normally later; the day's second publication
+    # slot was spent. Look again after a pause before giving up. A 404 is an answer
+    # (the legacy-baseline check reads it), so it is never retried.
+    PROBE_RETRY_WAITS = (15, 45)
+
     @staticmethod
-    def _get(base, path):
+    def _get(base, path, sleep=time.sleep):
         require(base == "https://securitymarketpulse.com" or re.fullmatch(r"https://[a-z0-9-]+\.vercel\.app", base), "Unapproved deployment probe")
+        for wait in VercelAdapter.PROBE_RETRY_WAITS + (None,):
+            try:
+                return VercelAdapter._get_once(base, path)
+            except urllib.error.HTTPError as error:
+                if error.code == 404 or wait is None:
+                    raise
+            except (ValueError, urllib.error.URLError, TimeoutError) as error:
+                if wait is None or str(error) == "Deployment receipt exceeds byte budget":
+                    raise
+            sleep(wait)
+
+    @staticmethod
+    def _get_once(base, path):
         request = urllib.request.Request(base + path, headers={"Cache-Control": "no-cache"})
         with urllib.request.urlopen(request, timeout=30) as response:
             require(response.status == 200 and response.url == base + path, "Deployment probe redirected or failed")
