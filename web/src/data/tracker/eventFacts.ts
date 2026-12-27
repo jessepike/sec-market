@@ -78,7 +78,8 @@ const STATED_RESULT_MAX = 130
 
 function dealStatus(text: string): EventFact['status'] {
   if (/\b(completed|closed|complete|now complete|absorbed|ceased to exist|acquired all outstanding|announced it acquired|had acquired)\b/i.test(text)) return 'Closed'
-  if (/\b(definitive agreement|agreement to acquire|intent to acquire|to acquire|is acquiring|signed)\b/i.test(text)) return 'Announced'
+  // "F5 will acquire Zenity" announces a deal that has not closed (IL-021).
+  if (/\b(definitive agreement|agreement to acquire|intent to acquire|to acquire|will acquire|is acquiring|signed)\b/i.test(text)) return 'Announced'
   return null
 }
 
@@ -143,7 +144,7 @@ function mergerDeal(text: string): EventFact {
   const status = dealStatus(text)
   const verb = status === 'Announced' ? 'acquiring' : 'acquired'
   let line = ''
-  const target = text.match(/\b(?:to acquire|acquisition of|acquired|acquiring)\s+(?:all outstanding equity of\s+|a majority stake in\s+)?/)
+  const target = text.match(/\b(?:to acquire|will acquire|acquisition of|acquired|acquiring)\s+(?:all outstanding equity of\s+|a majority stake in\s+)?/)
   if (target) {
     const after = nameAfter(text, target.index! + target[0].length)
     const head = text.slice(0, target.index!)

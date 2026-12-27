@@ -1,7 +1,7 @@
 ---
 project: Security Market Pulse
 stage: Operate
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # Current state
@@ -21,10 +21,10 @@ history.
   Dec 1 late-evening collection.
 - Clean-day count toward the 30-day target is on the "Site health" issue in the private repo.
 
-- Improvement loop 2026-12-20: IL-020 (one company's funding rows on one day count as one round; a
-  running total reads "Total funding ... to date") is on `preview` with `Owner-Review: required` and
+- Improvement loop 2026-12-27: IL-020 is live (owner's go 2026-12-23). IL-021 (a deal that "will
+  acquire" reads "F5 acquiring Zenity · Announced") is on `preview` with `Owner-Review: required` and
   waits for the owner's go on the private "Site improvements" issue. Report:
-  [2026-12-20.md](docs/active/improvement-loop/2026-12-20.md).
+  [2026-12-27.md](docs/active/improvement-loop/2026-12-27.md).
 
 ## Biggest risk
 
