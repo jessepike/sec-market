@@ -66,6 +66,13 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('archive_commit=' + commit + '\nmanifest_sha256=' + manifest + '\n')
           PY
+      # Dec 27: the archive download stalled for 61 minutes before the connection dropped,
+      # and the retry then took 4.5 minutes; the 90-minute cap cancelled the gate. SSH
+      # keepalives end a dead connection within about 2 minutes so checkout retries at once.
+      - name: End stalled archive downloads quickly
+        run: |
+          mkdir -p ~/.ssh
+          printf 'Host github.com\n  ServerAliveInterval 30\n  ServerAliveCountMax 4\n' >> ~/.ssh/config
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: jessepike/sec-market-private
