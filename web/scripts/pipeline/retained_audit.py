@@ -772,9 +772,15 @@ def replay_document(receipt, document, observed, contract, source, at, store, re
             candidate = {key: fact[key] for key in FIELDS} if kind == 'accepted' else fact['candidate']
             require(fact['candidateSha256'] == digest(candidate), 'Retained candidate hash differs')
             review = _object(store, fact['review'])
-            require(review.get('candidateSha256') == digest(candidate) and review.get('evidenceSha256') == evidence['sha256']
-                    and review.get('policySha256') == policy and set(review.get('checks', {})) == REVIEW_CHECKS,
-                    'Retained semantic review binding differs')
+            # Dec 22 and 29: this failed with no hint of which record or binding, so
+            # the cause could not be traced. Name the fields (fixed words) and source.
+            differs = [name for name, ok in (
+                ('candidate', review.get('candidateSha256') == digest(candidate)),
+                ('evidence', review.get('evidenceSha256') == evidence['sha256']),
+                ('policy', review.get('policySha256') == policy),
+                ('checks', set(review.get('checks', {})) == REVIEW_CHECKS)) if not ok]
+            require(not differs, 'Retained semantic review binding differs ('
+                    + ','.join(differs) + '; ' + kind + '; ' + str(source['id'])[:60] + ')')
             if kind == 'accepted':
                 require(ref['sha256'] in fact_hashes, 'Retained accepted fact missing from original receipt')
                 require(verify_statement(candidate, original, store, review, supplier, policy, read_only=True,
