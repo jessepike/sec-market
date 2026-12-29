@@ -23,13 +23,18 @@ ISSUERS = {**SOURCES, **LIVE_SOURCES}
 HOST = "https://www.prnewswire.com"
 MAX_BYTES, MAX_PAGES, MAX_CARDS = 2_000_000, 8, 25
 INERT = {"script", "style", "template", "noscript", "iframe", "object", "textarea", "xmp", "plaintext", "svg", "math"}
+REGIONAL_EDITIONS = ("/ae/news-releases/", "/apac/news-releases/", "/ca/news-releases/", "/in/news-releases/",
+                     "/uk/news-releases/")
 LANGUAGE_PATHS = {
     "cato:official:1": {"en-US": ("/news-releases/",), "il": ("/il/news-releases/",),
         "fr": ("/news-releases/", "/fr/communiques-de-presse/"), "de": ("/news-releases/",),
         "no": ("/news-releases/",), "fi": ("/news-releases/",), "sv": ("/news-releases/",),
         "nl": ("/nl/persberichten/",), "da": ("/news-releases/",)},
     "chainguard:official:1": {"en-US": ("/news-releases/",), "in": ("/in/news-releases/",)},
-    **{source_id: {"en-US": ("/news-releases/",)} for source_id in LIVE_SOURCES},
+    # An issuer page can list an English release from a regional edition (Dec 29: Black Duck's
+    # Riyadh release at /ae/news-releases/). The card still proves date order; discovery keeps
+    # only items inside the source's /news-releases/ scope, so these are listed but not read.
+    **{source_id: {"en-US": ("/news-releases/",) + REGIONAL_EDITIONS} for source_id in LIVE_SOURCES},
 }
 
 

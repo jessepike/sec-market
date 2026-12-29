@@ -108,6 +108,20 @@ class IssuerDiscoveryTests(unittest.TestCase):
         request, _ = requester({url: body.replace(b"News from Ping Identity", b"News from Someone")})
         self.assertIn("PRN_ISSUER_HEADING_DIFFERS", discovery.discover(source(), request)["reason"])
 
+    def test_regional_edition_card_is_listed_but_not_read(self):
+        """Dec 29: Black Duck's issuer page listed a release from the /ae/ edition first."""
+        cards = [card(1, "Dec 08, 2026, 09:00 ET", href="/ae/news-releases/ping-identity-riyadh-1.html"),
+                 card(2, "Dec 07, 2026, 09:00 ET", href="/news-releases/ping-identity-new-2.html"),
+                 card(3, "Oct 30, 2026, 09:00 ET", href="/news-releases/ping-identity-older-3.html")]
+        request, _ = requester({parser.index_url(LIVE): live_page(cards)})
+        result = discovery.discover(source(), request)
+        self.assertTrue(result["complete"], result["reason"])
+        self.assertEqual(result["items"], ["https://www.prnewswire.com/news-releases/ping-identity-new-2.html",
+                                           "https://www.prnewswire.com/news-releases/ping-identity-older-3.html"])
+        other = [card(1, "Dec 08, 2026, 09:00 ET", href="/xx/news-releases/ping-identity-other-1.html")]
+        request, _ = requester({parser.index_url(LIVE): live_page(other)})
+        self.assertIn("PRN_DETAIL_URL_INVALID", discovery.discover(source(), request)["reason"])
+
     def test_sealed_sources_keep_the_old_layout_exact(self):
         sealed = "cato:official:1"
         body = live_page([card(1)], terminal=False, source_id=sealed)

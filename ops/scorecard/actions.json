@@ -2,9 +2,9 @@
   "note": "What is being done about each company the scorecard flags. Kept by agents; state is fixing (an agent is on it), decision (waiting on the owner) or watching (fixed, confirming on the next runs).",
   "actions": {
     "ping-identity": {
-      "state": "fixing",
-      "since": "2026-12-28",
-      "text": "PR Newswire refused every page (403, 14 sources) on Dec 27 and again on Dec 28, after reading fine through Dec 26. The collector keeps no response headers, so the cause (blocked runner addresses or a new site-wide bot rule) needs a test from the owner's Mac, which is offline. If PR Newswire stays closed, the fix is a syndicated copy of the same releases, a source change that needs the owner's yes."
+      "state": "watching",
+      "since": "2026-12-29",
+      "text": "PR Newswire answered again on Dec 29 after refusing every page Dec 27-28. Pages are queued for reading. Watching that it holds."
     },
     "sonatype": {
       "state": "watching",
@@ -37,9 +37,9 @@
       "text": "Company site rate-limits the collector. Records copied to ynetnews and siliconangle work; looking for a wire or trade feed."
     },
     "bigid": {
-      "state": "fixing",
-      "since": "2026-12-28",
-      "text": "PR Newswire refused every page (403, 14 sources) on Dec 27 and again on Dec 28, after reading fine through Dec 26. The collector keeps no response headers, so the cause (blocked runner addresses or a new site-wide bot rule) needs a test from the owner's Mac, which is offline. If PR Newswire stays closed, the fix is a syndicated copy of the same releases, a source change that needs the owner's yes."
+      "state": "watching",
+      "since": "2026-12-29",
+      "text": "PR Newswire answered again on Dec 29 after refusing every page Dec 27-28. Pages are queued for reading. Watching that it holds."
     },
     "claroty": {
       "state": "watching",
@@ -57,14 +57,14 @@
       "text": "delinea:official:3 collected on the Nov 16 run: 37 pages found and queued for AI review. Watching for the first facts."
     },
     "black-duck": {
-      "state": "fixing",
-      "since": "2026-12-28",
-      "text": "PR Newswire refused every page (403, 14 sources) on Dec 27 and again on Dec 28, after reading fine through Dec 26. The collector keeps no response headers, so the cause (blocked runner addresses or a new site-wide bot rule) needs a test from the owner's Mac, which is offline. If PR Newswire stays closed, the fix is a syndicated copy of the same releases, a source change that needs the owner's yes."
+      "state": "watching",
+      "since": "2026-12-29",
+      "text": "PR Newswire answered on Dec 29, but Black Duck's issuer page listed a Middle East edition release (/ae/news-releases/) first and the reader refused the whole page (PRN_DETAIL_URL_INVALID). The reader now accepts regional English editions for date order and still reads only /news-releases/ pages. Confirming on the next run."
     },
     "trend-micro": {
-      "state": "fixing",
-      "since": "2026-12-28",
-      "text": "PR Newswire refused every page (403, 14 sources) on Dec 27 and again on Dec 28, after reading fine through Dec 26. The collector keeps no response headers, so the cause (blocked runner addresses or a new site-wide bot rule) needs a test from the owner's Mac, which is offline. If PR Newswire stays closed, the fix is a syndicated copy of the same releases, a source change that needs the owner's yes."
+      "state": "watching",
+      "since": "2026-12-29",
+      "text": "PR Newswire answered again on Dec 29 after refusing every page Dec 27-28. Pages are queued for reading. Watching that it holds."
     },
     "tekstream": {
       "state": "decision",
