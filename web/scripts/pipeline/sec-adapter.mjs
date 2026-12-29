@@ -46,7 +46,7 @@ if (input.kind === 'sec_facts') {
       : form in TRACKED_FORMS ? [[form,TRACKED_FORMS[form][0]]] : []
     for (const [code,type] of needs) {
       const primary = recent.primaryDocument[i]
-      if (!/^[A-Za-z0-9_.-]+$/.test(primary) || !/^\d{10}-\d{2}-\d{6}$/.test(accession)) throw new Error('Invalid SEC filing path')
+      if (typeof primary !== 'string' || !primary || !primary.split('/').every(p => /^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(p)) || !/^\d{10}-\d{2}-\d{6}$/.test(accession)) throw new Error('Invalid SEC filing path')
       events.push({ id: `EV-filing-${reg.id}-${accession}-${code.replace('.','-')}`, supplierId:reg.id,date,type,form,item:code,
         accessions:[accession],evidenceDates:[date],url:`https://www.sec.gov/Archives/edgar/data/${Number(reg.cik)}/${accession.replaceAll('-','')}/${primary}`,
         text:`Form ${form}${form==='8-K'?` (Item ${code})`:''}, filed ${date}.` })

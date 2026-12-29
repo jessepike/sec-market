@@ -1313,7 +1313,11 @@ def discover(source, request):
                         if recent["filingDate"][i] < cutoff or recent["form"][i] not in SEC_FILING_FORMS:
                             continue
                         primary = recent["primaryDocument"][i]
-                        require(re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession) and re.fullmatch(r"[A-Za-z0-9_.-]+", primary), "Unsafe SEC document path")
+                        # Exchange forms such as 25-NSE name an XSL view ("xslF25X02/primary_doc.xml"):
+                        # allow folder parts, as regulatory.py does, but never "." or "..".
+                        require(re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession) and isinstance(primary, str) and primary
+                                and all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", part) and part not in (".", "..")
+                                        for part in primary.split("/")), "Unsafe SEC document path")
                         document_url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{primary}"
                         items.add(document_url)
                         item_dates[document_url] = recent["filingDate"][i]

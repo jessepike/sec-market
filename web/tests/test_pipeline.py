@@ -1130,6 +1130,16 @@ class PipelineTests(unittest.TestCase):
         obs=[self.store.read(f'observations/{oid}.json') for oid in second['receipts'][0]['observationIds']]
         self.assertTrue(any(o['status']=='retained_immutable' for o in obs))
 
+    def test_sec_exchange_form_in_an_xsl_folder_is_collected_but_parent_paths_are_not(self):
+        # Dec 28: Nasdaq's Form 25-NSE for Varonis named "xslF25X02/primary_doc.xml".
+        source,document,index,pages=self.filing_fixture()
+        recent=index['filings']['recent'];recent['form'][0]='25-NSE';recent['primaryDocument'][0]='xslF25X02/primary_doc.xml'
+        xsl='https://www.sec.gov/Archives/edgar/data/1/000000000126000001/xslF25X02/primary_doc.xml'
+        pages[source['url']]=json.dumps(index).encode();pages[xsl]=pages.pop(document)
+        self.assertTrue(self.run_pipeline(pages=pages)['complete'])
+        recent['primaryDocument'][0]='../primary_doc.xml';pages[source['url']]=json.dumps(index).encode()
+        self.assertFalse(self.run_pipeline(pages=pages)['complete'])
+
     def test_scarce_fetch_budget_checks_sec_primary_document_before_citations(self):
         source, document, index, pages = self.filing_fixture()
         citation = {**source, 'id': 'citation', 'kind': 'citation', 'family': 'citation_integrity',
