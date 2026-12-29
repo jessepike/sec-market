@@ -16,7 +16,7 @@ test('momentum ranks only certified SEC filers, highest growth first, with a med
     assert.equal(d.median === null, d.rows.length < 3)
     assert.ok(d.others.every(o => !d.rows.some(r => r.supplier.id === o.supplier.id)))
   }
-  assert.equal(certifiedGrowth.length, 16)
+  assert.equal(certifiedGrowth.length, 15) // 16 until Varonis was delisted on 2026-12-28
 })
 
 test('points format keeps the sign', () => {
