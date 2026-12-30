@@ -2,9 +2,9 @@
   "note": "What is being done about each company the scorecard flags. Kept by agents; state is fixing (an agent is on it), decision (waiting on the owner) or watching (fixed, confirming on the next runs).",
   "actions": {
     "ping-identity": {
-      "state": "watching",
-      "since": "2026-12-29",
-      "text": "PR Newswire answered again on Dec 29 after refusing every page Dec 27-28. Pages are queued for reading. Watching that it holds."
+      "state": "fixing",
+      "since": "2026-12-30",
+      "text": "PR Newswire refused every page (403) on Dec 27, Dec 28 and Dec 30, and answered on Dec 29, so the collector cannot rely on it. Next step: test from the owner's Mac whether the block is on the collector's machines, then add a second copy of the same releases (a source change that needs the owner's yes)."
     },
     "sonatype": {
       "state": "watching",
@@ -37,9 +37,9 @@
       "text": "Company site rate-limits the collector. Records copied to ynetnews and siliconangle work; looking for a wire or trade feed."
     },
     "bigid": {
-      "state": "watching",
-      "since": "2026-12-29",
-      "text": "PR Newswire answered again on Dec 29 after refusing every page Dec 27-28. Pages are queued for reading. Watching that it holds."
+      "state": "fixing",
+      "since": "2026-12-30",
+      "text": "PR Newswire refused every page (403) on Dec 27, Dec 28 and Dec 30, and answered on Dec 29, so the collector cannot rely on it. Next step: test from the owner's Mac whether the block is on the collector's machines, then add a second copy of the same releases (a source change that needs the owner's yes)."
     },
     "claroty": {
       "state": "watching",
@@ -59,12 +59,12 @@
     "black-duck": {
       "state": "watching",
       "since": "2026-12-29",
-      "text": "PR Newswire answered on Dec 29, but Black Duck's issuer page listed a Middle East edition release (/ae/news-releases/) first and the reader refused the whole page (PRN_DETAIL_URL_INVALID). The reader now accepts regional English editions for date order and still reads only /news-releases/ pages. Confirming on the next run."
+      "text": "Black Duck's own newsroom answered on Dec 30 (pages queued). Its PR Newswire copy is refused on most days; the reader fix for its Middle East edition release (28f756d) waits on preview. PR Newswire refused every page (403) on Dec 27, Dec 28 and Dec 30, and answered on Dec 29, so the collector cannot rely on it. Next step: test from the owner's Mac whether the block is on the collector's machines, then add a second copy of the same releases (a source change that needs the owner's yes)."
     },
     "trend-micro": {
-      "state": "watching",
-      "since": "2026-12-29",
-      "text": "PR Newswire answered again on Dec 29 after refusing every page Dec 27-28. Pages are queued for reading. Watching that it holds."
+      "state": "fixing",
+      "since": "2026-12-30",
+      "text": "PR Newswire refused every page (403) on Dec 27, Dec 28 and Dec 30, and answered on Dec 29, so the collector cannot rely on it. Next step: test from the owner's Mac whether the block is on the collector's machines, then add a second copy of the same releases (a source change that needs the owner's yes)."
     },
     "tekstream": {
       "state": "decision",
@@ -104,7 +104,12 @@
     "xalient": {
       "state": "watching",
       "since": "2026-12-28",
-      "text": "xalient.com answered again on Dec 28 (connection failed Dec 27); its pages wait for the daily reading limit."
+      "text": "xalient.com connection failed again on Dec 30 (also Dec 27; answered Dec 28-29). Its Companies House record still verifies. Watching."
+    },
+    "bitsio": {
+      "state": "fixing",
+      "since": "2026-12-30",
+      "text": "bitsioinc.com redirects to an address outside the source's approved host on Dec 30, for both the sitemap and the About page (fine on Dec 29). The collector does not keep the redirect target, so it needs a check from the owner's Mac to see where the site moved."
     }
   }
 }
