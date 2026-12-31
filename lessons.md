@@ -1,5 +1,10 @@
 # Lessons
 
+- [new:2026-12-31] Verify the independent publication contract against the website's proof keys.
+  A passing website build can leave a different claim count in the publisher. Check that old
+  evidence replays, all correction admissions survive, and excluded companies do not reappear
+  under company-reported growth.
+
 - [new:2026-12-31] A source can contain promotional language even when a reviewer confirmed
   the quotation. Check the proposed event text before ranking candidates and keep the original
   evidence for replay. When the certified set changes, check both the comparison table and

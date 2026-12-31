@@ -1930,3 +1930,8 @@ for each of the 15 remaining companies.
 When a proposed event contains wording that the existing editorial checks prohibit, retain
 its original evidence and review in the held claims queue. Continue checking other eligible
 events. Leave the independent publication checks and daily attempt limits unchanged.
+
+The same 15 companies and five claim groups apply to both the website and the publication
+contract. The transition restores the previous SEC cohort only to validate earlier evidence.
+The 455 registered sources, including Varonis submissions, stay in the collection inventory.
+The collector checks the Varonis filing against the recorded notice before retaining events.

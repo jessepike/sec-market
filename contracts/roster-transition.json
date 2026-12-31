@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "0d751c1fbede53eb59691646a3ad3d9736cdb52fd39046db834c91ca8179dac3",
+  "activatedContractSha256": "daca76f87bf28c0ad9d32c08aed89148f8f145a6e889d1677a56725a63c78aed",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -339,5 +339,11 @@
   "modelChanges": {
     "maxCallsPerRun": {"base": 80, "activated": 160},
     "maxDocumentsPerRun": {"base": 40, "activated": 80}
+  },
+  "secDelisting": {
+    "supplierId": "varonis",
+    "form": "25-NSE",
+    "filed": "2026-12-28",
+    "accession": "0001354457-26-001222"
   }
 }

@@ -106,9 +106,17 @@ STRICT_BRIDGE_CONTRACTS = frozenset((
 def _judged(context, current):
     """The context without the budget, and with an appended inventory matched to current."""
     judged = dict(context)
+    # This one change in which companies receive SEC certification does not
+    # change source-statement review. Preserve the actual policy hashes on
+    # receipts, including old receipts replayed against their original policy.
+    from roster_transition import OLD_COHORT, NEW_COHORT
+    before = context['policy'].get('certifiedCohorts')
+    after = current['policy'].get('certifiedCohorts')
+    if before != after and digest(before) == OLD_COHORT and digest(after) == NEW_COHORT:
+        judged['policy'] = dict(context['policy'], certifiedCohorts=after)
     model = context['policy'].get('model')
     if isinstance(model, dict) and any(key in model for key in MODEL_BUDGET_KEYS):
-        judged['policy'] = dict(context['policy'], model={
+        judged['policy'] = dict(judged['policy'], model={
             key: value for key, value in model.items() if key not in MODEL_BUDGET_KEYS})
     ids, now = context['supplier'].get('sourceIds'), current['supplier'].get('sourceIds')
     if isinstance(ids, list) and isinstance(now, list) and len(ids) < len(now) and now[:len(ids)] == ids:

@@ -15,11 +15,13 @@ The last verified public data is from December 26. The December 31 collector ran
 [The release check](https://github.com/jessepike/sec-market/actions/runs/52928166871) rejected
 one event containing “leading”. Five Varonis SEC claims also lacked evidence.
 
-The local repair holds promotional event text for review, keeps the source intact and excludes
-Varonis from current certified growth comparisons after Nasdaq filed Form 25-NSE. Its history
-remains available. The saved December 26 inputs passed all 75 claims for the remaining 15
-suppliers. The actual rejected candidate has not been replayed. Preview, owner review and a
-fresh independently verified publication remain open. Platform standard read at
+The local repair holds new and inherited promotional event text with its original evidence.
+Varonis leaves current comparisons after Nasdaq filed Form 25-NSE. The collector still checks
+the filing identity and keeps historical revenue. The web and publication contracts both require
+75 claims for 15 companies. All 455 registered sources carried forward. An offline replay kept
+all eight correction groups and their original dates. The full web suite passed with saved
+December 26 inputs. The actual rejected candidate has not been replayed. Preview, owner review
+and a fresh independently verified publication remain open. Platform standard read at
 `14f3f46026a2b9b519abe51ba65d5b1052097a31`.
 
 ## Earlier update (2026-12-02, 16:30 UTC)
