@@ -107,9 +107,9 @@
       "text": "xalient.com connection failed again on Dec 30 (also Dec 27; answered Dec 28-29). Its Companies House record still verifies. Watching."
     },
     "bitsio": {
-      "state": "fixing",
-      "since": "2026-12-30",
-      "text": "bitsioinc.com redirects to an address outside the source's approved host on Dec 30, for both the sitemap and the About page (fine on Dec 29). The collector does not keep the redirect target, so it needs a check from the owner's Mac to see where the site moved."
+      "state": "decision",
+      "since": "2026-12-31",
+      "text": "bitsioinc.com redirects to www.bitsio.ai on the same paths since Dec 30. The new address is ready as two added sources (D-172, branch claude/bitsio-new-address), waiting for the owner's yes."
     }
   }
 }
