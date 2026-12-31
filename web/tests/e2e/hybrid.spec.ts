@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { feedEntries } from '../../src/data/tracker/feed'
+import { certifiedCount } from '../../src/data/tracker/certification'
 
 for (const width of [1440, 390]) {
   test(`approved hybrid works at ${width}px with keyboard, sourced figures and compact phone views`, async ({ page }) => {
@@ -33,9 +34,11 @@ for (const width of [1440, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     // The heatmap, the full growth chart and the domain index moved to /market/.
     await expect(page.locator('#event-timeline, #reported-growth, #market')).toHaveCount(0)
-    // All domains: every SEC filer once.
+    // All domains: every currently certified filer once.
     await page.getByRole('button', { name: 'All domains', exact: true }).click()
-    await expect(page.locator('.momentum__all .momentum__row:not(.momentum__axis)')).toHaveCount(16)
+    const rows = page.locator('.momentum__all .momentum__row:not(.momentum__axis)')
+    await expect(rows).toHaveCount(certifiedCount)
+    await expect(rows.filter({ hasText: 'Varonis' })).toHaveCount(0)
     await page.getByRole('button', { name: 'By domain', exact: true }).click()
     // An entry opens the event in the side panel, with its source.
     await page.locator('#tracker-changed .desk-line__fact').first().click()
@@ -51,7 +54,7 @@ for (const width of [1440, 390]) {
     }
     // All domains opens with growth against free cash flow margin, one dot per filer.
     await page.getByRole('button', { name: 'All domains', exact: true }).click()
-    await expect(page.locator('.momentum__scatter circle')).toHaveCount(16)
+    await expect(page.locator('.momentum__scatter circle')).toHaveCount(certifiedCount)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     expect(errors).toEqual([])
   })
@@ -73,7 +76,9 @@ for (const width of [1440, 390]) {
       await page.locator('.desk-growth__mobile-toggle').click()
     }
     const chart = page.locator('.desk-growth__rows')
-    await expect(chart.locator('li')).toHaveCount(20)
+    await expect(chart.locator('li')).toHaveCount(certifiedCount + 4) // Four company-reported comparisons.
+    await expect(chart.getByText(/Varonis/)).toHaveCount(0)
+    await expect(page.locator('.desk-public__rows #s-varonis')).toHaveCount(0)
     // The comparison opens ranked by growth; A to Z is one press away.
     await expect(page.getByRole('button', { name: 'Sort A–Z', exact: true })).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: 'Sort A–Z', exact: true }).click()

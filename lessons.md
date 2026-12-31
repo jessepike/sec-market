@@ -1,5 +1,10 @@
 # Lessons
 
+- [new:2026-12-31] A source can contain promotional language even when a reviewer confirmed
+  the quotation. Check the proposed event text before ranking candidates and keep the original
+  evidence for replay. When the certified set changes, check both the comparison table and
+  the scatter plot on desktop and mobile.
+
 - [new:2026-10-25] A genuine same-day scheduled collection can keep the original logical plan and task IDs while producing new full/304 observations and immutable rechecks. Authenticate the actual GitHub event/revision and source clocks; do not rebase the old plan date to make the timer appear new.
 - [new:2026-10-25] Failure alerts look for an existing open issue by title. After a recovered issue closes, the next failure creates a new assigned issue: publisher failure 40183462577 created issue 14 while issue 12 stayed closed. Check the actual open title, run link and assignment before concluding that alert delivery failed.
 

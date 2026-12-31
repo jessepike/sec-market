@@ -3,11 +3,16 @@ import { test } from 'node:test'
 import { certifiedGrowth, domainMomentum, formatPoints } from '../src/data/tracker/momentum'
 import { entriesInGroup, feedEntries, resultFact, statedAmount, tileSnapshot } from '../src/data/tracker/feed'
 import { eventFact, filingStep, isFilingNotice, shortUsd } from '../src/data/tracker/eventFacts'
-import { countedUnits, dealParent, eventGroups, quarterlyGrowth } from '../src/data/tracker/presentation'
+import { countedUnits, dealParent, eventGroups, quarterlyGrowth, revenueGrowthRows } from '../src/data/tracker/presentation'
+import { coverageRows } from '../src/data/tracker/coverage'
 import type { ChangeItem } from '../src/data/tracker/presentation'
 import { signalAge, signalDate } from '../src/data/tracker/momentum'
 import { trackerSuppliers } from '../src/data/tracker/suppliers'
-import { isCertifiedSupplier } from '../src/data/tracker/certification'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { CompanyMomentum } from '../src/components/CompanyMomentum'
+import { companyView } from '../src/data/companyPages'
+import { certifiedClaimCount, certifiedCount, isCertifiedSupplier } from '../src/data/tracker/certification'
 
 test('momentum ranks only certified SEC filers, highest growth first, with a median from three or more', () => {
   for (const d of domainMomentum()) {
@@ -16,7 +21,7 @@ test('momentum ranks only certified SEC filers, highest growth first, with a med
     assert.equal(d.median === null, d.rows.length < 3)
     assert.ok(d.others.every(o => !d.rows.some(r => r.supplier.id === o.supplier.id)))
   }
-  assert.equal(certifiedGrowth.length, 16)
+  assert.equal(certifiedGrowth.length, 15) // Nasdaq filed the Varonis delisting notice on 2026-12-28.
 })
 
 test('points format keeps the sign', () => {
@@ -130,4 +135,37 @@ test('a running funding total is not shown as money raised in a round (IL-020)',
   assert.equal(eventFact({ type: 'funding', text: 'raised $300 million in Series C funding' }).amount?.label, 'raised')
   const xage = feedEntries.filter(e => e.primary.supplierId === 'xage' && e.date === '2026-12-09')
   if (xage.length) { assert.equal(xage.length, 1); assert.equal(xage[0].fact.amount?.text, '$65M') }
+})
+
+test('the delisting notice needs a registry record, not just an EDGAR ID', () => {
+  const render = (id: string) => renderToStaticMarkup(createElement(CompanyMomentum, { id }))
+  assert.equal(certifiedCount, 15)
+  assert.equal(certifiedClaimCount, 75)
+  assert.equal(isCertifiedSupplier('varonis'), false)
+  assert.ok(domainMomentum().every(d => !d.reported.some(r => r.supplier.id === 'varonis')))
+  assert.ok(!revenueGrowthRows().some(r => r.supplier.id === 'varonis'))
+  const otherRows = domainMomentum().flatMap(d => d.others).filter(r => r.supplier.id === 'varonis')
+  assert.ok(otherRows.length > 0)
+  for (const row of otherRows) assert.doesNotMatch(row.fact, /company-reported|revenue growth/)
+  const coverage = coverageRows.find(r => r.supplier.id === 'varonis')!
+  assert.equal(coverage.tier, 'funding')
+  assert.match(coverage.holdings.join(' '), /historical quarters of SEC-filed revenue/)
+  assert.ok(!companyView('varonis')!.figures.some(f => f.type.startsWith('revenue-')))
+  assert.ok(companyView('varonis')!.secQuarters.length > 0)
+  const page = render('varonis')
+  assert.match(page, /Form 25-NSE on 2026-12-28/)
+  assert.doesNotMatch(page, /no longer files/)
+  assert.equal(page.includes('SEC filers are shown for context'), page.includes('SEC filers in its domains'))
+  // Simulate an unrelated EDGAR filer outside the certified set.
+  const peer = trackerSuppliers.find(s => s.id === 'cloudflare')!
+  assert.ok(peer.edgarId)
+  const other = { ...peer, id: 'uncertified-filer' }
+  trackerSuppliers.push(other)
+  try {
+    const fallback = render(other.id)
+    assert.match(fallback, /Activity, last 12 months/)
+    assert.doesNotMatch(fallback, /remove the listing|no longer files|Form 25-NSE/)
+  } finally {
+    trackerSuppliers.pop()
+  }
 })

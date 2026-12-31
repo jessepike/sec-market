@@ -6,7 +6,7 @@ import { runStatus } from '../data/runStatus'
 import { isCertifiedEvent, isCertifiedSupplier } from '../data/tracker/certification'
 import { eventsForSupplier, formatOwnershipCompact, shortSupplierName, suppliersForDomain } from '../data/tracker/derive'
 import { trackerDomains } from '../data/tracker/domains'
-import { trackerSuppliers } from '../data/tracker/suppliers'
+import { delistingFor, trackerSuppliers } from '../data/tracker/suppliers'
 import type { TrackerSupplier } from '../data/tracker/suppliers'
 import { countedUnits, currencyName, eventGroups, filingSeries, revenueGrowthRows, yearChanges } from '../data/tracker/presentation'
 import type { ChangeItem } from '../data/tracker/presentation'
@@ -50,14 +50,15 @@ function Fact({ label, value, period, ids }: { label: string; value: string; per
 }
 
 function SupplierFacts({ supplier }: { supplier: TrackerSupplier }) {
-  const { revenue, headlineMetric: metric, lastRound: round, ownership } = supplier
+  const revenue = delistingFor(supplier) ? undefined : supplier.revenue
+  const { headlineMetric: metric, lastRound: round, ownership } = supplier
   return <div className="desk-facts">
     {revenue ? <>
       <Fact label={supplier.kind === 'segment' ? 'Reported segment revenue' : 'Reported quarterly revenue'} value={revenue.latest.value} period={`${revenue.latest.period} · ${supplier.edgarId ? 'filed' : 'reported'} ${revenue.latest.releaseDate}`} ids={revenue.latest.evidenceIds} />
       <Fact label="Year-over-year revenue growth" value={revenue.latest.yoyGrowth} period={revenue.latest.period} ids={revenue.latest.evidenceIds} />
       {revenue.latest.growthBasis && <Fact label="Growth reporting basis" value={revenue.latest.growthBasis} period={revenue.latest.period} ids={revenue.latest.evidenceIds} />}
       {revenue.prior && <Fact label="Prior quarter, year-over-year growth" value={revenue.prior.yoyGrowth} period={revenue.prior.period} ids={revenue.prior.evidenceIds} />}
-    </> : <p className="desk-gap">{supplier.kind === 'segment' ? 'No separately reported quarterly revenue in this tracker.' : 'No comparable quarterly revenue in this tracker.'}</p>}
+    </> : <p className="desk-gap">{delistingFor(supplier) ? 'Historical SEC revenue is listed below.' : supplier.kind === 'segment' ? 'No separately reported quarterly revenue in this tracker.' : 'No comparable quarterly revenue in this tracker.'}</p>}
     {metric && <Fact label={metric.label} value={metric.value} period={metric.period} ids={metric.evidenceIds} />}
     {round && <Fact label={`Last reported funding · ${round.stage}`} value={round.amount} period={`${round.date}${round.lead ? ` · led by ${round.lead}` : ''}${round.valuation ? ` · valuation ${round.valuation}` : ''}`} ids={round.evidenceIds} />}
     {ownership && <Fact label="Ownership" value={ownership.status} period={[ownership.announced ? `Announced ${ownership.announced}` : '', ownership.closed ? `Closed ${ownership.closed}` : ''].filter(Boolean).join(' · ')} ids={ownership.evidenceIds} />}
@@ -158,7 +159,7 @@ function Timeline({ openSupplier }: { openSupplier: (id: string) => void }) {
 function PublicSuppliers({ openSupplier }: { openSupplier: (id: string) => void }) {
   return <section className="desk-public" aria-labelledby="desk-public-heading"><h2 id="desk-public-heading">Public suppliers, latest reported quarter</h2>
     <p className="desk-note">Alphabetical. Select any supplier for the SEC quarterly series, exact dollar values and all dated events.</p>
-    <div className="desk-public__rows">{trackerSuppliers.filter(s => s.kind === 'public').slice().sort((a, b) => a.name.localeCompare(b.name)).map(supplier => <details key={supplier.id} id={`s-${supplier.id}`}>
+    <div className="desk-public__rows">{trackerSuppliers.filter(s => s.kind === 'public' && !delistingFor(s)).slice().sort((a, b) => a.name.localeCompare(b.name)).map(supplier => <details key={supplier.id} id={`s-${supplier.id}`}>
       <summary><span>{shortSupplierName(supplier.name)}</span><span>{supplier.revenue?.latest.yoyGrowth ?? 'No quarterly revenue figure'}</span>{supplier.revenue ? <span className="desk-public__period">Quarter ended <time dateTime={supplier.revenue.latest.periodEnd}>{supplier.revenue.latest.periodEnd}</time></span> : <span />}</summary>
       <SupplierFacts supplier={supplier} /><button type="button" onClick={() => openSupplier(supplier.id)}>Full supplier record</button>
     </details>)}</div></section>
@@ -184,7 +185,7 @@ function DomainBrowser({ openSupplier }: { openSupplier: (id: string) => void })
       <h3>{domain.name}</h3><p className="desk-note">{domain.scope}</p><ul>{suppliersForDomain(domain.id).filter(s => `${s.name} ${s.ticker ?? ''}`.toLowerCase().includes(search.toLowerCase())).map(supplier => {
         const summary = eventSummaryForSupplier(supplier.id)
         return <li key={supplier.id}><button type="button" className="desk-supplier-link" title={supplier.name} onClick={() => openSupplier(supplier.id)}>{shortSupplierName(supplier.name)}</button>
-          <span className="desk-domain__fact">{supplier.revenue ? `${supplier.revenue.latest.yoyGrowth} revenue growth · ${/^year ended/i.test(supplier.revenue.latest.period ?? '') ? 'year' : 'quarter'} ended ${supplier.revenue.latest.periodEnd}` : supplier.headlineMetric ? `${supplier.headlineMetric.label}: ${supplier.headlineMetric.value} · ${supplier.headlineMetric.period}` : formatOwnershipCompact(supplier)}</span>
+          <span className="desk-domain__fact">{supplier.revenue && !delistingFor(supplier) ? `${supplier.revenue.latest.yoyGrowth} revenue growth · ${/^year ended/i.test(supplier.revenue.latest.period ?? '') ? 'year' : 'quarter'} ended ${supplier.revenue.latest.periodEnd}` : supplier.headlineMetric ? `${supplier.headlineMetric.label}: ${supplier.headlineMetric.value} · ${supplier.headlineMetric.period}` : formatOwnershipCompact(supplier)}</span>
           <span className="desk-note">{plural(summary.count, 'event')} in 12 months{summary.latest ? ` · last ${summary.latest.date}` : ''}</span>
         </li>
       })}</ul></article>)}</div>

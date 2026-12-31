@@ -1072,6 +1072,65 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(snapshot['evidence'][0]['retrieval']['sha256'],digest(f'<html><body>{QUOTE}</body></html>'.encode()))
         self.assertEqual(snapshot['supplierUpdates'],{}) # An undisclosed stage cannot be invented.
 
+    def test_event_wording_matches_both_independent_site_checks(self):
+        from snapshot import EVENT_JUDGMENTS, EVENT_JUDGMENT
+        for relative in ("tests/tracker-data.test.ts", "scripts/verify-tracker.ts"):
+            policy = (SCRIPTS.parents[1] / relative).read_text().split("const BANNED_WORDS = [", 1)[1].split("]", 1)[0]
+            self.assertCountEqual(EVENT_JUDGMENTS, re.findall(r"'([a-z]+)'", policy))
+        for word in EVENT_JUDGMENTS:
+            self.assertRegex("a " + word.upper() + "-rated vendor", EVENT_JUDGMENT)
+        self.assertNotRegex("misleading consolidated holdings", EVENT_JUDGMENT)
+
+    def test_judgment_in_event_is_held_with_verbatim_replayable_proof(self):
+        from snapshot import collector_continuity, continuity_object
+        quote = QUOTE.replace("Fixture Vendor", "Fixture Vendor, a LEADING provider,")
+        with patch(__name__ + ".QUOTE", quote):
+            coverage = self.run_pipeline()
+        snapshot = build_snapshot(self.c, plan_run(self.c, T), coverage, self.store, T)
+        self.assertEqual((snapshot["events"], snapshot["evidence"], snapshot["supplierUpdates"]), ([], [], {}))
+        [item] = snapshot["reviewQueue"]
+        self.assertEqual(item["reason"], "EVENT_WORDING_REVIEW_REQUIRED")
+        held = continuity_object(self.store, item["receiptSha256"])
+        self.assertEqual(held["candidate"]["valueText"], quote)
+        self.assertEqual(held["candidate"]["quote"], quote)
+        replay = collector_continuity(snapshot, self.c, coverage, self.store)
+        self.assertEqual(replay["reviewQueue"], [item])
+        self.assertEqual(replay["pendingFacts"], [])
+
+    def test_pre_fix_collector_event_remains_pending_while_neutral_baseline_survives(self):
+        from snapshot import collector_continuity
+        plan = plan_run(self.c, T)
+        baseline = build_snapshot(self.c, plan, self.run_pipeline(), self.store, T)
+        with patch(__name__ + ".QUOTE", QUOTE.replace("Vendor", "Vendor, a leading provider,")):
+            coverage = self.run_pipeline()
+        # Reproduce the old collector with a promotional statement for the same amount.
+        with patch("snapshot.EVENT_JUDGMENT", re.compile(r"(?!)")):
+            old = build_snapshot(self.c, plan, coverage, self.store, T)
+        self.assertIn("leading", old["events"][0]["text"])
+        # The live collection mode records the exact source when fact IDs coincide.
+        [ref] = eligible_fact_references(coverage)
+        old["factProvenance"] = {json.loads(self.store.get(ref))["factId"]: ref}
+        old["snapshotSha256"] = digest({k: v for k, v in old.items() if k != "snapshotSha256"})
+        continuity = collector_continuity(old, self.c, coverage, self.store)
+        for previous in (None, baseline):
+            result = build_snapshot(self.c, plan, coverage, self.store, T, previous=previous, continuity=continuity)
+            self.assertEqual(result["events"], baseline["events"] if previous else [])
+            self.assertEqual(result["evidence"], baseline["evidence"] if previous else [])
+            self.assertIn("EVENT_WORDING_REVIEW_REQUIRED", {item["reason"] for item in result["reviewQueue"]})
+            if previous is None:
+                self.assertEqual(result["pendingFacts"][0]["event"], old["events"][0])
+
+    def test_neutral_verbatim_event_can_use_evidence_containing_judgment(self):
+        quote = "A leading investor reported the following. " + QUOTE
+        agent = FakeAgent()
+        agent.extract = lambda text, supplier: [{**candidate(), "quote": quote}]
+        with patch(__name__ + ".QUOTE", quote):
+            pages = FakeFetcher(self.store).pages
+        coverage = self.run_pipeline(agent=agent, pages=pages)
+        snapshot = build_snapshot(self.c, plan_run(self.c, T), coverage, self.store, T)
+        self.assertEqual([event["text"] for event in snapshot["events"]], [QUOTE])
+        self.assertEqual(snapshot["evidence"][0]["excerpt"], quote)
+
     def test_independent_press_alone_is_held_from_the_site(self):
         self.c['sources'][0]['family']='independent_reporting'
         self.c['suppliers'][0]['requiredFamilies']=['independent_reporting']

@@ -13,6 +13,23 @@ EVENT_TYPES = {"funding": "funding", "valuation": "funding", "revenue": "results
                "layoff": "layoff", "debt": "debt", "shutdown": "shutdown", "late_filing": "late-filing"}
 
 
+# Mirror the independently enforced tracker policy. JS word boundaries use ASCII.
+EVENT_JUDGMENTS = ("leading", "strong", "weak", "solid", "healthy", "concerning",
+                   "accelerating", "struggling", "winning", "fading")
+EVENT_JUDGMENT = re.compile(r"\b(?:" + "|".join(EVENT_JUDGMENTS) + r")\b", re.I | re.ASCII)
+
+
+def wording_hold(fact, store):
+    """Keep the original source and review in the existing held-claim format."""
+    candidate = {key: fact[key] for key in ("supplierId", "predicate", "valueText", "quote", "effectiveDate",
+                                             "amount", "currency", "qualifier", "eventStatus", "scope")}
+    require(digest(candidate) == fact["candidateSha256"], "Wording hold candidate differs")
+    held = {key: fact[key] for key in ("supplierId", "candidateSha256", "sourceObservationId", "review", "policySha256")}
+    held.update(candidate=candidate, evidence=fact["evidence"][0], reason="EVENT_WORDING_REVIEW_REQUIRED")
+    return {"factId": held["candidateSha256"], "supplierId": held["supplierId"],
+            "reason": held["reason"], "receiptSha256": store.put(held)["sha256"]}
+
+
 def continuity_object(store, sha):
     require(valid_hash(sha), 'CONTINUITY_OBJECT_HASH_REQUIRED')
     raw=store._path('objects/' + sha).read_bytes()
@@ -348,6 +365,11 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
             continue
         require(fact["supplierId"] in suppliers and fact["predicate"] in EVENT_TYPES, "Unknown supplier/predicate")
         require(fact["scope"] == "company" or suppliers[fact["supplierId"]]["kind"] == "segment", "Claim entity scope requires review")
+        # Never rewrite a verbatim statement. A different, neutral source for
+        # the same fact may still qualify, so check before ranking candidates.
+        if EVENT_JUDGMENT.search(normalize(fact["valueText"])):
+            queue.append(wording_hold(fact, store))
+            continue
         # Prefer company/filing evidence to a distributed copy for the same assertion.
         rank = 1 if source["family"] in ("official_announcements", "filing_documents") else 4
         old = facts_by_id.get(fact["factId"])

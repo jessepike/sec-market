@@ -10,11 +10,14 @@ import { verifyRevenuePeriod, verifyNotStale, verifyIdentity, verifySecEvents, v
 const contract = JSON.parse(readFileSync(new URL('../src/data/tracker/certifiedContract.json', import.meta.url), 'utf8'))
 
 test('certified supplier set is derived from the SEC registry, never hand-set', () => {
-  const registry = new Set(edgarRegistry.map(r => r.id))
+  const registry = new Set(edgarRegistry.filter(r => !r.delisted).map(r => r.id))
   const derived = trackerSuppliers.filter(s => s.edgarId && registry.has(s.edgarId)).map(s => s.id).sort()
   assert.deepEqual([...contract.supplierIds].sort(), derived)
   assert.deepEqual(contract.exclusions, {})
   assert.deepEqual(contract.undisclosedAnswers, {})
+  // Varonis was delisted on 2026-12-28 (Form 25-NSE): history kept, no longer certified.
+  assert.ok(!contract.supplierIds.includes('varonis'))
+  assert.ok(trackerSuppliers.some(s => s.id === 'varonis' && s.edgarId === 'varonis'))
 })
 
 // Fixture: fiscal year = calendar year. Q1-Q3 filed in 10-Qs, Q4 derived from the 10-K.

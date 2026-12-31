@@ -11,7 +11,7 @@ import { isCertifiedEvent } from './tracker/certification'
 import { coverageRows, coverageTiers, type CoverageRow } from './tracker/coverage'
 import { trackerDomains } from './tracker/domains'
 import { trackerEvents } from './tracker/events'
-import { trackerSuppliers } from './tracker/suppliers'
+import { delistingFor, trackerSuppliers } from './tracker/suppliers'
 import type { TrackerFigure } from './tracker/jsonExport'
 import { companySlug } from './tracker/slugs'
 import { filingSeries, secFilingsInLastYear } from './tracker/presentation'
@@ -61,7 +61,8 @@ export function companyView(id: string): CompanyView | undefined {
     domains: row.domains,
     tierNumber: tier?.number ?? 0,
     tierName: tier?.name ?? '',
-    figures: tracker.figures.filter((f) => f.supplierId === id),
+    figures: tracker.figures.filter(f => f.supplierId === id &&
+      !(delistingFor(row.supplier) && (f.type === 'revenue-latest' || f.type === 'revenue-prior'))),
     events: events.events.filter((e) => e.supplierId === id),
     secQuarters: (row.supplier.edgarId ? filingSeries.find((s) => s.id === row.supplier.edgarId)?.quarters ?? [] : []).map((q) => ({
       periodEnd: q.periodEnd, revenueUsd: q.value, derived: !!q.derived, filedDate: q.filedDate, form: q.form, sourceUrl: q.sourceUrl,

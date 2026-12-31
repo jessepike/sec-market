@@ -3,7 +3,7 @@ import { isCertifiedSupplier } from '../data/tracker/certification'
 import { domainMomentum, formatPercent, formatPoints, formatUsd, healthFacts, marketMedian } from '../data/tracker/momentum'
 import { eventGroups, yearChanges } from '../data/tracker/presentation'
 import { quarterlyGrowth } from '../data/tracker/presentation'
-import { trackerSuppliers } from '../data/tracker/suppliers'
+import { delistingFor, trackerSuppliers } from '../data/tracker/suppliers'
 import { DomainCard } from './MomentumByDomain'
 
 const domains = domainMomentum()
@@ -28,7 +28,9 @@ export function CompanyMomentum({ id }: { id: string }) {
   const supplier = trackerSuppliers.find(s => s.id === id)
   if (!supplier) return null
   const certified = isCertifiedSupplier(id) && !!supplier.revenue
+  const delisting = delistingFor(supplier)
   const own = domains.filter(d => displayDomainIds(supplier).includes(d.id))
+  const peers = own.filter(d => d.rows.length > 0)
   const health = healthFacts.suppliers[id]
   const series = certified && supplier.edgarId ? quarterlyGrowth(supplier.edgarId) : []
   const max = Math.max(10, ...series.map(s => Math.abs(s.growth)))
@@ -61,11 +63,11 @@ export function CompanyMomentum({ id }: { id: string }) {
         const items = events.filter(i => g.types.includes(i.type as never))
         return <Stat key={g.id} group={g.id} label={g.label} value={String(items.length)} detail={items[0] ? `Latest ${items[0].date}` : 'None in 12 months'} />
       })}</div>}
-      <p className="coverage-page__note">{supplier.kind === 'public' ? `This company does not file comparable quarterly revenue with the SEC.${reported ? ' Its own reported growth is the outlined bar.' : ''}` : 'Private companies, segments and acquired companies have no comparable SEC financials.'}{events.length > 0 && ' Counts are sourced events in the trailing 12 months; each is listed below.'} Its domain&rsquo;s SEC filers are shown for context.</p>
+      <p className="coverage-page__note">{delisting ? `The exchange filed Form ${delisting.form} on ${delisting.filed} to remove the listing. We exclude this company from current growth comparisons. Its past SEC revenue is listed below.` : supplier.kind === 'public' ? `This company does not file comparable quarterly revenue with the SEC.${reported ? ' Its own reported growth is the outlined bar.' : ''}` : 'Private companies, segments and acquired companies have no comparable SEC financials.'}{events.length > 0 && ' Counts are sourced events in the trailing 12 months; each is listed below.'}{peers.length > 0 && ' Its domain’s SEC filers are shown for context.'}</p>
     </>}
-    {own.filter(d => d.rows.length > 0).length > 0 && <>
+    {peers.length > 0 && <>
       <h3 className="company-momentum__peers">{certified ? 'Against domain peers' : 'SEC filers in its domains'}</h3>
-      <div className="momentum__grid company-momentum__grid">{own.filter(d => d.rows.length > 0).map(d => <DomainCard key={d.id} d={d} highlight={id} />)}</div>
+      <div className="momentum__grid company-momentum__grid">{peers.map(d => <DomainCard key={d.id} d={d} highlight={id} />)}</div>
     </>}
   </section>
 }

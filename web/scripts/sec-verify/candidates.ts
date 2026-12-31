@@ -13,7 +13,8 @@ export type Leaf = [string, unknown]
 
 /** The certified set is derived, never hand-set: tracker suppliers with structured SEC revenue. */
 export function derivedCertifiedIds(): string[] {
-  const registry = new Set(edgarRegistry.map(r => r.id))
+  // A delisted filer keeps its SEC history but is no longer certified.
+  const registry = new Set(edgarRegistry.filter(r => !r.delisted).map(r => r.id))
   return trackerSuppliers.filter(s => s.edgarId && registry.has(s.edgarId)).map(s => s.id).sort()
 }
 

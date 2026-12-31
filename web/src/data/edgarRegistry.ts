@@ -41,6 +41,12 @@ export interface EdgarSupplier {
   fiscalYearEnd: string
   /** us-gaap concept names to try, in priority order. */
   revenueConcepts: string[]
+  /**
+   * Records a delisting notice. It does not establish the end of SEC reporting.
+   * Its past SEC revenue still shows, but it leaves the certified tier, because the
+   * daily identity check correctly fails for a delisted company. Remove to reverse.
+   */
+  delisted?: { form: string; filed: string; accession: string }
 }
 
 export interface UnsupportedSupplier {
@@ -137,6 +143,8 @@ export const edgarRegistry: EdgarSupplier[] = [
     cik: '0001361113',
     fiscalYearEnd: '1231',
     revenueConcepts: STANDARD_REVENUE_CONCEPTS,
+    // Holders approved Proofpoint's purchase 2026-12-22; Nasdaq filed Form 25-NSE 2026-12-28.
+    delisted: { form: '25-NSE', filed: '2026-12-28', accession: '0001354457-26-001222' },
   },
   {
     id: 'netskope',

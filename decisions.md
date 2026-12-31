@@ -1916,3 +1916,17 @@ robots.txt now names (`/sitemap.xml`, 55 news pages). `snyk:official:3` is the n
 (`/news/feed/`, newest 5 with publish dates). The old sources stay. Barracuda's newsroom data, which
 returned 404 to the collector, answers normally from the Mac, so it is unchanged and watched.
 Correction policy restamped. Waits for the owner's yes (Owner-Review).
+
+**2026-12-31 — Market Pulse publication repair**
+
+Jesse said “Yeah, go ahead and fix Market Pulse.” This authorizes the two repairs. The owner
+still needs to review the preview before production.
+
+Nasdaq filed Form 25-NSE for Varonis on December 28, accession 0001354457-26-001222. Exclude
+Varonis from current growth comparisons and keep its supplier page, events and historical SEC
+figures. A delisting notice does not establish that SEC reporting ended. Keep all five checks
+for each of the 15 remaining companies.
+
+When a proposed event contains wording that the existing editorial checks prohibit, retain
+its original evidence and review in the held claims queue. Continue checking other eligible
+events. Leave the independent publication checks and daily attempt limits unchanged.
