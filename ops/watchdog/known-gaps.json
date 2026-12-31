@@ -91,6 +91,8 @@
     "mimecast:official:1": "Not reached before the collection time limit on Dec 21, 23 and 24 (same as hiddenlayer:official:1); capacity, not a site fault",
     "varonis:sec_submissions": "DELISTED: Nasdaq filed Form 25-NSE for Varonis on 2026-12-28 (Proofpoint purchase approved 2026-12-22), so the independent identity check correctly fails. Owner decision pending on the certified tier (branch claude/varonis-delisted)",
     "black-duck:official:3": "PRN_DETAIL_URL_INVALID: the PR Newswire issuer page lists a Middle East edition release first; fixed by 28f756d on preview, waiting behind a held change for main",
-    "xalient:citation:OB-xalient-1": "Unapproved source/redirect host since 2026-12-29: the Companies House document download now redirects outside the two allowed hosts (cloud sandbox cannot reach the site to read the new host). One-off historical filing; xalient:official:1 still collects. Fixing it needs a contract transition"
+    "xalient:citation:OB-xalient-1": "Unapproved source/redirect host since 2026-12-29: the Companies House document download now redirects outside the two allowed hosts (cloud sandbox cannot reach the site to read the new host). One-off historical filing; xalient:official:1 still collects. Fixing it needs a contract transition",
+    "bitsio:official:1": "Unapproved source/redirect host since 2026-12-30: www.bitsioinc.com now answers 302 to www.bitsio.ai (same paths). The www.bitsio.ai alternates belong in the next contract transition",
+    "bitsio:citation:OB-bitsio-1": "Unapproved source/redirect host since 2026-12-30: www.bitsioinc.com now answers 302 to www.bitsio.ai (same paths). The www.bitsio.ai alternates belong in the next contract transition"
   }
 }
