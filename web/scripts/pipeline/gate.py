@@ -275,13 +275,23 @@ def generated_bundle(repo):
     return output.getvalue()
 
 
+TAP_NOT_OK = re.compile(r"^\s*not ok \d+ ")
 FAILURE_LINE = re.compile(r"(✘|\bFAIL\b|ERROR:|Error:|AssertionError|^not ok|Expected|Received|\d+\) \[|ERR!|Traceback|> \d+ \|)")
 
 
 def failure_excerpt(name, body, context=200):
     """Failure lines plus the last lines of a failed check's log, bounded."""
     lines = body.decode("utf8", errors="replace").splitlines()
-    hits = [line for line in lines if FAILURE_LINE.search(line)][:60]
+    hits, keep = [], 0
+    for line in lines:
+        # node:test writes the failing assertion's message in the YAML block after an
+        # indented "not ok" subtest line (Dec 31 showed only "not ok 230" and no reason).
+        if TAP_NOT_OK.match(line):
+            keep = 14
+        if keep or FAILURE_LINE.search(line):
+            hits.append(line)
+        keep = max(0, keep - 1)
+    hits = hits[:90]
     tail = lines[-40:]
     return "\n".join([f"::group::Gate check {name} failed", *[line[:context] for line in hits], "--- last lines ---",
                       *[line[:context] for line in tail], "::endgroup::"])

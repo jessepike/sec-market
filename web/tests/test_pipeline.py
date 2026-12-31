@@ -1396,6 +1396,16 @@ class SplitReleaseTests(unittest.TestCase):
         self.assertNotIn("test_failed_x ... ok\ntest_failed_x", text.split("--- last lines ---")[0])
         self.assertLess(len(text.splitlines()), 110)
 
+    def test_failed_node_subtest_shows_its_assertion_message(self):
+        from gate import failure_excerpt
+        body = ("ok 1 - fine\n" * 200 + "# Subtest: tracker domains and suppliers\n"
+                "    not ok 3 - every event id is unique\n      ---\n      duration_ms: 1\n"
+                "      error: 'duplicate event id EV-x'\n      code: 'ERR_ASSERTION'\n      name: 'AssertionError'\n"
+                "      ...\nnot ok 230 - tracker domains and suppliers\n" + "ok 2 - fine\n" * 60).encode()
+        text = failure_excerpt("test", body).split("--- last lines ---")[0]
+        self.assertIn("duplicate event id EV-x", text)
+        self.assertIn("every event id is unique", text)
+
     def test_rehearsal_restores_the_roster_transition_paired_with_the_archived_contract(self):
         # Nov 14: a candidate added sources and extended roster-transition.json; the
         # rehearsal swapped in the archived contract but kept the new transition file.
