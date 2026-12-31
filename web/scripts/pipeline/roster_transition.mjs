@@ -10,11 +10,22 @@ const canonical = x => Array.isArray(x) ? '[' + x.map(canonical).join(',') + ']'
 const hash = x => createHash('sha256').update(canonical(x)).digest('hex')
 const MODEL_BUDGET_KEYS = new Set(['maxCallsPerRun', 'maxDocumentsPerRun'])
 const demand = (condition, message) => { if (!condition) throw new Error(message) }
+const notice = { supplierId: 'varonis', form: '25-NSE', filed: '2026-12-28', accession: '0001354457-26-001222' }
+const priorContract = '0d751c1fbede53eb59691646a3ad3d9736cdb52fd39046db834c91ca8179dac3'
+
+function restoreCohort(base, transition) {
+  if (!Object.hasOwn(transition, 'secDelisting')) return
+  demand(canonical(transition.secDelisting) === canonical(notice) &&
+    hash(base.certifiedCohorts) === '3694af2eeb6e6396dc044a530b1acdd140c3582ec15dc8d48396fcac6c984ce9', 'ROSTER_DELISTING_DIFFERS')
+  base.certifiedCohorts[0].supplierIds.splice(14, 0, 'varonis')
+  demand(hash(base.certifiedCohorts) === '623b86f973e29a8a8273a6d633704019a3bb82e368e2cbd574a2e4138ff3a4dc', 'ROSTER_DELISTING_INVERSE_DIFFERS')
+}
 
 export function invertRoster(contract, transition) {
   const suppliers = new Set(transition.addedSuppliers), sources = new Set(transition.addedSources)
   const appended = transition.appendedSourceIds
   const base = JSON.parse(JSON.stringify(contract))
+  restoreCohort(base, transition)
   demand([...suppliers].every(id => contract.suppliers.some(s => s.id === id)) &&
     [...sources].every(id => contract.sources.some(s => s.id === id)), 'ROSTER_TRANSITION_ADDITION_MISSING')
   base.suppliers = base.suppliers.filter(s => !suppliers.has(s.id))
@@ -39,8 +50,17 @@ export function rosterBaseFor(web, current, wanted) {
   const path = resolve(web, '../contracts/roster-transition.json')
   if (!existsSync(path)) return null
   const transition = JSON.parse(readFileSync(path, 'utf8'))
-  if (transition.kind !== 'additive_roster_transition' || transition.baseContractSha256 !== wanted ||
+  if (transition.kind !== 'additive_roster_transition' ||
     transition.activatedContractSha256 !== hash(current)) return null
+  // The last accepted snapshot keeps its actual date, hash and 16-company
+  // policy. A cohort-only inverse must reproduce that exact contract.
+  if (wanted === priorContract && transition.secDelisting) {
+    const prior = structuredClone(current)
+    restoreCohort(prior, transition)
+    demand(hash(prior) === priorContract, 'ROSTER_DELISTING_CONTRACT_DIFFERS')
+    return prior
+  }
+  if (transition.baseContractSha256 !== wanted) return null
   const base = invertRoster(current, transition)
   demand(hash(base) === wanted, 'ROSTER_TRANSITION_INVERSE_DIFFERS')
   return base

@@ -1,6 +1,6 @@
 {
   "version": "smp-certified-v2",
-  "scope": "Tracker suppliers with structured SEC XBRL quarterly revenue (edgarId in edgarRegistry). Set by source class before results are known (D-89). Derived, never hand-set: a test fails if this list differs from the derived set.",
+  "scope": "Tracker suppliers with structured SEC XBRL quarterly revenue and no recorded delisting notice in edgarRegistry. Set by source class before results are known (D-89). Derived, never hand-set: a test fails if this list differs from the derived set.",
   "supplierIds": [
     "cloudflare",
     "commvault",
@@ -16,7 +16,6 @@
     "s1",
     "sailpoint",
     "tenable",
-    "varonis",
     "zscaler"
   ],
   "groups": {

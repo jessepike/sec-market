@@ -7,7 +7,7 @@ import { displayDomainIds } from './domains'
 import { runStatus } from '../runStatus'
 import { trackerEvents } from './events'
 import { shortSupplierName } from './names'
-import { trackerSuppliers } from './suppliers'
+import { delistingFor, trackerSuppliers } from './suppliers'
 import type { TrackerEvent } from './events'
 import type { TrackerSupplier } from './suppliers'
 
@@ -188,6 +188,7 @@ export function formatOwnershipCompact(supplier: TrackerSupplier): string {
 export function medianRevenueGrowthForDomain(domainId: string): number | null {
   const values = suppliersForDomain(domainId)
     .filter((supplier) => supplier.kind === 'public' || supplier.kind === 'segment')
+    .filter(supplier => !delistingFor(supplier))
     .map((supplier) => parseGrowthPercent(supplier.revenue?.latest.yoyGrowth))
     .filter((value): value is number => value !== null)
   if (values.length < 2) return null

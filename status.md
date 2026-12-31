@@ -1,7 +1,7 @@
 ---
 project: Security Market Pulse
 stage: Operate
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # Current state
@@ -9,7 +9,22 @@ updated: 2026-12-27
 New here? Start with [REVIEW.md](REVIEW.md). Earlier, longer versions of this page are in Git
 history.
 
-## Today (2026-12-02, 16:30 UTC)
+## December 31 publication incident
+
+The last verified public data is from December 26. The December 31 collector ran with gaps.
+[The release check](https://github.com/jessepike/sec-market/actions/runs/52928166871) rejected
+one event containing “leading”. Five Varonis SEC claims also lacked evidence.
+
+The local repair holds new and inherited promotional event text with its original evidence.
+Varonis leaves current comparisons after Nasdaq filed Form 25-NSE. The collector still checks
+the filing identity and keeps historical revenue. The web and publication contracts both require
+75 claims for 15 companies. All 455 registered sources carried forward. An offline replay kept
+all eight correction groups and their original dates. The full web suite passed with saved
+December 26 inputs. The actual rejected candidate has not been replayed. Preview, owner review
+and a fresh independently verified publication remain open. Platform standard read at
+`14f3f46026a2b9b519abe51ba65d5b1052097a31`.
+
+## Earlier update (2026-12-02, 16:30 UTC)
 
 - The site is live and updates itself, but it is **not yet durable**. Collections failed on Nov 23,
   Nov 30 and Dec 1; the Dec 2 release was missed. Every incident and its fix:
@@ -135,7 +150,8 @@ budget for 10 runs. Detail: [missed-news.md](docs/reference/missed-news.md).
 
 ## Next
 
-1. Get the Dec 2 collection published and confirm the doctor fix on `main`.
+1. Review the two December 31 fixes on preview. After owner approval, confirm the independent
+   gate, release acknowledgement and public bytes for fresh data.
 2. SEC-091 item 1: bound the evidence archive work.
 3. SEC-091 items 2 to 8 ([BACKLOG.md](BACKLOG.md)).
 4. Outside review of the system, using [REVIEW.md](REVIEW.md).

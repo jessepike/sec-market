@@ -13,12 +13,12 @@ and the open questions to test.
 
 ## How it works
 
-- **Certified figures.** For 16 public companies that file structured data with the SEC, the site
+- **Certified figures.** For 15 public companies that file structured data with the SEC, the site
   re-derives name and ticker, quarterly revenue, year-over-year growth, up to eight quarters of
-  history, and SEC-filed events straight from EDGAR. All 80 claims must pass before anything
-  publishes.
-- **Everything else** was collected from company releases and pages, keeps its own source and date,
-  and is labeled as not certified on the page.
+  history, and SEC-filed events straight from EDGAR. All 75 claims must pass before anything
+  publishes. A recorded delisting notice removes a company from current growth comparisons.
+  Its company page keeps the historical SEC filings.
+- **Other figures** retain their own sources and dates outside the certified set.
 - **Daily operation.** A Vercel Cron timer starts the GitHub Actions collector at 05:17 UTC
   (GitHub's own schedule is the backup). The model step runs Codex CLI in GitHub Actions under fixed
   daily page and call limits. After a successful collection the publisher runs an independent gate that replays

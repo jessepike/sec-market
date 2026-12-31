@@ -19,6 +19,11 @@ KIND = 'additive_roster_transition'
 # that inversion restores. Nothing else in J's model block may change.
 MODEL_BUDGET_KEYS = frozenset({'maxCallsPerRun', 'maxDocumentsPerRun'})
 TRANSITION = Path(__file__).resolve().parents[3] / 'contracts/roster-transition.json'
+# Only this reviewed SEC comparison change is reversible. Supplier and source
+# registrations, claim groups and the requirement to prove every claim remain.
+DELISTING = {'supplierId': 'varonis', 'form': '25-NSE', 'filed': '2026-12-28', 'accession': '0001354457-26-001222'}
+OLD_COHORT = '623b86f973e29a8a8273a6d633704019a3bb82e368e2cbd574a2e4138ff3a4dc'
+NEW_COHORT = '3694af2eeb6e6396dc044a530b1acdd140c3582ec15dc8d48396fcac6c984ce9'
 
 
 def load_transition(path=TRANSITION):
@@ -26,11 +31,12 @@ def load_transition(path=TRANSITION):
     if not path.exists():
         return None
     value = json.loads(path.read_bytes())
-    require(type(value) is dict and set(value) - {'modelChanges'} == {'schemaVersion', 'kind', 'baseContractSha256',
+    require(type(value) is dict and set(value) - {'modelChanges', 'secDelisting'} == {'schemaVersion', 'kind', 'baseContractSha256',
                                                   'activatedContractSha256', 'addedSuppliers', 'addedSources',
                                                   'appendedSourceIds'} and
             value['schemaVersion'] == 1 and value['kind'] == KIND and value['baseContractSha256'] == BASE_SHA256,
             'ROSTER_TRANSITION_SHAPE_DIFFERS')
+    require('secDelisting' not in value or value['secDelisting'] == DELISTING, 'ROSTER_DELISTING_DIFFERS')
     require(all(type(value[k]) is list and all(type(x) is str for x in value[k]) and len(set(value[k])) == len(value[k])
                 for k in ('addedSuppliers', 'addedSources')), 'ROSTER_TRANSITION_LISTS_INVALID')
     require(type(value['appendedSourceIds']) is dict and all(
@@ -49,6 +55,11 @@ def invert(contract, transition):
     added_suppliers, added_sources = set(transition['addedSuppliers']), set(transition['addedSources'])
     appended = transition['appendedSourceIds']
     base = copy.deepcopy(contract)
+    if 'secDelisting' in transition:
+        require(transition['secDelisting'] == DELISTING and digest(base.get('certifiedCohorts')) == NEW_COHORT,
+                'ROSTER_DELISTING_DIFFERS')
+        base['certifiedCohorts'][0]['supplierIds'].insert(14, 'varonis')
+        require(digest(base['certifiedCohorts']) == OLD_COHORT, 'ROSTER_DELISTING_INVERSE_DIFFERS')
     present_suppliers = {s['id'] for s in contract['suppliers']}
     present_sources = {s['id'] for s in contract['sources']}
     require(added_suppliers <= present_suppliers and added_sources <= present_sources,
@@ -89,6 +100,8 @@ def earlier_successor(contract, transition):
     suppliers = {s['id'] for s in contract['suppliers']}
     sources = {s['id'] for s in contract['sources']}
     narrowed = copy.deepcopy(transition)
+    if digest(contract.get('certifiedCohorts')) == OLD_COHORT:
+        narrowed.pop('secDelisting', None)
     narrowed['addedSuppliers'] = [s for s in transition['addedSuppliers'] if s in suppliers]
     narrowed['addedSources'] = [s for s in transition['addedSources'] if s in sources]
     appended = {}

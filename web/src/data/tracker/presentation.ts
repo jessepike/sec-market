@@ -6,7 +6,7 @@ import { isFilingNotice } from './eventFacts'
 import type { EdgarFiling } from './derive'
 import { trackerEvents } from './events'
 import type { TrackerEventType } from './events'
-import { trackerSuppliers } from './suppliers'
+import { delistingFor, trackerSuppliers } from './suppliers'
 import { knownDomains } from './domains'
 import type { TrackerSupplier } from './suppliers'
 
@@ -190,6 +190,7 @@ const noBarDomains = new Set(knownDomains.filter(d => d.revenueBars === false).m
 
 export function revenueGrowthRows(): GrowthRow[] {
   return trackerSuppliers.flatMap(supplier => {
+    if (delistingFor(supplier)) return []
     if ((supplier.domainIds ?? []).length > 0 && supplier.domainIds!.every(d => noBarDomains.has(d))) return []
     const latest = parseGrowthPercent(supplier.revenue?.latest.yoyGrowth)
     // Qualified strings describe bounds, not exact chart coordinates.

@@ -36,8 +36,21 @@ if (input.kind === 'sec_facts') {
     }
   }
   const windowEnd = input.windowEnd, windowStart = new Date(Date.parse(windowEnd+'T00:00:00Z') - 365*86400000).toISOString().slice(0,10)
-  const identity = { name: source.name, ticker: reg.ticker, kind: 'public' }
-  const checks = [verifyIdentity(source, identity, Date.parse(windowEnd+'T23:59:59Z'))]
+  const checks = [], facts = []
+  if (reg.delisted) {
+    // The CIK was checked above. Bind historical collection to the exact
+    // exchange notice without making a current listing or ticker claim.
+    const { form, filed, accession } = reg.delisted
+    const i = recent.accessionNumber.indexOf(accession)
+    if (i < 0 || recent.form[i] !== form || recent.filingDate[i] !== filed || filed > windowEnd) {
+      throw new Error('SEC delisting notice missing or different from registry')
+    }
+    checks.push({ ok: true, locator: `CIK ${reg.cik}; ${accession}`, excerpt: `Form ${form} filed ${filed}` })
+  } else {
+    const identity = { name: source.name, ticker: reg.ticker, kind: 'public' }
+    checks.push(verifyIdentity(source, identity, Date.parse(windowEnd+'T23:59:59Z')))
+    facts.push(fact('sec_identity', identity))
+  }
   const events = []
   for (let i = 0; i < recent.form.length; i++) {
     const form = recent.form[i], date = recent.filingDate[i], accession = recent.accessionNumber[i]
@@ -54,5 +67,6 @@ if (input.kind === 'sec_facts') {
   }
   checks.push(verifySecEvents(source, events, events, windowStart, windowEnd, windowEnd))
   if (checks.some(c=>!c.ok)) throw new Error(checks.filter(c=>!c.ok).map(c=>c.reason).join('; '))
-  console.log(JSON.stringify({facts:[fact('sec_identity',identity),fact('sec_events_snapshot',events)],checks}))
+  facts.push(fact('sec_events_snapshot', events))
+  console.log(JSON.stringify({ facts, checks }))
 }

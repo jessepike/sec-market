@@ -13,6 +13,36 @@ EVENT_TYPES = {"funding": "funding", "valuation": "funding", "revenue": "results
                "layoff": "layoff", "debt": "debt", "shutdown": "shutdown", "late_filing": "late-filing"}
 
 
+# Mirror the independently enforced tracker policy. JS word boundaries use ASCII.
+EVENT_JUDGMENTS = ("leading", "strong", "weak", "solid", "healthy", "concerning",
+                   "accelerating", "struggling", "winning", "fading")
+EVENT_JUDGMENT = re.compile(r"\b(?:" + "|".join(EVENT_JUDGMENTS) + r")\b", re.I | re.ASCII)
+
+
+def wording_receipt(fact):
+    """Keep the original source and review in the existing held-claim format."""
+    candidate = {key: fact[key] for key in ("supplierId", "predicate", "valueText", "quote", "effectiveDate",
+                                             "amount", "currency", "qualifier", "eventStatus", "scope")}
+    require(digest(candidate) == fact["candidateSha256"], "Wording hold candidate differs")
+    held = {key: fact[key] for key in ("supplierId", "candidateSha256", "sourceObservationId", "review", "policySha256")}
+    held.update(candidate=candidate, evidence=fact["evidence"][0], reason="EVENT_WORDING_REVIEW_REQUIRED")
+    return held
+
+
+def wording_hold(fact, store, continuity=None):
+    held = wording_receipt(fact)
+    item = {"factId": held["candidateSha256"], "supplierId": held["supplierId"],
+            "reason": held["reason"], "receiptSha256": digest(held)}
+    if continuity is None:
+        store.put(held)  # The collector archives this object before the gate runs.
+    elif item not in continuity["reviewQueue"]:
+        # A pre-fix archive contains the verified fact, but no derived hold.
+        # Gate-local writes would disappear when the publisher restores it.
+        item.update(kind="event_wording_fact", receiptSha256=digest(fact))
+        require(continuity_object(store, item["receiptSha256"]) == fact, "WORDING_ARCHIVED_FACT_DIFFERS")
+    return item
+
+
 def continuity_object(store, sha):
     require(valid_hash(sha), 'CONTINUITY_OBJECT_HASH_REQUIRED')
     raw=store._path('objects/' + sha).read_bytes()
@@ -101,6 +131,23 @@ def verify_document_resolution(record, store, memo=None):
     return record
 
 
+def observation_for(store, sources, supplier, oid, reference):
+    require(valid_hash(oid), 'CONTINUITY_OBSERVATION_ID_REQUIRED')
+    observed=store.read('observations/' + oid + '.json')
+    require(observed and observed.get('observationId') == oid and observed.get('body') == reference and
+            sources.get(observed.get('sourceId'),{}).get('supplierId') == supplier,
+            'CONTINUITY_SOURCE_PROVENANCE_DIFFERS')
+    store.get(reference)
+    return observed
+
+
+def saved_fact(store, collector, fid):
+    ref = collector.get('factProvenance', {}).get(fid)
+    fact = json.loads(store.get(ref)) if ref else store.read('facts/' + fid + '.json')
+    require(fact and fact.get('factId') == fid, 'CONTINUITY_FACT_PROVENANCE_REQUIRED')
+    return fact
+
+
 def collector_continuity(collector, contract, coverage, store, memo=None):
     """Verify saved collector history without conferring publication authority."""
     memo = {} if memo is None else memo
@@ -115,27 +162,14 @@ def collector_continuity(collector, contract, coverage, store, memo=None):
             require(collector.get('coverage', {}).get(key) == coverage.get(key), 'CONTINUITY_SOURCE_MEASURE_DIFFERS')
     suppliers={s['id']:s for s in contract['suppliers']}
     sources={s['id']:s for s in contract['sources']}
-    def observation_for(supplier, oid, reference):
-        require(valid_hash(oid), 'CONTINUITY_OBSERVATION_ID_REQUIRED')
-        observed=store.read('observations/' + oid + '.json')
-        require(observed and observed.get('observationId') == oid and observed.get('body') == reference and
-                sources.get(observed.get('sourceId'),{}).get('supplierId') == supplier,
-                'CONTINUITY_SOURCE_PROVENANCE_DIFFERS')
-        store.get(reference)
-        return observed
     queue=[]
-    def saved_fact(fid):
-        ref = collector.get('factProvenance', {}).get(fid)
-        fact = json.loads(store.get(ref)) if ref else store.read('facts/' + fid + '.json')
-        require(fact and fact.get('factId') == fid, 'CONTINUITY_FACT_PROVENANCE_REQUIRED')
-        return fact
     for item in collector.get('reviewQueue',[]):
         if item.get('kind') == 'source_document_revalidation':
             verify_document_marker(item, store, memo)
             queue.append(dict(item))
             continue
         if item.get('reason') == 'ROUND_DETAILS_HELD_EVENT_ONLY' and not item.get('receiptSha256'):
-            fact = saved_fact(item.get('factId', ''))
+            fact = saved_fact(store, collector, item.get('factId', ''))
             require(fact.get('predicate') == 'funding' and fact.get('supplierId') == item.get('supplierId') and
                     any(event.get('id') == 'EV-daily-' + fact['factId'] for event in collector.get('events', [])) and
                     not re.search(r'\b(Series [A-Z](?:-\d)?|pre-seed|seed)\b', fact['quote'], re.I),
@@ -144,27 +178,45 @@ def collector_continuity(collector, contract, coverage, store, memo=None):
             queue.append(dict(item))
             continue
         held=continuity_object(store,item.get('receiptSha256'))
+        if item.get('kind') == 'event_wording_fact':
+            fact = held
+            held = wording_receipt(fact)
+            observed = observation_for(store, sources, held['supplierId'], held['sourceObservationId'], held['evidence'])
+            require(EVENT_JUDGMENT.search(normalize(fact['valueText'])) and
+                    verify_statement(held['candidate'], observed, store, json.loads(store.get(held['review'])),
+                                     suppliers[held['supplierId']], held['policySha256'], read_only=True) == fact,
+                    'CONTINUITY_WORDING_FACT_DIFFERS')
         require(held.get('candidateSha256') == item.get('factId') and digest(held.get('candidate')) == item['factId']
                 and held.get('supplierId') == item.get('supplierId') and held.get('reason') == item.get('reason'),
                 'CONTINUITY_HELD_CLAIM_DIFFERS')
-        observation_for(held['supplierId'],held['sourceObservationId'],held['evidence'])
+        observation_for(store, sources, held['supplierId'],held['sourceObservationId'],held['evidence'])
         review=json.loads(store.get(held['review']))
         require(review.get('candidateSha256') == held['candidateSha256']
                 and review.get('evidenceSha256') == held['evidence']['sha256']
                 and review.get('policySha256') == held['policySha256'], 'CONTINUITY_HELD_REVIEW_PROVENANCE_DIFFERS')
         queue.append(dict(item))
+    pending = replay_events(collector, collector.get('events', []), contract, store, suppliers, sources)
+    result = {'reviewQueue':queue,'pendingFacts':pending,'sourceSnapshotSha256':collector['snapshotSha256'],
+              'sourceCheckedAt':collector['checkedAt']}
+    if 'documentReviewResolutions' in collector:
+        result['documentReviewResolutions'] = [verify_document_resolution(record, store, memo)
+                                               for record in collector['documentReviewResolutions']]
+    return result
+
+
+def replay_events(collector, events, contract, store, suppliers, sources):
     evidence={e['id']:e for e in collector.get('evidence',[])}
     require(len(evidence) == len(collector.get('evidence',[])), 'CONTINUITY_DUPLICATE_EVIDENCE')
     pending=[]
-    for event in collector.get('events',[]):
+    for event in events:
         fid=event.get('id','').removeprefix('EV-daily-')
         require(valid_hash(fid) and event['id'] == 'EV-daily-' + fid, 'CONTINUITY_EVENT_ID_INVALID')
-        fact=saved_fact(fid)
+        fact=saved_fact(store, collector, fid)
         require(fact and fact.get('factId') == fid and fact.get('assurance') == 'source_statement_matched'
                 and fact.get('supplierId') in suppliers and fact.get('predicate') in EVENT_TYPES,
                 'CONTINUITY_FACT_PROVENANCE_REQUIRED')
         require(len(fact.get('evidence',[])) == 1, 'CONTINUITY_FACT_EVIDENCE_REQUIRED')
-        observed=observation_for(fact['supplierId'],fact['sourceObservationId'],fact['evidence'][0])
+        observed=observation_for(store, sources, fact['supplierId'],fact['sourceObservationId'],fact['evidence'][0])
         candidate={k:fact[k] for k in ('supplierId','predicate','valueText','quote','effectiveDate','amount',
                                      'currency','qualifier','eventStatus','scope')}
         review=json.loads(store.get(fact['review']))
@@ -191,12 +243,7 @@ def collector_continuity(collector, contract, coverage, store, memo=None):
                         'event':event,'evidence':linked,'fact':fact,'sourceObservation':observed,
                         'sourceSnapshotSha256':collector['snapshotSha256'],
                         'sourceSnapshotCheckedAt':collector['checkedAt']})
-    result = {'reviewQueue':queue,'pendingFacts':pending,'sourceSnapshotSha256':collector['snapshotSha256'],
-              'sourceCheckedAt':collector['checkedAt']}
-    if 'documentReviewResolutions' in collector:
-        result['documentReviewResolutions'] = [verify_document_resolution(record, store, memo)
-                                               for record in collector['documentReviewResolutions']]
-    return result
+    return pending
 
 
 def money(fact):
@@ -274,9 +321,30 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
     events = {e["id"]: e for e in previous.get("events", [])}
     fact_provenance = dict(previous.get('factProvenance', {}))
     evidence = {e["id"]: e for e in previous.get("evidence", [])}
-    updates = dict(previous.get("supplierUpdates", {}))
+    updates = {sid: dict(fields) for sid, fields in previous.get("supplierUpdates", {}).items()}
     update_dates = dict(previous.get("supplierUpdateDates", {}))
     queue, facts_by_id, sec_records = list(previous.get("reviewQueue", [])), {}, {}
+    # Only the collector inherits unpublished events. A gate starts with the
+    # accepted baseline, which may report the same fact in neutral language.
+    inherited = [event for event in events.values() if EVENT_JUDGMENT.search(event["text"])] if continuity is None else []
+    if inherited:
+        require(previous.get("snapshotSha256") == digest({k: v for k, v in previous.items() if k != "snapshotSha256"}),
+                "CONTINUITY_COLLECTOR_HASH_DIFFERS")
+        for record in replay_events(previous, inherited, contract, store, suppliers, sources):
+            fid, sid = record["factId"], record["supplierId"]
+            queue.append(wording_hold(record["fact"], store))
+            queue = [q for q in queue if not (q.get("reason") == "ROUND_DETAILS_HELD_EVENT_ONLY"
+                                              and q["factId"] == fid and q["supplierId"] == sid)]
+            events.pop(record["event"]["id"])
+            fact_provenance.pop(fid, None)
+            [eid] = record["event"]["evidenceIds"]
+            evidence.pop(eid)
+            for field, value in list(updates.get(sid, {}).items()):
+                if eid in value.get("evidenceIds", []):
+                    del updates[sid][field]
+                    update_dates.pop(f"{sid}.{field}", None)
+            if sid in updates and not updates[sid]:
+                del updates[sid]
     resolutions = {}
     for record in previous.get('resolvedReviews', []):
         reproduced = review_resolution(store, contract, record['heldReceiptSha256'], record['admittedFact'],
@@ -286,7 +354,12 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
     mark('snapshot:resolvedReviews')
     pending={p['factId']:p for p in previous.get('pendingFacts',[])}
     if continuity:
-        queue.extend(continuity['reviewQueue'])
+        # An old collector attached this marker to an event it displayed.
+        # Do not carry the marker onto a held event with no public details.
+        held_events = {p["factId"] for p in continuity["pendingFacts"]
+                       if EVENT_JUDGMENT.search(p["event"]["text"])}
+        queue.extend(q for q in continuity["reviewQueue"]
+                     if not (q["reason"] == "ROUND_DETAILS_HELD_EVENT_ONLY" and q["factId"] in held_events))
         for item in continuity['pendingFacts']:
             if item['event']['id'] not in events:
                 pending[item['factId']]=item
@@ -348,6 +421,11 @@ def build_snapshot(contract, plan, coverage, store, now, baseline=None, previous
             continue
         require(fact["supplierId"] in suppliers and fact["predicate"] in EVENT_TYPES, "Unknown supplier/predicate")
         require(fact["scope"] == "company" or suppliers[fact["supplierId"]]["kind"] == "segment", "Claim entity scope requires review")
+        # Never rewrite a verbatim statement. A different, neutral source for
+        # the same fact may still qualify, so check before ranking candidates.
+        if EVENT_JUDGMENT.search(normalize(fact["valueText"])):
+            queue.append(wording_hold(fact, store, continuity))
+            continue
         # Prefer company/filing evidence to a distributed copy for the same assertion.
         rank = 1 if source["family"] in ("official_announcements", "filing_documents") else 4
         old = facts_by_id.get(fact["factId"])

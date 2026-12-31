@@ -1,5 +1,6 @@
 import { effectiveManualTrackerSuppliers } from './correctionData'
 import { withEdgarRevenue } from './edgarRevenue'
+import { edgarRegistry } from '../edgarRegistry'
 import { withReleaseRevenue } from './releaseRevenue'
 import { withCompanyReportedRevenue } from './companyReported'
 import { withDailyData } from './daily'
@@ -94,6 +95,10 @@ export interface TrackerSupplier {
 
 export { originalManualTrackerSuppliers as manualTrackerSuppliers } from './correctionData'
 
+
+export function delistingFor(supplier: Pick<TrackerSupplier, 'edgarId'>) {
+  return edgarRegistry.find(entry => entry.id === supplier.edgarId)?.delisted
+}
 
 // Displayed SEC revenue follows checked structured facts; collector-owned claims stay manual.
 // Graduated onboarding suppliers (D-138) follow the reviewed originals.

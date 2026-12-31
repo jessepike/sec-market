@@ -16,7 +16,7 @@ import type { TrackerDomain } from './domains'
 import { joinNames, shortSupplierName } from './names'
 import { ageInDays, quarterlyGrowth, revenueGrowthRows, yearChanges } from './presentation'
 import type { ChangeItem } from './presentation'
-import type { TrackerSupplier } from './suppliers'
+import { delistingFor, type TrackerSupplier } from './suppliers'
 
 export interface HealthFigure { value: number; periodEnd: string; sourceUrl: string; form: string }
 export interface BalanceFigure { cash: number; debt: number | null; asOf: string; sourceUrl: string; form: string }
@@ -138,7 +138,7 @@ export function shortReported(text: string): string | null {
 export function reportedGrowth(domainId: string): ReportedRow[] {
   return suppliersForDomain(domainId).flatMap(supplier => {
     const rev = supplier.revenue
-    if (supplier.kind !== 'public' || !rev || rev.scope === 'segment' || isCertifiedSupplier(supplier.id)) return []
+    if (supplier.kind !== 'public' || delistingFor(supplier) || !rev || rev.scope === 'segment' || isCertifiedSupplier(supplier.id)) return []
     const latest = parseGrowth(rev.latest.yoyGrowth)
     if (latest === null) return []
     return [{ supplier, latest, revenue: parseUsd(rev.latest.value), reportedText: shortReported(rev.latest.value), periodEnd: rev.latest.periodEnd, basis: rev.latest.growthBasis ?? null, bought: boughtWithin(supplier, rev.latest.periodEnd) }]
@@ -189,7 +189,7 @@ function others(domainId: string, ranked: Set<string>): OtherCompany[] {
       : []
     const factWith = (fmt: (s: TrackerSupplier) => string) => bought.length > 0
       ? `Public company. Bought ${joinNames(bought)}`
-      : supplier.revenue && !isCertifiedSupplier(supplier.id)
+      : supplier.revenue && !delistingFor(supplier) && !isCertifiedSupplier(supplier.id)
         ? `${supplier.revenue.latest.yoyGrowth} revenue growth, company-reported`
         : supplier.headlineMetric && !supplier.lastRound ? `${supplier.headlineMetric.label} ${abbreviateDollar(supplier.headlineMetric.value)}`
           // A short company-stated figure rides beside the last round; a long one stays on the company page.

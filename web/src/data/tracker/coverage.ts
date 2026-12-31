@@ -16,7 +16,7 @@ import { trackerDomains } from './domains'
 import { retainedTrackerEvents } from './events'
 import { isCertifiedSupplier } from './certification'
 import { eventSummaryForSupplier, formatMonthYear, shortSupplierName } from './derive'
-import { trackerSuppliers } from './suppliers'
+import { delistingFor, trackerSuppliers } from './suppliers'
 import type { SupplierKind, TrackerSupplier } from './suppliers'
 
 export type CoverageTierId = 'sec' | 'reported' | 'funding' | 'ownership'
@@ -63,7 +63,7 @@ export const coverageTiers: CoverageTier[] = [
     id: 'funding',
     number: 3,
     name: 'Funding and company statements',
-    who: 'Private companies that announce funding rounds or figures of their own. Private companies do not publish audited revenue.',
+    who: 'Companies with announced funding rounds or figures of their own outside the current revenue comparison.',
     includes: [
       'Latest funding round: date, stage, amount, lead investor and valuation when disclosed',
       'Figures the company states itself, such as ARR or growth, labelled as company-stated',
@@ -104,7 +104,7 @@ export function supplierTypeLabel(supplier: Pick<TrackerSupplier, 'id' | 'kind' 
 
 export function coverageTierFor(supplier: TrackerSupplier): CoverageTierId {
   if (isCertifiedSupplier(supplier.id)) return 'sec'
-  if (supplier.revenue) return 'reported'
+  if (supplier.revenue && !delistingFor(supplier)) return 'reported'
   if (supplier.lastRound || supplier.headlineMetric) return 'funding'
   return 'ownership'
 }
@@ -128,7 +128,9 @@ export interface CoverageRow {
 
 function holdingsFor(supplier: TrackerSupplier, tier: CoverageTierId, events12m: number): string[] {
   const out: string[] = []
-  if (tier === 'sec') {
+  if (delistingFor(supplier)) {
+    out.push(`${secQuarterCount.get(supplier.edgarId!) ?? 0} historical quarters of SEC-filed revenue`)
+  } else if (tier === 'sec') {
     const quarters = secQuarterCount.get(supplier.id) ?? 0
     out.push(`${quarters} quarters of SEC-filed revenue`)
   } else if (supplier.revenue) {
