@@ -33,7 +33,7 @@ Everything not listed here is history: superseded, completed, or about a phase t
 | Repository and evidence | D-149 | The code repository is public (free Actions minutes). The evidence archive and all issues live in the private `sec-market-private`, reached with one deploy key |
 | Self-repair | D-150, D-151, D-159, D-169 | A doctor on the Vercel timer takes one bounded step per known failure; a Claude repair task fixes causes and may promote its own routine fixes and job limits. Gate attempts: 2 per code revision, 4 per UTC day. Proof of durability is 30 clean days in a row; promotion needs green, finished preview checks |
 | AI step efficiency | D-148, D-156, D-170 | Rules order the AI queue; a smaller model after an accuracy test; one SQLite index file allowed in the private repo. Daily allowance 80 pages and 160 calls; collection window 45 minutes (D-170) |
-| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166, D-171 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
+| Coverage growth | D-138, D-141, D-146, D-152, D-155, D-157, D-163, D-164, D-166, D-171, D-172 | Suppliers and sources join only through an additive roster transition; onboarding companies stay off pages until they graduate. 97 suppliers, 441 sources on 2026-12-02 |
 | Site content | D-142, D-144, D-145, D-147 | No count line in page text; Cyber resilience is its own domain; the front page states each fact (amount, party, date) and leaves routine filings to the ledger |
 | Data rules | D-157, D-158, D-167, D-168 | Signed mergers are read from 8-K Item 1.01. RSS items carry their publish date (switched on by D-167). Trend Micro quarters are read from archived PR Newswire releases, converted at the archived Fed H.10 quarter average |
 | Spending and current work | D-123, D-124, D-125 | The owner reviewed company search, requested a permanently visible field and directed continued runner reductions. Complete normal release checks. Paid trial stays stopped, normal metered usage stays limited to $0.05/day, and full-day cost/actual savings remain open |
@@ -1916,3 +1916,11 @@ robots.txt now names (`/sitemap.xml`, 55 news pages). `snyk:official:3` is the n
 (`/news/feed/`, newest 5 with publish dates). The old sources stay. Barracuda's newsroom data, which
 returned 404 to the collector, answers normally from the Mac, so it is unchanged and watched.
 Correction policy restamped. Waits for the owner's yes (Owner-Review).
+
+**D-172 · 2026-12-31 — New address for bitsIO.**
+Since 2026-12-30 `www.bitsioinc.com` answers HTTP 302 to `www.bitsio.ai` on the same paths, so the
+collector refuses both bitsIO sources (redirect to an unapproved host) and bitsIO has no working
+source. Two sources join through the additive roster transition, each a copy of an existing one on the
+new host: `bitsio:official:2` (`https://www.bitsio.ai/sitemap.xml`, scope `/blog-post/`) and the
+citation alternate `bitsio:citation:OB-bitsio-1-alt` (`https://www.bitsio.ai/about-us`). The old
+sources stay. Correction policy restamped. Waits for the owner's yes (Owner-Review).

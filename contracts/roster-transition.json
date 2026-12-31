@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "additive_roster_transition",
   "baseContractSha256": "47b9f22636f0e6ea79cf830ae90aab844d8f554d44110a5bb08f29f00266593a",
-  "activatedContractSha256": "0d751c1fbede53eb59691646a3ad3d9736cdb52fd39046db834c91ca8179dac3",
+  "activatedContractSha256": "feafe533181840ae901baa10156df3ba2b9d0ee227b8d9e9c827cd81d3fe07f9",
   "addedSuppliers": [
     "f5",
     "akamai",
@@ -181,7 +181,9 @@
     "trend-micro:citation:fed-h10-jpy",
     "orca:official:3",
     "snyk:official:2",
-    "snyk:official:3"
+    "snyk:official:3",
+    "bitsio:official:2",
+    "bitsio:citation:OB-bitsio-1-alt"
   ],
   "appendedSourceIds": {
     "checkpoint-sase": [

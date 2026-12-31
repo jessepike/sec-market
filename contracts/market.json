@@ -9760,6 +9760,43 @@
       ],
       "supplierId": "snyk",
       "url": "https://snyk.io/news/feed/"
+    },
+    {
+      "allowedHosts": [
+        "www.bitsio.ai"
+      ],
+      "family": "official_announcements",
+      "id": "bitsio:official:2",
+      "kind": "sitemap",
+      "maxPages": 60,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/blog-post/"
+      ],
+      "seedEvidenceUrls": [
+        "https://www.bitsio.ai/blog-post/bitsio-splunkie-award-2025"
+      ],
+      "supplierId": "bitsio",
+      "url": "https://www.bitsio.ai/sitemap.xml"
+    },
+    {
+      "allowedHosts": [
+        "www.bitsio.ai"
+      ],
+      "evidenceId": "OB-bitsio-1",
+      "family": "citation_integrity",
+      "id": "bitsio:citation:OB-bitsio-1-alt",
+      "kind": "citation",
+      "maxPages": 1,
+      "registration": "verified",
+      "required": true,
+      "scopePrefixes": [
+        "/"
+      ],
+      "seedEvidenceUrls": [],
+      "supplierId": "bitsio",
+      "url": "https://www.bitsio.ai/about-us"
     }
   ],
   "suppliers": [
@@ -13248,7 +13285,9 @@
       ],
       "sourceIds": [
         "bitsio:official:1",
-        "bitsio:citation:OB-bitsio-1"
+        "bitsio:citation:OB-bitsio-1",
+        "bitsio:official:2",
+        "bitsio:citation:OB-bitsio-1-alt"
       ],
       "startupStatus": "unclassified"
     },
